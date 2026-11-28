@@ -1,0 +1,1608 @@
+{
+ "formato": "crivo-questoes",
+ "versao": 1,
+ "banca": "ENARE",
+ "ano": "2021",
+ "questoes": [
+  {
+   "id": "ENARE-2021-Q1",
+   "numero": 1,
+   "disciplina": null,
+   "enunciado_html": "Em uma cirurgia colorretal, durante o procedimento, o cirurgião deve estar atento e fazer qual das seguintes recomendações ao colega anestesista?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Administrar uma dose de vancomicina profilática logo após a incisão da pele.",
+    "B": "Administrar cefazolina + ampicilina-sulbactam na indução anestésica e repetir a<br><br>dose após 6 horas.",
+    "C": "Administrar vancomicina na indução<br><br>anestésica e manter por 24 horas.",
+    "D": "Administrar cefazolina + metronidazol na<br><br>indução anestésica e repetir após<br><br>aproximadamente 3 - 4 horas.",
+    "E": "Administrar ampicilina-sulbactam na indução anestésica e manter por 48 horas."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q2",
+   "numero": 2,
+   "disciplina": null,
+   "enunciado_html": "Um paciente negro de 28 anos necessita de avaliação quanto a uma cicatriz de crescimento exagerado em região de lóbulo da orelha, além dos limites de onde havia uma ferida prévia. Qual das seguintes orientações deve-se fornecer ao paciente?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Trata-se, provavelmente, de cicatriz<br><br>hipertrófica que deve regredir em breve.",
+    "B": "Trata-se, provavelmente, de um câncer de pele escamocelular, comum nessa região.",
+    "C": "Trata-se, provavelmente, de queloide, mais comum entre pacientes negros e que não possuem forma de prevenção clara.",
+    "D": "Trata-se, provavelmente, de queloide, mais comum entre pacientes caucasianos, que são prontamente resolvidos de maneira cirúrgica.",
+    "E": "Trata-se, provavelmente, de cicatriz<br><br>hipertrófica, mais comum entre pacientes negros e que são facilmente resolvidas de maneira cirúrgica."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q3",
+   "numero": 3,
+   "disciplina": null,
+   "enunciado_html": "Um paciente que será submetido a uma cirurgia teve indicação de anestesia raquidiana pela equipe de anestesia. Assinale a alternativa que apresenta somente informações corretas sobre esse bloqueio anestésico e que podem ser fornecidas ao paciente.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A raquianestesia representa uma alternativa à manipulação da via aérea e evita as complicações da intubação orotraqueal.",
+    "B": "Na raquianestesia, pode haver despertar prolongado ou sonolência pós-operatória com alguma frequência.",
+    "C": "A raquianestesia apresenta vantagens por evitar efeitos colaterais como bradicardia e cefaleia.",
+    "D": "A raquianestesia apresenta a vantagem de poder ser realizada também em pacientes com cardiopatias e coagulopatias.",
+    "E": "O risco de cefaleia pós-punção é baixo e ocorre com maior frequência em idosos do sexo masculino."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q4",
+   "numero": 4,
+   "disciplina": null,
+   "enunciado_html": "Para uma boa avaliação da necessidade nutricional de um paciente, é necessário prever sua taxa metabólica basal, a qual pode ser calculada por meio da equação de Harris- Benedict, que leva em consideração:",
+   "extras_html": null,
+   "alternativas": {
+    "A": "peso em kg, altura em cm e Vco2 (volume de gás carbônico expirado).",
+    "B": "altura em m, superfície corpórea em m2 e temperatura corporal em °C.",
+    "C": "peso em kg, altura em m e fator de estresse, que exige multiplicação por 1,2 a 1,5 em pacientes com sepse.",
+    "D": "peso em g, altura em cm e frequência cardíaca em bpm.",
+    "E": "altura em cm, peso em kg e fator de estresse, que exige multiplicação por 1,1 a 1,2 para pacientes submetidos à cirurgia eletiva."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q5",
+   "numero": 5,
+   "disciplina": null,
+   "enunciado_html": "Um paciente de 10 anos teve uma fratura do antebraço esquerdo. Quanto ao tipo de fratura que pode ter ocorrido nesse caso e suas características, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Fratura em galho verde – desvio da cortical óssea sem uma linha visível de fratura.",
+    "B": "Fratura metafisária – fratura através da placa cartilaginosa de crescimento.",
+    "C": "Fratura em galho verde – ruptura incompleta da cortical óssea.",
+    "D": "Fratura em fivela – fratura através da placa cartilaginosa de crescimento.",
+    "E": "Fratura em fivela – fratura de uma área enfraquecida devido a uma doença preexistente."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q6",
+   "numero": 6,
+   "disciplina": null,
+   "enunciado_html": "Um paciente com IMC&gt; 35kg/m2, hipertenso, diabético e etilista é atendido para avaliação de indicação de cirurgia bariátrica, já com pré-operatório pronto. Assinale a alternativa que apresenta a melhor atitude médica a ser tomada durante a consulta nesse caso.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Agendar a cirurgia imediatamente, já que o paciente possui comorbidades agravadas pela obesidade, incluindo a dependência do álcool.",
+    "B": "Orientar o paciente a cessar o etilismo, procurar acompanhamento psicológico e retornar para reavaliação sobre a indicação da cirurgia se estiver psicologicamente estável após cessação do vício.",
+    "C": "Orientar o paciente sobre os riscos e as sequelas da cirurgia, questionar sobre sua motivação, avaliar se já houve falha da terapia nutricional e agendar a cirurgia.",
+    "D": "Orientar que o paciente não tem indicação de cirurgia devido ao seu IMC abaixo do critério para indicação de cirurgia e devido ao etilismo.",
+    "E": "Agendar a cirurgia para uma data após 2 meses, orientando o paciente sobre os riscos e as complicações da cirurgia e a cessar o etilismo."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q7",
+   "numero": 7,
+   "disciplina": null,
+   "enunciado_html": "Uma paciente com um nódulo de tireoide biopsiado, compatível com neoplasia, possui indicação de tireoidectomia total. Para realizar tal cirurgia, o médico deve ter o conhecimento das estruturas anatômicas da região. Assinale a alternativa que apresenta apenas informações corretas sobre a anatomia locorregional necessária para esse procedimento.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A tireoide está localizada sob os músculos platisma e escaleno, que devem ser seccionados ou afastados para acessá-la.",
+    "B": "É necessário ficar atento quanto ao trajeto do nervo glossofaríngeo, já que ele tem seu trajeto lateral e adjacente à tireoide.",
+    "C": "É necessário ficar atento quanto ao esôfago, que tem trajeto posterior e adjacente à glândula tireoide.",
+    "D": "É necessário ficar atento às paratireoides, que se localizam atrás da glândula tireoide, adjacentes a ela.",
+    "E": "As artérias que irrigam a tireoide – tireoidea superior, média e inferior – provêm da artéria carótida interna."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q8",
+   "numero": 8,
+   "disciplina": null,
+   "enunciado_html": "Um paciente com sintomas de sudorese, agitação, confusão mental, com níveis baixos de glicose e alívio após administração de glicose foi diagnosticado com um tumor<br><br><table class=\"data-table\"><thead><tr><th>gastrointestinal</th><th>e</th><th>tem indicação</th><th>de</th></tr></thead><tbody><tr><td>tratamento</td><td>cirúrgico.  Quais</td><td>são,</td></tr></tbody></table><br><br>respectivamente, o nome desse conjunto de sinais de sintomas e o do provável tumor desse paciente?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Tríade de Charcot / Gastrinoma.",
+    "B": "Síndrome de Verner-Morrison / VIPoma.",
+    "C": "Síndrome de Verner-Morrison /<br><br>Glucagonoma.",
+    "D": "Tríade de Virchow / GIST.",
+    "E": "Tríade de Whipple / Insulinoma."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q9",
+   "numero": 9,
+   "disciplina": null,
+   "enunciado_html": "Paciente com queixa de pirose, azia e regurgitações procura orientações sobre um possível diagnóstico de Doença do Refluxo Gastroesofágico (DRGE) e tratamento. Assinale a alternativa que apresenta somente informações corretas que poderão ser fornecidas a esse paciente.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "O exame padrão-ouro para o diagnóstico é a endoscopia digestiva alta. A DRGE pode ser causada por hérnia hiatal do tipo I, chamada de hérnia de rolamento.",
+    "B": "O melhor exame para o diagnóstico é a manometria. A DRGE pode ser causada por hérnia hiatal do tipo II, chamada de hérnia por deslizamento.",
+    "C": "O melhor exame para o diagnóstico é a pHmetria de 24h. A DRGE pode ser causada por hérnia hiatal do tipo II, conhecida como hérnia de rolamento.",
+    "D": "O melhor exame para o diagnóstico é a esofagografia. A DRGE pode ser causada por hérnia hiatal do tipo II, chamada de hérnia por rolamento.",
+    "E": "O exame padrão-ouro para diagnóstico é a pHmetria de 24h. A DRGE pode ser causada por hérnia hiatal do tipo III, chamada de hérnia por deslizamento."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q10",
+   "numero": 10,
+   "disciplina": null,
+   "enunciado_html": "Durante uma consulta médica, um paciente do sexo masculino relata ao médico que possui um abaulamento da região inguinal direita, intermitente, muitas vezes doloroso. Qual é a melhor maneira de realizar o exame físico desse paciente e qual é o provável diagnóstico?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Introduzir o dedo no canal inguinal por invaginação da bolsa escrotal e solicitar que o paciente realize Valsalva, com detecção de abaulamento local – hérnia inguinal.",
+    "B": "Posicionar as mãos sobre a fossa ilíaca<br><br>direita, comprimir e descomprimir<br><br>bruscamente a região, gerando dor local – hérnia epigástrica.",
+    "C": "Posicionar o dedo sobre o canal inguinal e<br><br>solicitar ao paciente que inspire<br><br>profundamente, com detecção de depressão local – hérnia inguinal.",
+    "D": "Posicionar o dedo sobre o trato ileopúbico e solicitar inspiração profunda, com detecção de abaulamento acima desse local – hérnia femoral.",
+    "E": "Posicionar a mão sobre o testículo direito e palpá-lo, detectando enduramento local – hérnia inguinal."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q11",
+   "numero": 11,
+   "disciplina": null,
+   "enunciado_html": "Sobre o câncer gástrico, é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "afeta, com maior frequência, as mulheres e a faixa etária entre 40-50 anos, sendo também o tipo de câncer mais comum no Japão.",
+    "B": "o Helicobacter pylori pode ser considerado um dos fatores contribuintes para o câncer gástrico por gerar gastrite hipertrófica.",
+    "C": "o câncer gástrico difuso hereditário é uma forma herdada de carcinoma gástrico resultante da mutação do gene da Ecaderina, com aproximadamente 80% de possibilidade de desenvolvimento de câncer gástrico durante a vida.",
+    "D": "alimentos ricos em sal, como carnes defumadas, juntamente com o alto consumo de frutas cítricas e vegetais, são associados a um risco aumentado de câncer gástrico.",
+    "E": "os pacientes com anemia perniciosa também<br><br>têm um aumento no risco de<br><br>desenvolvimento de câncer gástrico. A hipercloridria é a característica definidora dessa condição."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q12",
+   "numero": 12,
+   "disciplina": null,
+   "enunciado_html": "Um paciente com dor e distensão abdominal associadas a vômitos deu entrada no pronto atendimento. A suspeita é de uma obstrução do intestino delgado. Qual das seguintes alternativas representa a causa mais comum, em geral, desse tipo de obstrução?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Doença de Crohn.",
+    "B": "Neoplasia.",
+    "C": "Retocolite ulcerativa.",
+    "D": "Aderências.",
+    "E": "Hérnia interna."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q13",
+   "numero": 13,
+   "disciplina": null,
+   "enunciado_html": "No pronto atendimento, um paciente foi admitido com queimaduras extensas de grau 2 em regiões de face e pescoço, provocadas por água fervendo. Assinale a alternativa que apresenta a melhor abordagem a ser feita nesse paciente.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Avaliação da superfície corpórea atingida; analgesia e curativo com óleo de girassol nas feridas.",
+    "B": "Analgesia e, após 1h, reavaliação da dor e início da avaliação secundária quanto aos cuidados com as queimaduras – fazer apenas cobertura das lesões com gaze para não causar mais dor à manipulação.",
+    "C": "Acalmar o paciente; ressuscitação volêmica utilizando a fórmula de Parkland –<br><br>1,5mL/kg/% de superfície corpórea<br><br>queimada; analgesia e curativo com sulfadiazina de prata nas feridas.",
+    "D": "Analgesia; ressuscitação volêmica utilizando a fórmula de Brooke – 4mL/kg/% de superfície corpórea queimada – e curativo com neomicina nas feridas.",
+    "E": "Avaliação quanto à possível lesão direta de via aérea; ressuscitação volêmica utilizando a fórmula de Parkland – 4mL/kg/% de superfície corpórea queimada – juntamente com a analgesia, e curativo com sulfadiazina de prata nas feridas."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q14",
+   "numero": 14,
+   "disciplina": null,
+   "enunciado_html": "Um paciente em tratamento oncológico quimioterápico, que terá programação de tratamento cirúrgico em breve, apresenta astenia importante, porém nega vômitos ou sangramentos. Foram realizados exames laboratoriais. Qual das alternativas a seguir representa indicação de transfusão de ambos os componentes – hemácias e plaquetas – para esse paciente?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Hemoglobina = 9,1g/dL e plaquetas =<br><br>21000/mm³.",
+    "B": "Hemoglobina = 6,2g/dL e plaquetas =<br><br>18000/mm³.",
+    "C": "Hemoglobina = 6,8g/dL e plaquetas =<br><br>7000/mm³.",
+    "D": "Hemoglobina = 10,1g/dL e plaquetas =<br><br>11000/mm³.",
+    "E": "Hemoglobina = 7,5g/dL e plaquetas =<br><br>11000/mm³."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q15",
+   "numero": 15,
+   "disciplina": null,
+   "enunciado_html": "Um paciente com dor abdominal é admitido no pronto atendimento e é encaminhado para avaliação médica. Assinale a alternativa correta quanto ao exame desse paciente.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Dor no ombro esquerdo quando em decúbito dorsal após pressão colocada no abdome superior esquerdo é denominada sinal de Carnett.",
+    "B": "Pacientes com irritação peritoneal<br><br>tipicamente mudam continuamente de posição no leito enquanto tentam achar uma posição que reduza seu desconforto.",
+    "C": "O médico deve se posicionar à esquerda do paciente e iniciar o exame físico pela palpação do abdome.",
+    "D": "O quadro de íleo paralítico caracteriza-se por ruídos abdominais “metálicos” em tom alto, que tendem a ocorrer em salvas e estão associados à dor e distensão.",
+    "E": "A percussão firme da crista ilíaca ou do flanco com uma perna estendida pode ajudar a identificar casos de peritonite."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q16",
+   "numero": 16,
+   "disciplina": null,
+   "enunciado_html": "Um paciente de 75 anos, sem comorbidades, lúcido e orientado, calmo, acompanhado por duas filhas, comparece em consulta médica com resultado de biópsia de próstata – adenocarcinoma Gleason 10 (5+5). As filhas solicitam, no início do atendimento, que não seja informado o diagnóstico ao paciente. Durante a consulta, o paciente questiona o médico sobre sua real patologia. Qual é a melhor conduta a ser tomada diante dessa situação?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Informar ao paciente apenas que ele tem uma alteração no exame e que precisa ser tratado rapidamente, conforme o pedido das filhas.",
+    "B": "Orientar as filhas sobre a opção do paciente e informá-lo a respeito de seu real diagnóstico de câncer de próstata, já que ele é lúcido e orientado e deseja saber sobre sua patologia, estando tais ações de acordo com as diretrizes do código de ética médica.",
+    "C": "Informar ao paciente que o diagnóstico não será revelado, pois as suas filhas solicitaram sigilo quanto ao diagnóstico, respeitando as diretrizes do código de ética médica.",
+    "D": "Não revelar o diagnóstico ao paciente, solicitar que ele saia do consultório por um momento e informar sobre a patologia – câncer de próstata – às filhas em particular, respeitando as diretrizes do código de ética médica.",
+    "E": "Informar ao paciente sobre o seu diagnóstico de neoplasia benigna da próstata, apesar do desejo das filhas, respeitando o direito do paciente de acordo com o código de ética médica."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q17",
+   "numero": 17,
+   "disciplina": null,
+   "enunciado_html": "Assinale a alternativa que NÃO apresenta<br><br><table class=\"data-table\"><thead><tr><th>uma</th><th>complicação traqueal  geralmente</th></tr></thead><tbody><tr><td>relacionada</td><td>à</td><td>intubação orotraqueal</td></tr></tbody></table><br><br>prolongada.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Estenose traqueal.",
+    "B": "Fístula traqueoesofágica.",
+    "C": "Fístula traqueoinominada.",
+    "D": "Granuloma de traqueia.",
+    "E": "Lesão do nervo facial."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q18",
+   "numero": 18,
+   "disciplina": null,
+   "enunciado_html": "Um paciente de 85 anos, acamado há 2 anos e com quadro de demência há 1 ano, foi<br><br>diagnosticado com múltiplos nódulos<br><br>pulmonares e lesão expansiva no cólon, sendo internado com quadro de dispneia intensa e saturação de O2 de 79%. O paciente já não responde a estímulos verbais há alguns dias e está acompanhado da filha. Qual é a melhor conduta a ser tomada nesse momento?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Instalar oxigenoterapia ao paciente e conversar com a filha sobre estabelecer cuidados paliativos a ele, tendo em vista suas condições clínicas prévias e a provável complicação de um câncer de cólon metastático sem indicação de tratamento cirúrgico.",
+    "B": "Solicitar o carrinho de parada, preparar tubo orotraqueal, administrar propofol e etomidato e proceder intubação orotraqueal em sequência rápida.",
+    "C": "Instalar oxigenoterapia, solicitar exames laboratoriais para investigação de possível sepse e solicitar biópsia com urgência para diagnosticar e tratar o provável câncer de pulmão.",
+    "D": "Instalar oxigenoterapia e orientar a filha sobre a indicação de intubação e cuidados paliativos em seguida do procedimento.",
+    "E": "Oferecer oxigenoterapia, conversar com a filha sobre cuidados paliativos devido à demência e orientar sobre o provável diagnóstico de 2 tipos de câncer associados<br>– câncer de pulmão e de cólon – com indicação cirúrgica em 2 tempos."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q19",
+   "numero": 19,
+   "disciplina": null,
+   "enunciado_html": "Assinale a alternativa que melhor representa o conjunto de características que sugerem pior prognóstico e estadiamento mais avançado em casos de melanoma maligno e qual deve ser a abordagem inicial mais correta em uma lesão suspeita dessa neoplasia.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Presença de ulceração, Breslow de 0,2mm e Nível I de Clark / biópsia incisional.",
+    "B": "Breslow de 2,5mm, linfonodo sentinela positivo, ausência de ulceração / biópsia excisional.",
+    "C": "Índice mitótico de 4/mm², Breslow de 1,3mm e invasão angiolinfática / biópsia incisional.",
+    "D": "Presença de ulceração, Breslow de 0,3cm e linfonodo sentinela positivo / biópsia excisional.",
+    "E": "Nível II de Clark, Breslow de 0,18cm e invasão angiolinfática / biópsia tipo shaving."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q20",
+   "numero": 20,
+   "disciplina": null,
+   "enunciado_html": "Assinale a alternativa que relaciona<br><br>corretamente a síndrome hereditária ao aumento do risco de câncer colorretal.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A síndrome de Peutz-Jeghers é uma<br><br>síndrome autossômica recessiva,<br><br>caraterizada por pólipos hamartomatosos intestinais e hiperpigmentação da mucosa labial.",
+    "B": "A síndrome de Turcot é caracterizada, principalmente, por pólipos colorretais e adenomas tireoideanos.",
+    "C": "A síndrome de Lynch é caracterizada por pequeno número de pólipos colorretais e aumento do risco também de câncer de endométrio e ovário.",
+    "D": "A síndrome de Gardner é caracterizada pela presença de centenas a milhares de pólipos colorretais associados, principalmente, ao aumento do risco de câncer de colo uterino.",
+    "E": "A Polipose Adenomatosa Familiar (PAF) está fortemente associada à mutação do gene MLH1."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q21",
+   "numero": 21,
+   "disciplina": null,
+   "enunciado_html": "Uma mulher de 32 anos procura atendimento médico com queixa de cansaço aos mínimos esforços. Refere sopro cardíaco desde a infância. Possui histórico de comunicação interventricular e evolução para Síndrome (ou fenômeno) de Eisenmenger nos últimos dois meses. Qual achado de exame físico é certamente encontrado nessa paciente?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Sopro holossistólico com hiperfonese de B1.",
+    "B": "Pronunciada cianose de extremidades.",
+    "C": "Déficit cognitivo moderado.",
+    "D": "Pulso em martelo d'água.",
+    "E": "Pressão arterial convergente."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q22",
+   "numero": 22,
+   "disciplina": null,
+   "enunciado_html": "Um homem de 57 anos procura atendimento médico com queixa de palpitações e dor torácica tipo aperto, de início há 30 minutos. Apresenta hipotensão (PA 60x40mmHg). Após avaliar o ritmo mostrado a seguir, qual é a conduta mais adequada?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Manobra vagal.",
+    "B": "Adenosina 6mg EV em bólus.",
+    "C": "Amiodarona 150mg EV em 30 minutos.",
+    "D": "Deslanosídeo 0,8mg EV em bólus.",
+    "E": "Cardioversão elétrica sincronizada."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q23",
+   "numero": 23,
+   "disciplina": null,
+   "enunciado_html": "Sobre a escala NIHSS (National Institute of Health Stroke Scale), é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "a presença de ataxia pode ser avaliada pela manobra index-nariz ou calcanhar-joelho.",
+    "B": "a presença de mutismo causado por barreira mecânica (cânula orotraqueal, por exemplo) caracteriza pontuação máxima nos itens disartria e linguagem.",
+    "C": "a pontuação, nos casos em que o paciente não possui um membro (amputação), deve ser máxima na avaliação de força desse membro.",
+    "D": "a heminegliência deve ser pontuada no paciente não contatuante.",
+    "E": "a escala de NIHSS é mais importante nos casos de AVC hemorrágico."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q24",
+   "numero": 24,
+   "disciplina": null,
+   "enunciado_html": "Uma mulher de 55 anos está internada em um hospital, com diagnóstico de Infarto Agudo do Miocárdio (IAM) com supradesnivelamento do segmento ST no eletrocardiograma (ECG), e precisa ser transferida para outro serviço para a realização de estudo hemodinâmico e provável intervenção percutânea de urgência. Diante do exposto, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "As informações sobre a paciente são sigilosas e só podem ser transmitidas para outro médico através de mandado judicial.",
+    "B": "A falta do serviço de hemodinâmica no hospital atual é de responsabilidade do diretor técnico, que deve ser acionado para resolução do caso.",
+    "C": "É obrigação do médico assistente informar, de forma clara e concisa, todos os dados<br><br>necessários para que exista uma<br><br>transferência de cuidados adequada.",
+    "D": "O transporte da paciente até o serviço de referência é de responsabilidade do médico que vai receber a paciente.",
+    "E": "O tempo decorrido durante o transporte tem pouca ou nenhuma influência no desfecho do caso."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q25",
+   "numero": 25,
+   "disciplina": null,
+   "enunciado_html": "Um homem de 34 anos é levado ao serviço médico de urgência com história de ferimento por projétil de arma de fogo na coxa direita. Ele relata que estava fazendo limpeza e manutenção da sua arma, quando houve o disparo acidental. Relata que, durante alguns segundos, não sentiu nenhuma dor e logo chamou por ajuda. No momento da avaliação, refere dor intensa. Sobre a fisiopatologia da dor, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A temperatura elevada do projétil leva à inativação dos nociceptores de pele e estruturas mais profundas.",
+    "B": "A dor experimentada pelo paciente pode ser caracterizada como visceral verdadeira.",
+    "C": "A retirada do projétil é essencial para uma adequada analgesia.",
+    "D": "Dentro do componente sensitivodiscriminativo, a modulação tem papel<br><br>importante nesse caso e tem função<br><br>evolutiva de proporcionar um<br><br>comportamento de luta e/ou fuga.",
+    "E": "A ausência de dor nos primeiros segundos após o acidente pode estar relacionada com o histórico do paciente (por exemplo: ex-militar)."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q26",
+   "numero": 26,
+   "disciplina": null,
+   "enunciado_html": "Uma mulher de 30 anos é levada ao serviço médico de urgência, por familiares, com quadro de rebaixamento do nível de<br><br>consciência. Ao exame, apresenta-se<br><br>bradipneica (FR=8irpm) e comatosa (glasgow 9). A mãe informa histórico de uso de heroína. Após estabilização clínica inicial, qual é a conduta mais adequada?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Hipotermia terapêutica.",
+    "B": "Lavagem gástrica com carvão ativado.",
+    "C": "Administração de flumazenil endovenoso.",
+    "D": "Administração de bicarbonato endovenoso.",
+    "E": "Administração de naloxona endovenosa."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q27",
+   "numero": 27,
+   "disciplina": null,
+   "enunciado_html": "Um homem de 88 anos está internado com quadro de dor e distensão abdominal de início há uma semana. Após investigação clínica e exames complementares, o diagnóstico de neoplasia maligna de reto é<br><br>estabelecido, além da presença de<br><br>metástases em fígado, pulmão e cérebro. Sobre a comunicação de más notícias, é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "o uso de respostas “prontas”, sem antes escutar a mensagem, é importante para uma comunicação eficiente e humanizada, em especial na transmissão de más notícias.",
+    "B": "a escuta atenta e a comunicação terapêutica são vertentes essenciais na estruturação de um diálogo franco e acolhedor entre o profissional e o paciente, em especial nos momentos de enfrentamento e elaboração dos processos decisórios em cada etapa de seu plano de cuidados.",
+    "C": "a análise da linguagem verbal representa aprox. 93% da comunicação, sendo que a linguagem não verbal representa aprox. 7%.",
+    "D": "são habilidades de comunicação importantes nesse contexto: escutar bem, mentir se necessário, proporcionar uma falsa alegria, instigar esperança e aliviar a dor.",
+    "E": "a comunicação de más notícias deve ser realizada, preferencialmente, pelo profissional psicólogo ou assistente social."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q28",
+   "numero": 28,
+   "disciplina": null,
+   "enunciado_html": "Sobre os Anticoagulantes Orais Diretos (DOAC), assinale a opção que NÃO age através do fator Xa.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Dabigatrana.",
+    "B": "Apixabana.",
+    "C": "Edoxabana.",
+    "D": "Rivaroxabana.",
+    "E": "Enoxaparina."
+   },
+   "gabarito": null,
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q29",
+   "numero": 29,
+   "disciplina": null,
+   "enunciado_html": "Uma mulher de 40 anos, branca, refere que,<br><br>há 3 meses, apareceram manchas<br><br>avermelhadas nas pálpebras e no dorso das mãos que apresentavam melhora discreta com o uso tópico de corticoide. Nos últimos 20 dias, começou a apresentar dificuldade de elevar os braços para pentear os cabelos e escovar os dentes. Também notou que não conseguia subir os dois lances de escada de sua casa e passou a precisar de ajuda para levantar da cama e de cadeiras. Qual achado de exame físico pode definir o diagnóstico?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Eritrodermia.",
+    "B": "Prurido generalizado.",
+    "C": "Pápulas de Gottron.",
+    "D": "Nódulos de Bouchard.",
+    "E": "Nódulos de Heberden."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q30",
+   "numero": 30,
+   "disciplina": null,
+   "enunciado_html": "Sobre a asma, é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "o uso de anti-inflamatórios não hormonais está indicado nos casos refratários.",
+    "B": "o tabagismo (ativo ou passivo) é a principal causa de falta de controle da asma.",
+    "C": "a escolha do dispositivo inalatório tem pouca importância no manejo adequado da asma.",
+    "D": "a asma é uma doença heterogênea, caracterizada por inflamação crônica das vias aéreas de causa alérgica.",
+    "E": "a base do tratamento medicamentoso é constituída pelo uso de corticoide inalatório."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q31",
+   "numero": 31,
+   "disciplina": null,
+   "enunciado_html": "Um homem de 62 anos está internado há 2 dias devido à fratura de pé D. Possui histórico de consumo de bebida alcoólica em<br><br>grande quantidade, principalmente<br><br>destilados. Apresenta agitação importante, tremores, febre baixa e taquicardia, além de delírios audiovisuais. Em relação ao tratamento medicamentoso da abstinência alcoólica, assinale a melhor alternativa nesse caso.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Diazepam 10mg endovenoso (EV).",
+    "B": "Midazolam 10mg intramuscular (IM).",
+    "C": "Haloperidol 5mg EV.",
+    "D": "Haloperidol 5mg IM.",
+    "E": "Clorpromazina 25mg IM."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q32",
+   "numero": 32,
+   "disciplina": null,
+   "enunciado_html": "Uma mulher de 75 anos procura atendimento médico com queixa de falta de ar aos mínimos esforços. Possui histórico de insuficiência cardíaca com fração de ejeção reduzida. Ao exame, apresenta estertores crepitantes em bases pulmonares, pressão arterial (PA): 160x100mmHg, perfusão distal adequada e edema de membros inferiores. Diante do exposto, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "O uso de dobutamina diminui o risco de morte.",
+    "B": "Apresenta perfil hemodinâmico quente e úmido.",
+    "C": "Expansão volêmica com cristaloides está indicada nesse caso.",
+    "D": "O uso de milrinone está indicado e impacta na sobrevida da paciente.",
+    "E": "O uso de garrotes em membros, para diminuir a pós-carga, está indicado."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q33",
+   "numero": 33,
+   "disciplina": null,
+   "enunciado_html": "Sobre a injúria pulmonar aguda relacionada à transfusão (TRALI), é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "só ocorre nas tranfusões de concentrado de hemáceas.",
+    "B": "o uso de corticoides sistêmicos está indicado.",
+    "C": "nos casos em que a ventilação mecânica seja necessária, volume corrente &gt;8mL/Kg e pressão média de via aérea acima de 30cm de H20 estão indicados.",
+    "D": "o início dos sintomas em até 06 (seis) horas da transfusão é um dos critérios diagnósticos.",
+    "E": "o uso de diurético de alça está indicado."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q34",
+   "numero": 34,
+   "disciplina": null,
+   "enunciado_html": "Em relação à arterite temporal (ou arterite de células gigantes), é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "o uso de anti-inflamatórios não esteroidais (AINE) está indicado.",
+    "B": "o uso de glicocorticoides em altas doses pode aumentar o risco de perda visual permanente.",
+    "C": "quase nunca ocorre antes dos 50 anos de idade.",
+    "D": "é mais comum na população<br><br>afrodescendente.",
+    "E": "o tratamento é diferente nos casos em que a biópsia é inconclusiva."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q35",
+   "numero": 35,
+   "disciplina": null,
+   "enunciado_html": "Sobre a artrite reumatoide, é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "70 a 80% dos pacientes apresentam Fator Reumatoide (FR) positivo em algum momento da vida.",
+    "B": "corticoide oral, como prednisona, é uma das drogas de primeira escolha.",
+    "C": "envolve exclusivamente estruturas<br><br>articulares e periarticulares.",
+    "D": "o acometimento da coluna lombar é comum.",
+    "E": "a presença de Velocidade de<br><br>Hemossedimentação Aumentada (VHS) tem valor preditivo positivo alto para o diagnóstico."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q36",
+   "numero": 36,
+   "disciplina": null,
+   "enunciado_html": "Um homem de aproximadamente 50 anos apresenta um colapso na recepção do pronto-socorro e é levado diretamente para a sala de emergência. Após verificar a responsividade, qual é a conduta mais adequada?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Iniciar compressões torácicas.",
+    "B": "Aplicar duas ventilações de resgate.",
+    "C": "Acesso venoso calibroso e expansão volêmica.",
+    "D": "Eletrocardiograma de 12 derivações.",
+    "E": "Checar o pulso carotídeo e a respiração."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q37",
+   "numero": 37,
+   "disciplina": null,
+   "enunciado_html": "Uma mulher de 50 anos procura atendimento médico com queixa de disúria e polaciúria há um dia. Possui histórico de infecção urinária de repetição, e o último episódio foi causado por pseudomonas aeruginosa (urocultura) há 60 dias. Todas as opções de antimicrobiano a seguir podem ser utilizadas empiricamente, EXCETO",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Meropenem.",
+    "B": "Ertapenem.",
+    "C": "Ciprofloxacina.",
+    "D": "Ceftazidima.",
+    "E": "Amicacina."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q38",
+   "numero": 38,
+   "disciplina": null,
+   "enunciado_html": "Qual das seguintes taquiarritmias apresenta complexo QRS estreito e regular?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Fibrilação atrial.",
+    "B": "Torsades de Pointes.",
+    "C": "Taquicardia atrial.",
+    "D": "Taquicardia de movimento circular<br><br>antidrômica.",
+    "E": "Flutter atrial com bloqueio AV variado."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q39",
+   "numero": 39,
+   "disciplina": null,
+   "enunciado_html": "Referente à osteomielite, é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "a forma não hematogênica é mais comum em adultos jovens, vítimas de trauma com solução de continuidade na pele.",
+    "B": "a radiografia simples pode auxiliar no diagnóstico, principalmente na fase inicial da doença.",
+    "C": "a maioria dos antimicrobianos possui boa distribuição na medula óssea.",
+    "D": "os marcadores inflamatórios mais comuns (velocidade de hemossedimentação e proteína C reativa) geralmente são normais nas primeiras 2 semanas de doença.",
+    "E": "o uso de anti-inflamatórios não esteroidais (AINE) é considerado tratamento de primeira escolha."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q40",
+   "numero": 40,
+   "disciplina": null,
+   "enunciado_html": "O uso da medicação sacubitril-valsartana está indicado em qual das seguintes doenças?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Hipertensão arterial refratária.",
+    "B": "Miocardiopatia isquêmica.",
+    "C": "Fibrilação atrial.",
+    "D": "Insuficiência cardíaca com fração de ejeção reduzida.",
+    "E": "Hipertensão arterial sistêmica associada à diabetes mellitus."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q41",
+   "numero": 41,
+   "disciplina": null,
+   "enunciado_html": "Um paciente de 13 anos está em tratamento de leucemia. Já passou por diversos tratamentos e procedimentos, sem sucesso na remissão de sua doença. Por fazer seu tratamento em um hospital escola, foi chamado, juntamente com seus pais, para uma consulta, na qual foi convidado a participar de uma pesquisa clínica com medicamento experimental. Na ocasião, o médico explicou os detalhes do tratamento proposto, bem como seus possíveis riscos. Diante do quadro apresentado, assinale, entre as seguintes alternativas, a correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A evolução em prontuário do aceite dos responsáveis e do paciente é documento suficiente para sua inclusão na pesquisa.",
+    "B": "O termo de consentimento livre e esclarecido deve ser assinado pelo paciente.",
+    "C": "O assentimento do paciente é desejável, mas não deve ser determinante em sua inclusão ou exclusão na pesquisa.",
+    "D": "Além do consentimento do representante legal, é necessário o assentimento livre e esclarecido do paciente, na medida de sua compreensão.",
+    "E": "O medicamento da pesquisa poderia ser<br><br>administrado como novo esquema<br><br>terapêutico quimioterápico, sem necessidade do esclarecimento de todos os detalhes, como foi feito no caso."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q42",
+   "numero": 42,
+   "disciplina": null,
+   "enunciado_html": "A enurese noturna é uma queixa frequente no consultório pediátrico. Qual das seguintes alternativas é correta a respeito dessa condição?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A enurese primária ocorre quando a criança nunca ficou mais de 1 dia sem urinar durante o sono.",
+    "B": "A enurese é dita secundária quando a criança ficou um período igual ou superior a 4 semanas sem enurese e voltou a urinar durante o sono.",
+    "C": "Fatores psicológicos são a causa mais comum de enurese primária.",
+    "D": "É definida por perda intermitente de urina durante o sono, em maiores de 3 anos, pelo menos 1 vez por noite, na ausência de alterações de sistema nervoso central.",
+    "E": "Não há associação significativa entre sobrepeso e enurese."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q43",
+   "numero": 43,
+   "disciplina": null,
+   "enunciado_html": "Em qual das seguintes situações, pode-se proceder ao clampeamento tardio do cordão umbilical?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Descolamento prematuro de placenta.",
+    "B": "Nó verdadeiro de cordão umbilical.",
+    "C": "Ausência de tônus muscular em flexão.",
+    "D": "Placenta prévia.",
+    "E": "Prematuro de 34 semanas."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q44",
+   "numero": 44,
+   "disciplina": null,
+   "enunciado_html": "Você está de plantão em um hospital e é chamado para atender um Recém-Nascido (RN) em sala de parto. O parto é por via vaginal, e o RN nasce hipotônico e com movimentos respiratórios irregulares. Você prontamente recebe o RN e inicia o atendimento. A avaliação da Frequência Cardíaca (FC) é o principal determinante da decisão de indicar as diversas manobras de reanimação. Sobre as particularidades de cada método que pode ser utilizado, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A detecção da atividade elétrica do coração pelo monitor cardíaco não traz benefício na condução da reanimação neonatal, pois atrapalha as demais manobras.",
+    "B": "A palpação do pulso carotídeo é o melhor método em sala de parto, apesar de subestimar a FC.",
+    "C": "A ausculta do precórdio com estetoscópio subestima a FC.",
+    "D": "A palpação do cordão umbilical superestima a FC.",
+    "E": "A oximetria de pulso detecta de forma contínua a frequência de pulso, é rápida e não subestima nem superestima a FC."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q45",
+   "numero": 45,
+   "disciplina": null,
+   "enunciado_html": "A respeito da vacina contra o rotavírus, oferecida pelo Programa Nacional de<br><br>Imunizações, assinale a alternativa<br><br>INCORRETA.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Se a criança regurgitar, cuspir ou vomitar após a vacinação, não está indicado repetir a dose.",
+    "B": "A idade máxima para a administração da primeira dose é de 3 meses e 15 dias.",
+    "C": "A idade mínima para a administração da segunda dose é de 3 meses e 15 dias.",
+    "D": "A idade máxima para a administração da segunda dose é de 7 meses e 29 dias.",
+    "E": "Se a criança regurgitar após a<br><br>administração, a dose é invalidada e deve ser repetida após 14 dias."
+   },
+   "gabarito": null,
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q46",
+   "numero": 46,
+   "disciplina": null,
+   "enunciado_html": "Assinale a alternativa que apresenta um exemplo de vacina inativada oferecida pelo Programa Nacional de Imunizações.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Poliomielite oral.",
+    "B": "Rotavírus humano.",
+    "C": "Hepatite A.",
+    "D": "Tríplice viral.",
+    "E": "Tetra viral."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q47",
+   "numero": 47,
+   "disciplina": null,
+   "enunciado_html": "Paciente de 12 anos queixa-se de cefaleia<br><br>recorrente, moderada, com intervalos<br><br>variáveis, de dias, semanas ou meses. A dor é bilateral e pulsátil e, por vezes, acompanhada de irritabilidade, anorexia e náusea. Antes do quadro de dor, vê “bolinhas coloridas” e sente formigamento na língua. Sobre o diagnóstico mais provável, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "O paciente está na faixa etária de menor incidência em pediatria.",
+    "B": "Podem fazer parte dos sintomas que precedem a dor: formigamento em hemicorpo, disfasia e disartria.",
+    "C": "O paciente apresenta o tipo de quadro mais comum, que é o de dor precedida por sintomas visuais e sensitivos.",
+    "D": "Para o diagnóstico adequado, é necessário investigar com tomografia de crânio e exames laboratoriais.",
+    "E": "Casos familiares semelhantes são a exceção."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q48",
+   "numero": 48,
+   "disciplina": null,
+   "enunciado_html": "A fisiopatologia da fibrose cística está diretamente relacionada à proteína CFTR (Cystic Fibrosis Transmembrane Regulator). Sobre o assunto, é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "é uma doença poligênica autossômica dominante com penetração variável.",
+    "B": "é decorrente da ausência e/ou do defeito qualitativo e/ou quantitativo da proteína CFTR.",
+    "C": "o acometimento da CFTR, nos pulmões, causa alterações no líquido da superfície das vias aéreas, com retenção de sódio e água no interstício e hiperidratação das camadas gel e sol das vias aéreas.",
+    "D": "a proteína CFTR funciona, principalmente, na regulação da permeabilidade do sódio e do potássio em células epiteliais.",
+    "E": "a reologia do muco das vias aéreas é alterada por impactação das secreções por aumento de produção, a despeito da função ciliar que é, via de regra, normal."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q49",
+   "numero": 49,
+   "disciplina": null,
+   "enunciado_html": "Sobre o Ânion Gap (AG) e sua condição mais esperada nas causas de acidose metabólica, assinale a alternativa INCORRETA.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "AG plasmático normal ocorre nas perdas de bicarbonato sem perda de cloro, como ocorre nas diarreias e fístulas.",
+    "B": "AG plasmático normal ocorre na acidose tubular renal.",
+    "C": "AG plasmático aumentado ocorre na hipoalbuminemia, pois a albumina contribui em grande parte para reduzir o AG plasmático.",
+    "D": "AG plasmático aumentado ocorre quando há adição de carga ácida ao organismo, como ácidos orgânicos (cetoacidose), acidose lática e na uremia.",
+    "E": "AG plasmático diminuído ocorre na presença de cátions não mensuráveis, como na hiperlipidemia, na qual se superestima a concentração de cloro."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q50",
+   "numero": 50,
+   "disciplina": null,
+   "enunciado_html": "Uma adolescente procura a emergência com queixa de dores abdominais intensas. Ao ser avaliada pelo pediatra de plantão, ela relata que está ali por estar precisando de ajuda. Conta que tem sofrido, em casa, diversas formas de violência. Cita, entre elas:<br><br>beliscões, tapas, xingamentos,<br><br>constrangimentos perante as visitas e que, algumas vezes, já ficou de castigo sem alimentos ou água. É muito importante, para saber como acolher os pacientes nessas situações e para identificar os pacientes em risco, que o pediatra conheça as formas de violência. Quanto ao tema, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta.<br><br>( ) Violência física é entendida como a ação infligida à criança ou ao adolescente que ofenda sua integridade ou saúde corporal ou que lhe cause sofrimento físico.<br>( ) A alienação parental é um tipo de violência psicológica.<br>( ) Conduta que constranja a criança ou o adolescente a presenciar conjunção carnal é considerada violência sexual.<br>( ) Violência institucional é entendida como a praticada por instituição pública ou conveniada, inclusive quando gerar revitimização.<br>( ) Expor a criança ou o adolescente a isolamento ou indiferença é uma forma de violência psicológica.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "V – V – V – V − V.",
+    "B": "V – F – V – V − F.",
+    "C": "F – F – F – V − F.",
+    "D": "F – V – V – F − V.",
+    "E": "V − V − V − V − F."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q51",
+   "numero": 51,
+   "disciplina": null,
+   "enunciado_html": "Menina de 2 anos é levada à emergência com tosse intensa e ladrante, rouquidão e estridor inspiratório discreto. Nos dias precedentes à piora da tosse, tinha rinorreia clara, febre baixa e tosse leve. Não apresenta sinais de desconforto respiratório no momento. Qual, das opções a seguir, é a conduta mais adequada para essa paciente?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Iniciar antibioticoterapia com amoxicilina.",
+    "B": "Internar para tratamento e observação, por se tratar de quadro moderado com potencial risco de progressão da obstrução.",
+    "C": "Solicitar radiografia cervical lateral.",
+    "D": "Oxigênio suplementar para conforto.",
+    "E": "Prescrever corticosteroide oral ou parenteral."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q52",
+   "numero": 52,
+   "disciplina": null,
+   "enunciado_html": "A endocardite infecciosa ocorre com maior frequência em portadores de anomalias cardíacas congênitas ou adquiridas e representa importante causa de morbidade e mortalidade na faixa etária pediátrica. Ela é mais comumente causada por",
+   "extras_html": null,
+   "alternativas": {
+    "A": "fungos.",
+    "B": "micobactérias.",
+    "C": "bactérias.",
+    "D": "protozoários.",
+    "E": "vírus."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q53",
+   "numero": 53,
+   "disciplina": null,
+   "enunciado_html": "Um menino de 8 anos é levado para primeira consulta. Ele morava em outra cidade e era acompanhado pelo seu pediatra por quadro de síndrome do intestino irritável. Ao revisar sua sintomatologia, suspeita-se de que o paciente pode, na verdade, ter patologia orgânica, e não funcional. Qual dos seguintes sintomas levanta essa suspeita?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A dor abdominal é desencadeada pela ingesta de determinados alimentos.",
+    "B": "A dor abdominal melhora com a evacuação.",
+    "C": "A dor abdominal tem início associado com mudança da frequência das evacuações.",
+    "D": "A dor abdominal tem início associado com mudança na aparência das fezes.",
+    "E": "Presença de muco nas fezes."
+   },
+   "gabarito": null,
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q54",
+   "numero": 54,
+   "disciplina": null,
+   "enunciado_html": "Sobre as picadas de abelhas, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Nos acidentes causados por enxame, a retirada dos ferrões da pele deve ser feita por pinçamento.",
+    "B": "Mais de 70% dos indivíduos que apresentaram grandes reações localizadas terão reações sistêmicas, com anafilaxia 2 a 3 minutos após a picada.",
+    "C": "A intensidade da reação inicial não está relacionada com a sensibilização e maior risco às exposições subsequentes.",
+    "D": "Os acidentes com enxames podem desencadear quadro tóxico generalizado,<br><br>com manifestações como hemólise<br><br>intravascular e rabdomiólise, alterações neurológicas e insuficiência renal aguda.",
+    "E": "Os glicocorticoides e anti-histamínicos são a melhor opção terapêutica para controlar<br><br>reações como urticária gigante e<br><br>broncoespasmo."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q55",
+   "numero": 55,
+   "disciplina": null,
+   "enunciado_html": "Você está atendendo, na emergência, um paciente de 2 anos. A queixa é de tosse, dor abdominal e febre. A febre iniciou há 36 horas, cessa com antitérmicos, mas volta após 4 a 6 horas, com pico máximo de 38,5ºC. O paciente teve 4 episódios de vômitos, está inapetente, mas aceitando bem líquidos via oral. Ao exame físico, tem alguns estertores em bases pulmonares, tiragem subcostal e<br><br><table class=\"data-table\"><thead><tr><th>taquipneia.</th><th>Após</th><th>o</th><th>diagnóstico</th><th>de</th></tr></thead><tbody><tr><td>pneumonia,</td><td>é indicada</td><td>a  internação</td></tr></tbody></table><br><br>hospitalar. Qual dos dados clínicos do paciente indica a internação?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A curva térmica.",
+    "B": "A tiragem subcostal.",
+    "C": "A presença de dor abdominal.",
+    "D": "A inapetência e os vômitos.",
+    "E": "A presença dos estertores em bases<br><br>pulmonares."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q56",
+   "numero": 56,
+   "disciplina": null,
+   "enunciado_html": "Distinguir um linfonodo inflamatório de um neoplásico pode ser um desafio para o pediatra. Qual das situações a seguir sugere<br><br>benignidade, sem necessidade de<br><br>investigação?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Ausência de linfonodos palpáveis em recém-nascidos.",
+    "B": "Nódulo linfático maior que 1 cm, em dois locais anatômicos.",
+    "C": "Linfonodo epitroclear com 0,7 cm.",
+    "D": "Linfonodo inguinal com 2 cm.",
+    "E": "Linfonodomegalia localizada, com febre por mais de 7 dias."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q57",
+   "numero": 57,
+   "disciplina": null,
+   "enunciado_html": "Um paciente, em idade escolar, apresenta queixa de dor abdominal intensa, náuseas, vômitos, anorexia e sonolência. Refere sentir muita sede e, ao exame físico, está desidratado. Também foram percebidos hálito cetônico e hiperventilação (respiração de Kussmaul). Qual das seguintes opções é o resultado esperado na gasometria, de acordo com a principal suspeita diagnóstica?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Alcalose respiratória.",
+    "B": "Alcalose metabólica.",
+    "C": "Acidose metabólica com redução do ânion gap.",
+    "D": "Acidose metabólica com elevação do ânion gap.",
+    "E": "Acidose respiratória."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q58",
+   "numero": 58,
+   "disciplina": null,
+   "enunciado_html": "Uma adolescente de 16 anos pede para que sua mãe dê licença, durante a consulta, para que ela tire algumas dúvidas com seu pediatra. Após a mãe se retirar, a paciente conta que iniciou a vida sexual com seu<br><br>namorado e que gostaria de usar<br><br>anticoncepcional oral (ACO), mas sem que sua mãe saiba. Nesse caso, qual das seguintes opções é a conduta mais adequada do médico quanto à prescrição de anticoncepcional oral?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "O sigilo médico, nessa situação, pode ser quebrado, uma vez que a paciente está sob risco de engravidar ou de contrair infecção sexualmente transmissível.",
+    "B": "O pediatra pode prescrever o ACO, mas somente com o consentimento da mãe.",
+    "C": "O pediatra pode prescrever o ACO, mas, após a consulta, deve comunicar sua conduta à mãe, em segredo.",
+    "D": "O pediatra pode prescrever o ACO, respeitando a vontade da paciente em manter o assunto em sigilo.",
+    "E": "O pediatra deve conversar sobre opções contraceptivas, mas não deve prescrever ACO, por se tratar de adolescente."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q59",
+   "numero": 59,
+   "disciplina": null,
+   "enunciado_html": "Menino de 1 ano dá entrada em hospital após quadro convulsivo. Ao exame físico, apresenta midríase, taquicardia, sudorese, hipertensão, piloereção e hiper-reflexia. Na anamnese, a mãe conta que o paciente está, há 2 dias, com obstrução nasal e espirros e, por estar com dificuldade para dormir devido à obstrução, usou medicamento em gotas que tinha em casa, nas narinas da criança. Após seu uso, o paciente iniciou o quadro atual. Considerando o agente farmacológico provável, trata-se de uma",
+   "extras_html": null,
+   "alternativas": {
+    "A": "toxíndrome simpatomimética, que resulta da estimulação de nervos simpáticos (alfa e<br><br>beta-adrenérgicos) mediada pelas<br><br>catecolaminas noradrenalina e adrenalina.",
+    "B": "toxíndrome anticolinérgica, que resulta da inibição das fibras parassimpáticas pós-ganglionares que liberam a acetilcolina, das fibras autônomas pré-ganglionares, das placas mioneurais do músculo esquelético e de certas sinapses do sistema nervoso central.",
+    "C": "toxíndrome anticolinesterásica, em que<br><br>ocorre inibição da enzima<br><br>acetilcolinesterase, levando a um acúmulo da acetilcolina nos receptores colinérgicos muscarínicos e nicotínicos.",
+    "D": "toxíndrome depressiva, que resulta da interferência na função adrenérgica do SNC,<br><br>principalmente nos neurônios<br><br>noradrenérgicos centrais.",
+    "E": "toxíndrome extrapiramidal, que resulta do aumento da ação da acetilcolina nas sinapses muscarínicas e do antagonismo da dopamina no SNC."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q60",
+   "numero": 60,
+   "disciplina": null,
+   "enunciado_html": "Em relação ao nefroblastoma (Tumor de Wilms), é correto afirmar que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "tem seu pico de incidência em crianças maiores de 5 anos.",
+    "B": "é mais agressivo na presença de anaplasia, mesmo quando focal e em tumores localizados (estádios I e II).",
+    "C": "se manifesta mais comumente como massa abdominal muito dolorosa, acompanhada de hematúria macroscópica.",
+    "D": "exige, para seu diagnóstico, a realização de biópsia percutânea nos casos suspeitos de idade compatível.",
+    "E": "é o tumor sólido mais comum no recém-nascido."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q61",
+   "numero": 61,
+   "disciplina": null,
+   "enunciado_html": "O partograma é um gráfico no qual são anotadas a progressão do trabalho de parto e as condições materno-fetais. Analise o seguinte partograma e assinale a alternativa correspondente com o padrão encontrado.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Fase ativa prolongada.",
+    "B": "Parada secundária da descida.",
+    "C": "Desproporção cefálo-pélvica.",
+    "D": "Distócia funcional.",
+    "E": "Trabalho de parto fisiológico."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q62",
+   "numero": 62,
+   "disciplina": null,
+   "enunciado_html": "<table class=\"data-table\"><thead><tr><th>Primigesta</th><th>de</th><th>36</th><th>semanas</th><th>refere</th></tr></thead><tbody><tr><td>sangramento</td><td>vaginal</td><td>em</td><td>moderada</td></tr></tbody></table><br><br>quantidade, com alguns coágulos, associado à dor em cólica contínua e hiperidrose, há 30 minutos. Ao exame físico, a pressão arterial é de 132 × 84 mmHg, taquicardia, altura uterina de 30 cm, com sinais de tetania uterina, BCF = 118 bpm. Ao toque vaginal, o colo é pérvio para 2 cm e observa-se sangue escurecido com coágulos no canal vaginal. Nesse caso, está indicado(a)",
+   "extras_html": null,
+   "alternativas": {
+    "A": "inibição do parto e administração de corticoide.",
+    "B": "monitorar a evolução do parto.",
+    "C": "amniotomia e indução do parto.",
+    "D": "resolução com cesárea.",
+    "E": "profilaxia de sepse neonatal, ocitocina e monitorizar a evolução do parto."
+   },
+   "gabarito": null,
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q63",
+   "numero": 63,
+   "disciplina": null,
+   "enunciado_html": "G1P0A1, idade gestacional de 9 semanas, volta à consulta de pré-natal trazendo os seguintes exames para toxoplasmose: IgG reagente e IgM reagente. Foi solicitado o teste de avidez IgG específico, que apresentou como resultado alta avidez. Nesse caso, devemos considerar",
+   "extras_html": null,
+   "alternativas": {
+    "A": "infecção aguda.",
+    "B": "infeção materna e fetal.",
+    "C": "paciente suscetível.",
+    "D": "infecção adquirida há menos de 4 meses.",
+    "E": "infecção adquirida há mais de 4 meses."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q64",
+   "numero": 64,
+   "disciplina": null,
+   "enunciado_html": "A cardiotocografia (CTG) anteparto é um exame de vitalidade fetal. Consiste no registro, por cerca de 20 minutos, da frequência cardíaca fetal, das contrações uterinas e da movimentação fetal. Sobre esse exame, informe se é verdadeiro (V) ou falso (F) o que se afirma a seguir e assinale a alternativa com a sequência correta.<br><br>( ) São avaliados 4 parâmetros na<br><br>cardiotocografia: frequência cardíaca fetal, oscilações da frequência cardíaca fetal, acelerações da frequência cardíaca fetal à movimentação materna e desacelerações da frequência cardíaca fetal.<br>( ) A FCF (Frequência Cardíaca Fetal) média é de 110 a 160 bpm. Classifica-se como taquicardia quando a frequência é maior que 160 bpm.<br>( ) A CTG é classificada em 3 categorias: categoria I como normal, categoria II como anormal e categoria III como indeterminada/atípica.<br><br>( ) Evitar período prévio de jejum<br><br>prolongado para realização de CTG.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "V – V – V – F.",
+    "B": "F – V – V – V.",
+    "C": "V – V – F – V.",
+    "D": "F – V – F – V.",
+    "E": "V – V – V – V."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q65",
+   "numero": 65,
+   "disciplina": null,
+   "enunciado_html": "Referente ao Sangramento Uterino Anormal (SUA), analise as assertivas e assinale a alternativa correta.<br><br>I. Segundo a FIGO (Federação Internacional<br><br>de Ginecologia e Obstetrícia), o SUA pode ser classificado em causas estruturais e em não estruturais.<br>II. As causas não estruturais incluem: malignidade, coagulopatias, ovulatória, endometrial e iatrogênicas.<br>III. O sucesso do tratamento do SUA depende do diagnóstico etiológico.<br>IV. Pequenos pólipos (&lt; 0,5 cm) podem ser removidos ambulatoriamente usando instrumentos mecânicos de 5-Fr (tesoura afiada e/ou pinças de agarrar). Pólipos maiores (&gt; 0,5 cm) podem ser removidos em bloco (pela ressecção da base da lesão de implantação com eletrodo<br><br><table class=\"data-table\"><thead><tr><th>monopolar</th><th>ou</th><th>bipolar)</th><th>ou,</th></tr></thead><tbody><tr><td>alternativamente,</td><td>seccionados</td><td>em</td></tr></tbody></table><br><br>fragmentos.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Nenhuma das assertivas são corretas.",
+    "B": "Todas as assertivas são corretas.",
+    "C": "Apenas a assertiva I é correta.",
+    "D": "Apenas três assertivas são corretas.",
+    "E": "Apenas as assertivas I, III e IV são corretas."
+   },
+   "gabarito": null,
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q66",
+   "numero": 66,
+   "disciplina": null,
+   "enunciado_html": "Primigesta de 37 anos, tabagista, idade gestacional de 34 semanas, vai à maternidade<br><br>queixando-se de cefaleia intensa,<br><br>epigastralgia e alterações visuais. Exame físico: AFU 30 cm, MF +, DU negativa, PA 160/120 mmHg. O diagnóstico mais provável e a medicação indicada nesse momento são, respectivamente:",
+   "extras_html": null,
+   "alternativas": {
+    "A": "síndrome HELLP e hidralazina intravenosa.",
+    "B": "eclâmpsia e benzodiazepínico.",
+    "C": "pré-eclâmpsia grave e metildopa.",
+    "D": "pré-eclâmpsia grave e sulfato de magnésio.",
+    "E": "eclâmpsia e sulfato de magnésio."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q67",
+   "numero": 67,
+   "disciplina": null,
+   "enunciado_html": "M.A.S, 26 anos, procurou o PA com queixa de lesão dolorosa em região genital com início há 4 dias. Ao exame, apresenta úlcera em região vulvar, com fundo purulento e dolorosa à palpação. Foi observado, ainda, um linfonodo aumentado na região inguinal esquerda, drenando secreção por orifício único. Qual é a principal hipótese diagnóstica?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Herpes genital.",
+    "B": "Linfogranuloma venéreo.",
+    "C": "Cancro mole.",
+    "D": "Sífilis (cancro duro).",
+    "E": "Donovanose."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q68",
+   "numero": 68,
+   "disciplina": null,
+   "enunciado_html": "Assinale a alternativa com a associação correta entre a síndrome e o cariótipo.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Síndrome de Sheehan = 45, X0",
+    "B": "Síndrome de Rokitansky = 47, XXX",
+    "C": "Síndrome de Morris = 46, XY",
+    "D": "Síndrome de Turner = 47, XX, +21",
+    "E": "Síndrome de Kallmann = 46, XY"
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q69",
+   "numero": 69,
+   "disciplina": null,
+   "enunciado_html": "São parâmetros utilizados para avaliar o colo uterino (índice de Bishop), EXCETO",
+   "extras_html": null,
+   "alternativas": {
+    "A": "dilatação.",
+    "B": "apagamento.",
+    "C": "consistência.",
+    "D": "coloração.",
+    "E": "posição."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q70",
+   "numero": 70,
+   "disciplina": null,
+   "enunciado_html": "E.F.R, 52 anos, com queixa de nódulo palpável e doloroso, notado há 1 mês. Ao exame físico: nódulo móvel, fibroelástico, de 3,0 cm. Traz exames de mamografia e ultrassonografia. Analise as imagens desse exame e assinale a alternativa que apresenta o achado, a categoria do BI-RADS® e a conduta.<br><br>Figura 1. Imagem de um exame mamográfico. (SEABRA; LOURENÇO, 2013).",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Nódulo hipoecogênico, BI-RADS® 3; novos exames em 6 meses.",
+    "B": "Cisto simples; BI-RADS® 2; seguir rotina normal.",
+    "C": "Nódulo hipoecogênico; BI-RADS® 3; PAAF.",
+    "D": "Cisto espesso; BI-RADS® 2; novos exames em 6 meses.",
+    "E": "Achados altamente suspeitos; necessita de histologia."
+   },
+   "gabarito": null,
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q71",
+   "numero": 71,
+   "disciplina": null,
+   "enunciado_html": "O fórcipe pode ser classificado, quanto à aplicação, de acordo com o nível de descida e à variedade de posição da apresentação fetal. Durante o período expulsivo prolongado do trabalho de parto, constata-se feto em variedade de posição OET e apresentação no plano +3 de DeLee. O fórcipe idealmente empregado para resolução desse parto é",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Kielland.",
+    "B": "Simpson.",
+    "C": "Piper.",
+    "D": "Barton.",
+    "E": "Elliot."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q72",
+   "numero": 72,
+   "disciplina": null,
+   "enunciado_html": "O exame físico obstétrico consiste em<br><br>inspeção, palpação, ausculta e, se<br><br>necessário, toque. Quanto à palpação, devemos frisar a avaliação do útero e do seu conteúdo, visando ao reconhecimento do feto nele contido, sua apresentação e posição. Para sistematizar a técnica de palpação, são consideradas diversas fases (manobras de Leopold-Zweifel). Sobre essas fases, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "No primeiro tempo, delimita-se o fundo uterino, diagnosticando a situação fetal. Na maioria dos casos, sentimos no fundo uterino o polo pélvico, sendo mais volumoso, irregular, resistente, mas redutível. Se encontrado o polo cefálico, este será de superfície mais regular, resistente e irredutível. O feto pode estar em situação posterior, anterior, à esquerda e à direita.",
+    "B": "No segundo tempo, objetiva-se determinar a posição fetal, podendo ser longitudinal (vertical), transversal ou córmica, ou oblíqua, em relação ao eixo materno. As mãos são deslizadas para a lateral, em direção ao polo inferior do órgão, tentando sentir o dorso fetal e as pequenas partes ou membros, de um lado ou outro lado do útero.",
+    "C": "O terceiro tempo é conhecido, mais particularmente, por manobra de Leopold ou Pawlick. Tem como objetivo avaliar a mobilidade do polo fetal inferior em relação ao estreito superior da pelve materna, determinando, assim, a apresentação fetal. Quando o polo fetal estiver mais insinuado, mais móvel estará, havendo demonstração da dilatação cervical. A apresentação pode ser pélvica, cefálica e córmica.",
+    "D": "No quarto tempo, objetiva-se a<br><br>determinação da insinuação fetal. É a única manobra feita com as costas do examinador voltada para os pés das pacientes, colocando-se as mãos sobre as fossas ilíacas, em direção ao hipogástrio, com movimento de escavação.",
+    "E": "Durante a palpação, foi vista posição fetal à esquerda. Assim, fica perceptível que o dorso está à esquerda e os membros fetais orientados à direita em relação ao eixo materno."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q73",
+   "numero": 73,
+   "disciplina": null,
+   "enunciado_html": "O termo menopausa se refere a um ponto no tempo um ano após a cessação da menstruação. A média de idade das mulheres vivenciando seu último período menstrual (FMP, de Final Menstrual Period) é 51,5 anos, mas a cessação das menstruações, causada por insuficiência ovariana, pode ocorrer em qualquer idade. A transição menopáusica é um evento hormonal e sociocultural complexo. Diante do exposto, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "É preferível o uso de estrogênio isolado em<br><br>paciente com história suspeita ou<br><br>confirmada de câncer de mama.",
+    "B": "Em pacientes não histerectomizadas, devemos fazer o uso, preferencialmente, de estrogênio isolado.",
+    "C": "A terapia de reposição hormonal na menopausa não atua como fator protetor de fratura osteoporóticas.",
+    "D": "O uso do estrogênio pode ser feito em pacientes que tiveram endometriose prévia.",
+    "E": "A terapia de reposição hormonal está indicada na presença de sintomas que impactam na qualidade de vida da mulher. Quando presente sintomas de diminuição da função sexual e libido, pode-se adicionar androgênio à TRH, como no Tibolona®."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q74",
+   "numero": 74,
+   "disciplina": null,
+   "enunciado_html": "O diagnóstico de neoplasia trofoblástica<br><br>gestacional é feito quando, após<br><br>esvaziamento uterino por mola hidatiforme, ocorre",
+   "extras_html": null,
+   "alternativas": {
+    "A": "elevação aguda do bhCG no 10º mês, após estar negativo desde o 6º mês.",
+    "B": "bhCG detectável após 4 meses (dois valores).",
+    "C": "elevação aguda do bhCG no primeiro mês.",
+    "D": "bhCG em títulos maiores que 1.000 mUI/mL na primeira semana.",
+    "E": "manutenção de bhCG por três semanas consecutivas (quatro valores)."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q75",
+   "numero": 75,
+   "disciplina": null,
+   "enunciado_html": "M.R.F., feminino, 27 anos, apresenta queixa<br><br>de sangramento menstrual volumoso,<br><br>durante período menstrual, e dismenorreia. Ao exame físico, apresenta útero aumentado difusamente e doloroso à palpação. Foi realizada uma ultrassonografia transvaginal, que evidenciou um miométrio heterogêneo e eco endometrial mal definido. Com base nos achados clínicos e ultrassonográficos, assinale a principal hipótese diagnóstica.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Endometriose.",
+    "B": "Câncer de endométrio.",
+    "C": "Leiomioma.",
+    "D": "Adenomiose.",
+    "E": "Pólipo endometrial."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q76",
+   "numero": 76,
+   "disciplina": null,
+   "enunciado_html": "Paciente, 31 anos, está na 29ª semana de sua terceira gestação, com duas cesáreas anteriores, e vem ao pronto-socorro queixando-se de sangramento vermelho vivo, sem esforço desencadeante, em pequena quantidade, não associado à dor. Ao exame<br><br>físico, apresenta útero com tônus<br><br>preservado, altura uterina de 28 cm;<br><br>Cardiotocografia Categoria II. Exame<br><br>especular: visualizado o sangramento uterino ativo em pequena a moderada quantidade. Com base na história clínica da paciente, é sugerido um caso de",
+   "extras_html": null,
+   "alternativas": {
+    "A": "descolamento prematuro de placenta.",
+    "B": "trabalho de parto prematuro.",
+    "C": "placenta prévia.",
+    "D": "abortamento.",
+    "E": "sangramento fisiológico."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q77",
+   "numero": 77,
+   "disciplina": null,
+   "enunciado_html": "H.O.S, feminino, 23 anos, chega ao serviço de<br><br>pronto atendimento com queixa de<br><br>corrimento vaginal. Relata, ao médico residente, ter relações sexuais com parceiro único há 5 meses, não usando preservativo. Nega ISTs prévias. Ao exame físico<br><br>ginecológico: genitália externa sem<br><br>alterações. Ao exame com espéculo, vê-se<br><br>colo uterino com presença de<br><br>microulcerações, além de corrimento amarelo esverdeado, bolhoso e de odor fétido. Notamse ainda paredes vaginais íntegras. Assinale a alternativa correta acerca da principal hipótese diagnóstica e possível conduta para esse caso.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Tricomoníase, iniciar o esquema com Metronidazol para a paciente.",
+    "B": "Tricomoníase, iniciar o esquema com Metronidazol para a paciente e para o seu parceiro sexual.",
+    "C": "Vaginose bacteriana, iniciar o esquema com Metronidazol para a paciente.",
+    "D": "Vaginose bacteriana, iniciar o esquema com Metronidazol para a paciente e para o seu parceiro sexual.",
+    "E": "Candidíase vulvovaginal, iniciar o tratamento da paciente com fluconazol."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q78",
+   "numero": 78,
+   "disciplina": null,
+   "enunciado_html": "Gestante, 28 anos, obesa, vem para a consulta de pré-natal de sua segunda gestação preocupada com o resultado do seu teste oral de tolerância à glicose com 75mg de glicose (TOTG-75), visto que teve diabetes gestacional em sua última gravidez. No dia da consulta, a paciente se encontra com 26 semanas e 3 dias de gestação e traz o resultado de sua glicemia de jejum realizada na primeira consulta pré-natal, com o seguinte resultado: 89mg/dl. Traz também TOTG-75, com os resultados: glicemia de jejum 91mg/dl, após 1h da ingesta: 176mg/dl, e, após 2h: 140mg/dl. Sendo assim, o médico deve informar a paciente que",
+   "extras_html": null,
+   "alternativas": {
+    "A": "ela possui diabetes gestacional e o tratamento deve ser com dieta e exercícios físicos.",
+    "B": "ela possui diabetes gestacional e o tratamento deve ser com insulina.",
+    "C": "ela possui diabetes pré-gestacional<br><br>(preexistente) e deve iniciar dieta e exercícios físicos.",
+    "D": "ela possui diabetes pré-gestacional<br><br>(preexistente) e o tratamento deve ser instituído com metformina.",
+    "E": "ela não possui diabetes gestacional, mas, por ter histórico e outros fatores de risco, deve ficar atenta e seguir rotina com alimentação saudável e exercícios para prevenção."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q79",
+   "numero": 79,
+   "disciplina": null,
+   "enunciado_html": "Mulher, 35 anos, refere última ida ao ginecologista há 5 anos, com exames citopatológicos cervicovaginais normais. Após colposcopia, recebeu um resultado de citopatológico indicando a presença de células escamosas atípicas de significância<br><br>indeterminada (ASC-US). Assinale a<br><br>alternativa que corresponde à conduta adequada para essa paciente.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Histerectomia de Wertheim-Meigs.",
+    "B": "Conização.",
+    "C": "Repetir colpocitologia em 6 meses.",
+    "D": "Repetir colpocitologia em 12 meses.",
+    "E": "Realizar colposcopia com biópsia."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q80",
+   "numero": 80,
+   "disciplina": null,
+   "enunciado_html": "Primigesta, 25 anos, entra em trabalho de parto, dando seguimento por via vaginal. Após a dequitação da placenta, o médico constatou uma laceração perineal, com acometimento da camada muscular, mas preservando o esfíncter anal. Não foi constatada ruptura cervical. Essa laceração trata-se de uma laceração",
+   "extras_html": null,
+   "alternativas": {
+    "A": "fisiológica.",
+    "B": "de 1º grau.",
+    "C": "de 2º grau.",
+    "D": "de 3º grau.",
+    "E": "de 4º grau."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q81",
+   "numero": 81,
+   "disciplina": null,
+   "enunciado_html": "A pirâmide das evidências apresenta uma hierarquia da qualidade da evidência para perguntas clínicas segundo o desenho do estudo utilizado. A qualidade do estudo, por sua vez, é inversamente relacionada ao risco de vieses do estudo. Em conformidade com os princípios da Prática em Saúde Baseada em Evidências e com a proposta da “nova pirâmide das evidências”, o desenho de estudo cuja evidência apresenta a melhor qualidade é",
+   "extras_html": null,
+   "alternativas": {
+    "A": "opinião de especialista.",
+    "B": "revisão sistemática com meta-análise.",
+    "C": "ensaio clínico randomizado.",
+    "D": "estudo de coorte.",
+    "E": "variável, a depender do tipo de pergunta."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q82",
+   "numero": 82,
+   "disciplina": null,
+   "enunciado_html": "O diagrama de controle é uma ferramenta essencial para o acompanhamento da frequência de agravos e doenças, de modo a identificar a ocorrência de epidemias. No eixo Y, é apresentada a medida de incidência da<br><br>condição, enquanto, no eixo X, é<br><br>representado o tempo utilizado, por exemplo, meses. No diagrama de controle, uma condição é considerada epidêmica se a curva de ocorrência mensal ultrapassar",
+   "extras_html": null,
+   "alternativas": {
+    "A": "a média histórica do mês.",
+    "B": "o teto histórico dos meses anteriores.",
+    "C": "a média histórica dos meses anteriores.",
+    "D": "o limiar endêmico inferior.",
+    "E": "o limiar endêmico superior."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q83",
+   "numero": 83,
+   "disciplina": null,
+   "enunciado_html": "Um grupo de pesquisa desenvolveu um novo teste sorológico, significativamente mais barato, para o diagnóstico de infecção pelo vírus SARS-Cov-2. Para a avaliação da acurácia desse teste, foi feito um estudo<br><br>transversal com 5.000 participantes.<br><br>Comparado ao padrão-ouro definido, os resultados desse novo teste foram os seguintes:<br><br>Pacientes Pacientes sem<br><br>com infecção infecção Novo teste<br><br>63 591<br><br>positivo Novo teste<br><br>12 4.334<br><br>negativo<br><br>Considerando esses resultados, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A sensibilidade do novo teste foi 86%.",
+    "B": "A especificidade do novo teste foi superior a 90%.",
+    "C": "A razão de verossimilhança positiva foi 7,0.",
+    "D": "A razão de verossimilhança negativa foi 0,16.",
+    "E": "A acurácia do teste foi inferior a 86%."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q84",
+   "numero": 84,
+   "disciplina": null,
+   "enunciado_html": "São sistemas nacionais de informação úteis para a prática da Vigilância Epidemiológica por profissionais e equipes de saúde, EXCETO",
+   "extras_html": null,
+   "alternativas": {
+    "A": "SINAN.",
+    "B": "SINASC.",
+    "C": "SIM.",
+    "D": "SCNES.",
+    "E": "SIH."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q85",
+   "numero": 85,
+   "disciplina": null,
+   "enunciado_html": "Alberto é gestor municipal de saúde e está participando da construção do Plano Plurianual (PPA) do seu município. Ao saber que precisaria definir indicadores para monitorar os efeitos do PPA, para acompanhamento das metas e objetivos almejados, ele resolve estudar mais sobre o assunto e descobre que os indicadores em saúde são classificados, segundo a proposta de Donabedian, em indicadores de estrutura, processo e resultado. Considerando essa classificação para a realidade dos serviços de atenção primária à saúde no Brasil, relacione as colunas e assinale a alternativa com a sequência correta.<br><br>Classificação:<br><br><table class=\"data-table\"><thead><tr><th>1.</th><th>Estrutura.</th></tr></thead><tbody><tr><td>2.</td><td>Processo.</td></tr><tr><td>3.</td><td>Resultado.</td></tr></tbody></table><br><br>Indicador:<br><br><table class=\"data-table\"><thead><tr><th>( )</th><th>Cobertura de Papanicolau.</th></tr></thead><tbody><tr><td>( )</td><td>Número de médicos por habitante.</td></tr><tr><td>( )</td><td>Mortalidade por insuficiência cardíaca.</td></tr><tr><td>( )</td><td>Cobertura por equipes de ESF.</td></tr><tr><td>( )</td><td>Internações por asma.</td></tr><tr><td>( )</td><td>Percentual de parto cesáreo.</td></tr></tbody></table>",
+   "extras_html": null,
+   "alternativas": {
+    "A": "1 – 2 – 3 – 3 – 2 – 1.",
+    "B": "2 – 1 – 3 – 1 – 3 – 2.",
+    "C": "1 – 1 – 3 – 2 – 2 – 3.",
+    "D": "3 – 2 – 1 – 1 – 2 – 3.",
+    "E": "2 – 3 – 2 – 2 – 3 – 1."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q86",
+   "numero": 86,
+   "disciplina": null,
+   "enunciado_html": "O Sistema Único de Saúde (SUS), apesar de constar na Constituição Federal de 1988, somente é regulamentado a partir de 1990, inicialmente pela Lei nº 8080/90. As Normas Operacionais Básicas (NOB) trouxeram importantes mudanças ao SUS ao longo do tempo. Foi uma definição da NOB 01/96",
+   "extras_html": null,
+   "alternativas": {
+    "A": "descentralizar a gestão do sistema, definindo três níveis de gestão: incipiente, parcial e semiplena.",
+    "B": "alocar recursos para custeio de serviços<br><br>segundo sua capacidade instalada,<br><br>independentemente da decisão dos gestores estaduais e municipais.",
+    "C": "transferir aos municípios, de forma automática, fundo a fundo, os recursos para custeio de atividades ambulatoriais e hospitalares.",
+    "D": "criar o Piso Assistencial Básico (PAB), por meio de um valor per capita nacional para o custeio dos serviços da Atenção Básica.",
+    "E": "determinar às secretarias estaduais de saúde a responsabilidade de elaborar o Plano Diretor de Regionalização com um “conjunto mínimo de ações e serviços”."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q87",
+   "numero": 87,
+   "disciplina": null,
+   "enunciado_html": "A Lei nº 13.097/2015 deu nova redação à Lei Orgânica do SUS n° 8080/90 em seu Art. 23, permitindo “a participação direta ou indireta, inclusive controle, de empresas ou de capital estrangeiro na assistência à saúde”. São casos permitidos para essa participação previstos na lei, EXCETO",
+   "extras_html": null,
+   "alternativas": {
+    "A": "doações de entidades de cooperação técnica e de financiamento e empréstimo.",
+    "B": "doações de organismos internacionais vinculados à Organização das Nações Unidas.",
+    "C": "pessoas jurídicas destinadas a instalar, operacionalizar ou explorar centros de pesquisa com seres humanos.",
+    "D": "pessoas jurídicas destinadas a instalar, operacionalizar ou explorar ações e pesquisas de planejamento familiar.",
+    "E": "pessoas jurídicas destinadas a instalar, operacionalizar ou explorar hospital geral, hospital especializado, policlínica, clínica geral e clínica especializada."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q88",
+   "numero": 88,
+   "disciplina": null,
+   "enunciado_html": "Dr. João é médico da Estratégia Saúde da Família e está atendendo Maria, 36 anos, pela terceira vez em dois meses, devido a quadro de dores de cabeça recorrentes. Após nova avaliação clínica, João descarta sinais de alarme e conclui se tratar de cefaleia tensional. Preocupado devido à resposta insatisfatória até então com o tratamento prescrito, Dr. João resolve entender um pouco mais do contexto familiar e comunitário de Maria, quando descobre que ela possui diversos estressores sociais,<br><br>incluindo dificuldades econômicas e<br><br>violência doméstica. Com base nesse caso e nas políticas de saúde vigentes, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "O caso exemplifica que a prática clínica é ineficaz para o cuidado em saúde da população.",
+    "B": "A aplicação do método clínico centrado na<br><br>pessoa amplia a capacidade de<br><br>compreensão e resolução de problemas.",
+    "C": "A atuação do médico foi superficial, já que o caso descrito apresenta elevado risco de complicações e demanda exames mais específicos.",
+    "D": "Cefaleia é um motivo infrequente de consultas na Atenção Primária à Saúde, devendo essa paciente ser encaminhada ao nível secundário.",
+    "E": "A atuação do médico foi exagerada, já que a responsabilidade profissional com o paciente se limita ao diagnóstico clínico."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q89",
+   "numero": 89,
+   "disciplina": null,
+   "enunciado_html": "É uma sexta-feira, véspera de carnaval, e Júnia traz seu filho, Tomás, de 6 anos, ao pronto atendimento devido a quadro de dor de garganta iniciada há 1 dia. A criança<br><br>apresenta-se afebril, sem linfonodos<br><br>palpáveis, sem exsudato em amígdalas e presença de tosse. Pela avaliação dos critérios de Centor, o médico assistente avalia que se trata de uma faringite viral e<br><br>orienta Júnia a tratar Tomás com<br><br>sintomáticos e levá-lo à Unidade Básica de Saúde em caso de ausência de melhora em 3 dias. Júnia insiste na prescrição de antibiótico, lembrando que, na última vez que Tomás teve o mesmo sintoma, a melhora só ocorreu após início do uso de amoxicilina. Nessa situação, o médico assistente",
+   "extras_html": null,
+   "alternativas": {
+    "A": "deve prescrever o antibiótico, já que o paciente tem autonomia para escolher seu tratamento independentemente da avaliação clínica.",
+    "B": "deve prescrever o antibiótico, já que o retorno para uma reavaliação na Unidade Básica de Saúde será inviável durante o feriado de Carnaval.",
+    "C": "pode considerar a prescrição antecipada de antibiótico, compartilhando a decisão de acordo com os valores e crenças das pessoas.",
+    "D": "não deve prescrever o antibiótico, já que o quadro é comprovadamente viral e seu uso serviria apenas para aumento da resistência bacteriana.",
+    "E": "não deve prescrever o antibiótico, já que o médico tem autonomia para escolher o tratamento independentemente da opinião do paciente."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q90",
+   "numero": 90,
+   "disciplina": null,
+   "enunciado_html": "Metade da população mundial vive em áreas rurais, mas menos de 25% dos profissionais médicos atuam nessas áreas. No Brasil, estima-se que 30% da sua população seja rural. Para além da carência de profissionais nesse ambiente, raramente se abordam as especificidades do cuidado dessa população ao longo da formação médica. Assinale a alternativa correta sobre o cuidado a populações rurais.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A rede de atenção à saúde deve ter a mesma conformação das áreas urbanas, com base no princípio da equidade do SUS.",
+    "B": "Os riscos ocupacionais são muito distintos dos urbanos, o que leva a um padrão de adoecimento diferente na comunidade.",
+    "C": "Os atendimentos em saúde devem ser direcionados para os centros urbanos mais próximos.",
+    "D": "Os atendimentos em saúde, sejam básicos<br><br>ou especializados, precisam ser<br><br>descentralizados a todas as áreas rurais.",
+    "E": "O cuidado em saúde da população rural muito pouco se distingue do cuidado à população urbana, justificando a formação prioritariamente voltada a essa última."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q91",
+   "numero": 91,
+   "disciplina": null,
+   "enunciado_html": "Elza é residente do primeiro ano de Clínica Médica e acompanha, durante seu estágio na enfermaria, a internação de Paulo, 56 anos. Ele é hipertenso grave de longa data e tem instalada uma insuficiência cardíaca, NYHA classe III. Ela se lembra de seu avô José que também é hipertenso, mas, ao contrário de<br><br>Paulo, é bem controlado e sem<br><br>comprometimento significativo da sua funcionalidade. Ela conclui que, com resultados tão diversos, muitas ações preventivas provavelmente deixaram de existir ao longo do cuidado de Paulo. Dentre essas ações, ela lembra do controle no consumo de sal, da atividade física regular, do diagnóstico e manejo precoce do quadro de hipertensão arterial e, por fim, da otimização da terapia para controle da insuficiência cardíaca. Diante do caso, considerando a classificação de Leavell &amp; Clark para a história natural da doença Insuficiência Cardíaca, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A atividade física regular e o controle do consumo de sal são atividades de prevenção secundária.",
+    "B": "O controle do consumo de sal e o diagnóstico precoce da hipertensão arterial são atividades de prevenção primária.",
+    "C": "O diagnóstico precoce da hipertensão arterial e a otimização da terapia para insuficiência cardíaca são atividades de prevenção secundária.",
+    "D": "A atividade física regular e a otimização da terapia para insuficiência cardíaca são, respectivamente, atividades de prevenção primária e terciária.",
+    "E": "O controle do consumo de sal e o diagnóstico precoce da hipertensão arterial<br><br>são, respectivamente, atividades de<br><br>prevenção primária e terciária."
+   },
+   "gabarito": "C",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q92",
+   "numero": 92,
+   "disciplina": null,
+   "enunciado_html": "A organização dos sistemas de saúde geralmente reflete os valores e as preferências das sociedades onde estão implantados. O estudo dos diferentes tipos de financiamento dos sistemas de saúde ao redor do mundo identificou três formas principais: tipo Beveridge, tipo Bismarck e tipo Semashko. Considerando essas formas de financiamento de sistemas de saúde, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Sistemas de saúde tipo Beveridge são financiados por fundos de previdência social associados ao trabalho (seguros).",
+    "B": "Países como Canadá e Reino Unido são exemplos de países com sistema de saúde tipo Beveridge.",
+    "C": "Sistemas de saúde do tipo Semashko são financiados pelos gastos privados em saúde.",
+    "D": "Sistemas de saúde do tipo Bismarck são financiados por impostos gerais.",
+    "E": "Países comunistas geralmente possuem sistemas de saúde do tipo Bismarck."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q93",
+   "numero": 93,
+   "disciplina": null,
+   "enunciado_html": "O conceito de prevenção quaternária foi proposto, a partir de 1999, pelo médico de família belga Marc Jamoulle, tomando como base a proposta de Leavell &amp; Clark de níveis<br><br>de prevenção. Qual das seguintes<br><br>alternativas expressa uma medida de prevenção quaternária?",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Realizar eletrocardiografia em todos os exames admissionais.",
+    "B": "Imunizar crianças contra poliomielite<br><br>(paralisia infantil).",
+    "C": "Coletar exame citopatológico do colo uterino em mulheres em idade fértil.",
+    "D": "Rastrear o câncer de próstata com o exame de PSA.",
+    "E": "Utilizar da demora permitida diante de um quadro de lombalgia sem sinais de alarme."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q94",
+   "numero": 94,
+   "disciplina": null,
+   "enunciado_html": "Luís é médico rural em uma área de difícil acesso na região amazônica. Responsável pelo cuidado à saúde de ribeirinhos, vem acompanhando, ao longo dos últimos anos, o agravamento progressivo dos períodos de seca na região, antigamente raras, com<br><br>impactos diretos e significativos na<br><br>subsistência e no transporte daquelas<br><br>populações. Essa mudança climática<br><br>coincide com o avanço do desmatamento na região. Diante do caso e considerando os<br><br>conceitos relacionados à Vigilância<br><br>Ambiental e às Diretrizes Curriculares Nacionais do Curso de Medicina, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Luís deve se manter distante dos aspectos relacionados à realidade socioambiental da comunidade, uma vez que seu engajamento nessas questões pode comprometer seu juízo clínico.",
+    "B": "O problema identificado foge da<br><br>governabilidade de Luís, cuja formação é clínica e, portanto, deve estar fora do seu escopo de atuação.",
+    "C": "A seca é um fenômeno climático natural e independente, portanto sem relação com o estado de saúde de indivíduos e comunidades.",
+    "D": "Luís deve se responsabilizar por encontrar a solução ao problema apresentado, já que é o<br><br>responsável pela saúde daquela<br><br>comunidade.",
+    "E": "Os efeitos da seca na saúde da comunidade devem gerar uma reação empática de Luís, na busca de soluções compartilhadas para a preservação do meio ambiente."
+   },
+   "gabarito": "E",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q95",
+   "numero": 95,
+   "disciplina": null,
+   "enunciado_html": "Carla, residente de pediatria, recebe um folder de um representante de laboratório em que consta a informação de que um novo polivitamínico desse laboratório reduziu em 31% o risco de anemia, comparado ao uso do sulfato ferroso, para lactentes entre 6 e 24 meses de vida. Intrigada com um resultado tão expressivo, ela decide analisar melhor o estudo. Trata-se de um ensaio clínico randomizado duplo-cego, aparentemente bem conduzido e sem vieses importantes, exceto por seu financiamento da indústria e consequente conflito de interesse. Ao chegar na seção de resultados do artigo, Carla se depara com a seguinte tabela:<br><br><table class=\"data-table\"><thead><tr><th>(nº absoluto)</th><th>Com anemia Sem anemia</th></tr></thead><tbody><tr><td>Novo polivitamínico</td><td>4</td><td>191</td></tr><tr><td>Sulfato ferroso</td><td>6</td><td>196</td></tr></tbody></table><br><br>Considerando os resultados do novo polivitamínico para a prevenção de anemia sobre o sulfato ferroso na população estudada, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "A redução absoluta de risco foi 31%.",
+    "B": "A diferença entre o odds ratio (OR) e o risco relativo (RR) foi inferior a 1%.",
+    "C": "A chance de anemia no grupo do sulfato ferroso foi 2,97%.",
+    "D": "A redução do risco relativo (RRR) foi maior do que 1.",
+    "E": "O número necessário para tratar (NNT) foi inferior a 50."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q96",
+   "numero": 96,
+   "disciplina": null,
+   "enunciado_html": "O Triple Aim (Tripla Meta) foi uma proposta<br><br>criada pelo Institute for Healthcare<br><br>Improvement para identificação dos pilares para o sucesso e a sustentabilidade de um sistema de saúde. Com o passar do tempo, foi acrescido a essa proposta um quarto elemento, denominando-se então Quadruple Aim (Quadrupla Meta). Assinale a alternativa que apresenta corretamente esse quarto elemento.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Melhor experiência do profissional.",
+    "B": "Melhor experiência do paciente.",
+    "C": "Melhores indicadores de saúde.",
+    "D": "Maior segurança do paciente.",
+    "E": "Menores custos."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q97",
+   "numero": 97,
+   "disciplina": null,
+   "enunciado_html": "Ana é médica de uma equipe de Estratégia Saúde da Família cuja área de abrangência é majoritariamente composta por uma favela. O restante do seu território é considerado como de baixa vulnerabilidade socioeconômica, evidenciando grande desigualdade social. Devido a escassez de recursos humanos na atenção primária à saúde em seu município e ao mal dimensionamento da área, a equipe de Ana é responsável por uma população<br><br>estimada de aproximadamente 4.500<br><br>pessoas, tornando inviável o cuidado<br><br>programático recomendado para as<br><br>populações prioritárias, como gestantes e crianças. Diante do exposto e considerando a Política Nacional de Atenção Básica e os princípios da Bioética, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Ana deve interromper os atendimentos de demanda programática de sua área, devido ao superdimensionamento do tamanho de sua área.",
+    "B": "A oferta de um número maior de consultas de pré-natal para as gestantes residentes nas áreas mais vulneráveis é justificável.",
+    "C": "O princípio da equidade apresentado na PNAB é descrito como a oferta igualitária do cuidado entre as pessoas, sem qualquer discriminação.",
+    "D": "Ana deve interromper os atendimentos ao território de baixa vulnerabilidade de sua área, devido ao superdimensionamento do tamanho de sua área.",
+    "E": "Ana deve interromper os atendimentos à demanda espontânea de sua área, devido ao superdimensionamento do tamanho de sua área."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q98",
+   "numero": 98,
+   "disciplina": null,
+   "enunciado_html": "Atualmente, o Ministério da Saúde e o Instituto Nacional do Câncer (INCA) indicam o rastreamento populacional de",
+   "extras_html": null,
+   "alternativas": {
+    "A": "câncer de colo uterino com exame citopatológico em mulheres de 25 a 64 anos, somente após o início da vida sexual.",
+    "B": "câncer de mama com autoexame, exame clínico e exame de mamografia para mulheres de 50 a 69 anos.",
+    "C": "câncer de próstata com PSA (antígeno específico prostático) para homens de 50 a 69 anos.",
+    "D": "câncer colorretal com exame de sangue oculto nas fezes, retossigmoidoscopia ou colonoscopia em adultos de 50 a 75 anos.",
+    "E": "câncer de boca com exame clínico da cavidade oral em pacientes alcoolistas e tabagistas de 40 anos ou mais."
+   },
+   "gabarito": "A",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q99",
+   "numero": 99,
+   "disciplina": null,
+   "enunciado_html": "Lívia está no seu plantão da Unidade de Pronto Atendimento (UPA) quando chega um paciente com sintomas respiratórios para atendimento. Por se tratar de um quadro suspeito de Covid-19, Lívia procede a<br><br>paramentação antes de adentrar ao<br><br>consultório específico para o atendimento de sintomáticos respiratórios, que não possui<br><br><table class=\"data-table\"><thead><tr><th>antecâmaras.</th><th>Seguindo</th><th>o</th><th>processo</th></tr></thead><tbody><tr><td>recomendado</td><td>da</td><td>paramentação,</td></tr></tbody></table><br><br>imediatamente antes da colocação da máscara e dos óculos de proteção, Lívia deve",
+   "extras_html": null,
+   "alternativas": {
+    "A": "higienizar as mãos.",
+    "B": "vestir o avental ou o capote.",
+    "C": "colocar o gorro.",
+    "D": "calçar as luvas de procedimento.",
+    "E": "retirar as luvas de procedimento."
+   },
+   "gabarito": "B",
+   "imagem_pendente": false
+  },
+  {
+   "id": "ENARE-2021-Q100",
+   "numero": 100,
+   "disciplina": null,
+   "enunciado_html": "O médico Joaquim é chamado pela família de Dona Josefa, que lhe comunica do falecimento da paciente e lhe solicita o preenchimento da Declaração de Óbito (DO). Com 83 anos, Dona Josefa estava em Cuidados Paliativos, acompanhada por Joaquim no ambiente domiciliar, devido a um câncer do trato gastrointestinal sem possibilidade curativa. Ao chegar no domicílio de Dona Josefa, Joaquim constata o óbito, causado por choque hipovolêmico<br><br><table class=\"data-table\"><thead><tr><th>devido</th><th>a</th><th>sangramento</th><th>do</th><th>trato</th></tr></thead><tbody><tr><td>gastrointestinal.</td><td>Considerando</td><td>o  caso</td></tr></tbody></table><br><br>descrito, assinale a alternativa correta.",
+   "extras_html": null,
+   "alternativas": {
+    "A": "Joaquim está eticamente impedido de emitir a Declaração de Óbito, já que não estava presente no momento da ocorrência, configurando morte suspeita.",
+    "B": "No campo 49 “Causas da Morte”, parte I, na linha ‘a’, deve ser apresentado câncer do trato gastrointestinal, como causa básica da morte.",
+    "C": "O cuidado do paciente terminal fora do ambiente hospitalar e sem suporte intensivo de vida caracteriza esse caso como eutanásia.",
+    "D": "A comunicação de más notícias a pacientes e familiares deve ser empática, mas ao mesmo tempo assertiva e clara, evitando-se excesso de informações.",
+    "E": "Antes de comunicar o paciente uma má notícia, é obrigação do médico assistente confirmar a concordância do responsável com essa comunicação.<br><br>MINISTÉRIO DA EDUCAÇÃO<br><br>EMPRESA BRASILEIRA DE SERVIÇOS HOSPITALARES<br><br>T2102015N<br><br>EDITAL Nº 1/2021 - RESIDÊNCIA MÉDICA REDE EBSERH 2021/2022<br><br>NOME DO CANDIDATO<br><br>INSCRIÇÃO<br><br><table class=\"data-table\"><thead><tr><th>Nível</th><th>Sobre o material recebido pelo candidato</th></tr></thead><tbody><tr><td>SUPERIOR</td><td>✓ Além deste Caderno de Questões, com cem questões objetivas, você</td></tr></tbody></table><br><br>receberá do fiscal de sala a Folha de Respostas. ✓ Confira seu nome, o número do seu documento e o número de sua Turno inscrição em todos os documentos entregues pelo fiscal. Além disso, não<br><br>TARDE se esqueça de conferir seu Caderno de Questões quanto a falhas de<br><br>impressão e de numeração e se a profissão corresponde àquela para a qual você se inscreveu.<br><br>PROVA ✓ O não cumprimento a qualquer uma das determinações constantes em<br><br>Edital, no presente Caderno ou na Folha de Respostas incorrerá na eliminação do candidato.<br><br>02 Lembre-se de marcar o Sobre o material a ser devolvido pelo candidato ✓ O único documento válido para avaliação é a Folha de Respostas. ✓ Na Folha de Respostas, preencha os campos destinados à assinatura e ao número de inscrição. As respostas às questões objetivas devem ser preenchidas da seguinte maneira: ● número acima na folha ✓ Na Folha de Respostas, só é permitido o uso de caneta esferográfica de respostas! transparente de cor azul ou preta. Esse documento deve ser devolvido ao fiscal na saída, devidamente preenchido e assinado.<br><br>Sobre a duração do exame e a permanência na sala ✓ O prazo de realização do exame é de 4 horas, incluindo a marcação da Folha de Respostas. ✓ Após 60 (sessenta) minutos do início do exame, o candidato estará liberado para utilizar o sanitário ou deixar definitivamente o local de aplicação, não podendo, no entanto, levar o Caderno de Questões e nenhum tipo de anotação de suas respostas. ✓ O candidato poderá levar consigo o Caderno de Questões somente se aguardar em sala até o término do prazo de realização do exame estabelecido em edital. Fraudar ou tentar fraudar<br><br><table class=\"data-table\"><thead><tr><th>Concursos Públicos é Crime!</th><th>✓ Os três últimos candidatos só poderão retirar-se da sala juntos, após</th></tr></thead><tbody><tr><td>Previsto no art. 311 - A do</td><td>assinatura do Termo de Fechamento do Envelope de Retorno.</td></tr></tbody></table><br><br>Código Penal Sobre a divulgação dos Cadernos de Questões e dos Gabaritos ✓ Os Cadernos de Questões e os Gabaritos Preliminares estarão<br><br>disponíveis no site do Enare no endereço eletrônico<br><br>https://enare.ebserh.gov.br, conforme previsto em Edital."
+   },
+   "gabarito": "D",
+   "imagem_pendente": false
+  }
+ ]
+}
