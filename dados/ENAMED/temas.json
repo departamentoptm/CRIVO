@@ -19,14 +19,14 @@
   "ENAMED-2025-Q2": {
    "temas": [
     "rotura prematura de membranas pré-termo",
-    "amniorrexe prematura",
-    "trabalho de parto prematuro",
-    "obstetrícia de alto risco"
+    "rotura prematura de membranas",
+    "assistência ao trabalho de parto",
+    "obstetrícia"
    ],
-   "resumo": "primigesta com 33 semanas e saída de líquido amniótico claro: conduta após antibiótico e corticoterapia antenatal",
+   "resumo": "gestante de 33 semanas com saída de líquido amniótico claro e sem contrações: conduta após antibioticoterapia e corticoide antenatal",
    "abordagem": "conduta inicial",
    "disciplina": "Obstetrícia",
-   "texto": "836ea1ca3a51",
+   "texto": "dc5bae721ae0",
    "com_gabarito": true
   },
   "ENAMED-2025-Q3": {
@@ -112,15 +112,15 @@
   },
   "ENAMED-2025-Q9": {
    "temas": [
-    "asma grave na infância",
-    "exacerbação de asma",
+    "exacerbação grave de asma na infância",
+    "asma pediátrica",
     "crise asmática",
-    "insuficiência respiratória na criança"
+    "pneumologia pediátrica"
    ],
-   "resumo": "lactente com crise asmática grave refratária a salbutamol: conduta além da internação",
+   "resumo": "lactente com asma e crise grave, sonolenta e com retração de musculatura acessória: conduta medicamentosa além da internação",
    "abordagem": "tratamento",
    "disciplina": "Pediatria",
-   "texto": "e3597227a231",
+   "texto": "ef6ebc837e53",
    "com_gabarito": true
   },
   "ENAMED-2025-Q10": {
@@ -181,12 +181,13 @@
     "acantose nigricans",
     "obesidade na adolescência",
     "resistência insulínica",
-    "síndrome metabólica"
+    "síndrome metabólica",
+    "endocrinologia pediátrica"
    ],
-   "resumo": "adolescente obeso com manchas hipercrômicas em dobras: conduta além das mudanças de hábito",
+   "resumo": "adolescente obeso com manchas hipercrômicas em dobras: exames complementares a solicitar além de mudança de hábitos",
    "abordagem": "exame complementar",
    "disciplina": "Endocrinologia",
-   "texto": "8e3ac72acb9c",
+   "texto": "9de95ddcae02",
    "com_gabarito": true
   },
   "ENAMED-2025-Q15": {
@@ -231,14 +232,14 @@
   "ENAMED-2025-Q18": {
    "temas": [
     "lesão intraepitelial de baixo grau",
-    "citologia oncótica cervical",
     "rastreamento do câncer de colo uterino",
-    "conduta em preventivo alterado"
+    "citologia oncótica",
+    "prevenção do câncer de colo uterino"
    ],
-   "resumo": "mulher de 32 anos com primeiro preventivo mostrando lesão intraepitelial de baixo grau: conduta",
-   "abordagem": "prevenção e rastreamento",
+   "resumo": "mulher de 32 anos com primeiro preventivo e resultado de lesão intraepitelial de baixo grau: conduta",
+   "abordagem": "conduta inicial",
    "disciplina": "Ginecologia",
-   "texto": "4e7cc6155663",
+   "texto": "659615f1c57a",
    "com_gabarito": true
   },
   "ENAMED-2025-Q19": {
@@ -296,14 +297,14 @@
   "ENAMED-2025-Q23": {
    "temas": [
     "saúde da população trans",
-    "afirmação de gênero",
-    "atenção primária à saúde",
-    "acolhimento"
+    "identidade de gênero",
+    "acolhimento na atenção primária",
+    "processo transexualizador"
    ],
-   "resumo": "homem trans em processo de afirmação de gênero busca orientação na UBS: conduta adequada",
+   "resumo": "homem trans em afirmação de gênero sem sofrimento psíquico intenso: conduta na atenção básica",
    "abordagem": "conduta inicial",
    "disciplina": "Medicina Preventiva",
-   "texto": "01025c7e35d1",
+   "texto": "f162eeea462c",
    "com_gabarito": true
   },
   "ENAMED-2025-Q24": {
@@ -361,13 +362,14 @@
   "ENAMED-2025-Q28": {
    "temas": [
     "convulsão febril simples",
+    "convulsão febril",
     "crise convulsiva na infância",
     "neurologia pediátrica"
    ],
-   "resumo": "criança de 2 anos com crise convulsiva febril única e breve: conduta",
+   "resumo": "criança de 2 anos com crise tônico-clônica generalizada única durante febre, exame neurológico normal: conduta",
    "abordagem": "conduta inicial",
    "disciplina": "Pediatria",
-   "texto": "264a75981478",
+   "texto": "f89b8305fa06",
    "com_gabarito": true
   },
   "ENAMED-2025-Q29": {
@@ -425,12 +427,13 @@
    "temas": [
     "atipias escamosas de significado indeterminado não podendo afastar alto grau",
     "rastreamento do câncer de colo uterino",
-    "citologia oncótica alterada"
+    "citologia oncótica alterada",
+    "prevenção do câncer de colo uterino"
    ],
-   "resumo": "mulher com citologia ASC-H: conduta adequada diante do laudo",
+   "resumo": "mulher de 30 anos com citologia ASC-H: conduta adequada",
    "abordagem": "conduta inicial",
    "disciplina": "Ginecologia",
-   "texto": "2d6e4398a736",
+   "texto": "8e06035b391a",
    "com_gabarito": true
   },
   "ENAMED-2025-Q34": {
@@ -473,13 +476,13 @@
    "temas": [
     "risco de suicídio",
     "transtorno depressivo maior",
-    "internação em saúde mental",
-    "avaliação de risco suicida"
+    "ideação suicida",
+    "internação psiquiátrica"
    ],
-   "resumo": "jovem com depressão e ideação suicida após tentativa: conduta adequada",
+   "resumo": "jovem com depressão, ideação suicida e plano de autoextermínio: conduta adequada",
    "abordagem": "conduta inicial",
    "disciplina": "Psiquiatria",
-   "texto": "661ac980be51",
+   "texto": "1eb453410ea0",
    "com_gabarito": true
   },
   "ENAMED-2025-Q38": {
@@ -589,15 +592,15 @@
   "ENAMED-2025-Q46": {
    "temas": [
     "vacinação do idoso",
-    "calendário nacional de imunização",
-    "idoso restrito ao lar",
-    "abordagem familiar na atenção primária",
-    "saúde pública"
+    "calendário vacinal do idoso",
+    "imunização",
+    "atenção domiciliar",
+    "saúde do idoso"
    ],
-   "resumo": "idoso acamado não vacinado com cuidadora resistente: vacinas indicadas e forma de abordagem",
+   "resumo": "idoso acamado restrito ao lar sem vacinas indicadas e cuidadora resistente: vacinas do calendário e abordagem da situação",
    "abordagem": "prevenção e rastreamento",
    "disciplina": "Medicina Preventiva",
-   "texto": "138c872daedf",
+   "texto": "ee4d17fbf5f2",
    "com_gabarito": true
   },
   "ENAMED-2025-Q47": {
@@ -697,14 +700,14 @@
   "ENAMED-2025-Q54": {
    "temas": [
     "endometriose",
-    "dismenorreia secundária",
-    "dispareunia profunda",
+    "dismenorreia progressiva",
+    "dispareunia de profundidade",
     "dor pélvica crônica"
    ],
-   "resumo": "Mulher com dismenorreia progressiva e dispareunia profunda, dor à mobilização do colo: hipótese diagnóstica",
+   "resumo": "mulher de 30 anos com fadiga, dismenorreia progressiva e dispareunia profunda, dor à mobilização do colo: hipótese diagnóstica",
    "abordagem": "diagnóstico",
    "disciplina": "Ginecologia",
-   "texto": "8c7624329813",
+   "texto": "257f04068c66",
    "com_gabarito": true
   },
   "ENAMED-2025-Q55": {
@@ -801,14 +804,15 @@
   "ENAMED-2025-Q62": {
    "temas": [
     "rastreamento de doenças crônicas",
+    "rastreamento de câncer colorretal",
     "cessação do tabagismo",
-    "exames periódicos",
-    "atenção primária à saúde"
+    "atenção primária à saúde",
+    "medicina preventiva"
    ],
-   "resumo": "homem de 52 anos tabagista em revisão clínica: condutas de rastreamento e prevenção na atenção primária",
+   "resumo": "homem de 52 anos tabagista em revisão clínica na UBS: condutas de rastreamento e prevenção indicadas",
    "abordagem": "prevenção e rastreamento",
    "disciplina": "Medicina Preventiva",
-   "texto": "07619b6e6a7a",
+   "texto": "4b404ef82f3c",
    "com_gabarito": true
   },
   "ENAMED-2025-Q63": {
@@ -917,15 +921,15 @@
   "ENAMED-2025-Q71": {
    "temas": [
     "anorexia nervosa",
-    "transtorno alimentar restritivo",
-    "amenorreia hipotalâmica",
+    "transtornos alimentares",
     "desnutrição grave",
+    "amenorreia hipotalâmica",
     "internação hospitalar"
    ],
-   "resumo": "mulher jovem com perda ponderal acentuada, amenorreia e alterações eletrocardiográficas: conduta diante de anorexia nervosa grave",
+   "resumo": "mulher jovem com perda ponderal acentuada, amenorreia e alterações eletrocardiográficas: conduta imediata",
    "abordagem": "conduta inicial",
    "disciplina": "Psiquiatria",
-   "texto": "bd502a7e1d70",
+   "texto": "6f7d0fe1b6f2",
    "com_gabarito": true
   },
   "ENAMED-2025-Q72": {
@@ -1021,15 +1025,16 @@
   },
   "ENAMED-2025-Q79": {
    "temas": [
-    "acidente vascular encefálico isquêmico",
-    "trombólise",
+    "acidente vascular cerebral isquêmico",
+    "trombólise no AVC isquêmico",
     "contraindicações à trombólise",
+    "tomografia computadorizada de crânio",
     "território da artéria cerebral média"
    ],
-   "resumo": "homem com déficit neurológico focal e tomografia mostrando isquemia extensa: contraindicação à terapia trombolítica",
+   "resumo": "homem com AVC isquêmico e TC mostrando extensa área de isquemia: contraindicação à trombólise",
    "abordagem": "tratamento",
    "disciplina": "Neurologia",
-   "texto": "cc15080e4987",
+   "texto": "c2a89207ef55",
    "com_gabarito": true
   },
   "ENAMED-2025-Q80": {
@@ -1268,13 +1273,13 @@
     "calendário vacinal do adolescente",
     "vacina HPV",
     "vacina meningocócica ACWY",
-    "vacina febre amarela",
+    "vacina contra febre amarela",
     "imunização"
    ],
-   "resumo": "adolescente de 12 anos com vacinas atualizadas até os 8 anos e uma dose de febre amarela: vacinas indicadas no momento",
+   "resumo": "adolescente de 12 anos com vacinas atualizadas até os 8 anos: vacinas indicadas no momento",
    "abordagem": "prevenção e rastreamento",
    "disciplina": "Medicina Preventiva",
-   "texto": "febee0cc25bd",
+   "texto": "c22e82634d59",
    "com_gabarito": true
   },
   "ENAMED-2025-Q98": {
@@ -1344,15 +1349,16 @@
   },
   "ENAMED-2026-Q3": {
    "temas": [
-    "fratura de clavícula exposta",
-    "atendimento pré-hospitalar ao trauma",
-    "lesão de nervo periférico no trauma",
-    "trauma ortopédico"
+    "fratura exposta de clavícula",
+    "lesão do plexo braquial",
+    "atendimento pré-hospitalar",
+    "imobilização de fratura",
+    "trauma de membro superior"
    ],
-   "resumo": "motociclista com fratura exposta de clavícula e déficit neurológico distal: conduta no local do acidente",
+   "resumo": "vítima de acidente motociclístico com fratura exposta de clavícula e déficit neurológico: conduta no local",
    "abordagem": "conduta inicial",
    "disciplina": "Ortopedia",
-   "texto": "ada43b28d71a",
+   "texto": "a6c690e0d243",
    "com_gabarito": true
   },
   "ENAMED-2026-Q4": {
@@ -1423,14 +1429,15 @@
   "ENAMED-2026-Q9": {
    "temas": [
     "toxoplasmose na gestação",
-    "sorologia pré-natal",
-    "interpretação de IgG e IgM",
-    "pré-natal"
+    "sorologia IgG e IgM",
+    "imunidade na toxoplasmose",
+    "pré-natal",
+    "infecções congênitas"
    ],
-   "resumo": "gestante de 11 semanas com IgG reagente e IgM não reagente para toxoplasmose: interpretação do resultado",
-   "abordagem": "exame complementar",
+   "resumo": "gestante de 11 semanas com IgG reagente e IgM não reagente para toxoplasmose: interpretação sorológica",
+   "abordagem": "diagnóstico",
    "disciplina": "Obstetrícia",
-   "texto": "fac4079585ea",
+   "texto": "601cf613bb9f",
    "com_gabarito": true
   },
   "ENAMED-2026-Q10": {
@@ -1502,15 +1509,16 @@
   },
   "ENAMED-2026-Q15": {
    "temas": [
-    "síndrome coronariana aguda com supradesnivelamento do ST",
+    "síndrome coronariana aguda",
     "infarto agudo do miocárdio de parede inferior",
-    "bradicardia e hipotensão no infarto",
-    "conduta de suporte pré-hospitalar na síndrome coronariana aguda"
+    "bradicardia e hipotensão",
+    "conduta de suporte na UBS",
+    "antiagregação plaquetária"
    ],
-   "resumo": "mulher com fatores de risco, síncope, bradicardia, hipotensão e desconforto epigástrico em UBS sem eletrocardiograma: conduta de suporte além do acionamento do SAMU",
+   "resumo": "mulher com dor abdominal, síncope, bradicardia e hipotensão em UBS sem ECG: conduta de suporte",
    "abordagem": "conduta inicial",
    "disciplina": "Cardiologia",
-   "texto": "fd1f9a46f86e",
+   "texto": "7fbd9c2287a4",
    "com_gabarito": true
   },
   "ENAMED-2026-Q16": {
@@ -1572,15 +1580,15 @@
   "ENAMED-2026-Q20": {
    "temas": [
     "educação alimentar e nutricional",
-    "Guia alimentar para a população brasileira",
+    "Guia Alimentar para a População Brasileira",
+    "doenças crônicas não transmissíveis",
     "determinantes sociais da saúde",
-    "prevenção de doenças crônicas não transmissíveis",
-    "atenção primária à saúde"
+    "promoção da saúde"
    ],
-   "resumo": "equipe de Saúde da Família com aumento de obesidade e hipertensão na população adscrita: estratégia educativa a ser priorizada segundo o Guia alimentar",
+   "resumo": "equipe de Saúde da Família com alta incidência de obesidade e hipertensão: estratégia educativa a priorizar",
    "abordagem": "prevenção e rastreamento",
    "disciplina": "Medicina Preventiva",
-   "texto": "d697d0a19d76",
+   "texto": "e6442bfc4708",
    "com_gabarito": true
   },
   "ENAMED-2026-Q21": {
@@ -1640,14 +1648,15 @@
   "ENAMED-2026-Q25": {
    "temas": [
     "infecção de sítio cirúrgico",
-    "complicação de hernioplastia inguinal",
+    "hernioplastia inguinal",
+    "complicação pós-operatória",
     "ferida operatória",
-    "herniorrafia inguinal"
+    "conduta na infecção superficial"
    ],
-   "resumo": "Pós-operatório de hernioplastia inguinal com tumefação, rubor e calor na ferida: conduta",
-   "abordagem": "conduta inicial",
+   "resumo": "homem no 7º dia pós-hernioplastia inguinal com tumefação, rubor e calor na ferida: conduta",
+   "abordagem": "tratamento",
    "disciplina": "Cirurgia",
-   "texto": "495fc794abeb",
+   "texto": "995f2e0519ca",
    "com_gabarito": true
   },
   "ENAMED-2026-Q26": {
@@ -1722,12 +1731,13 @@
     "epiglotite aguda",
     "obstrução de via aérea superior",
     "estridor inspiratório",
+    "sialorreia e posição de tripé",
     "emergência pediátrica"
    ],
-   "resumo": "criança de 4 anos com estridor inspiratório súbito, sialorreia, postura em tripé e toxemia: principal hipótese diagnóstica",
+   "resumo": "criança de 4 anos com estridor, sialorreia, postura em tripé e toxemia: principal hipótese diagnóstica",
    "abordagem": "diagnóstico",
    "disciplina": "Pediatria",
-   "texto": "6542332eac2d",
+   "texto": "5064e3d6b34d",
    "com_gabarito": true
   },
   "ENAMED-2026-Q32": {
@@ -1824,14 +1834,14 @@
   "ENAMED-2026-Q39": {
    "temas": [
     "toxicidade por anestésico local",
-    "lidocaína",
-    "convulsão",
-    "complicação anestésica"
+    "intoxicação por lidocaína",
+    "complicações de anestesia local",
+    "ferimento corto-contuso"
    ],
-   "resumo": "criança submetida a desbridamento sob lidocaína que evolui com parestesias, gosto metálico e convulsão: diagnóstico provável",
-   "abordagem": "complicação",
+   "resumo": "Menino com ferimento contaminado em perna submetido a desbridamento sob lidocaína 2% sem vasoconstritor, evoluindo com sintomas neurológicos e convulsão durante o procedimento",
+   "abordagem": "diagnóstico",
    "disciplina": "Cirurgia",
-   "texto": "6fdd22dcd0e5",
+   "texto": "f6773bb065a7",
    "com_gabarito": true
   },
   "ENAMED-2026-Q40": {
