@@ -13,7 +13,7 @@ antes da resposta e fica fora do simulado, do plano de estudo e das estatística
    - troque `"imagem_pendente": true` por `"imagem_pendente": false`.
 4. Salve (Commit). Depois, rode **Actions → Gerar correções** no modo `pendentes` com essa edição, para refazer a correção.
 
-## Lista (29 questões)
+## Lista (33 questões)
 
 - AMP 2007, questão 6
 - AMP 2007, questão 12
@@ -44,3 +44,7 @@ antes da resposta e fica fora do simulado, do plano de estudo e das estatística
 - AMP 2026, questão 71
 - ENAMED 2025, questão 5
 - ENAMED 2026, questão 64
+- ENARE 2020, questão 21
+- ENARE 2023, questão 16
+- ENARE 2023, questão 81
+- ENARE 2024, questão 9
