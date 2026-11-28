@@ -148,12 +148,41 @@ jobs:
           git checkout -b "$ramo"
           git add dados exams relatorios
           git commit -m "Correções geradas: ${{ inputs.banca }} ${{ inputs.ano }} ${{ inputs.questoes }}"
+          # o main pode ter mudado durante a geração (outra execução, uma atualização do site): junta antes de abrir
+          # o PR. Conflito só no índice (ou na lista de imagens pendentes) se resolve gerando o índice de novo.
+          base="${{ github.ref_name }}"
+          git fetch -q origin "$base"
+          if ! git merge --no-edit "origin/$base"; then
+            # correcoes.json das mesmas edições: junta questão por questão (vale a gerada por último)
+            cj=$(git diff --name-only --diff-filter=U | grep -E '^dados/.+/correcoes\.json$' || true)
+            [ -n "$cj" ] && python ferramentas/juntar_correcoes.py $cj
+            conflitos=$(git diff --name-only --diff-filter=U | grep -v -x -e dados/indice.json -e relatorios/imagens_pendentes.md || true)
+            if [ -z "$conflitos" ]; then
+              git checkout --theirs dados/indice.json relatorios/imagens_pendentes.md 2>/dev/null || true
+              python ferramentas/gerar_indice.py --dados dados
+              git add dados/indice.json relatorios/imagens_pendentes.md
+              git commit --no-edit
+            else
+              git merge --abort
+              echo "::warning::O main mudou nos mesmos arquivos ($conflitos). O PR fica aberto para resolver o conflito à mão."
+            fi
+          fi
           aviso=""; [ "${{ steps.gerar.outputs.codigo }}" = "2" ] && aviso="[PARCIAL - houve erro] "
           git push origin "$ramo"
           rel=$(find relatorios -maxdepth 1 -name 'execucao_*.md' -newer "$RUNNER_TEMP/inicio" 2>/dev/null | sort | tail -1)
           { [ -n "$rel" ] && cat "$rel"; echo; echo "Saída da execução:"; echo '```'; tail -40 saida.txt; echo '```'
             echo "Este PR é aprovado sozinho depois da validação (as correções reprovadas já ficam fora do site)."; } > corpo.md
           sed -i 's/#\([0-9]\)/#\xE2\x80\x8B\1/g' corpo.md     # "#4" no texto não vira link para o PR nº 4
+          # o GitHub recusa descrições com mais de 65.536 caracteres: corta e aponta para o relatório completo
+          python3 - "$rel" "$ramo" <<'PY'
+          import sys
+          rel, ramo = sys.argv[1], sys.argv[2]
+          t = open("corpo.md", encoding="utf-8").read()
+          if len(t) > 60000:
+              t = t[:55000].rsplit("\n", 1)[0] + (f"\n\n… (relatório cortado por ser longo demais para a descrição do PR; "
+                   f"o completo está no arquivo `{rel}` deste ramo, `{ramo}`)\n")
+              open("corpo.md", "w", encoding="utf-8").write(t)
+          PY
           url=$(gh pr create --title "${aviso}Correções: ${{ inputs.banca }} ${{ inputs.ano }} ${{ inputs.questoes }}" --body-file corpo.md --base "${{ github.ref_name }}" --head "$ramo")
           echo "url=$url" >> "$GITHUB_OUTPUT"
         id: pr
