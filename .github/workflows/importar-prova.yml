@@ -17,9 +17,9 @@ on:
         options: [automatico, "4", "5"]
         default: automatico
       colunas:
-        description: "Leitura das páginas: automatico, ou 2 = ler cada metade (provas em 2 colunas com tabelas, como o ENAMED)"
+        description: "Leitura das páginas: automatico (testa os dois modos), 1 = página inteira, 2 = cada metade (2 colunas)"
         type: choice
-        options: [automatico, "2"]
+        options: [automatico, "1", "2"]
         default: automatico
       gabarito_preliminar:
         description: "O gabarito ainda é o PRELIMINAR (o site avisa que pode mudar)"
@@ -36,9 +36,9 @@ on:
         type: boolean
         default: false
       reparar_com_ia:
-        description: "Usar IA só nas questões que o código não separou (custo de centavos; texto conferido)"
+        description: "Usar IA nas questões que o código não separou (custo de centavos; o texto é conferido palavra a palavra)"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
@@ -81,7 +81,7 @@ jobs:
           [ -f exams/disciplinas.json ] && args+=(--disciplinas exams/disciplinas.json)
           [ "$SOBRESCREVER" = "true" ] && args+=(--sobrescrever)
           [ "$REPARAR" = "true" ] && args+=(--reparar-com-ia)
-          [ "$COLUNAS" = "2" ] && args+=(--colunas 2)
+          [ "$COLUNAS" != "automatico" ] && args+=(--colunas "$COLUNAS")
           [ "$PRELIMINAR" = "true" ] && args+=(--gabarito-preliminar)
           set +e
           python -u ferramentas/importar_prova.py "${args[@]}" 2>&1 | tee saida.txt
@@ -93,11 +93,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if [ -z "$(git status --porcelain -- dados exams)" ]; then echo "Nada novo em dados/."; exit 0; fi
+          if [ -z "$(git status --porcelain -- dados exams gabarito.json)" ]; then echo "Nada novo em dados/."; exit 0; fi
           ramo="importacao/${{ inputs.banca }}-$(date -u +%Y%m%d-%H%M%S)"
           git config user.name "crivo-bot"; git config user.email "crivo-bot@users.noreply.github.com"
           git checkout -b "$ramo"
-          git add dados exams relatorios
+          git add dados exams relatorios gabarito.json
           git commit -m "Importa prova: ${{ inputs.banca }} ${{ inputs.ano }}"
           git push origin "$ramo"
           aviso=""; [ "${{ steps.importar.outputs.codigo }}" != "0" ] && aviso="[CONFERIR] "

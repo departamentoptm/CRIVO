@@ -22,9 +22,13 @@ Há dois caminhos. O primeiro serve para qualquer estudante; o segundo, para que
 1. **Abra a resposta:** planilha do formulário (conta departamento.ptm@gmail.com) → baixe o PDF e o gabarito
    enviados (ficam no Google Drive dessa conta). Confira se o gabarito é o **oficial definitivo**.
 2. **Envie o PDF ao GitHub:** no repositório, abra a pasta `provas/` → entre (ou crie, digitando o nome) na pasta
-   da banca, ex.: `provas/SUS-SP/` → **Add file → Upload files** → envie com o nome do ano, ex.: `2024.pdf` →
-   **Commit changes**.
-3. **Gabarito:** abra `gabarito.json` (ícone de lápis) e acrescente a banca e o ano no mesmo formato das outras:
+   da banca, ex.: `provas/SUS-SP/` → **Add file → Upload files** → envie o caderno com o nome do ano, ex.:
+   `2024.pdf`, e o gabarito oficial com "gabarito" e o ano no nome, ex.: `2024-gabarito.pdf` (PDF, texto ou foto)
+   → **Commit changes**. Um arquivo por prova: se o PDF tiver várias edições juntas, separe antes.
+3. **Gabarito:** a importação lê o arquivo do gabarito e a IA apenas o organiza no formato do `gabarito.json`
+   (só o primeiro gabarito do arquivo; ela não resolve nem completa respostas). Só é gravado se houver uma resposta
+   para cada questão; se a edição já estiver no `gabarito.json`, o que existe é mantido e o relatório mostra as
+   diferenças. Sem arquivo de gabarito, preencha à mão no mesmo formato das outras:
    ```json
    "SUS-SP": {
      "2024": { "1": "A", "2": "C", "3": "ANULADA" }

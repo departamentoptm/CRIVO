@@ -390,9 +390,16 @@ verificação de marca (nome e logo do CRIVO na tela de permissão). O logo de 1
 
 ## Adicionar provas novas (PDF ou TXT) — uma única vez por edição
 
-Coloque os originais em `provas/<BANCA>/<ANO>.pdf` (ou `.txt`), por exemplo `provas/SUS-SP/2024.pdf`.
-O gabarito pode estar no próprio arquivo (bloco "Gabarito" no fim) ou no `gabarito.json`; o `gabarito.json`
-tem prioridade e o relatório avisa se os dois discordarem.
+Coloque os originais em `provas/<BANCA>/<ANO>.pdf` (ou `.txt`), por exemplo `provas/SUS-SP/2024.pdf`, um arquivo
+por prova. O gabarito oficial vai ao lado, com "gabarito" e o ano no nome (`2024-gabarito.pdf`, `gabarito_2024.pdf`;
+PDF, texto ou foto). A IA apenas organiza esse arquivo no formato do `gabarito.json` (só o primeiro gabarito do
+arquivo, sem resolver nem completar nada) e ele só é gravado se houver uma resposta para cada questão, de 1 até a
+última. Se a edição já estiver no `gabarito.json`, ela é mantida e o relatório lista as diferenças. O relatório
+também avisa se o número de respostas não bater com o de questões. O gasto entra em `dados/gastos.json`.
+Sem arquivo de gabarito, vale o `gabarito.json` ou o bloco "Gabarito" no fim do caderno (o `gabarito.json` tem
+prioridade). A leitura das páginas é automática: o importador testa a página inteira e a leitura por metades
+(2 colunas) e fica com a que acha mais questões completas (`--colunas 1` ou `2` força um modo). Se a numeração
+recomeçar no mesmo arquivo (outros tipos do caderno), só o primeiro é importado.
 
 **Pelo GitHub:** envie o arquivo (Add file → Upload files, na pasta `provas/<BANCA>/`), depois
 **Actions → Importar prova → Run workflow** com a banca. Sai um pull request com o `questoes.json`, as figuras

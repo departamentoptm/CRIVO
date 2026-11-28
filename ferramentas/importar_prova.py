@@ -22,6 +22,8 @@ Organização sugerida dos originais: provas/<BANCA>/<ANO>.pdf  (ou .txt)
 """
 import argparse
 import collections
+import datetime
+import json
 import difflib
 import hashlib
 import html
@@ -99,6 +101,9 @@ def faixas_da_pagina(linhas, larg, alt):
     return out
 
 
+MARCA_PARTE = "\u2063<<parte>>\u2063"       # separa as partes (faixas e metades) de uma página; sai na limpeza
+
+
 def paginas_em_faixas(caminho):
     """Provas em 2 colunas com trechos de largura total (ENAMED): lê cada faixa na ordem certa —
     faixa larga inteira; faixa em colunas = metade esquerda e depois a direita."""
@@ -117,7 +122,7 @@ def paginas_em_faixas(caminho):
             else:
                 partes.append(_pdftotext_faixa(caminho, k, 0, y0, larg / 2, y1 - y0))
                 partes.append(_pdftotext_faixa(caminho, k, larg / 2, y0, larg / 2, y1 - y0))
-        paginas.append("\n\n".join(p for p in partes if p.strip()))
+        paginas.append(f"\n{MARCA_PARTE}\n".join(p for p in partes if p.strip()))
     return paginas
 
 
@@ -195,6 +200,11 @@ def desdobrar(pagina):
 # ======================================================================= 3. cabeçalhos e rodapés
 RUIDO_PADRAO = [r"^\s*Prova na [ií]ntegra(\s+\d{4})?\s*$", r"^\s*CADERNO\s+\d{1,2}\s*$", r"^\s*[ÁA]REA LIVRE\s*$", r"^\s*P[aá]gina\s+\d+(\s+de\s+\d+)?\s*$",
                 r"^\s*\d{1,3}\s*/\s*\d{1,3}\s*$"]
+# títulos de área que algumas bancas põem entre os blocos de questões (ENARE: "Clínica Médica", "Cirurgia Geral"…)
+RUIDO_AREAS = [r"^\s*(cl[ií]nica\s+m[eé]dica|cl[ií]nica\s+cir[uú]rgica|cirurgia(\s+geral)?|pediatria|"
+               r"ginecologia(\s+e\s+obstetr[ií]cia)?|obstetr[ií]cia(\s+e\s+ginecologia)?|tocoginecologia|"
+               r"medicina\s+preventiva(\s+e\s+social)?|medicina\s+de\s+fam[ií]lia(\s+e\s+comunidade)?|sa[uú]de\s+coletiva|"
+               r"sa[uú]de\s+p[uú]blica|medicina\s+social|conhecimentos\s+gerais)\s*$"]
 RE_NUMERO_SOZINHO = re.compile(r"^\s*[-–]?\s*\d{1,3}\s*[-–]?\s*$")
 BORDA = 3          # cabeçalho/rodapé = até 3 linhas não vazias no topo ou no pé da página
 
@@ -204,8 +214,16 @@ def assinatura(l):
 
 
 def _indices_borda(linhas):
-    cheias = [i for i, l in enumerate(linhas) if l.strip()]
-    return set(cheias[:BORDA] + cheias[-BORDA:])
+    """topo e pé da página e, na leitura por faixas, de cada parte (o rodapé de cada coluna também é borda)"""
+    out, parte = set(), []
+    for i, l in enumerate(linhas + [MARCA_PARTE]):
+        if l == MARCA_PARTE:
+            cheias = [j for j in parte if linhas[j].strip()]
+            out |= set(cheias[:BORDA] + cheias[-BORDA:])
+            parte = []
+        else:
+            parte.append(i)
+    return out
 
 
 def remover_ruido(paginas_linhas, extras_regex):
@@ -217,21 +235,34 @@ def remover_ruido(paginas_linhas, extras_regex):
     n = len(paginas_linhas)
     cont = collections.Counter()
     for linhas in paginas_linhas:
-        for a in {assinatura(linhas[i]) for i in _indices_borda(linhas)}:
+        # o número da questão no alto da coluna ("6", "12", "18"…) não é cabeçalho repetido
+        for a in {assinatura(linhas[i]) for i in _indices_borda(linhas) if not RE_NUMERO_SOZINHO.match(linhas[i])}:
             cont[a] += 1
     repetidas = {a for a, c in cont.items() if n >= 3 and c >= max(3, 0.4 * n) and len(a) <= 120}
-    padroes = [re.compile(p, re.I) for p in RUIDO_PADRAO + list(extras_regex or [])]
+    padroes = [re.compile(p, re.I) for p in RUIDO_PADRAO + RUIDO_AREAS + list(extras_regex or [])]
+    # número sozinho na borda só é número de página se acompanha a página (sobe 1 por página);
+    # o número da questão no alto da coluna sobe de 3 em 3, de 5 em 5… e fica
+    desvios = collections.Counter()
+    for k, linhas in enumerate(paginas_linhas):
+        for i in _indices_borda(linhas):
+            if RE_NUMERO_SOZINHO.match(linhas[i]):
+                desvios[int(re.sub(r"\D", "", linhas[i])) - k] += 1
+    desvio_pagina = {d for d, c in desvios.items() if n >= 3 and c >= max(3, 0.3 * n)}
+    eh_pagina = lambda k, l: bool(RE_NUMERO_SOZINHO.match(l)) and int(re.sub(r"\D", "", l)) - k in desvio_pagina
+    frase = lambda l: bool(re.search(r"[.?;:]\s*$", l))          # termina como frase: é conteúdo
     protegida = lambda l: bool(re.match(r"^\s*(quest[aã]o\b|\(?[A-Ea-e]\s*[).]\s)", l, re.I))
     removidas = collections.Counter()
     saida = []
-    for linhas in paginas_linhas:
+    for k, linhas in enumerate(paginas_linhas):
         borda = _indices_borda(linhas) if n >= 2 else set()
         nova = []
         for i, l in enumerate(linhas):
+            if l == MARCA_PARTE:
+                nova.append(""); continue
             s = l.strip()
             if s and not protegida(l) and (
                     any(p.match(l) for p in padroes)
-                    or (i in borda and (assinatura(l) in repetidas or RE_NUMERO_SOZINHO.match(l)))):
+                    or (i in borda and ((assinatura(l) in repetidas and not frase(l)) or eh_pagina(k, l)))):
                 removidas[s[:100]] += 1
                 continue
             nova.append(l)
@@ -277,6 +308,7 @@ ESTILOS_ALT = [
 
 
 def separar_questoes(linhas, primeira=1):
+    separar_questoes.cadernos_extras = 0
     melhor = None
     for nome, rx in ESTILOS_QUESTAO:
         # cadeia mais longa de números consecutivos (saltos de até 2 tolerados) que começa em `primeira`:
@@ -306,9 +338,17 @@ def separar_questoes(linhas, primeira=1):
         if not melhor or len(marcas) > len(melhor[1]):
             melhor = (nome, marcas)
     nome, marcas = melhor
+    rx = dict(ESTILOS_QUESTAO)[nome]
     blocos = {}
     for k, (i, n, resto) in enumerate(marcas):
         fim = marcas[k + 1][0] if k + 1 < len(marcas) else len(linhas)
+        if k + 1 == len(marcas):
+            # a numeração recomeça (outro caderno ou tipo da mesma prova no mesmo arquivo): a última questão termina ali
+            for j in range(i + 1, len(linhas)):
+                m = rx.match(linhas[j])
+                if m and int(m.group(1)) == primeira:
+                    fim = j; separar_questoes.cadernos_extras = len(linhas) - j
+                    break
         blocos[n] = ([resto] if resto.strip() else []) + linhas[i + 1:fim]
     antes = linhas[:marcas[0][0]] if marcas else linhas
     return nome, blocos, antes
@@ -747,6 +787,9 @@ def importar(arquivo, banca, ano, args, gabarito_oficial, disciplinas, log, clie
     linhas = [l for pl in pag_linhas for l in pl + [""]]
     linhas, gab_texto, linhas_gab = separar_gabarito(linhas)
     estilo_q, blocos, antes = separar_questoes(linhas, args.primeira)
+    if separar_questoes.cadernos_extras > 200:
+        rel.append("Depois da última questão, a numeração recomeça (o arquivo tem outro caderno ou tipo da mesma prova): "
+                   "só o primeiro caderno foi importado.")
     rel += [f"Método: {metodo} | páginas: {len(paginas)} | " + ("cada página lida por metades (--colunas 2)" if args.colunas == 2
                                                                else f"páginas em 2 colunas: {colunas}"),
             f"Numeração reconhecida: {estilo_q} | questões encontradas: {len(blocos)}"]
@@ -950,6 +993,113 @@ def dividir_acervo(caminho, pasta_tmp):
     return saida
 
 
+# ======================================================================= gabarito em arquivo separado (lido com a IA)
+EXT_GABARITO = (".pdf", ".txt", ".png", ".jpg", ".jpeg")
+
+
+def achar_gabaritos(pasta, banca):
+    """Arquivos com "gabarito" no nome e o ano em qualquer parte dele (2023-gabarito.pdf, gabarito_2023.pdf),
+    ou provas/<BANCA>/<ANO>/<…gabarito…>.pdf. Devolve {ano: caminho}."""
+    pb, achados = os.path.join(pasta, banca), {}
+    for nome in sorted(os.listdir(pb)):
+        p, ano = os.path.join(pb, nome), re.search(r"((?:19|20)\d{2})", nome)
+        if not ano:
+            continue
+        if os.path.isdir(p):
+            for f in sorted(os.listdir(p)):
+                if "gabarito" in f.lower() and f.lower().endswith(EXT_GABARITO):
+                    achados.setdefault(ano.group(1), os.path.join(p, f))
+        elif "gabarito" in nome.lower() and nome.lower().endswith(EXT_GABARITO):
+            achados.setdefault(ano.group(1), p)
+    return achados
+
+
+def texto_do_gabarito(caminho, log):
+    ext = os.path.splitext(caminho)[1].lower()
+    if ext == ".txt":
+        return texto_do_txt(caminho)[0]
+    if ext == ".pdf":
+        return texto_do_pdf(caminho, log, 1)[0]
+    r = subprocess.run(["tesseract", caminho, "-", "-l", "por", "--psm", "6"], capture_output=True, text=True)   # foto
+    return [r.stdout]
+
+
+PROMPT_GABARITO = """TAREFA: ORGANIZAR_GABARITO
+Você recebe o texto de um GABARITO OFICIAL de prova, extraído de um arquivo (PDF, texto ou foto). Ele pode estar em
+grade (uma linha com os números das questões e, embaixo, a linha com as letras), em pares ("1 - A", "Questão 1: A"),
+em tabela ou em outro formato.
+Sua única função é ORGANIZAR a informação que está no texto. Não produza informação nova.
+- Devolva um JSON {"respostas": {"1": "A", "2": "C", ...}}: cada número de questão com a letra que está no texto.
+- Questão anulada (marcada com X, *, traço, "anulada" ou sem letra, conforme a legenda do próprio texto): "ANULADA".
+  Se o texto disser "excluída" ou "anulada administrativamente", use "EXCLUIDA" ou "ANULADA_ADMINISTRATIVAMENTE".
+- Se o texto tiver gabaritos de várias provas, tipos, cadernos ou turnos, use SOMENTE o primeiro que aparece.
+- Não resolva questões, não deduza, não corrija e não complete. Se um número não tiver resposta legível, deixe-o de fora.
+Responda somente com o JSON."""
+VALORES_GABARITO = set("ABCDE") | {"ANULADA", "EXCLUIDA", "ANULADA_ADMINISTRATIVAMENTE"}
+
+
+def organizar_gabarito(cliente, caminho, log):
+    """A IA só organiza o texto do gabarito. Aceito apenas se houver exatamente uma resposta válida para cada
+    questão, de 1 até a última, sem buracos. Devolve ({"1": "A", …}, None) ou (None, motivo)."""
+    texto = "\n".join(texto_do_gabarito(caminho, log)).strip()
+    if len(re.sub(r"\s", "", texto)) < 20:
+        return None, "o arquivo do gabarito não tem texto legível"
+    r = cliente.json("gabarito", PROMPT_GABARITO, texto[:60000])
+    bruto = r.get("respostas") if isinstance(r, dict) else None
+    if not isinstance(bruto, dict) or not bruto:
+        return None, "a IA não devolveu as respostas"
+    resp = {}
+    for k, v in bruto.items():
+        n = re.sub(r"\D", "", str(k))
+        val = sem_acento(str(v or "")).strip().upper().replace(" ", "_")
+        if not n or val not in VALORES_GABARITO:
+            return None, f"resposta inválida para a questão {k}: {v!r}"
+        resp[str(int(n))] = val
+    nums = sorted(int(n) for n in resp)
+    if nums != list(range(1, nums[-1] + 1)):
+        faltam = sorted(set(range(1, nums[-1] + 1)) - set(nums))
+        return None, f"faltam respostas para as questões {faltam[:15]}"
+    return dict(sorted(resp.items(), key=lambda kv: int(kv[0]))), None
+
+
+def gravar_gabarito_json(caminho, d):
+    """grava no mesmo estilo do gabarito.json (10 questões por linha)"""
+    j = lambda x: json.dumps(x, ensure_ascii=False)
+    linhas = ["{"]
+    for bi, b in enumerate(d):
+        linhas.append(f"  {j(b)}: {{")
+        anos = list(d[b])
+        for ai, a in enumerate(anos):
+            linhas.append(f"    {j(a)}: {{")
+            itens = [f"{j(k)}: {j(v)}" for k, v in d[b][a].items()]
+            for i in range(0, len(itens), 10):
+                linhas.append("      " + ", ".join(itens[i:i + 10]) + ("," if i + 10 < len(itens) else ""))
+            linhas.append("    }" + ("," if ai < len(anos) - 1 else ""))
+        linhas.append("  }" + ("," if bi < len(d) - 1 else ""))
+    linhas.append("}")
+    with open(caminho, "w", encoding="utf-8") as f:
+        f.write("\n".join(linhas) + "\n")
+
+
+def gabarito_do_arquivo(cliente, caminho, banca, ano, gabarito, caminho_json, log):
+    """Lê o arquivo do gabarito com a IA e grava no gabarito.json se a edição ainda não estiver lá.
+    Se já estiver, mantém o que existe e devolve as diferenças para o relatório."""
+    log(f"   Gabarito: lendo {caminho} com a IA (só para organizar)…")
+    resp, erro = organizar_gabarito(cliente, caminho, log)
+    if erro:
+        return [f"gabarito NÃO gravado ({os.path.basename(caminho)}): {erro}. Confira o arquivo ou preencha o gabarito.json"]
+    atual = (gabarito.get(banca, {}) or {}).get(str(ano))
+    if atual:
+        norm = lambda v: (str(v).upper() if v else "ANULADA")
+        dif = [n for n in resp if n in atual and norm(atual[n]) != resp[n]]
+        return [f"gabarito.json já tinha {banca} {ano} e foi mantido; o arquivo {os.path.basename(caminho)} difere nas questões "
+                + ", ".join(f"{n} (arquivo {resp[n]}, gabarito.json {norm(atual[n])})" for n in dif[:20])] if dif else []
+    gabarito.setdefault(banca, {})[str(ano)] = resp
+    gravar_gabarito_json(caminho_json, gabarito)
+    log(f"   Gabarito: {len(resp)} respostas gravadas em {caminho_json}")
+    return []
+
+
 # ======================================================================= linha de comando
 def achar_arquivos(pasta, banca):
     """provas/<BANCA>/<ANO>.pdf|.txt  ou  provas/<BANCA>/<ANO>/<qualquer>.pdf|.txt (PDF tem preferência)."""
@@ -964,7 +1114,7 @@ def achar_arquivos(pasta, banca):
             cands = [os.path.join(p, f) for f in sorted(os.listdir(p)) if f.lower().endswith((".pdf", ".txt"))
                      and "gabarito" not in f.lower()]
         else:
-            cands = [p] if nome.lower().endswith((".pdf", ".txt")) else []
+            cands = [p] if nome.lower().endswith((".pdf", ".txt")) and "gabarito" not in nome.lower() else []
         for c in cands:
             if ano.group(1) not in achados or (c.lower().endswith(".pdf") and not achados[ano.group(1)].lower().endswith(".pdf")):
                 achados[ano.group(1)] = c
@@ -981,8 +1131,10 @@ def main():
     ap.add_argument("--alternativas", type=int, choices=[4, 5], help="força 4 ou 5 alternativas (padrão: automático)")
     ap.add_argument("--gabarito-preliminar", action="store_true",
                     help="o gabarito ainda é o preliminar: o site avisa que pode mudar após os recursos")
-    ap.add_argument("--colunas", type=int, choices=[1, 2], default=1,
-                    help="2 = lê cada metade da página separadamente (provas em 2 colunas, como o ENAMED)")
+    ap.add_argument("--colunas", type=int, choices=[0, 1, 2], default=0,
+                    help="0 = automático (testa os dois modos e fica com o que acha mais questões completas); "
+                         "1 = página inteira; 2 = cada metade da página separadamente (provas em 2 colunas)")
+    ap.add_argument("--arquivo-gabarito", help="com --arquivo: o arquivo do gabarito oficial (lido com a IA)")
     ap.add_argument("--primeira", type=int, default=1, help="número da primeira questão do caderno")
     ap.add_argument("--paginas", help="só estas páginas do arquivo, ex.: 3-18 (pula capa e gabarito)")
     ap.add_argument("--remover", nargs="*", help="expressões regulares de linhas a remover (cabeçalhos teimosos)")
@@ -1009,8 +1161,17 @@ def main():
     disciplinas = ler_json(a.disciplinas, {}) if a.disciplinas else {}
     vocabulario_do_acervo(a.dados, {(a.banca, str(ano)) for ano, _ in tarefas})
 
+    gabaritos_arq = achar_gabaritos(a.pasta, a.banca) if a.pasta else {}
+    if a.arquivo and a.arquivo_gabarito:
+        gabaritos_arq[a.ano] = a.arquivo_gabarito
+    gabaritos_arq = {ano: p for ano, p in gabaritos_arq.items() if ano in {t[0] for t in tarefas}}
+
     cliente, contador = None, None
-    if a.reparar_com_ia:
+    g_atual = ler_json(os.path.join(a.dados, "gastos.json"), None) or {}
+    if (a.reparar_com_ia or gabaritos_arq) and not a.simular and g_atual and g_atual.get("gasto_usd", 0) >= g_atual.get("teto_usd", 30):
+        print(f"AVISO: teto de gastos do projeto atingido (dados/gastos.json): a IA não será usada nesta importação.")
+        gabaritos_arq, a.reparar_com_ia = {}, False
+    if a.reparar_com_ia or gabaritos_arq:
         import json
         from ia_cliente import ClienteAPI, Contador
         config = json.load(open(os.path.join(AQUI, "config_gerador.json"), encoding="utf-8"))
@@ -1028,7 +1189,33 @@ def main():
         if os.path.exists(destino) and not a.sobrescrever:
             print(f"PULADO {a.banca} {ano}: já existe {destino} (use --sobrescrever)"); continue
         print(f"\n{a.banca} {ano} <- {arquivo}")
-        qs, problemas, rel = importar(arquivo, a.banca, ano, a, gabarito, disciplinas, print, cliente)
+        avisos_gab = []
+        if ano in gabaritos_arq and cliente:
+            avisos_gab = gabarito_do_arquivo(cliente, gabaritos_arq[ano], a.banca, ano, gabarito, a.gabarito, print)
+        args_ed = a
+        if a.colunas == 0:                       # automático: fica com o modo que acha mais questões completas
+            import copy
+            notas = {}
+            for modo in (1, 2):
+                teste = copy.copy(a); teste.colunas = modo; teste.sem_imagens = True
+                try:
+                    qs_t, prob_t, _ = importar(arquivo, a.banca, ano, teste, gabarito, disciplinas, lambda *x: None, None)
+                    completas = sum(1 for q in qs_t["questoes"] if len(q.get("alternativas") or {}) >= 4)
+                    notas[modo] = (completas, -len(prob_t))
+                except Exception as e:  # noqa: BLE001
+                    notas[modo] = (-1, 0); print(f"   leitura no modo {modo} falhou: {e}")
+            escolhido = max(notas, key=lambda m: notas[m])
+            print(f"   Leitura automática: {'página inteira' if escolhido == 1 else 'por metades (2 colunas)'} "
+                  f"({notas[escolhido][0]} questões completas; o outro modo achou {notas[3 - escolhido][0]})")
+            args_ed = copy.copy(a); args_ed.colunas = escolhido
+        qs, problemas, rel = importar(arquivo, a.banca, ano, args_ed, gabarito, disciplinas, print, cliente)
+        if avisos_gab:
+            problemas = avisos_gab + list(problemas)
+            rel[3:3] = ["**Gabarito:** " + x for x in avisos_gab]
+        gab_ed = (gabarito.get(a.banca, {}) or {}).get(str(ano)) or {}
+        if gab_ed and qs["questoes"] and len(gab_ed) != len(qs["questoes"]):
+            msg = f"o gabarito tem {len(gab_ed)} respostas e o caderno {len(qs['questoes'])} questões: confira"
+            problemas = [msg] + list(problemas); rel.insert(3, "**ATENÇÃO:** " + msg)
         if not qs["questoes"]:
             print("   NENHUMA questão reconhecida. Veja o relatório e use --primeira/--paginas/--remover.")
             codigo = 1
@@ -1056,6 +1243,15 @@ def main():
             print(f"   OK, nada a conferir. Relatório: {nome_rel}")
     if contador:
         print("\n" + contador.resumo())
+        if contador.custo > 0 and not a.simular:
+            caminho_g = os.path.join(a.dados, "gastos.json")
+            g = ler_json(caminho_g, None) or {"formato": "crivo-gastos", "teto_usd": 30.0, "gasto_usd": 0.0, "correcoes_geradas": 0, "execucoes": []}
+            g["gasto_usd"] = round(g.get("gasto_usd", 0) + contador.custo, 4)
+            g.setdefault("execucoes", []).append({"data": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                                                  "acao": f"importar {a.banca} {a.ano or ''}".strip(), "custo_usd": round(contador.custo, 4),
+                                                  "chamadas": contador.chamadas})
+            gravar_json(caminho_g, g)
+            print(f"Gasto acumulado do projeto: US$ {g['gasto_usd']:.2f} de US$ {g.get('teto_usd', 30):.2f}.")
     print("\nDepois: python3 ferramentas/gerar_indice.py --dados dados  e confira em previa.html")
     return codigo
 
