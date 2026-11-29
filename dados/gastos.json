@@ -1,9 +1,9 @@
 {
  "formato": "crivo-gastos",
  "teto_usd": 30.0,
- "gasto_usd": 10.0727,
+ "gasto_usd": 11.2924,
  "observacao": "Conferido com o painel da DeepSeek em 23/11/2026. Desde a atualização 18, o gasto de cada execução é gravado direto no main, mesmo que o PR não seja aprovado.",
- "correcoes_geradas": 766,
+ "correcoes_geradas": 862,
  "execucoes": [
   {
    "data": "2026-11-22T04:58Z",
@@ -196,6 +196,12 @@
    "acao": "gerar AMP 2013 1-100",
    "custo_usd": 0.9121,
    "chamadas": 645
+  },
+  {
+   "data": "2026-11-29T03:02Z",
+   "acao": "gerar AMP 2012 1-100",
+   "custo_usd": 1.2197,
+   "chamadas": 698
   }
  ]
 }
