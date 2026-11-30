@@ -105,6 +105,8 @@ sincronização a todos, siga `GUIA-GOOGLE-DRIVE.md`).
 | Site fora do ar ou sem mudanças | Actions → Publicar site: veja se a última execução ficou verde; se não, abra e leia o erro |
 | "Validar dados" vermelho | o último PR quebrou algo; não aprove novos PRs e peça ajuda com o link da execução |
 | Gerar correções parou em "teto" | o orçamento acabou (`dados/gastos.json`); é preciso decidir se aumenta o teto |
+| Gerar correções "parou no limite de tempo" | normal em filas longas: o que foi feito já entrou no site; rode de novo para continuar |
+| Gerar correções cancelada ("The operation was canceled") | Actions → Gerar correções → ação `recuperar`: traz para o site o que a execução já tinha feito (guardado a cada 15 min nos ramos `rede/…`) e soma o gasto dela ao teto. Não apague os ramos `rede/…` à mão: a recuperação os apaga sozinha |
 | Questão com erro na correção | o aluno usa "Reportar erro"; ou a liga marca "Tem erro" no formulário de revisão |
 | Aluno perdeu o progresso | se ele usava o Google Drive, basta entrar de novo; se não, só o arquivo salvo por ele recupera |
 

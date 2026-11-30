@@ -10,13 +10,13 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: "gerar = escreve correções; catalogar = temas e disciplinas (uma vez); temas-padrao = lista de temas do site (todas as bancas; banca é ignorada); atualizar-referencias = refaz a 2.15 (sem custo); amostra = arquivo com as correções sorteadas para conferência"
+        description: "gerar = escreve correções; catalogar = temas e disciplinas (uma vez); temas-padrao = lista de temas do site (todas as bancas; banca é ignorada); atualizar-referencias = refaz a 2.15 (sem custo); amostra = arquivo com as correções sorteadas para conferência; recuperar = traz o que execuções canceladas já tinham feito (banca é ignorada)"
         type: choice
-        options: [gerar, catalogar, temas-padrao, atualizar-referencias, amostra]
+        options: [gerar, catalogar, temas-padrao, atualizar-referencias, amostra, recuperar]
         default: gerar
       banca:
-        description: "Banca (ex.: AMP)"
-        required: true
+        description: "Banca (ex.: AMP). Não é usada em temas-padrao e recuperar"
+        required: false
       ano:
         description: "Edições separadas por espaço (vazio = todas)"
         required: false
@@ -94,19 +94,31 @@ jobs:
           cp dados/gastos.json "$RUNNER_TEMP/gastos_antes.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/gastos_antes.json"
           touch "$RUNNER_TEMP/inicio"; sleep 1          # marca: só relatórios desta execução vão para o PR
           set +e
-          python -u ferramentas/gerar_correcoes.py "${glob[@]}" "${args[@]}" 2>&1 | tee saida.txt
-          codigo=${PIPESTATUS[0]}
+          if [ "$ACAO" = "recuperar" ]; then
+            python -u ferramentas/rede_seguranca.py recuperar --dados dados --lista "$RUNNER_TEMP/rede_recuperadas.txt" 2>&1 | tee saida.txt
+            codigo=${PIPESTATUS[0]}
+          else
+            # rede de segurança: a cada 15 min guarda o que já foi feito no ramo rede/<execução> (ação "recuperar")
+            if [ "$SIMULAR" != "true" ]; then
+              ( while sleep 900; do python ferramentas/rede_seguranca.py salvar --execucao "$GITHUB_RUN_ID" \
+                  --acao "$ACAO $BANCA $ANO $QUESTOES" >> "$RUNNER_TEMP/rede.log" 2>&1; done ) &
+              rede_pid=$!
+            fi
+            python -u ferramentas/gerar_correcoes.py "${glob[@]}" "${args[@]}" 2>&1 | tee saida.txt
+            codigo=${PIPESTATUS[0]}
+            [ -n "$rede_pid" ] && kill "$rede_pid" 2>/dev/null
+          fi
           echo "codigo=$codigo" >> "$GITHUB_OUTPUT"
           python ferramentas/gerar_indice.py --dados dados
           {
             echo "## Resultado da geração (código $codigo)"
             case $codigo in
               0) echo "Concluído sem erros." ;;
-              1) echo "**Nada foi feito:** veja a mensagem abaixo (ex.: teto acumulado do projeto atingido)." ;;
               2) echo "**Houve erro.** Leia as linhas com ERRO abaixo; as dicas dizem o que ajustar." ;;
+              1) [ "$ACAO" = "recuperar" ] && echo "Nada a recuperar." || echo "**Nada foi feito:** veja a mensagem abaixo (ex.: teto acumulado do projeto atingido)." ;;
               3) echo "Parou no teto de orçamento ou no limite de tempo (o que já foi feito foi gravado). Rode de novo para continuar de onde parou." ;;
             esac
-            echo; echo '```'; grep -E "ERRO|Nada|PULADA|fila|histórico|verificação|referências|Disciplina|GRAVADA|amostra|Temas prontos|temas|Gasto acumulado|Teto|NÃO publicada|PARADO|custo estimado|Conexão|AVISO" saida.txt | tail -60; echo '```'
+            echo; echo '```'; grep -E "recuperad|AVISO:|rede/|ERRO|Nada|PULADA|fila|histórico|verificação|referências|Disciplina|GRAVADA|amostra|Temas prontos|temas|Gasto acumulado|Teto|NÃO publicada|PARADO|custo estimado|Conexão|AVISO" saida.txt | tail -60; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       # O gasto vai direto para o main (e não pelo PR): o teto acumulado conta o dinheiro mesmo se o PR
@@ -217,6 +229,23 @@ jobs:
           echo "::error::A geração teve erro. Abra o resumo desta execução (Summary) para ver a causa."
           grep -E "ERRO" saida.txt | head -5 | sed 's/^/::error::/'
           exit 1
+
+      # Cancelado pelo GitHub (limite de tempo) ou à mão: guarda de novo o que já foi feito e explica como recuperar
+      - name: Execução cancelada - guardar o que já foi feito
+        if: ${{ cancelled() && !inputs.simular && inputs.acao != 'recuperar' }}
+        run: |
+          python ferramentas/rede_seguranca.py salvar --execucao "$GITHUB_RUN_ID" --saida saida.txt \
+            --acao "${{ inputs.acao }} ${{ inputs.banca }} ${{ inputs.ano }} ${{ inputs.questoes }}" || true
+          { echo "## Execução cancelada"; echo "O que já tinha sido feito está guardado no ramo \`rede/$GITHUB_RUN_ID\`."
+            echo "Para levar ao site: **Actions → Gerar correções → ação \`recuperar\`** (a banca é ignorada)."; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Deu certo (o PR foi aberto, ou não havia nada novo): os ramos da rede de segurança não são mais necessários
+      - name: Apagar a rede de segurança
+        if: ${{ !cancelled() && !inputs.simular && steps.pr.outcome == 'success' }}
+        run: |
+          ramos="rede/$GITHUB_RUN_ID"
+          [ -f "$RUNNER_TEMP/rede_recuperadas.txt" ] && ramos="$ramos $(cat "$RUNNER_TEMP/rede_recuperadas.txt")"
+          for r in $ramos; do git push -q origin --delete "$r" 2>/dev/null && echo "apagado: $r"; done; true
 
       - name: Guardar relatórios
         if: always()

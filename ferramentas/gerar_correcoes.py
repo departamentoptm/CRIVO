@@ -878,6 +878,8 @@ def registrar_gasto(args, config, contador, descricao, geradas=0):
     g = ler_gastos(args.dados, config)
     g["gasto_usd"] = round(g["gasto_usd"] + contador.custo, 4)
     g["correcoes_geradas"] += geradas
+    if os.environ.get("GITHUB_RUN_ID"):
+        descricao += f" [execução {os.environ['GITHUB_RUN_ID']}]"     # a recuperação não conta este gasto duas vezes
     g["execucoes"].append({"data": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
                            "acao": descricao, "custo_usd": round(contador.custo, 4), "chamadas": contador.chamadas})
     gravar_json(arq_gastos(args.dados), g)

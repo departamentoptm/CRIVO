@@ -3,6 +3,7 @@ name: Validar dados
 
 on:
   push:
+    branches-ignore: ["rede/**"]      # cópias de segurança das execuções do gerador (validadas na recuperação)
     paths: ["dados/**", "ferramentas/**", "gabarito.json", "js/**", "css/**", "index.html", "testes/**"]
   pull_request:
     paths: ["dados/**", "ferramentas/**", "gabarito.json", "js/**", "css/**", "index.html", "testes/**"]
