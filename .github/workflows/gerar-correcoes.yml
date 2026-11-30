@@ -89,8 +89,8 @@ jobs:
             [ -n "$ANO" ] && args+=(--ano $ANO)
             [ -n "$QUESTOES" ] && args+=(--questoes "$QUESTOES")
           fi
-          glob=()
-          [ "$SIMULAR" = "true" ] && glob=(--simular)
+          glob=(--tempo-max 285)      # para sozinho e grava antes do limite do trabalho (timeout-minutes: 340)
+          [ "$SIMULAR" = "true" ] && glob+=(--simular)
           cp dados/gastos.json "$RUNNER_TEMP/gastos_antes.json" 2>/dev/null || echo '{}' > "$RUNNER_TEMP/gastos_antes.json"
           touch "$RUNNER_TEMP/inicio"; sleep 1          # marca: só relatórios desta execução vão para o PR
           set +e
@@ -104,7 +104,7 @@ jobs:
               0) echo "Concluído sem erros." ;;
               1) echo "**Nada foi feito:** veja a mensagem abaixo (ex.: teto acumulado do projeto atingido)." ;;
               2) echo "**Houve erro.** Leia as linhas com ERRO abaixo; as dicas dizem o que ajustar." ;;
-              3) echo "Parou no teto de orçamento. Rode de novo para continuar de onde parou." ;;
+              3) echo "Parou no teto de orçamento ou no limite de tempo (o que já foi feito foi gravado). Rode de novo para continuar de onde parou." ;;
             esac
             echo; echo '```'; grep -E "ERRO|Nada|PULADA|fila|histórico|verificação|referências|Disciplina|GRAVADA|amostra|Temas prontos|temas|Gasto acumulado|Teto|NÃO publicada|PARADO|custo estimado|Conexão|AVISO" saida.txt | tail -60; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"

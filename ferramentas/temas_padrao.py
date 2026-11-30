@@ -144,6 +144,10 @@ def gerar(dados, cliente, config, log=print, refazer_listas=False):
         log(f"   {d}: encaixando {len(faltam)} questão(ões) nos temas")
         numerada = "\n".join(f"{k}. {t}" for k, t in enumerate(lista, 1))
         for i in range(0, len(faltam), lote):
+            try:
+                cliente.contador.checar()    # orçamento ou tempo: grava o que já foi encaixado antes de parar
+            except Exception:
+                gravar_json(arq_temas_padrao(dados), saida); raise
             grupo = faltam[i:i + lote]
             for tentativa in (1, 2):
                 linhas = []

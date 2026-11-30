@@ -45,9 +45,20 @@ def em_horario_de_pico(config, agora=None):
     return False, None
 
 
+def prazo_da_execucao(config):
+    """Hora (UTC) em que a execução deve parar sozinha, para dar tempo de gravar e abrir o PR antes de o GitHub
+    cancelar o trabalho. Vem de --tempo-max; None = sem prazo."""
+    p = config.get("_prazo_utc")
+    return dt.datetime.fromisoformat(p) if p else None
+
+
 def esperar_fora_do_pico(config, log=print):
     pico, fim = em_horario_de_pico(config)
     if pico and config.get("esperar_fora_do_pico", True):
+        prazo = prazo_da_execucao(config)
+        if prazo and fim > prazo:
+            raise OrcamentoEsgotado(f"o horário de pico da API só termina às {fim:%H:%M} UTC, depois do limite de tempo "
+                                    f"desta execução ({prazo:%H:%M} UTC); rode de novo fora do pico")
         espera = max(0, (fim - dt.datetime.now(dt.timezone.utc)).total_seconds()) + 30
         log(f"Horário de pico da API (preço dobrado). Aguardando até {fim:%H:%M} UTC "
             f"(~{int(espera // 60)} min); as chamadas só são feitas fora do pico.")
@@ -112,6 +123,11 @@ class Contador:
         e["chamadas"] += 1; e["custo"] += preco
 
     def checar(self):
+        prazo = prazo_da_execucao(self.config)
+        margem = dt.timedelta(minutes=self.config.get("margem_de_tempo_min", 15))
+        if prazo and dt.datetime.now(dt.timezone.utc) >= prazo - margem:
+            raise OrcamentoEsgotado(f"limite de tempo desta execução atingido (o GitHub cancela o trabalho depois de "
+                                    f"algumas horas); o que já foi feito será gravado")
         if self.orcamento and self.custo >= self.orcamento:
             raise OrcamentoEsgotado(f"orçamento da execução atingido (US$ {self.custo:.4f} de US$ {self.orcamento:.2f})")
 

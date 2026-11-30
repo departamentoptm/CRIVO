@@ -1231,6 +1231,7 @@ def main():
     ap.add_argument("--config", default=os.path.join(AQUI, "config_gerador.json"))
     ap.add_argument("--relatorios", default="relatorios")
     ap.add_argument("--simular", action="store_true", help="não chama a API (teste do fluxo)")
+    ap.add_argument("--tempo-max", type=float, help="minutos: para sozinho antes disso, gravando o que já foi feito")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("modelos", help="lista os modelos disponíveis na sua conta")
     ar = sub.add_parser("atualizar-referencias", help="refaz a seção 2.15 com artigos reais do PubMed (sem IA)")
@@ -1259,6 +1260,8 @@ def main():
     g.add_argument("--nao-esperar-pico", action="store_true")
     args = ap.parse_args()
     config = carregar_config(args.config)
+    if args.tempo_max:
+        config["_prazo_utc"] = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(minutes=args.tempo_max)).isoformat()
     try:
         if args.cmd == "modelos":
             return cmd_modelos(args, config) or 0
