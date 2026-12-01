@@ -13,6 +13,18 @@ function corDoGrifo(h) {
     return `hsl(${cor.h}, ${cor.s}%, ${lightness}%)`;
 }
 
+/* Cloze não usa fundo colorido, para não ser confundido com frente/verso: contorno tracejado na cor do número
+   (fundo transparente). Frente e verso continuam com fundo (claro na frente, mais forte no verso). */
+function estiloDoGrifo(h) {
+    if (h.lado === 'cloze' && h.numero) {
+        const num = parseInt(h.numero) || 0;
+        const cor = PALETA_CORES[((num - 1) % PALETA_CORES.length + PALETA_CORES.length) % PALETA_CORES.length];
+        return { backgroundColor: 'transparent', outline: `2px dashed hsl(${cor.h}, ${cor.s}%, 42%)`, outlineOffset: '1px' };
+    }
+    return { backgroundColor: corDoGrifo(h), outline: '', outlineOffset: '' };
+}
+function pintarGrifo(sp, h) { Object.assign(sp.style, estiloDoGrifo(h)); sp.classList.toggle('crivo-cloze', h.lado === 'cloze' && !!h.numero); }
+
 const _GRIFO_SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA']);
 
 function avisoGrifo(msg) {
@@ -69,7 +81,6 @@ function offsetDoPonto(doc, T, c, o) {
 }
 
 function envolverIntervalo(doc, T, s, e, h) {
-    const cor = corDoGrifo(h);
     for (const x of T.nodes) {
         const a = Math.max(s, x.start), b = Math.min(e, x.start + x.len);
         if (b <= a) continue;
@@ -82,7 +93,8 @@ function envolverIntervalo(doc, T, s, e, h) {
         const sp = doc.createElement('span');
         sp.className = 'crivo-highlight';
         sp.dataset.grifoId = h.id;
-        sp.style.cssText = `background-color:${cor};cursor:pointer;border-radius:2px;padding:1px 0;`;
+        sp.style.cssText = 'cursor:pointer;border-radius:2px;padding:1px 0;';
+        pintarGrifo(sp, h);
         alvo.parentNode.insertBefore(sp, alvo);
         sp.appendChild(alvo);
     }
@@ -232,7 +244,7 @@ function atualizarCorGrifos() {
     if (!doc) return;
     doc.querySelectorAll('.crivo-highlight').forEach(span => {
         const h = (progress.grifados || []).find(g => g.id === span.dataset.grifoId);
-        if (h) span.style.backgroundColor = corDoGrifo(h);
+        if (h) pintarGrifo(span, h);
     });
 }
 

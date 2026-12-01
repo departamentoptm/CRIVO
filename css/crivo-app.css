@@ -1096,7 +1096,14 @@ body.rodape-oculto .nav-btn:disabled { opacity: .55; }
 .cartao-selo.nota-1 { background: #b91c1c; } .cartao-selo.nota-2 { background: #b45309; }
 .cartao-selo.nota-3 { background: #15803d; } .cartao-selo.nota-4 { background: #1d4ed8; }
 .cartao-origem { font-size: .82rem; color: var(--muted); font-weight: 600; }
-.cartao-orfao { font-size: .85rem; color: #92400e; background: #fef3c7; border-radius: .6rem; padding: .45rem .7rem; }
+.cartao-orfao { font-size: .82rem; color: #475569; background: #f1f5f9; border-radius: .6rem; padding: .4rem .7rem; }
+.cart-voltar-btn { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; z-index: 1500; border: none; cursor: pointer;
+    background: #0f766e; color: #fff; font-weight: 700; padding: .6rem 1.1rem; border-radius: 2rem; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.cart-voltar-btn[hidden] { display: none; }
+body:has(#resolvingScreen.hidden) .cart-voltar-btn { display: none; }
+.cartao-cab-tema { font-size: .95rem; color: var(--ink, #1b2445); }
+.cartao-cab-resumo { font-size: .88rem; color: var(--ink, #1b2445); font-weight: 500; margin-top: .15rem; line-height: 1.35; }
+.cartao-cab-origem { font-size: .76rem; color: var(--muted); font-weight: 600; margin-top: .25rem; }
 .cartao-orfao[hidden] { display: none; }
 .cartao-face { font-size: calc(1.08rem * var(--crivo-escala, 1)); line-height: 1.55; color: var(--ink, #1b2445); white-space: normal; }
 .cartao-verso { border-top: 2px dashed var(--line); padding-top: .9rem; }
