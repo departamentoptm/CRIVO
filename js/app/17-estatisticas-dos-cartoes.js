@@ -128,7 +128,7 @@ function _botoesResposta(itens, ini) {
 }
 function renderPainelCartoes() {
     const el = document.getElementById('cartPainel');
-    const itens = dadosDosCartoes();
+    const itens = dadosDosCartoes().filter(x => passaTag(x.c, cartTagFiltro));      /* filtro de tag (js/app/19) */
     if (!itens.length) { el.innerHTML = '<div class="revisao-vazia">Você ainda não tem cartões. Grife trechos da correção e marque, com o mesmo número, um trecho como "Frente" e outro como "Verso", ou marque um trecho como "Cloze". 🖍️</div>'; return; }
     const cont = contarClasses(itens), h0 = new Date(); h0.setHours(0, 0, 0, 0);
     const ini30 = +h0 - 29 * DIA_MS;

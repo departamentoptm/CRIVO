@@ -1442,3 +1442,29 @@ body.rodape-oculto #toggleBottomBtn { order: -2; }
 .guia-contagem { font-size: .75rem; color: var(--muted); font-weight: 700; }
 .guia-botoes { display: flex; gap: .4rem; justify-content: flex-end; margin-top: .8rem; flex-wrap: wrap; }
 .guia-botoes .auth-btn { width: auto; margin: 0; padding: .5rem 1rem; }
+
+/* ---- atualização 40: tags, edição e cronômetro dos cartões ---- */
+.cart-topo { gap: .5rem; flex-wrap: wrap; align-items: center; }
+.cart-tag-filtro { max-width: 100%; padding: .35rem .6rem; border-radius: .6rem; border: 1px solid var(--line, #d0d7e6); font: inherit; font-size: .85rem; }
+.cart-tag-filtro[hidden] { display: none; }
+.desemp-bloco h2 + .cart-tag-filtro { margin: -.2rem 0 .6rem; }
+.cart-tags { display: flex; flex-wrap: wrap; gap: .3rem; }
+.cart-tags:empty { display: none; }
+.cart-tag { font-size: .74rem; background: #eef2ff; color: #3730a3; border-radius: 1rem; padding: .1rem .55rem; }
+.cart-tag.editado { background: #fef3c7; color: #92400e; }
+.cart-ed { max-width: 640px; width: 94vw; max-height: 90vh; overflow: auto; text-align: left; }
+.cart-ed .ed-rot { display: block; font-weight: 700; font-size: .85rem; margin: .7rem 0 .25rem; }
+.cart-ed .ed-barra { display: flex; gap: .3rem; margin-bottom: .25rem; }
+.cart-ed .ed-barra button { border: 1px solid var(--line, #d0d7e6); background: #fff; border-radius: .4rem; padding: .15rem .55rem; cursor: pointer; font-size: .85rem; }
+.cart-ed .ed-campo { min-height: 4.5rem; border: 1px solid var(--line, #d0d7e6); border-radius: .6rem; padding: .55rem .7rem; line-height: 1.5; background: #fff; }
+.cart-ed .ed-campo:focus { outline: 2px solid #6d8cff; }
+.cart-ed .ed-campo mark[data-l="alvo"] { background: #facc15; }
+.cart-ed .ed-campo mark[data-l="outro"] { background: #fde68a80; }
+.cart-ed .ed-tags { width: 100%; box-sizing: border-box; padding: .45rem .6rem; border: 1px solid var(--line, #d0d7e6); border-radius: .6rem; font: inherit; }
+.cart-tempo { position: relative; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.cart-tempo-relogio { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--muted); }
+.cart-tempo-relogio.acabou { color: #b91c1c; }
+.cart-tempo-menu { position: absolute; top: 100%; left: 0; z-index: 50; background: #fff; border: 1px solid var(--line, #d0d7e6); border-radius: .8rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: .7rem .9rem; display: flex; flex-direction: column; gap: .45rem; font-size: .88rem; min-width: 16rem; }
+.cart-tempo-menu[hidden] { display: none; }
+.cart-tempo-menu input[type="number"] { width: 4.5rem; padding: .15rem .3rem; }

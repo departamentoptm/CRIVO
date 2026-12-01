@@ -13,6 +13,37 @@
    número, somando as revisões. Um cartão apagado volta, sem o histórico, se o texto dos grifos mudar.
    As revisões ficam em progress.cartoes e são somadas entre aparelhos na sincronização com o Drive.
    ============================================================ */
+/* Grifo dentro de grifo. "dentro" = as posições do grifo menor ficam dentro das do maior (mesma questão).
+   - Verso dentro da frente: na frente, o trecho do verso vira "[...]"; todos os versos vão juntos no verso.
+   - Cloze dentro de cloze (mesmo número): o de fora é o contexto e cada um de dentro é uma lacuna, com um
+     cartão para cada lacuna (como c1, c2… do Anki); as outras lacunas aparecem destacadas de leve. */
+const _dentro = (a, b) => a.dentroDe ? a.dentroDe === b.id : a !== b && (+a.startOffset || 0) >= (+b.startOffset || 0) && (+a.endOffset || 0) <= (+b.endOffset || 0)
+    && (+a.endOffset || 0) > (+a.startOffset || 0) && ((+a.startOffset || 0) > (+b.startOffset || 0) || (+a.endOffset || 0) < (+b.endOffset || 0));
+/* texto do grifo de fora com os de dentro marcados: devolve o texto (espaços juntados) e onde cada um ficou */
+function textoComMarcas(fora, dentro) {
+    const bruto = String(fora.bruto || fora.texto || ''), ini0 = +fora.startOffset || 0;
+    const pos = dentro.map(g => {
+        let a = g.dentroDe === fora.id && g.posNoFora != null ? +g.posNoFora : (+g.startOffset || 0) - ini0, alvo = String(g.bruto || g.texto || '');
+        if (bruto.slice(a, a + alvo.length) !== alvo) a = bruto.indexOf(alvo);           /* posições antigas: procura o texto */
+        return a < 0 ? null : { g, a, b: a + alvo.length };
+    }).filter(Boolean).sort((x, y) => x.a - y.a);
+    let out = '', esp = false; const marcas = pos.map(p => ({ g: p.g, ini: 0, fim: 0 }));
+    for (let i = 0; i <= bruto.length; i++) {
+        pos.forEach((p, k) => { if (p.a === i) marcas[k].ini = out.length; if (p.b === i) marcas[k].fim = out.length; });
+        if (i === bruto.length) break;
+        if (/\s/.test(bruto[i])) { if (!esp && out.length) out += ' '; esp = true; } else { out += bruto[i]; esp = false; }
+    }
+    const t = out.trimEnd();
+    return { texto: t, marcas: marcas.map(m => ({ g: m.g, ini: Math.min(m.ini, t.length), fim: Math.min(m.fim, t.length) })).filter(m => m.fim > m.ini) };
+}
+function _semVersosDentro(f, versos) {
+    const dentro = versos.filter(v => _dentro(v, f));
+    if (!dentro.length) return f.texto;
+    const r = textoComMarcas(f, dentro);
+    let o = '', p = 0;
+    r.marcas.forEach(m => { if (m.ini >= p) { o += r.texto.slice(p, m.ini) + '[...]'; p = m.fim; } });
+    return (o + r.texto.slice(p)).replace(/\s+/g, ' ').trim();
+}
 /* pares completos dos grifos atuais: id do cartão -> dados (um id por sentido) */
 function paresDosGrifos() {
     const porNumero = new Map();
@@ -23,12 +54,13 @@ function paresDosGrifos() {
         porNumero.get(k)[g.lado].push(g);
     }
     /* em ordem no texto; o mesmo trecho grifado em dois aparelhos conta uma vez */
-    const ordenar = lista => [...new Map(lista.map(x => [`${x.startOffset || 0}|${x.texto}`, x])).values()]
-        .sort((a, b) => (a.startOffset || 0) - (b.startOffset || 0)).map(x => x.texto);
+    const unicos = lista => [...new Map(lista.map(x => [`${x.startOffset || 0}|${x.texto}`, x])).values()]
+        .sort((a, b) => (a.startOffset || 0) - (b.startOffset || 0));
+    const ordenar = lista => unicos(lista).map(x => x.texto);
     const pares = new Map();
     for (const [k, p] of porNumero) {
         if (!p.frente.length || !p.verso.length) continue;
-        const frente = ordenar(p.frente), verso = ordenar(p.verso);
+        const frente = unicos(p.frente).map(f => _semVersosDentro(f, p.verso)), verso = ordenar(p.verso);
         const [prova, ano, questao, numero] = k.split('|');
         for (const dir of ['fv', 'vf']) pares.set(`${k}|${dir}`, { prova, ano, questao, numero, dir, frente, verso });
     }
@@ -46,7 +78,22 @@ function paresDosGrifos() {
     for (const [kq, gs] of clozePorQ) {
         const [prova, ano, questao] = kq.split('|');
         for (const numero of [...new Set(gs.map(g => String(g.numero)))]) {
-            const meus = gs.filter(g => String(g.numero) === numero).sort((a, b) => (a.startOffset || 0) - (b.startOffset || 0));
+            let meus = gs.filter(g => String(g.numero) === numero).sort((a, b) => (a.startOffset || 0) - (b.startOffset || 0));
+            /* contexto com lacunas dentro: um cartão por lacuna */
+            const contextos = meus.filter(o => meus.some(i => _dentro(i, o)) && !meus.some(o2 => _dentro(o, o2)));
+            const usados = new Set();
+            for (const ctx of contextos) {
+                const lacunas = meus.filter(i => _dentro(i, ctx));
+                const r = textoComMarcas(ctx, lacunas);
+                usados.add(ctx); lacunas.forEach(i => usados.add(i));
+                for (const m of r.marcas) {
+                    const frase = { texto: r.texto, marcas: r.marcas.map(x => ({ ini: x.ini, fim: x.fim, alvo: x.g === m.g, n: +numero })) };
+                    const fr = (() => { let o = '', p = 0; frase.marcas.forEach(x => { o += frase.texto.slice(p, x.ini) + (x.alvo ? '[...]' : frase.texto.slice(x.ini, x.fim)); p = x.fim; }); return o + frase.texto.slice(p); })();
+                    pares.set(`${kq}|${numero}|cz|${m.g.id}`, { prova, ano, questao, numero, dir: 'cz', tipo: 'cloze', frente: [fr], verso: [m.g.texto], frases: [frase] });
+                }
+            }
+            meus = meus.filter(g => !usados.has(g));
+            if (!meus.length) continue;
             const textos = [...new Set(meus.map(g => fraseDe(g).texto))].filter(Boolean);
             const frases = textos.map(texto => {
                 const marcas = new Map();
@@ -337,7 +384,7 @@ document.getElementById('cartApagarBtn').addEventListener('click', () => {
     const id = cartFila[0], c = id && progress.cartoes[id];
     if (!c) return;
     /* apaga os dois sentidos do mesmo par (mesma questão e número) */
-    const irmaos = id.endsWith('|cz') ? [id] : ['fv', 'vf'].map(d => `${_baseCartao(id)}|${d}`).filter(x => progress.cartoes[x]);
+    const irmaos = c.dir === 'cz' ? [id] : ['fv', 'vf'].map(d => `${_baseCartao(id)}|${d}`).filter(x => progress.cartoes[x]);
     const ativo = paresDosGrifos().has(id);
     if (!confirm('Apagar este cartão (nos dois sentidos) e o histórico de revisões dele?'
         + (ativo ? '\n\nOs grifos continuam na questão; o cartão só volta se você mudar o texto ou o número desses grifos.' : ''))) return;
@@ -421,6 +468,7 @@ function exportarTodosCartoes() {
     const banca = document.getElementById('cartExpBanca').value, disc = document.getElementById('cartExpDisc').value;
     const ano = document.getElementById('cartExpAno').value, tema = document.getElementById('cartExpTema').value;
     const comOrfaos = document.getElementById('cartExpOrfaos').checked;
+    const tag = (document.getElementById('cartExpTag') || {}).value || '';
     const atuais = paresDosGrifos();
     const notas = new Map();
     for (const [id, c] of Object.entries(progress.cartoes || {})) {
@@ -431,11 +479,12 @@ function exportarTodosCartoes() {
         const d = disciplinaDe(c.prova, c.ano, c.questao);
         if (disc && d !== disc) continue;
         if (tema && temaDe(c.prova, c.ano, c.questao) !== tema) continue;
+        if (tag && !passaTag(c, tag)) continue;
         notas.set(id, { c, d });
     }
     if (!notas.size) { alert('Nenhum cartão com esses filtros.'); return; }
     const linhas = linhasAnki([...notas.values()].map(x => x.c));
-    const nome = ['CRIVO_cartoes', banca, ano, disc, tema].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g, '-') + '.txt';
+    const nome = ['CRIVO_cartoes', banca, ano, disc, tema, tag.replace(/::/g, '-')].filter(Boolean).join('_').replace(/[\\/:*?"<>|\s]+/g, '-') + '.txt';
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([linhas.join('\n') + '\n'], { type: 'text/plain;charset=utf-8' }));
     a.download = nome;

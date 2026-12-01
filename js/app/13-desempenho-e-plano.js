@@ -638,6 +638,7 @@ document.getElementById('painelPlano').addEventListener('click', async e => {
         const r = _lerRascunho(el);
         const msg = t => { document.getElementById('planoMsg').textContent = t; };
         if (!r.data) return msg('Escolha a data da prova.');
+        if (r.data < isoDoDia(Date.now())) return msg('A data da prova já passou. Escolha hoje ou uma data futura.');
         for (const d of ORDEM_DIAS) for (const x of r.disponibilidade[d]) {
             if (_min(x.ini) == null || _min(x.fim) == null || _min(x.fim) <= _min(x.ini)) return msg(`${DIAS_SEMANA[d]}: o fim de cada horário deve ser depois do início.`);
         }

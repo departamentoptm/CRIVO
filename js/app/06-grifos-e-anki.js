@@ -23,7 +23,15 @@ function estiloDoGrifo(h) {
     }
     return { backgroundColor: corDoGrifo(h), outline: '', outlineOffset: '' };
 }
-function pintarGrifo(sp, h) { Object.assign(sp.style, estiloDoGrifo(h)); sp.classList.toggle('crivo-cloze', h.lado === 'cloze' && !!h.numero); }
+function pintarGrifo(sp, h) {
+    const est = estiloDoGrifo(h);
+    /* lacuna dentro de um cloze: contorno contínuo, para se distinguir do contexto (tracejado) */
+    const fora = sp.parentElement && sp.parentElement.closest('.crivo-highlight');
+    const g = fora && (progress.grifados || []).find(x => x.id === fora.dataset.grifoId);
+    if (h.lado === 'cloze' && h.numero && g && g.lado === 'cloze' && String(g.numero) === String(h.numero)) est.outline = est.outline.replace('dashed', 'solid');
+    Object.assign(sp.style, est);
+    sp.classList.toggle('crivo-cloze', h.lado === 'cloze' && !!h.numero);
+}
 
 const _GRIFO_SKIP = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA']);
 
@@ -54,20 +62,24 @@ function textosDoDoc(doc) {
     while ((n = w.nextNode())) {
         const len = n.data.length;
         const sp = n.parentElement.closest('.crivo-highlight');
-        nodes.push({ n, start: pos, len, gid: sp ? sp.dataset.grifoId : null });
+        const gids = [];                                   /* todos os grifos em volta (grifo dentro de grifo) */
+        for (let e = sp; e; e = e.parentElement && e.parentElement.closest('.crivo-highlight')) gids.push(e.dataset.grifoId);
+        nodes.push({ n, start: pos, len, gid: sp ? sp.dataset.grifoId : null, gids });
         pos += len;
     }
     return { nodes, texto: nodes.map(x => x.n.data).join('') };
 }
 function rangesVivos(nodes) {
     const m = {};
-    for (const x of nodes) {
-        if (!x.gid) continue;
-        const r = m[x.gid] || (m[x.gid] = [x.start, x.start + x.len]);
+    for (const x of nodes) for (const gid of x.gids || (x.gid ? [x.gid] : [])) {
+        const r = m[gid] || (m[gid] = [x.start, x.start + x.len]);
         r[0] = Math.min(r[0], x.start); r[1] = Math.max(r[1], x.start + x.len);
     }
     return m;
 }
+/* Um grifo pode ficar inteiro dentro de outro (ex.: o verso dentro da frente, as lacunas dentro de um cloze).
+   Só não pode cruzar a borda de outro, nem ser igual a ele. */
+const _cruza = (a, b, r) => a < r[1] && b > r[0] && !(a >= r[0] && b <= r[1] && (a > r[0] || b < r[1])) && !(r[0] >= a && r[1] <= b && (r[0] > a || r[1] < b));
 function offsetDoPonto(doc, T, c, o) {
     if (c.nodeType === 3) { const x = T.nodes.find(y => y.n === c); if (x) return x.start + o; }
     const r = doc.createRange();
@@ -103,7 +115,7 @@ function envolverIntervalo(doc, T, s, e, h) {
 function localizarGrifo(h, T, vivos) {
     const alvo = h.bruto || h.texto;
     if (!alvo) return null;
-    const ocupado = (a, b) => Object.values(vivos).some(r => a < r[1] && b > r[0]);
+    const ocupado = (a, b) => Object.values(vivos).some(r => _cruza(a, b, r) || (a <= r[0] && b >= r[1]));
     let melhor = null, ms = -1, md = Infinity, i = -1;
     while ((i = T.texto.indexOf(alvo, i + 1)) !== -1) {
         const j = i + alvo.length;
@@ -191,7 +203,8 @@ function aplicarGrifosDaQuestaoAtual() {
     const rodar = () => {
         if (docDaQuestao() !== doc) return;
         let mudou = false;
-        grifosDaQuestaoAtual().forEach(g => {
+        /* os de fora primeiro: um grifo dentro de outro é posto dentro do que já está na página */
+        grifosDaQuestaoAtual().slice().sort((a, b) => String(b.bruto || b.texto || '').length - String(a.bruto || a.texto || '').length).forEach(g => {
             try { if (aplicarGrifo(doc, g) && g.lado === 'cloze' && !g.frase) mudou = atualizarFraseCloze(doc, g) || mudou; }
             catch (e) { console.warn('Grifo:', e); }
         });
@@ -217,13 +230,17 @@ function criarGrifoDaSelecao() {
     while (s >= 0 && s < e && /\s/.test(T.texto[s])) s++;
     while (e > s && /\s/.test(T.texto[e - 1])) e--;
     if (s < 0 || e <= s) { avisoGrifo('Não foi possível grifar essa seleção.'); return; }
-    if (Object.values(rangesVivos(T.nodes)).some(r => s < r[1] && e > r[0])) {
-        avisoGrifo('Esse trecho já está grifado. Selecione apenas texto ainda sem grifo.'); return;
+    const vivos = rangesVivos(T.nodes);
+    if (Object.values(vivos).some(r => _cruza(s, e, r) || (s <= r[0] && e >= r[1]))) {
+        avisoGrifo('Selecione um trecho sem grifo ou inteiro dentro de um grifo (sem passar da borda dele).'); return;
     }
+    /* dentro de outro grifo: o grifo de fora mais próximo (o menor que o contém) */
+    const foraId = Object.entries(vivos).filter(([, r]) => s >= r[0] && e <= r[1]).sort((a, b) => (a[1][1] - a[1][0]) - (b[1][1] - b[1][0]))[0];
+    const fora = foraId && (progress.grifados || []).find(g => g.id === foraId[0]);
     const h = {
         id: 'g' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
         prova: currentExam, ano: currentYear, questao: String(questoes[questaoAtualIndex].num),
-        texto: sel.toString().replace(/\s+/g, ' ').trim(),
+        texto: (sel.toString() || T.texto.slice(s, e)).replace(/\s+/g, ' ').trim(),
         bruto: T.texto.slice(s, e),
         antes: T.texto.slice(Math.max(0, s - 30), s),
         depois: T.texto.slice(e, e + 30),
@@ -231,6 +248,15 @@ function criarGrifoDaSelecao() {
         numero: null, lado: null,
         criadoEm: new Date().toISOString()
     };
+    if (fora) {                      /* guarda de quem está dentro e em que posição do texto dele */
+        h.dentroDe = fora.id; h.posNoFora = s - foraId[1][0];
+        fora.startOffset = foraId[1][0]; fora.endOffset = foraId[1][1];
+    }
+    if (fora && fora.numero && (fora.lado === 'frente' || fora.lado === 'cloze')) {
+        /* dentro da frente vira verso do mesmo cartão; dentro de um cloze vira uma lacuna dele */
+        h.numero = fora.numero; h.lado = fora.lado === 'cloze' ? 'cloze' : 'verso'; h.atualizado = h.criadoEm;
+        setTimeout(() => avisoGrifo(`Marcado como ${h.lado === 'cloze' ? 'lacuna do cloze' : 'verso'} do cartão nº ${h.numero}. Toque duas vezes para mudar.`), 50);
+    }
     if (!Array.isArray(progress.grifados)) progress.grifados = [];
     progress.grifados.push(h);
     envolverIntervalo(doc, T, s, e, h);

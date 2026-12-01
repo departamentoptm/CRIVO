@@ -196,6 +196,9 @@ function mesclarCartoes(a, b) {
         if (c.criado && (!x.criado || c.criado < x.criado)) x.criado = c.criado;
         if (c.apagado && (!x.apagado || c.apagado > x.apagado)) x.apagado = c.apagado;
         if (c.reativado && (!x.reativado || c.reativado > x.reativado)) { x.reativado = c.reativado; x.frente = c.frente; x.verso = c.verso; }
+        /* tags e texto editado: vale a mudança mais recente (uma edição desfeita fica como null, com a data) */
+        if (c.tagsEm && (!x.tagsEm || c.tagsEm > x.tagsEm)) { x.tags = c.tags; x.tagsEm = c.tagsEm; }
+        if (c.editadoEm && (!x.editadoEm || c.editadoEm > x.editadoEm)) { x.editado = c.editado; x.editadoEm = c.editadoEm; }
     }
     return r;
 }

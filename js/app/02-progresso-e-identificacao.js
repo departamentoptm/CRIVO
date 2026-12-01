@@ -100,6 +100,17 @@ function _gravouBem() {
     gravacaoFalhou = false;
     try { setDirty(dirty); } catch {}
 }
+/* Duas abas abertas ao mesmo tempo: antes de gravar, se a última gravação foi de outra aba, junta o que ela
+   gravou (como na sincronização com o Drive: nada é apagado), para uma aba não apagar as respostas da outra. */
+const ABA_ID = 'a' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+async function _juntarOutraAba(chave) {
+    let g = null;
+    try { g = await _idb('readonly', st => st.get(chave)); } catch { return; }
+    if (!g || !g._aba || g._aba === ABA_ID || typeof mesclarProgresso !== 'function') return;
+    const pos = progress.ultimaPosicao;
+    progress = normalizar(mesclarProgresso(progress, g));
+    if (pos) progress.ultimaPosicao = pos;                    /* a posição desta aba continua a desta aba */
+}
 /* grava a versão mais recente; mudanças feitas durante uma gravação entram na seguinte */
 function _gravarIdb() {
     ARMAZEM.pendente = true;
@@ -108,7 +119,10 @@ function _gravarIdb() {
     (async () => {
         while (ARMAZEM.pendente) {
             ARMAZEM.pendente = false;
-            const chave = bkKey(currentRA), valor = progress;
+            const chave = bkKey(currentRA);
+            await _juntarOutraAba(chave);
+            progress._aba = ABA_ID;
+            const valor = progress;
             try { await _idb('readwrite', st => st.put(valor, chave)); ARMAZEM.cache.set(chave, valor); _gravouBem(); }
             catch (e) { console.warn('gravação no IndexedDB:', e); _falhaAoGravar(); }
         }

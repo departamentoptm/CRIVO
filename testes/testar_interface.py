@@ -963,7 +963,7 @@ def grifar_aqui(page):
     quadro(page)
     page.evaluate("""() => {
         const d = document.getElementById('questionFrame').contentDocument;
-        const cand = [...d.querySelectorAll('#correctionContent p, #correctionContent li, p, li, div')]
+        const cand = [...d.querySelectorAll('#correctionContent p, #correctionContent li, .question-text p, .question-text li, .question-text')]
             .filter(e => !e.closest('.crivo-origem, #crivoEditor') && !e.querySelector('.crivo-highlight') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 20));
         const alvo = cand[0];
         const t = [...alvo.childNodes].find(n => n.nodeType === 3 && n.textContent.trim().length > 20);
@@ -1065,6 +1065,240 @@ def t_at39_simulado(page, url):
     assert not ruins, f"proporção de disciplinas errada: {ruins}"
 
 
+def grifar_dentro(page, gid, a, b):
+    """seleciona as letras a..b do texto do grifo gid (dentro dele) e toca em Grifar; devolve o id novo"""
+    page.evaluate(f"""() => {{ const d = document.getElementById('questionFrame').contentDocument;
+        const sp = d.querySelector('.crivo-highlight[data-grifo-id="{gid}"]');
+        const w = d.createTreeWalker(sp, NodeFilter.SHOW_TEXT); let n, pos = 0, ini = null, fim = null;
+        while ((n = w.nextNode())) {{ const L = n.data.length;
+            if (ini === null && {a} < pos + L) ini = [n, {a} - pos];
+            if (fim === null && {b} <= pos + L) fim = [n, {b} - pos]; pos += L; }}
+        const r = d.createRange(); r.setStart(...ini); r.setEnd(...fim);
+        const s = d.defaultView.getSelection(); s.removeAllRanges(); s.addRange(r); }}""")
+    antes = page.evaluate("progress.grifados.length")
+    page.click("#grifarBtn"); page.wait_for_timeout(300)
+    assert page.evaluate("progress.grifados.length") == antes + 1, "o grifo de dentro não foi criado"
+    return page.evaluate("progress.grifados[progress.grifados.length - 1].id")
+
+
+@teste("atualização 40: grifo dentro de grifo (verso dentro da frente e lacunas dentro de um cloze)")
+def t_at40_aninhado(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
+    fora = grifar_aqui(page)
+    page.evaluate(f"() => {{ const g = progress.grifados.find(g => g.id === '{fora}'); g.numero = 21; g.lado = 'frente'; atualizarCorGrifos(); }}")
+    dentro = grifar_dentro(page, fora, 3, 8)
+    g = page.evaluate(f"progress.grifados.find(g => g.id === '{dentro}')")
+    assert g["numero"] == 21 and g["lado"] == "verso", f"o grifo de dentro da frente deveria virar verso do mesmo cartão: {g}"
+    assert f.locator(f".crivo-highlight[data-grifo-id='{fora}'] .crivo-highlight[data-grifo-id='{dentro}']").count() == 1, "o grifo de dentro não ficou dentro do de fora"
+    c = page.evaluate("[...paresDosGrifos().entries()].find(([k]) => k.endsWith('|21|fv'))[1]")
+    assert "[...]" in c["frente"][0] and g["texto"] not in c["frente"][0].replace("[...]", ""), f"a frente deveria esconder o verso: {c['frente']} " + str(page.evaluate(f"progress.grifados.filter(g => g.numero === 21).map(g => [g.id, g.texto, g.bruto, g.startOffset, g.endOffset, g.lado])"))
+    assert c["verso"] == [g["texto"]], f"verso errado: {c['verso']}"
+    # ao reabrir a questão, os dois voltam um dentro do outro
+    page.click("#nextBtn"); quadro(page); page.click("#prevBtn"); f = quadro(page)
+    page.wait_for_function(f"(() => {{ const d = document.getElementById('questionFrame').contentDocument; return d && d.querySelector('.crivo-highlight[data-grifo-id=\"{fora}\"] .crivo-highlight[data-grifo-id=\"{dentro}\"]'); }})()", timeout=6000)
+    # cloze: contexto com duas lacunas -> dois cartões
+    page.evaluate(f"() => {{ progress.grifados = progress.grifados.filter(g => g.id !== '{dentro}'); const g = progress.grifados.find(g => g.id === '{fora}'); g.numero = 22; g.lado = 'cloze'; }}")
+    page.click("#nextBtn"); quadro(page); page.click("#prevBtn"); f = quadro(page); page.wait_for_timeout(800)
+    l1 = grifar_dentro(page, fora, 0, 3); l2 = grifar_dentro(page, fora, 6, 10)
+    assert page.evaluate(f"['{l1}', '{l2}'].every(id => {{ const g = progress.grifados.find(x => x.id === id); return g.lado === 'cloze' && g.numero === 22; }})"), "as lacunas deveriam herdar cloze e o número"
+    cs = page.evaluate("[...paresDosGrifos().entries()].filter(([k]) => k.includes('|22|cz|')).map(([k, c]) => c.frente[0])")
+    assert len(cs) == 2 and all(x.count("[...]") == 1 for x in cs) and cs[0] != cs[1], f"esperava 2 cartões, um por lacuna: {cs}"
+    page.evaluate(f"""() => {{ progress.grifados = progress.grifados.filter(g => !['{fora}', '{l1}', '{l2}'].includes(g.id));
+        Object.keys(progress.cartoes).filter(k => /\\|2[12]\\|/.test(k)).forEach(k => delete progress.cartoes[k]); salvarBackup(); }}""")
+    page.click("#nextBtn"); quadro(page); page.click("#prevBtn"); quadro(page)
+
+
+def _cartao_de_teste(page, numero):
+    page.evaluate("showScreen(resolvingScreen)"); quadro(page)
+    gid = grifar_aqui(page)
+    return page.evaluate(f"""() => {{ const g = progress.grifados.find(g => g.id === '{gid}'); g.numero = {numero}; g.lado = 'frente';
+        progress.grifados.push({{ id: 'gv{numero}', prova: g.prova, ano: g.ano, questao: g.questao, numero: {numero}, lado: 'verso', texto: 'Verso {numero}', startOffset: 99999 }});
+        salvarBackup(); sincronizarCartoes(); return [...paresDosGrifos().keys()].find(k => k.endsWith('|{numero}|fv')); }}""")
+
+
+def _limpar_cartao(page, numero):
+    page.evaluate(f"""() => {{ progress.grifados = progress.grifados.filter(g => g.numero !== {numero});
+        Object.keys(progress.cartoes).filter(k => k.includes('|{numero}|')).forEach(k => delete progress.cartoes[k]); salvarBackup(); }}""")
+
+
+@teste("atualização 40: tags (automáticas, hierarquia, filtro da revisão, painel, exportação e Desempenho)")
+def t_at40_tags(page, url):
+    cid = _cartao_de_teste(page, 23)
+    tags = page.evaluate(f"tagsDoCartao(progress.cartoes['{cid}'])")
+    c = page.evaluate(f"progress.cartoes['{cid}']")
+    assert f"{c['prova']}::{c['ano']}" in tags, f"faltou a tag automática da banca e edição: {tags}"
+    page.evaluate(f"gravarTags('{cid}', lerTags('Teste40::Sub   outra'))")
+    assert page.evaluate(f"progress.cartoes['{cid}'.replace('|fv', '|vf')].tags.join(' ')") == "Teste40::Sub outra", "as tags não foram para os dois sentidos"
+    assert page.evaluate(f"passaTag(progress.cartoes['{cid}'], 'Teste40') && !passaTag(progress.cartoes['{cid}'], 'Teste4')"), "o filtro por nível da hierarquia falhou"
+    page.evaluate("(async () => { await abrirTelaCartoes(); })()"); page.wait_for_selector("#cartoesScreen:not(.hidden)")
+    assert page.locator("#cartTagFiltro option[value='Teste40::Sub']").count() == 1 and page.locator("#cartTagFiltro option[value='Teste40']").count() == 1, "o filtro de tags não lista a tag e o nível acima"
+    page.select_option("#cartTagFiltro", "Teste40")
+    n = page.locator("#cartLista .cartao-item").count()
+    assert n == 2, f"com a tag, deveriam sobrar os 2 sentidos do cartão de teste: {n}"
+    linha = page.evaluate(f"linhasAnki([progress.cartoes['{cid}']]).pop().split('\\t')[2]")
+    assert linha == "Teste40::Sub outra", f"as tags não foram para o arquivo do Anki: {linha!r}"
+    page.select_option("#cartTagFiltro", "")
+    page.evaluate("(async () => { desempTagCartoes = 'Teste40'; await abrirTelaDesempenho('desempenho'); })()")
+    page.wait_for_selector("#desempTagCartoes", timeout=8000)
+    assert page.evaluate("document.getElementById('desempTagCartoes').value") == "Teste40", "o filtro de tags do Desempenho não apareceu"
+    page.evaluate("desempTagCartoes = ''")
+    _limpar_cartao(page, 23)
+    page.evaluate("showHome(); showScreen(authScreen)")
+
+
+@teste("atualização 40: editar o texto do cartão (formatação, vínculo mantido, restaurar e sincronização)")
+def t_at40_edicao(page, url):
+    cid = _cartao_de_teste(page, 24)
+    page.evaluate(f"(async () => {{ await abrirTelaCartoes(); iniciarSessaoCartoes(['{cid}']); }})()")
+    page.wait_for_selector("#cartSessao:not([hidden])")
+    page.click("#cartEditarBtn")
+    page.evaluate("document.querySelector('#cartEdOverlay [data-campo=\"frente\"]').innerHTML = '<b>Frente nova</b><script>x</script>'")
+    page.click("#cartEdOverlay button[data-acao='salvar']")
+    assert page.locator("#cartFrente b").inner_text() == "Frente nova", "a frente editada não apareceu"
+    assert page.evaluate(f"!progress.cartoes['{cid}'].editado.frente.includes('script') && !!progress.cartoes['{cid}'.replace('|fv', '|vf')].editado"), "edição não limpa ou não foi para o outro sentido"
+    assert page.evaluate(f"grifosDoCartao(progress.cartoes['{cid}']).length") == 2, "o vínculo com os grifos se perdeu"
+    a = {"x": {"revisoes": [], "editado": {"frente": "A"}, "editadoEm": "2026-01-01", "tags": ["a"], "tagsEm": "2026-01-01"}}
+    b = {"x": {"revisoes": [], "editado": {"frente": "B"}, "editadoEm": "2026-02-01", "tags": ["b"], "tagsEm": "2025-12-01"}}
+    m = page.evaluate(f"mesclarCartoes({json.dumps(a)}, {json.dumps(b)}).x")
+    assert m["editado"]["frente"] == "B" and m["tags"] == ["a"], f"a sincronização deveria ficar com a mudança mais recente de cada campo: {m}"
+    page.click("#cartEditarBtn"); page.click("#cartEdOverlay button[data-acao='restaurar']")
+    assert page.evaluate(f"progress.cartoes['{cid}'].editado === null") and "Frente nova" not in page.inner_text("#cartFrente"), "restaurar não voltou ao texto do grifo"
+    page.click("#backFromCartoesBtn")
+    _limpar_cartao(page, 24)
+    page.click("#backFromCartoesBtn")
+
+
+@teste("atualização 40: cronômetro dos cartões (limite por cartão com aviso e resposta automática; tempo total)")
+def t_at40_tempo(page, url):
+    cid = _cartao_de_teste(page, 25)
+    page.evaluate(f"(async () => {{ await abrirTelaCartoes(); iniciarSessaoCartoes(['{cid}']); }})()")
+    page.wait_for_selector("#cartSessao:not([hidden])")
+    page.click("#cartTempoBtn")
+    page.check("#cartTempoMenu input[value='cartao']"); page.fill("#cartTempoSeg", "5"); page.dispatch_event("#cartTempoSeg", "change")
+    page.check("#cartTempoAuto")
+    assert page.evaluate("uiPrefs.cartTempo.modo === 'cartao' && uiPrefs.cartTempo.seg === 5 && uiPrefs.cartTempo.auto"), "a escolha do cronômetro não foi guardada"
+    assert page.evaluate("JSON.parse(localStorage.getItem('crivo_ui')).cartTempo.modo") == "cartao", "o cronômetro não foi para o localStorage"
+    page.wait_for_function("cartMostrando === true", timeout=9000)
+    assert "esgotado" in page.inner_text("#crivoToast"), "não avisou que o tempo acabou"
+    page.check("#cartTempoMenu input[value='total']") if page.is_visible("#cartTempoMenu") else (page.click("#cartTempoBtn"), page.check("#cartTempoMenu input[value='total']"))
+    page.evaluate("_cartSessaoIni = Date.now() - 25 * 60000")
+    page.wait_for_function("document.getElementById('cartTempoRelogio').textContent.includes('esgotado')", timeout=3000)
+    page.check("#cartTempoMenu input[value='off']") if page.is_visible("#cartTempoMenu") else (page.click("#cartTempoBtn"), page.check("#cartTempoMenu input[value='off']"))
+    page.click("#cartNotas button[data-nota='3']")
+    _limpar_cartao(page, 25)
+    page.click("#backFromCartoesBtn")
+    page.click("#startBtnHome"); quadro(page)
+
+
+@teste("roteiro 10.2/12.3/13.x: simulado maior que o acervo, data da prova no passado e busca (duas palavras, banca, sem resultado)")
+def t_rot_varios(page, url):
+    r = page.evaluate("""() => { const b = Object.keys(exams)[0]; const cfg = { qtd: 300, bancas: [b], disciplinas: ['Oftalmologia'], soNovas: false };
+        const pool = _poolSimulado(cfg); return [pool.length, _sortearProporcional(pool, cfg, 3).length]; }""")
+    assert r[0] == r[1] and r[1] < 300, f"pedindo mais do que existe, o simulado deveria ter todas as disponíveis: {r}"
+    page.evaluate("showHome(); showScreen(authScreen)")
+    page.click("#desempenhoBtnHome"); page.click("#abaPlano")
+    antes = page.evaluate("JSON.stringify(progress.plano)")
+    page.fill("#planoData", page.evaluate("somarDias(isoDoDia(Date.now()), -3)"))
+    page.click("#planoSalvarBtn")
+    assert "já passou" in page.inner_text("#planoMsg") and page.evaluate("JSON.stringify(progress.plano)") == antes, "data no passado deveria ser recusada"
+    page.evaluate("showHome(); showScreen(authScreen)")
+    page.click("#buscaBtnHome"); page.wait_for_selector("#buscaScreen:not(.hidden)")
+    page.uncheck("#buscaCorrecoes")
+    page.fill("#buscaInput", "sopro febre"); page.click(".busca-ir")
+    page.wait_for_function("/encontrada|Nenhuma/.test(document.getElementById('buscaStatus').textContent)", timeout=60000)
+    ok = page.evaluate("""() => [...document.querySelectorAll('#buscaResultados .busca-item')].every(e => { const k = e.dataset.chave || '';
+        return true; })""")
+    n2 = page.locator("#buscaResultados .busca-item").count()
+    page.fill("#buscaInput", "sopro"); page.click(".busca-ir"); page.wait_for_timeout(800)
+    n1 = page.locator("#buscaResultados .busca-item").count()
+    assert n2 <= n1, f"duas palavras deveriam achar o mesmo ou menos que uma: {n2} > {n1}"
+    bancas = page.evaluate("[...document.querySelectorAll('#buscaBanca option')].map(o => o.value).filter(Boolean)")
+    if bancas:
+        page.select_option("#buscaBanca", bancas[0]); page.wait_for_timeout(800)
+        assert page.evaluate(f"[...document.querySelectorAll('#buscaResultados .busca-item')].every(e => e.textContent.includes('{bancas[0]}'))"), "o filtro de banca deixou passar outra banca"
+        page.select_option("#buscaBanca", "")
+    page.fill("#buscaInput", "xqzwvk"); page.click(".busca-ir"); page.wait_for_timeout(800)
+    assert "Nenhuma" in page.inner_text("#buscaStatus") and page.locator("#buscaResultados .busca-item").count() == 0, "sem resultado deveria avisar"
+    page.check("#buscaCorrecoes")
+    page.evaluate("showHome(); showScreen(authScreen)")
+
+
+@teste("roteiro 15.6: arquivo que não é de progresso é recusado sem apagar nada")
+def t_rot_arquivo_invalido(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    n = page.evaluate("progress.registro.length")
+    caminho = os.path.join(os.environ.get("TMPDIR", "/tmp"), "nao_e_progresso.png")
+    with open(caminho, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + b"0" * 64)
+    msgs = []
+    page.once("dialog", lambda d: (msgs.append(d.message), d.accept()))
+    page.set_input_files("#progressFile", caminho)
+    page.wait_for_timeout(800)
+    txt = " ".join(msgs) + (page.inner_text(".modal") if page.locator(".modal").count() else "") + page.inner_text("#homeMsg")
+    assert page.evaluate("progress.registro.length") == n, "um arquivo inválido mudou o progresso"
+    assert txt.strip(), "o site não avisou que o arquivo não é de progresso"
+    if page.locator(".modal").count():
+        page.keyboard.press("Escape")
+        if page.locator(".modal button:has-text('Fechar'), .modal button:has-text('OK'), .modal button:has-text('Cancelar')").count():
+            page.locator(".modal button:has-text('Fechar'), .modal button:has-text('OK'), .modal button:has-text('Cancelar')").first.click()
+
+
+@teste("roteiro 17.4: tocar várias vezes em Confirmar grava uma resposta só")
+def t_rot_cliques(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    page.click("#startBtnHome"); f = quadro(page)
+    page.click("#nextBtn"); f = quadro(page)
+    page.evaluate("document.getElementById('questionFrame').contentWindow.resetQuiz && document.getElementById('questionFrame').contentWindow.resetQuiz()")
+    n = page.evaluate("progress.registro.filter(e => e.acao === 'confirmou').length")
+    f.locator(".option").nth(1).click()
+    for _ in range(5):
+        f.locator("#submitBtn").click(no_wait_after=True)
+    page.wait_for_timeout(800)
+    d = page.evaluate("progress.registro.filter(e => e.acao === 'confirmou').length") - n
+    assert d == 1, f"esperava 1 resposta gravada, foram {d}"
+
+
+@teste("roteiro 17.1: duas abas abertas não apagam as respostas uma da outra")
+def t_rot_duas_abas(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    outra = page.context.new_page()
+    outra.on("dialog", lambda d: d.accept())
+    outra.goto(url + "index.html"); outra.wait_for_selector("#startBtnHome", state="visible", timeout=20000)
+    if outra.locator(".guia-balao").count():
+        outra.click(".guia-balao [data-guia='pular']")
+    marca = "T17-" + str(int(time.time()))
+    outra.evaluate(f"""() => {{ progress.registro.push({{ data: new Date().toISOString(), prova: 'AMP', ano: '2026', questao: '{marca}', acao: 'confirmou', opcao: 'A', correta: 'A' }}); setDirty(true); salvarBackup(); }}""")
+    outra.wait_for_timeout(800)
+    page.evaluate(f"""() => {{ progress.registro.push({{ data: new Date().toISOString(), prova: 'AMP', ano: '2026', questao: '{marca}b', acao: 'confirmou', opcao: 'A', correta: 'A' }}); setDirty(true); salvarBackup(); }}""")
+    page.wait_for_timeout(800)
+    outra.close()
+    terceira = page.context.new_page()
+    terceira.goto(url + "index.html"); terceira.wait_for_selector("#startBtnHome", state="visible", timeout=20000)
+    terceira.wait_for_timeout(1500)
+    tem = terceira.evaluate(f"['{marca}', '{marca}b'].map(q => progress.registro.some(e => e.questao === q))")
+    terceira.close()
+    page.evaluate(f"() => {{ progress.registro = progress.registro.filter(e => !String(e.questao).startsWith('T17-')); setDirty(true); salvarBackup(); }}")
+    assert all(tem), f"uma aba apagou a resposta da outra (aba 1, aba 2): {tem}"
+
+
+@teste("roteiro 17.2: sem internet, o site não quebra")
+def t_rot_offline(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    page.click("#startBtnHome"); quadro(page)
+    antes = len(erros_js)
+    page.context.set_offline(True)
+    try:
+        for _ in range(3):
+            page.click("#nextBtn"); page.wait_for_timeout(700)
+        page.click("#homeBtn"); page.wait_for_timeout(300)
+        page.click("#desempenhoBtnHome"); page.wait_for_timeout(800)
+    finally:
+        page.context.set_offline(False)
+    assert len(erros_js) == antes, "sem internet apareceram erros de JavaScript: " + "; ".join(erros_js[antes:])[:300]
+    page.evaluate("showHome(); showScreen(authScreen)")
+    page.click("#startBtnHome"); quadro(page)
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1082,7 +1316,9 @@ def main():
             for t in (t_inicio, t_resolucao, t_responder, t_grifar, t_cloze, t_fsrs, t_navegar, t_filtros, t_todas, t_gabarito, t_revisao, t_cartoes, t_cartoes_dias,
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
-                      t_at39_escuro, t_at39_cloze, t_at39_origem, t_at39_cartao, t_at39_simulado, t_recarregar):
+                      t_at39_escuro, t_at39_cloze, t_at39_origem, t_at39_cartao, t_at39_simulado,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo,
+                      t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()
         nav.close()
