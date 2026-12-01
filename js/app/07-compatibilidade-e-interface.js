@@ -203,7 +203,15 @@ try {
         uiPrefs.versaoTempo = 2;
     }
 } catch {}
-function salvarUi() { try { localStorage.setItem(UI_KEY, JSON.stringify(uiPrefs)); } catch {} }
+/* junta com o que já está gravado: durante a abertura da página este arquivo grava antes de a aparência (12)
+   ler o modo escuro, a letra e os ícones, e gravar só uiPrefs apagava essas escolhas */
+function salvarUi() {
+    try {
+        let antes = {};
+        try { antes = JSON.parse(localStorage.getItem(UI_KEY)) || {}; } catch {}
+        localStorage.setItem(UI_KEY, JSON.stringify(Object.assign(typeof antes === 'object' ? antes : {}, uiPrefs)));
+    } catch {}
+}
 
 function aplicarUi() {
     document.body.classList.toggle('filtros-ocultos', uiPrefs.filtros);

@@ -256,7 +256,7 @@ def t_exportar_cartoes(page, url):
     assert page.locator("#cartNotas kbd.tecla").count() == 4, "os botões dos cartões devem mostrar as teclas 1 a 4"
 
 
-@teste("cartão sem grifo de origem continua e é marcado")
+@teste("cartão sem grifo de origem continua com o texto guardado")
 def t_orfao(page, url):
     o = page.evaluate("""() => {
         progress.grifados = progress.grifados.filter(g => g.id !== 'gteste2'); salvarBackup();
@@ -747,9 +747,9 @@ def t_indicador(page, url):
 def t_cabecalho_historico(page, url):
     page.evaluate("showScreen(resolvingScreen)")
     quadro(page)
-    q = page.evaluate("[currentExam, currentYear, String(questoes[questaoAtualIndex].num), disciplinaDe(currentExam, currentYear, questoes[questaoAtualIndex].num)]")
-    sub = page.frame_locator("#questionFrame").locator(".crivo-origem").inner_text()
-    assert sub == " - ".join(x for x in q[:2] + [q[3]] if x), f"subtítulo errado: {sub!r} {q}"
+    q = page.evaluate("[currentExam, currentYear, String(questoes[questaoAtualIndex].num), disciplinaDe(currentExam, currentYear, questoes[questaoAtualIndex].num), temaDe(currentExam, currentYear, questoes[questaoAtualIndex].num)]")
+    sub = page.frame_locator("#questionFrame").locator(".crivo-origem").inner_text().strip()
+    assert sub == " - ".join(x for x in q[:2] + q[3:] if x), f"subtítulo errado: {sub!r} {q}"
     page.evaluate("""() => { const [b, a, n] = [currentExam, currentYear, String(questoes[questaoAtualIndex].num)];
         const d = new Date(Date.now() - 5000).toISOString();
         progress.registro.push({ data: d, prova: b, ano: a, questao: n, acao: 'confirmou', opcao: 'A', correta: 'B', tempoMs: 65000 });
@@ -958,6 +958,113 @@ def t_guias(page, url):
     page.evaluate("showScreen(resolvingScreen)")
 
 
+def grifar_aqui(page):
+    """grifa um trecho da questão aberta (na correção, se houver) e devolve o id do grifo"""
+    quadro(page)
+    page.evaluate("""() => {
+        const d = document.getElementById('questionFrame').contentDocument;
+        const cand = [...d.querySelectorAll('#correctionContent p, #correctionContent li, p, li, div')]
+            .filter(e => !e.closest('.crivo-origem, #crivoEditor') && !e.querySelector('.crivo-highlight') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 20));
+        const alvo = cand[0];
+        const t = [...alvo.childNodes].find(n => n.nodeType === 3 && n.textContent.trim().length > 20);
+        const i = t.textContent.search(/\\S/);
+        const r = d.createRange(); r.setStart(t, i); r.setEnd(t, i + 12);
+        const sel = d.defaultView.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }""")
+    antes = page.evaluate("(progress.grifados || []).length")
+    page.click("#grifarBtn"); page.wait_for_timeout(300)
+    assert page.evaluate("(progress.grifados || []).length") == antes + 1, "o grifo de teste não foi criado"
+    return page.evaluate("progress.grifados[progress.grifados.length - 1].id")
+
+
+@teste("atualização 39: modo escuro na alternativa escolhida e escolha do modo escuro mantida")
+def t_at39_escuro(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    if page.evaluate("uiPrefs.tema") != "escuro":
+        page.click("#temaBtn")
+    page.evaluate("aplicarModoTempo(modoTempo)")              # grava como na abertura da página
+    assert page.evaluate("JSON.parse(localStorage.getItem('crivo_ui')).tema") == "escuro", "a escolha do modo escuro foi apagada ao gravar"
+    page.click("#startBtnHome"); f = quadro(page)
+    page.evaluate("document.getElementById('questionFrame').contentWindow.resetQuiz && document.getElementById('questionFrame').contentWindow.resetQuiz()")
+    f.locator(".option").nth(0).click(); page.wait_for_timeout(100)
+    f.locator("#submitBtn").click(); page.wait_for_timeout(900)
+    lum = page.evaluate("""() => { const d = document.getElementById('questionFrame').contentDocument, o = d.querySelector('.option.selected');
+        const L = c => { const m = c.match(/[\\d.]+/g).map(Number); return (0.2126*m[0] + 0.7152*m[1] + 0.0722*m[2]) / 255; };
+        return [L(getComputedStyle(o).backgroundColor), L(getComputedStyle(o.querySelector('label')).color)]; }""")
+    assert abs(lum[0] - lum[1]) > 0.45 and lum[0] < 0.3, f"alternativa escolhida sem contraste no modo escuro: fundo {lum[0]:.2f}, texto {lum[1]:.2f}"
+    page.click("#homeBtn"); page.click("#temaBtn"); page.click("#startBtnHome"); quadro(page)
+
+
+@teste("atualização 39: cloze com contorno tracejado (sem fundo) e frente/verso com fundo")
+def t_at39_cloze(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
+    gid = grifar_aqui(page)
+    f.locator(f".crivo-highlight[data-grifo-id='{gid}'] >> nth=0").dblclick()
+    f.locator("#crivoEditor input[value='cloze']").check(); f.locator("#crivoNum").fill("11")
+    est = f.locator(f".crivo-highlight[data-grifo-id='{gid}'] >> nth=0").evaluate("e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).outlineStyle]")
+    assert est[0] in ("rgba(0, 0, 0, 0)", "transparent") and est[1] == "dashed", f"cloze deveria ter só contorno tracejado: {est}"
+    f.locator("#crivoEditor input[value='frente']").check()
+    est = f.locator(f".crivo-highlight[data-grifo-id='{gid}'] >> nth=0").evaluate("e => [getComputedStyle(e).backgroundColor, getComputedStyle(e).outlineStyle]")
+    assert est[0] not in ("rgba(0, 0, 0, 0)", "transparent") and est[1] != "dashed", f"frente deveria ter fundo: {est}"
+    page.keyboard.press("Escape")
+    page.evaluate("() => { const g = progress.grifados.find(g => g.numero === 11); g.numero = null; g.lado = null; delete g.frase; atualizarCorGrifos(); salvarBackup(); }")
+
+
+@teste("atualização 39: linha banca - edição - disciplina - tema pode ser ocultada (vale para todas e vai para o Drive)")
+def t_at39_origem(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
+    f.locator(".crivo-origem .co-btn").click()
+    assert f.locator(".crivo-origem").evaluate("e => e.classList.contains('co-oculta') && getComputedStyle(e).fontSize === '0px'"), "a linha não foi ocultada"
+    assert page.evaluate("uiPrefs.ocultarOrigem === true && progress.preferencias.ocultarOrigem === true"), "a escolha não foi guardada no progresso"
+    page.click("#nextBtn"); f = quadro(page); page.wait_for_timeout(400)
+    assert f.locator(".crivo-origem").evaluate("e => e.classList.contains('co-oculta')"), "a próxima questão deveria vir com a linha oculta"
+    f.locator(".crivo-origem .co-btn").click()
+    assert not f.locator(".crivo-origem").evaluate("e => e.classList.contains('co-oculta')"), "a linha não voltou"
+    page.click("#prevBtn"); quadro(page)
+
+
+@teste("atualização 39: cabeçalho do cartão, abrir a questão no grifo e voltar aos cartões")
+def t_at39_cartao(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); quadro(page)
+    gid = grifar_aqui(page)
+    cid = page.evaluate("""() => { const g = progress.grifados.find(g => g.id === '""" + gid + """');
+        g.numero = 12; g.lado = 'frente';
+        progress.grifados.push({ id: 'gteste39', prova: g.prova, ano: g.ano, questao: g.questao, numero: 12, lado: 'verso', texto: 'Verso 39', startOffset: 99999 });
+        salvarBackup(); return [...paresDosGrifos().keys()].find(k => k.endsWith('|12|fv')); }""")
+    assert cid, "o cartão de teste não foi criado"
+    page.evaluate(f"(async () => {{ await abrirTelaCartoes(); await carregarResumos([progress.cartoes['{cid}'].prova]); iniciarSessaoCartoes(['{cid}']); }})()")
+    page.wait_for_selector("#cartSessao:not([hidden])")
+    cab = page.inner_text("#cartOrigem")
+    esperado = page.evaluate(f"(() => {{ const c = progress.cartoes['{cid}']; return [disciplinaDe(c.prova, c.ano, c.questao), resumoDe(c.prova, c.ano, c.questao), 'Questão ' + c.questao]; }})()")
+    for x in esperado:
+        assert not x or x in cab, f"o cabeçalho do cartão não mostra {x!r}: {cab!r}"
+    page.click("#cartAbrirBtn")
+    page.wait_for_selector("#resolvingScreen:not(.hidden)")
+    page.wait_for_selector("#cartVoltarBtn:not([hidden])", timeout=5000)
+    page.wait_for_function("(() => { const d = document.getElementById('questionFrame').contentDocument; return d && d.querySelector('.crivo-highlight.crivo-pisca'); })()", timeout=6000)
+    page.click("#cartVoltarBtn")
+    page.wait_for_selector("#cartoesScreen:not(.hidden)")
+    assert page.evaluate(f"cartFila[0] === '{cid}'") and page.is_visible("#cartSessao"), "não voltou à sessão no mesmo cartão"
+    page.evaluate(f"""() => {{ progress.grifados = progress.grifados.filter(g => g.id !== 'gteste39');
+        progress.grifados.forEach(g => {{ if (g.numero === 12) {{ g.numero = null; g.lado = null; }} }});
+        Object.keys(progress.cartoes).filter(k => k.includes('|12|')).forEach(k => delete progress.cartoes[k]); salvarBackup(); }}""")
+    page.click("#backFromCartoesBtn"); page.click("#backFromCartoesBtn")
+    page.click("#startBtnHome"); quadro(page)
+
+
+@teste("atualização 39: simulado sorteia na proporção de disciplinas das bancas escolhidas")
+def t_at39_simulado(page, url):
+    r = page.evaluate("""() => { const bancas = Object.keys(exams); const cfg = { qtd: 40, bancas, disciplinas: [], soNovas: false };
+        const pool = _poolSimulado(cfg), esc = _sortearProporcional(pool, cfg, 12345);
+        const ref = {}, got = {}; pool.forEach(q => { const d = disciplinaDe(q.b, q.a, q.n) || '—'; ref[d] = (ref[d] || 0) + 1; });
+        esc.forEach(q => { const d = disciplinaDe(q.b, q.a, q.n) || '—'; got[d] = (got[d] || 0) + 1; });
+        const tot = pool.length; return [esc.length, new Set(esc.map(q => q.b + q.a + q.n)).size,
+            Object.keys(ref).map(d => [d, (got[d] || 0), 40 * ref[d] / tot])]; }""")
+    assert r[0] == 40 and r[1] == 40, f"o simulado deveria ter 40 questões diferentes: {r[:2]}"
+    ruins = [x for x in r[2] if abs(x[1] - x[2]) > 1.01]
+    assert not ruins, f"proporção de disciplinas errada: {ruins}"
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -974,7 +1081,8 @@ def main():
             page.on("dialog", lambda d: d.accept())
             for t in (t_inicio, t_resolucao, t_responder, t_grifar, t_cloze, t_fsrs, t_navegar, t_filtros, t_todas, t_gabarito, t_revisao, t_cartoes, t_cartoes_dias,
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
-                      t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias, t_recarregar):
+                      t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
+                      t_at39_escuro, t_at39_cloze, t_at39_origem, t_at39_cartao, t_at39_simulado, t_recarregar):
                 t(page, url)
             ctx.close()
         nav.close()

@@ -112,7 +112,45 @@ function _lerConfigSimulado() {
 function atualizarContagemPool() {
     const cfg = _lerConfigSimulado();
     const n = _poolSimulado(cfg).length;
-    document.getElementById('simPool').textContent = `${n} ${n === 1 ? 'questão disponível' : 'questões disponíveis'} com esses filtros.`;
+    document.getElementById('simPool').textContent = `${n} ${n === 1 ? 'questão disponível' : 'questões disponíveis'} com esses filtros. `
+        + 'O sorteio mantém a proporção de disciplinas das bancas escolhidas (como numa prova delas).';
+}
+/* Sorteio proporcional: cada disciplina recebe a parte que ela tem no acervo das bancas escolhidas (juntas; se
+   houver filtro de disciplinas, a proporção é refeita só entre elas). As vagas são divididas pelo maior resto;
+   se uma disciplina não tem questões suficientes (ex.: "só novas"), o que falta vai para as outras, na mesma
+   proporção. Dentro de cada disciplina e na ordem final, a escolha é aleatória. */
+function _sortearProporcional(pool, cfg, semente) {
+    const disc = q => disciplinaDe(q.b, q.a, q.n) || '—';
+    const ref = new Map();
+    for (const q of _questoesDoAcervo()) {
+        if (cfg.bancas.length && !cfg.bancas.includes(q.b)) continue;
+        const d = disc(q);
+        if (cfg.disciplinas.length && !cfg.disciplinas.includes(d)) continue;
+        ref.set(d, (ref.get(d) || 0) + 1);
+    }
+    const grupos = new Map();
+    embaralharComSemente(pool, semente).forEach(q => { const d = disc(q); if (!grupos.has(d)) grupos.set(d, []); grupos.get(d).push(q); });
+    let resta = Math.min(cfg.qtd, pool.length);
+    const cota = new Map([...grupos.keys()].map(d => [d, 0]));
+    while (resta > 0) {
+        const abertos = [...grupos.keys()].filter(d => cota.get(d) < grupos.get(d).length);
+        if (!abertos.length) break;
+        const peso = d => ref.get(d) || 0;
+        const total = abertos.reduce((t, d) => t + peso(d), 0) || abertos.length;
+        const partes = abertos.map(d => { const x = resta * (total ? (peso(d) || (total === abertos.length ? 1 : 0)) / total : 1 / abertos.length); return { d, x, i: Math.floor(x) }; });
+        let dado = 0;
+        for (const p of partes) { const n = Math.min(p.i, grupos.get(p.d).length - cota.get(p.d)); cota.set(p.d, cota.get(p.d) + n); dado += n; }
+        resta -= dado;
+        /* restos: um a um, para os maiores restos (só onde ainda cabe) */
+        for (const p of partes.sort((a, b) => (b.x - b.i) - (a.x - a.i) || peso(b.d) - peso(a.d))) {
+            if (resta <= 0) break;
+            if (cota.get(p.d) < grupos.get(p.d).length && (p.x - p.i > 0 || dado === 0)) { cota.set(p.d, cota.get(p.d) + 1); resta--; dado++; }
+        }
+        if (!dado) break;
+    }
+    const escolhidas = [];
+    for (const [d, lista] of grupos) escolhidas.push(...lista.slice(0, cota.get(d)));
+    return embaralharComSemente(escolhidas, semente + 7);
 }
 async function iniciarSimulado() {
     const cfg = _lerConfigSimulado(), msg = document.getElementById('simMsg');
@@ -120,7 +158,7 @@ async function iniciarSimulado() {
     if (!cfg.bancas.length) { msg.textContent = 'Escolha pelo menos uma banca.'; return; }
     const pool = _poolSimulado(cfg);
     if (!pool.length) { msg.textContent = 'Nenhuma questão com esses filtros.'; return; }
-    const escolhidas = embaralharComSemente(pool, (Date.now() % 2147483647) || 1).slice(0, cfg.qtd);
+    const escolhidas = _sortearProporcional(pool, cfg, (Date.now() % 2147483647) || 1);
     const agora = Date.now();
     modoSimulado = { id: 's' + agora.toString(36), inicio: new Date(agora).toISOString(), fimPrevisto: agora + cfg.minutos * 60000,
                      duracaoMin: cfg.minutos, config: cfg, chaves: escolhidas.map(q => `${q.b}|${q.a}|${q.n}`), respostas: {}, tempos: {} };

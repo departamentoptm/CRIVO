@@ -161,6 +161,25 @@ function listarCartoesDoDia(dia) {
     return out.sort((a, b) => String(a.quando).localeCompare(String(b.quando)));
 }
 
+/* assunto específico da questão (resumo do catálogo de temas, dados/<BANCA>/temas.json), carregado quando
+   os cartões são abertos; só o resumo fica na memória */
+const _resumosCatalogo = {}, _catalogoPedido = {};
+function carregarResumos(bancas) {
+    return Promise.all([...new Set(bancas)].filter(Boolean).map(b => _catalogoPedido[b] || (_catalogoPedido[b] =
+        fetch(`dados/${encodeURIComponent(b)}/temas.json`, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(d => {
+            const q = (d && (d.questoes || d)) || {};
+            for (const [id, x] of Object.entries(q)) if (x && x.resumo) _resumosCatalogo[id] = String(x.resumo);
+        }).catch(() => { delete _catalogoPedido[b]; }))));
+}
+function resumoDe(banca, ano, num) { return _resumosCatalogo[`${banca}-${ano}-Q${num}`] || ''; }
+/* cabeçalho do cartão (fica acima da frente e do verso): disciplina · tema, o assunto da questão e a origem */
+function cabecalhoCartao(c) {
+    const disc = disciplinaDe(c.prova, c.ano, c.questao), tema = temaDe(c.prova, c.ano, c.questao), res = resumoDe(c.prova, c.ano, c.questao);
+    const tipo = c.dir === 'cz' ? 'cloze' : c.dir === 'vf' ? 'verso → frente' : 'frente → verso';
+    return (disc || tema ? `<div class="cartao-cab-tema"><b>${escapeHtml(disc || '')}</b>${disc && tema ? ' · ' : ''}${escapeHtml(tema || '')}</div>` : '')
+        + (res ? `<div class="cartao-cab-resumo">${escapeHtml(res)}</div>` : '')
+        + `<div class="cartao-cab-origem">${escapeHtml(c.prova)} ${escapeHtml(c.ano)} · Questão ${escapeHtml(c.questao)} · cartão nº ${escapeHtml(c.numero)} · ${tipo}</div>`;
+}
 const _paraHtml = linhas => linhas.map(t => escapeHtml(t)).join('<br><br>');
 function _rotuloCartao(c) {
     const disc = disciplinaDe(c.prova, c.ano, c.questao);
@@ -215,7 +234,7 @@ function renderListaCartoes() {
             else if (!x.estado) selo = '<span class="cartao-selo novo">novo</span>';
             else if (x.estado.proxima < fim0) selo = `<span class="atraso">atrasado desde ${new Date(x.estado.proxima).toLocaleDateString('pt-BR')}</span>`;
             return `<div class="revisao-item cartao-item" role="button" tabindex="0" data-id="${escapeHtml(x.id)}" title="Revisar só este cartão">`
-                + `<span>${_rotuloCartao(x.c)}${x.orfao ? ' · ⚠️ sem grifo de origem' : ''}</span>${selo}</div>`;
+                + `<span>${_rotuloCartao(x.c)}${x.orfao ? ' · 📝 texto guardado' : ''}</span>${selo}</div>`;
         }).join('')
         : `<div class="revisao-vazia">${passado ? 'Nenhum cartão revisado neste dia.'
             : `Nenhum cartão programado para ${cartDiaSel === hoje ? 'hoje' : 'este dia'}.`
@@ -247,7 +266,8 @@ function renderCartao() {
     const restantes = cartFila.length;
     document.getElementById('cartSessaoResumo').textContent = `${restantes} ${restantes === 1 ? 'cartão restante' : 'cartões restantes'}`
         + (cartFeitos ? ` · ${cartFeitos} revisado${cartFeitos === 1 ? '' : 's'} nesta sessão` : '');
-    document.getElementById('cartOrigem').innerHTML = _rotuloCartao(atual);
+    document.getElementById('cartOrigem').innerHTML = cabecalhoCartao(atual);
+    if (!_catalogoPedido[atual.prova]) carregarResumos([atual.prova]).then(() => { if (cartFila[0] === id) document.getElementById('cartOrigem').innerHTML = cabecalhoCartao(atual); });
     document.getElementById('cartOrfao').hidden = paresDosGrifos().has(id);
     if (atual.dir === 'cz') {                              /* cloze: a mesma frase, com a lacuna e depois com a resposta */
         document.getElementById('cartFrente').innerHTML = clozeHtml(atual, cartMostrando);
@@ -285,6 +305,7 @@ function avaliarCartao(g) {
 async function abrirTelaCartoes() {
     try { await loadDisciplinas(); } catch {}
     cartDiaSel = isoDoDia(Date.now());
+    carregarResumos(Object.values(progress.cartoes || {}).map(c => c && c.prova));      /* sem esperar: o cabeçalho se completa sozinho */
     preencherFiltrosExportacao();
     mostrarListaCartoes();
     showScreen(cartoesScreen);
@@ -327,9 +348,53 @@ document.getElementById('cartApagarBtn').addEventListener('click', () => {
     cartMostrando = false;
     renderCartao();
 });
+/* "Abrir a questão": abre a questão já rolada até o grifo do cartão (que pisca), abre a correção se o grifo
+   estiver nela, e mostra "Voltar aos cartões", que retoma a sessão no mesmo cartão. Se o grifo foi apagado,
+   a questão abre no início, com um aviso. */
+function grifosDoCartao(c) {
+    return (progress.grifados || []).filter(g => g && g.prova === c.prova && String(g.ano) === String(c.ano) && String(g.questao) === String(c.questao)
+        && String(g.numero) === String(c.numero) && (c.dir === 'cz' ? g.lado === 'cloze' : (g.lado === 'frente' || g.lado === 'verso')));
+}
+function irParaGrifos(ids, tentativa = 0) {
+    const d = docDaQuestao();
+    const spans = d ? ids.flatMap(id => [...d.querySelectorAll(`.crivo-highlight[data-grifo-id="${id}"]`)]) : [];
+    if (!spans.length) {
+        if (tentativa < 12) { setTimeout(() => irParaGrifos(ids, tentativa + 1), 250); return; }
+        if (d && d.defaultView) d.defaultView.scrollTo(0, 0);
+        avisoGrifo(ids.length ? 'Não foi possível achar o grifo deste cartão no texto.' : 'O grifo deste cartão foi apagado; a questão abriu no início.');
+        return;
+    }
+    const corr = d.getElementById('correctionContent');
+    if (corr && corr.contains(spans[0]) && getComputedStyle(corr).display === 'none' && typeof d.defaultView.showCorrection === 'function') d.defaultView.showCorrection();
+    if (!d.getElementById('crivoPiscaCss')) {
+        const st = d.createElement('style'); st.id = 'crivoPiscaCss';
+        st.textContent = '@keyframes crivoPisca{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}50%{box-shadow:0 0 0 4px rgba(245,158,11,.9)}}.crivo-pisca{animation:crivoPisca .7s ease-in-out 4}';
+        (d.head || d.documentElement).appendChild(st);
+    }
+    spans[0].scrollIntoView({ block: 'center' });
+    spans.forEach(s => s.classList.add('crivo-pisca'));
+    setTimeout(() => spans.forEach(s => s.classList.remove('crivo-pisca')), 3200);
+    /* a página da questão pode ser recarregada logo depois (restauração da resposta): refaz na página nova */
+    setTimeout(() => { if (docDaQuestao() !== d && tentativa < 40) irParaGrifos(ids, tentativa + 1); }, 700);
+}
+const cartVoltarBtn = (() => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'cartVoltarBtn'; b.className = 'cart-voltar-btn'; b.hidden = true;
+    b.textContent = '🃏 Voltar aos cartões';
+    b.title = 'Voltar à revisão dos cartões, no mesmo cartão';
+    document.body.appendChild(b);
+    b.addEventListener('click', () => { b.hidden = true; showScreen(cartoesScreen); renderCartao(); });
+    return b;
+})();
+const _showHomeVoltar = showHome;
+showHome = function () { cartVoltarBtn.hidden = true; return _showHomeVoltar(); };
 document.getElementById('cartAbrirBtn').addEventListener('click', async () => {
     const c = cartFila[0] && progress.cartoes[cartFila[0]];
-    if (c) await abrirQuestaoDoGabarito(c.prova, c.ano, c.questao);
+    if (!c) return;
+    const ids = grifosDoCartao(c).map(g => g.id);
+    await abrirQuestaoDoGabarito(c.prova, c.ano, c.questao);
+    cartVoltarBtn.hidden = !cartEmSessao;
+    irParaGrifos(ids);
 });
 document.addEventListener('keydown', e => {
     if (cartoesScreen.classList.contains('hidden') || !cartEmSessao || e.repeat || e.ctrlKey || e.metaKey || e.altKey

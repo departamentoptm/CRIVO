@@ -141,7 +141,7 @@ const GUIAS = {
         ['#ajudaBtn', 'Ajuda', 'Em cada tela há um ❓ que explica as funções dela. Este botão mostra este passeio de novo.'],
     ] },
     resolucao: { tela: 'resolvingScreen', passos: [
-        ['#questionFrame', 'A questão', 'Toque numa alternativa e em "Confirmar Resposta". Aparecem o resultado e a correção comentada. Depois, classifique como Difícil, Bom ou Fácil: isso define quando a questão volta na revisão espaçada.'],
+        ['#questionFrame', 'A questão', 'Toque numa alternativa e em "Confirmar Resposta". Aparecem o resultado e a correção comentada. Depois, classifique como Difícil, Bom ou Fácil: isso define quando a questão volta na revisão espaçada. O 👁 ao lado da linha banca - edição - disciplina - tema a oculta em todas as questões.'],
         ['#grupoAviso', 'Grupo de questões', 'Você está num grupo (plano de hoje, busca, pontos fracos, Meu gabarito…). O × volta aos filtros que você usava antes.'],
         ['#homeBtn', 'Início', 'Volta para a tela inicial. O progresso já está salvo.'],
         ['#progressBtnResolving', 'Meu gabarito', 'Abre as suas respostas por banca e edição.'],
@@ -180,7 +180,7 @@ const GUIAS = {
         ['#cartMostrarBtn', 'Mostrar resposta', 'Mostra o verso (ou o trecho do cloze). Tecla: espaço.'],
         ['#cartNotas', 'Sua avaliação', 'Errei (o cartão volta no fim da sessão), Difícil, Bom ou Fácil. Teclas 1 a 4. Embaixo de cada botão aparece quando o cartão volta.'],
         ['#cartInfoBtn', 'Dados do cartão', 'Classificação, datas, intervalo, estabilidade, dificuldade, retenção, tempos e a tabela de todas as revisões.'],
-        ['#cartAbrirBtn', 'Abrir a questão', 'Abre a questão de onde vieram os grifos.'],
+        ['#cartAbrirBtn', 'Abrir a questão', 'Abre a questão já no trecho grifado (que pisca). "Voltar aos cartões" retoma a revisão no mesmo cartão.'],
         ['#cartApagarBtn', 'Apagar cartão', 'Apaga o cartão e o histórico dele. Os grifos continuam na questão.'],
         ['#cartoesScreen .cartoes-exportar', 'Exportar para o Anki', 'Gera um arquivo com os cartões (frente e verso e cloze), com filtros por banca, edição, disciplina e tema.'],
     ] },
