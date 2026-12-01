@@ -1,9 +1,9 @@
 {
  "formato": "crivo-gastos",
  "teto_usd": 30.0,
- "gasto_usd": 16.9304,
+ "gasto_usd": 17.7757,
  "observacao": "Conferido com o painel da DeepSeek em 23/11/2026. Desde a atualização 18, o gasto de cada execução é gravado direto no main, mesmo que o PR não seja aprovado.",
- "correcoes_geradas": 1460,
+ "correcoes_geradas": 1564,
  "execucoes": [
   {
    "data": "2026-11-22T04:58Z",
@@ -274,6 +274,12 @@
    "acao": "gerar AMP 2007 pendentes [execução 46524947943]",
    "custo_usd": 0.0428,
    "chamadas": 24
+  },
+  {
+   "data": "2026-12-01T13:07Z",
+   "acao": "gerar ENAMED 2026 2025 pendentes [execução 46635779220]",
+   "custo_usd": 0.8453,
+   "chamadas": 659
   }
  ]
 }
