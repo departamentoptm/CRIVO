@@ -1,9 +1,9 @@
 {
  "formato": "crivo-gastos",
  "teto_usd": 30.0,
- "gasto_usd": 19.3185,
+ "gasto_usd": 19.4099,
  "observacao": "Conferido com o painel da DeepSeek em 23/11/2026. Desde a atualização 18, o gasto de cada execução é gravado direto no main, mesmo que o PR não seja aprovado.",
- "correcoes_geradas": 1760,
+ "correcoes_geradas": 1779,
  "execucoes": [
   {
    "data": "2026-11-22T04:58Z",
@@ -292,6 +292,12 @@
    "acao": "gerar ENARE 2024 2023 pendentes [execução 46720646321]",
    "custo_usd": 1.5229,
    "chamadas": 1196
+  },
+  {
+   "data": "2026-12-01T23:26Z",
+   "acao": "gerar ENARE 2022 pendentes [execução 46767828632]",
+   "custo_usd": 0.0914,
+   "chamadas": 94
   }
  ]
 }
