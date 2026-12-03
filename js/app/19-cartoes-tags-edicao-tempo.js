@@ -174,11 +174,11 @@ renderCartao = function () {
     }
     const t = tagsDoCartao(c);
     const box = document.getElementById('cartTags');
-    box.innerHTML = t.map(x => `<span class="cart-tag">🏷️ ${escapeHtml(x.replace(/::/g, ' › '))}</span>`).join('') + (ed ? '<span class="cart-tag editado">✏️ texto editado</span>' : '');
+    box.innerHTML = (t.length ? `<span>🏷️ ${t.map(x => escapeHtml(x.replace(/::/g, ' › '))).join(' · ')}</span>` : '') + (ed ? '<span class="editado">✏️ texto editado</span>' : '');
     iniciarTempoCartao();
 };
-document.getElementById('cartOrfao').insertAdjacentHTML('afterend', '<div class="cart-tags" id="cartTags"></div>');
-document.getElementById('cartInfoBtn').insertAdjacentHTML('beforebegin', '<button type="button" class="aparencia-btn" id="cartEditarBtn">✏️ Editar</button>');
+document.getElementById('cartao').insertAdjacentHTML('beforeend', '<div class="cart-tags" id="cartTags"></div>');
+document.getElementById('cartInfoBtn').insertAdjacentHTML('beforebegin', '<button type="button" class="cart-acao" id="cartEditarBtn" title="Editar o texto e as tags do cartão"><span aria-hidden="true">✏️</span>Editar</button>');
 
 function abrirEdicaoCartao(id) {
     const c = progress.cartoes[id];
@@ -273,6 +273,18 @@ abrirEditorGrifo = function (spanEl) {
     inp.value = (Array.isArray(h.tags) ? h.tags : []).join(' ');
     inp.addEventListener('change', () => { h.tags = lerTags(inp.value); h.atualizado = new Date().toISOString(); setDirty(true); salvarBackup(); });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+    /* ordem inversa: ao dar número ao grifo de fora (frente ou cloze), os de dentro ainda sem número viram
+       o verso (ou as lacunas) do mesmo cartão */
+    const propagar = () => {
+        if (!h.numero || (h.lado !== 'frente' && h.lado !== 'cloze')) return;
+        let mudou = false;
+        (progress.grifados || []).filter(g => g.dentroDe === h.id && !g.numero).forEach(g => {
+            g.numero = h.numero; g.lado = h.lado === 'cloze' ? 'cloze' : 'verso'; g.atualizado = new Date().toISOString(); mudou = true;
+        });
+        if (mudou) { atualizarCorGrifos(); setDirty(true); salvarBackup(); }
+    };
+    box.addEventListener('change', () => setTimeout(propagar, 0));
+    box.addEventListener('input', () => setTimeout(propagar, 0));
     const r = box.getBoundingClientRect(), win = doc.defaultView;
     if (r.bottom > win.innerHeight) box.style.top = Math.max(win.scrollY + 8, parseFloat(box.style.top) - (r.bottom - win.innerHeight) - 8) + 'px';
 };
@@ -311,15 +323,31 @@ const _aplicarPrefsDoProgressoCab = aplicarPrefsDoProgresso;
 aplicarPrefsDoProgresso = function (...a) { const r = _aplicarPrefsDoProgressoCab(...a); aplicarCabecalhoOculto(); return r; };
 aplicarCabecalhoOculto();
 
+/* "ℹ️ Contexto": abre e fecha disciplina, tema, assunto e origem; fica aberto nos próximos cartões até fechar */
+function aplicarContexto() {
+    const aberto = !!uiPrefs.cartCtxAberto;
+    document.getElementById('cartCtx').hidden = !aberto;
+    const b = document.getElementById('cartCtxBtn');
+    b.setAttribute('aria-expanded', String(aberto)); b.classList.toggle('aberto', aberto);
+}
+document.getElementById('cartCtxBtn').addEventListener('click', () => {
+    uiPrefs.cartCtxAberto = !uiPrefs.cartCtxAberto; salvarUi(); guardarPrefsNoProgresso(); aplicarContexto();
+});
+{
+    const _apl = aplicarPrefsDoProgresso;
+    aplicarPrefsDoProgresso = function (...a) { const r = _apl(...a); aplicarContexto(); return r; };
+}
+aplicarContexto();
+
 /* ---------- cronômetro dos cartões ---------- */
 const _cartTempoPadrao = { modo: 'off', seg: 30, min: 20, auto: false };
 uiPrefs.cartTempo = Object.assign({}, _cartTempoPadrao);
 try { const v = JSON.parse(localStorage.getItem(UI_KEY)); if (v && v.cartTempo) Object.assign(uiPrefs.cartTempo, v.cartTempo); } catch {}
 if (!['off', 'cartao', 'total'].includes(uiPrefs.cartTempo.modo)) uiPrefs.cartTempo.modo = 'off';
-document.getElementById('cartSessaoResumo').insertAdjacentHTML('afterend',
-    '<div class="cart-tempo" id="cartTempo"><button type="button" class="aparencia-btn" id="cartTempoBtn" aria-haspopup="true" aria-expanded="false"></button>'
-    + '<span class="cart-tempo-relogio" id="cartTempoRelogio" aria-live="off"></span>'
-    + '<div class="cart-tempo-menu" id="cartTempoMenu" hidden>'
+document.getElementById('cartBarraTempo').insertAdjacentHTML('beforeend',
+    '<div class="cart-tempo" id="cartTempo"><span class="cart-tempo-relogio" id="cartTempoRelogio" aria-live="off"></span>'
+    + '<button type="button" class="cart-engrenagem" id="cartTempoBtn" aria-haspopup="true" aria-expanded="false">⚙️</button>'
+    + '<div class="cart-tempo-menu" id="cartTempoMenu" hidden><b>Cronômetro dos cartões</b>'
     + '<label><input type="radio" name="cartTempoModo" value="off"> Desativado</label>'
     + '<label><input type="radio" name="cartTempoModo" value="cartao"> Limite por cartão: <input type="number" id="cartTempoSeg" min="5" max="600" step="5"> s</label>'
     + '<label><input type="radio" name="cartTempoModo" value="total"> Tempo total da sessão: <input type="number" id="cartTempoMin" min="1" max="300"> min</label>'
@@ -329,18 +357,21 @@ let _cartTempoIni = 0, _cartSessaoIni = 0, _cartAvisouCartao = false, _cartAviso
 const _fmtMS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function _rotuloCartTempo() {
     const t = uiPrefs.cartTempo;
-    document.getElementById('cartTempoBtn').textContent = t.modo === 'cartao' ? `⏱ ${t.seg} s por cartão ▾` : t.modo === 'total' ? `⏱ ${t.min} min no total ▾` : '⏱ Tempo: desativado ▾';
+    const b = document.getElementById('cartTempoBtn');
+    b.title = 'Cronômetro: ' + (t.modo === 'cartao' ? `${t.seg} s por cartão` : t.modo === 'total' ? `${t.min} min no total` : 'desativado');
+    b.setAttribute('aria-label', b.title);
     const m = document.getElementById('cartTempoMenu');
     m.querySelectorAll('input[name="cartTempoModo"]').forEach(r => { r.checked = r.value === t.modo; });
     m.querySelector('#cartTempoSeg').value = t.seg; m.querySelector('#cartTempoMin').value = t.min; m.querySelector('#cartTempoAuto').checked = !!t.auto;
 }
 function _tickCartTempo() {
     const t = uiPrefs.cartTempo, rel = document.getElementById('cartTempoRelogio');
-    if (!cartEmSessao || cartoesScreen.classList.contains('hidden') || t.modo === 'off') { rel.textContent = ''; return; }
+    if (!cartEmSessao || cartoesScreen.classList.contains('hidden')) { rel.textContent = ''; return; }
     const agora = Date.now();
+    if (t.modo === 'off') { rel.textContent = cartMostrando ? '' : '⏱ ' + _fmtMS(agora - _cartTempoIni - 999); rel.classList.remove('acabou'); return; }
     if (t.modo === 'cartao') {
         const resta = t.seg * 1000 - (agora - _cartTempoIni);
-        rel.textContent = cartMostrando ? '' : _fmtMS(resta);
+        rel.textContent = cartMostrando ? '' : '⏱ ' + _fmtMS(resta);
         rel.classList.toggle('acabou', resta <= 0 && !cartMostrando);
         if (resta <= 0 && !cartMostrando && !_cartAvisouCartao) {
             _cartAvisouCartao = true;
@@ -349,7 +380,7 @@ function _tickCartTempo() {
         }
     } else {
         const resta = t.min * 60000 - (agora - _cartSessaoIni);
-        rel.textContent = resta > 0 ? `${_fmtMS(resta)} restantes` : 'tempo esgotado';
+        rel.textContent = resta > 0 ? `⏱ ${_fmtMS(resta)} restantes` : '⏱ tempo esgotado';
         rel.classList.toggle('acabou', resta <= 0);
         if (resta <= 0 && !_cartAvisouTotal) { _cartAvisouTotal = true; avisoGrifo('⏰ Tempo total da sessão de cartões esgotado.'); }
     }

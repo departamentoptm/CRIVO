@@ -232,23 +232,33 @@
                 <button type="button" class="auth-btn home-btn-review revisao-iniciar" id="cartIniciarBtn">▶ Iniciar revisão</button>
             </div>
             <div class="cartoes-sessao" id="cartSessao" hidden>
-                <div class="revisao-resumo" id="cartSessaoResumo"></div>
+                <!-- barra fina: progresso, relógio e ⚙️ do cronômetro (js/app/19) -->
+                <div class="cart-barra">
+                    <span class="cart-barra-pos" id="cartSessaoResumo"></span>
+                    <span class="cart-barra-trilho" aria-hidden="true"><i id="cartProgBarra"></i></span>
+                    <span class="cart-barra-tempo" id="cartBarraTempo"></span>
+                </div>
                 <div class="cartao" id="cartao">
-                    <div class="cartao-origem" id="cartOrigem"></div>
+                    <button type="button" class="cart-ctx-btn" id="cartCtxBtn" aria-expanded="false" aria-controls="cartCtx">ℹ️ Contexto</button>
+                    <div class="cart-ctx" id="cartCtx" hidden>
+                        <div class="cartao-origem" id="cartOrigem"></div>
+                    </div>
                     <div class="cartao-orfao" id="cartOrfao" hidden>ℹ️ O grifo deste cartão foi apagado da questão; o cartão continua com o texto guardado.</div>
                     <div class="cartao-face cartao-frente" id="cartFrente"></div>
                     <div class="cartao-face cartao-verso" id="cartVerso" hidden></div>
-                    <button type="button" class="auth-btn home-btn-review cartao-mostrar" id="cartMostrarBtn">Mostrar resposta <small>(espaço)</small></button>
+                </div>
+                <div class="cartao-acoes" role="toolbar" aria-label="Ações do cartão">
+                    <button type="button" class="cart-acao" id="cartAbrirBtn" title="Abrir a questão no trecho grifado"><span aria-hidden="true">📄</span>Questão</button>
+                    <button type="button" class="cart-acao" id="cartInfoBtn" title="Dados do cartão"><span aria-hidden="true">📊</span>Dados</button>
+                    <button type="button" class="cart-acao perigo" id="cartApagarBtn" title="Apagar este cartão"><span aria-hidden="true">🗑️</span>Apagar</button>
+                </div>
+                <div class="cart-rodape">
+                    <button type="button" class="auth-btn home-btn-review cartao-mostrar" id="cartMostrarBtn">Mostrar resposta <kbd class="tecla">espaço</kbd></button>
                     <div class="cartao-notas" id="cartNotas" hidden>
                         <button type="button" data-nota="1" class="nota-errei" aria-keyshortcuts="1"><kbd class="tecla">1</kbd> Errei <span class="cartao-quando"></span></button>
                         <button type="button" data-nota="2" class="nota-dificil" aria-keyshortcuts="2"><kbd class="tecla">2</kbd> Difícil <span class="cartao-quando"></span></button>
                         <button type="button" data-nota="3" class="nota-bom" aria-keyshortcuts="3"><kbd class="tecla">3</kbd> Bom <span class="cartao-quando"></span></button>
                         <button type="button" data-nota="4" class="nota-facil" aria-keyshortcuts="4"><kbd class="tecla">4</kbd> Fácil <span class="cartao-quando"></span></button>
-                    </div>
-                    <div class="cartao-acoes">
-                        <button type="button" class="aparencia-btn" id="cartInfoBtn">ℹ️ Dados do cartão</button>
-                        <button type="button" class="aparencia-btn" id="cartAbrirBtn">📄 Abrir a questão</button>
-                        <button type="button" class="aparencia-btn" id="cartApagarBtn">🗑️ Apagar cartão</button>
                     </div>
                 </div>
             </div>

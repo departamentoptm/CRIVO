@@ -1107,6 +1107,44 @@ body:has(#resolvingScreen.hidden) .cart-voltar-btn { display: none; }
 .cartao-orfao[hidden] { display: none; }
 .cartao-face { font-size: calc(1.08rem * var(--crivo-escala, 1)); line-height: 1.55; color: var(--ink, #1b2445); white-space: normal; }
 .cartao-verso { border-top: 2px dashed var(--line); padding-top: .9rem; }
+/* ---- atualização 42: sessão de revisão com o texto do cartão como foco ---- */
+#cartoesScreen:has(#cartSessao:not([hidden])) .cart-topo, #cartoesScreen:has(#cartSessao:not([hidden])) .cartoes-exportar { display: none; }
+.cartoes-sessao { gap: .7rem; }
+.cart-barra { display: flex; align-items: center; gap: .7rem; font-size: .85rem; color: var(--muted); font-weight: 600; }
+.cart-barra-trilho { flex: 1; height: 5px; border-radius: 3px; background: var(--line, #e3e8f2); position: relative; overflow: hidden; }
+.cart-barra-trilho i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: #0f766e; border-radius: 3px; transition: width .3s; }
+.cart-barra-tempo { display: flex; align-items: center; }
+.cart-tempo { gap: .35rem; }
+.cart-engrenagem { border: none; background: none; cursor: pointer; font-size: 1.05rem; padding: .2rem .3rem; border-radius: .5rem; }
+.cart-engrenagem:hover, .cart-engrenagem:focus-visible { background: rgba(127,127,127,.15); }
+.cart-tempo-menu { left: auto; right: 0; }
+#cartSessao .cartao { min-height: 16rem; padding: 1rem 1.3rem 1.1rem; gap: .8rem; }
+.cart-ctx-btn { align-self: flex-end; border: 1px solid var(--line, #d0d7e6); background: transparent; color: var(--muted); border-radius: 1rem;
+    padding: .15rem .7rem; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.cart-ctx-btn.aberto { background: #eef2ff; color: #3730a3; border-color: #c7d2fe; }
+.cart-ctx { background: #f6f8fc; border-radius: .7rem; padding: .55rem .75rem; margin-top: -.3rem; }
+.cart-ctx[hidden] { display: none; }
+#cartSessao .cartao-face { font-size: calc(1.3rem * var(--crivo-escala, 1)); line-height: 1.6; text-align: center; }
+#cartSessao .cartao-frente { margin: auto 0; }
+#cartSessao .cartao-verso { border-top: 1px solid var(--line-strong, #c9d1e6); padding-top: 1rem; font-weight: 600; }
+#cartSessao .cart-tags { margin-top: auto; justify-content: center; font-size: .74rem; color: var(--muted); gap: .6rem; }
+#cartSessao .cart-tags .editado { color: #92400e; }
+#cartSessao .cartao-acoes { justify-content: center; gap: .3rem; }
+.cart-acao { display: inline-flex; flex-direction: column; align-items: center; gap: .1rem; min-width: 4.4rem; border: none; background: none; cursor: pointer;
+    color: var(--muted); font-size: .76rem; font-weight: 600; padding: .35rem .5rem; border-radius: .6rem; }
+.cart-acao span { font-size: 1.15rem; }
+.cart-acao:hover, .cart-acao:focus-visible { background: rgba(127,127,127,.12); color: var(--ink, #1b2445); }
+.cart-acao.perigo:hover { color: #b91c1c; }
+.cart-rodape { position: sticky; bottom: 0; z-index: 20; padding: .6rem 0 calc(.6rem + env(safe-area-inset-bottom)); background: var(--bg, #f4f6fb); display: flex; justify-content: center; }
+.cart-rodape .cartao-notas { width: 100%; }
+.cart-rodape .cartao-mostrar { width: min(100%, 22rem); }
+.cart-rodape kbd.tecla { font-size: .7rem; opacity: .8; }
+@media (hover: none) { .cart-rodape kbd.tecla { display: none; } }
+@media (max-width: 700px) {      /* celular: "Mostrar resposta" e as notas presos no pé da tela, perto do polegar */
+    .cart-rodape { position: fixed; left: 0; right: 0; bottom: 0; padding: .6rem .8rem calc(.6rem + env(safe-area-inset-bottom));
+                   box-shadow: 0 -2px 12px rgba(17,28,85,.10); }
+    #cartSessao { padding-bottom: 5.5rem; }
+}
 .cartao-face[hidden] { display: none; }
 .cartao-mostrar { align-self: center; min-width: 14rem; }
 .cartao-mostrar[hidden] { display: none; }
@@ -1122,7 +1160,7 @@ body:has(#resolvingScreen.hidden) .cart-voltar-btn { display: none; }
 .cartoes-exportar-campos { display: flex; flex-direction: column; gap: .6rem; margin-top: .7rem; }
 .cartoes-exportar-campos select { padding: .45rem; border-radius: .5rem; border: 1px solid var(--line-strong, #c9d1e6); font-size: .95rem; }
 .cartoes-exportar-msg { font-size: .85rem; color: #15803d; }
-@media (max-width: 430px) { .cartao-notas { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 430px) { .cartao-notas { grid-template-columns: repeat(4, 1fr); gap: .35rem; } .cartao-notas button { font-size: .85rem; padding: .5rem .1rem; } }
 
 /* ---- aparência: botões da tela inicial ---- */
 .aparencia { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; margin: .9rem 0 .3rem; font-size: .9rem; }

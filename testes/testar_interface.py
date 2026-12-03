@@ -1022,6 +1022,8 @@ def t_at39_cartao(page, url):
     assert cid, "o cartão de teste não foi criado"
     page.evaluate(f"(async () => {{ await abrirTelaCartoes(); await carregarResumos([progress.cartoes['{cid}'].prova]); iniciarSessaoCartoes(['{cid}']); }})()")
     page.wait_for_selector("#cartSessao:not([hidden])")
+    if not page.is_visible("#cartCtx"):
+        page.click("#cartCtxBtn")
     cab = page.inner_text("#cartOrigem")
     esperado = page.evaluate(f"(() => {{ const c = progress.cartoes['{cid}']; return [disciplinaDe(c.prova, c.ano, c.questao), resumoDe(c.prova, c.ano, c.questao), 'Questão ' + c.questao]; }})()")
     for x in esperado:
@@ -1295,6 +1297,85 @@ def t_rot_offline(page, url):
     page.click("#startBtnHome"); quadro(page)
 
 
+def grifar_trecho(page, a, b):
+    """grifa as letras a..b do primeiro parágrafo sem grifo (na correção, se houver); devolve o id"""
+    quadro(page)
+    page.evaluate(f"""() => {{
+        const d = document.getElementById('questionFrame').contentDocument;
+        const cand = [...d.querySelectorAll('#correctionContent p, #correctionContent li, .question-text p, .question-text li, .question-text')]
+            .filter(e => !e.closest('.crivo-origem, #crivoEditor') && !e.querySelector('.crivo-highlight') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 40));
+        const t = [...cand[0].childNodes].find(n => n.nodeType === 3 && n.textContent.trim().length > 40);
+        window.__alvoGrifo = t;
+        const i = t.textContent.search(/\\S/);
+        const r = d.createRange(); r.setStart(t, i + {a}); r.setEnd(t, i + {b});
+        const s = d.defaultView.getSelection(); s.removeAllRanges(); s.addRange(r); }}""")
+    antes = page.evaluate("progress.grifados.length")
+    page.click("#grifarBtn"); page.wait_for_timeout(300)
+    assert page.evaluate("progress.grifados.length") == antes + 1, "o grifo não foi criado"
+    return page.evaluate("progress.grifados[progress.grifados.length - 1].id")
+
+
+@teste("atualização 42: frente e verso na ordem inversa (primeiro o verso, depois a frente em volta)")
+def t_at42_inverso(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
+    dentro = page.evaluate("""() => {
+        const d = document.getElementById('questionFrame').contentDocument;
+        const cand = [...d.querySelectorAll('#correctionContent p, #correctionContent li, .question-text p, .question-text li, .question-text')]
+            .filter(e => !e.closest('.crivo-origem, #crivoEditor') && !e.querySelector('.crivo-highlight') && [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 40));
+        const t = [...cand[0].childNodes].find(n => n.nodeType === 3 && n.textContent.trim().length > 40);
+        const i = t.textContent.search(/\\S/);
+        const r = d.createRange(); r.setStart(t, i + 8); r.setEnd(t, i + 14);
+        const s = d.defaultView.getSelection(); s.removeAllRanges(); s.addRange(r); return 1; }""")
+    page.click("#grifarBtn"); page.wait_for_timeout(300)
+    dentro = page.evaluate("progress.grifados[progress.grifados.length - 1].id")
+    # agora o trecho maior, em volta do verso
+    page.evaluate(f"""() => {{ const d = document.getElementById('questionFrame').contentDocument;
+        const sp = d.querySelector('.crivo-highlight[data-grifo-id="{dentro}"]');
+        const antes = sp.previousSibling, depois = sp.nextSibling;
+        const r = d.createRange(); r.setStart(antes, Math.max(0, antes.textContent.length - 8)); r.setEnd(depois, Math.min(depois.textContent.length, 10));
+        const s = d.defaultView.getSelection(); s.removeAllRanges(); s.addRange(r); }}""")
+    page.click("#grifarBtn"); page.wait_for_timeout(500)
+    fora = page.evaluate("progress.grifados[progress.grifados.length - 1].id")
+    assert fora != dentro, "o grifo em volta não foi criado"
+    assert page.evaluate(f"progress.grifados.find(g => g.id === '{dentro}').dentroDe") == fora, "o de dentro não foi ligado ao de fora"
+    assert f.locator(f".crivo-highlight[data-grifo-id='{fora}'] .crivo-highlight[data-grifo-id='{dentro}']").count() == 1, "o de dentro não ficou dentro do de fora na página"
+    assert f.locator("#crivoEditor").is_visible(), "a janela para escolher o número e o tipo deveria abrir"
+    f.locator("#crivoNum").fill("31"); f.locator("#crivoEditor input[value='frente']").check(); page.wait_for_timeout(200)
+    g = page.evaluate(f"progress.grifados.find(g => g.id === '{dentro}')")
+    assert g["numero"] == 31 and g["lado"] == "verso", f"o de dentro deveria virar o verso do cartão 31: {g}"
+    c = page.evaluate("[...paresDosGrifos().entries()].find(([k]) => k.endsWith('|31|fv'))[1]")
+    assert "[...]" in c["frente"][0] and c["verso"] == [g["texto"]], f"cartão errado: {c}"
+    page.keyboard.press("Escape")
+    page.evaluate(f"""() => {{ progress.grifados = progress.grifados.filter(g => !['{fora}', '{dentro}'].includes(g.id));
+        Object.keys(progress.cartoes).filter(k => k.includes('|31|')).forEach(k => delete progress.cartoes[k]); salvarBackup(); }}""")
+    page.click("#nextBtn"); quadro(page); page.click("#prevBtn"); quadro(page)
+
+
+@teste("atualização 42: revisão dos cartões com o texto em foco (barra, contexto, ações e rodapé)")
+def t_at42_sessao(page, url):
+    cid = _cartao_de_teste(page, 32)
+    page.evaluate(f"(async () => {{ uiPrefs.cartCtxAberto = false; aplicarContexto(); await abrirTelaCartoes(); iniciarSessaoCartoes(['{cid}', '{cid}'.replace('|fv', '|vf')]); }})()")
+    page.wait_for_selector("#cartSessao:not([hidden])")
+    assert not page.is_visible("#cartPainelBtn") and not page.is_visible(".cartoes-exportar"), "durante a revisão, o painel e a exportação deveriam sumir"
+    assert page.inner_text("#cartSessaoResumo") == "1 de 2", "o progresso deveria ser 1 de 2: " + page.inner_text("#cartSessaoResumo")
+    assert not page.is_visible("#cartCtx"), "o contexto deveria começar fechado"
+    page.click("#cartCtxBtn")
+    assert page.is_visible("#cartCtx") and page.evaluate("uiPrefs.cartCtxAberto === true"), "o contexto não abriu"
+    rot = page.evaluate("[...document.querySelectorAll('#cartSessao .cartao-acoes .cart-acao')].map(b => b.textContent.trim())")
+    assert rot == ["📄Questão", "✏️Editar", "📊Dados", "🗑️Apagar"], f"ações erradas: {rot}"
+    assert page.evaluate("getComputedStyle(document.querySelector('.cart-rodape')).position") in ("sticky", "fixed"), "o rodapé deveria ficar preso embaixo"
+    if page.viewport_size["width"] < 700:
+        r = page.evaluate("(() => { const b = document.querySelector('.cart-rodape').getBoundingClientRect(); return [b.bottom, innerHeight]; })()")
+        assert abs(r[0] - r[1]) < 2, f"no celular, o rodapé deveria ficar no pé da tela: {r}"
+    page.click("#cartMostrarBtn"); page.click("#cartNotas button[data-nota='3']")
+    assert page.inner_text("#cartSessaoResumo") == "2 de 2" and page.is_visible("#cartCtx"), "o contexto deveria continuar aberto no próximo cartão"
+    page.click("#cartCtxBtn")
+    page.click("#cartMostrarBtn"); page.click("#cartNotas button[data-nota='3']")
+    _limpar_cartao(page, 32)
+    page.click("#backFromCartoesBtn")
+    page.click("#startBtnHome"); quadro(page)
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1313,7 +1394,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at42_sessao,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

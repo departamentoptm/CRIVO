@@ -231,9 +231,11 @@ function criarGrifoDaSelecao() {
     while (e > s && /\s/.test(T.texto[e - 1])) e--;
     if (s < 0 || e <= s) { avisoGrifo('Não foi possível grifar essa seleção.'); return; }
     const vivos = rangesVivos(T.nodes);
-    if (Object.values(vivos).some(r => _cruza(s, e, r) || (s <= r[0] && e >= r[1]))) {
-        avisoGrifo('Selecione um trecho sem grifo ou inteiro dentro de um grifo (sem passar da borda dele).'); return;
+    if (Object.values(vivos).some(r => _cruza(s, e, r) || (s === r[0] && e === r[1]))) {
+        avisoGrifo('O trecho não pode cortar a borda de um grifo: selecione dentro dele ou em volta dele inteiro.'); return;
     }
+    /* em volta de grifos já feitos (ordem inversa: primeiro o verso ou a lacuna, depois o trecho maior) */
+    const contidos = Object.entries(vivos).filter(([, r]) => r[0] >= s && r[1] <= e);
     /* dentro de outro grifo: o grifo de fora mais próximo (o menor que o contém) */
     const foraId = Object.entries(vivos).filter(([, r]) => s >= r[0] && e <= r[1]).sort((a, b) => (a[1][1] - a[1][0]) - (b[1][1] - b[1][0]))[0];
     const fora = foraId && (progress.grifados || []).find(g => g.id === foraId[0]);
@@ -259,6 +261,25 @@ function criarGrifoDaSelecao() {
     }
     if (!Array.isArray(progress.grifados)) progress.grifados = [];
     progress.grifados.push(h);
+    if (contidos.length) {
+        /* os que ficam logo dentro do novo (não dentro de outro contido) passam a ser "de dentro" dele */
+        const diretos = contidos.filter(([id, r]) => !contidos.some(([id2, r2]) => id2 !== id && r[0] >= r2[0] && r[1] <= r2[1] && (r2[1] - r2[0]) > (r[1] - r[0])));
+        diretos.forEach(([id, r]) => { const g = progress.grifados.find(x => x.id === id); if (g) { g.dentroDe = h.id; g.posNoFora = r[0] - s; g.startOffset = r[0]; g.endOffset = r[1]; g.atualizado = h.criadoEm; } });
+        /* refaz a marcação na página: tira os de dentro, marca o de fora e põe os de dentro de volta, dentro dele */
+        contidos.forEach(([id]) => doc.querySelectorAll(`.crivo-highlight[data-grifo-id="${id}"]`).forEach(sp => {
+            const p = sp.parentNode; while (sp.firstChild) p.insertBefore(sp.firstChild, sp); p.removeChild(sp); p.normalize();
+        }));
+        envolverIntervalo(doc, textosDoDoc(doc), s, e, h);
+        aplicarGrifosDaQuestaoAtual();
+        /* sugestão: o mesmo número do de dentro, como frente (ou contexto do cloze); a janela abre para confirmar */
+        const comNum = diretos.map(([id]) => progress.grifados.find(x => x.id === id)).find(g => g && g.numero);
+        if (comNum && !h.numero) { h.numero = comNum.numero; h.lado = comNum.lado === 'cloze' ? 'cloze' : 'frente'; h.atualizado = h.criadoEm; atualizarCorGrifos(); }
+        sel.removeAllRanges();
+        setDirty(true); salvarBackup();
+        const sp = doc.querySelector(`.crivo-highlight[data-grifo-id="${h.id}"]`);
+        if (sp) setTimeout(() => abrirEditorGrifo(sp), 30);
+        return;
+    }
     envolverIntervalo(doc, T, s, e, h);
     sel.removeAllRanges();
     setDirty(true);

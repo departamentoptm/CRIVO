@@ -313,8 +313,11 @@ function renderCartao() {
     if (!atual) { mostrarListaCartoes(); return; }          /* terminou: volta para a lista do dia */
     if (!cartMostrando) _cartInicioMs = Date.now();
     const restantes = cartFila.length;
-    document.getElementById('cartSessaoResumo').textContent = `${restantes} ${restantes === 1 ? 'cartão restante' : 'cartões restantes'}`
+    const total = cartFeitos + restantes;                  /* "3 de 12" e a barra de progresso */
+    document.getElementById('cartSessaoResumo').textContent = `${cartFeitos + 1} de ${total}`;
+    document.getElementById('cartSessaoResumo').title = `${restantes} ${restantes === 1 ? 'cartão restante' : 'cartões restantes'}`
         + (cartFeitos ? ` · ${cartFeitos} revisado${cartFeitos === 1 ? '' : 's'} nesta sessão` : '');
+    document.getElementById('cartProgBarra').style.width = `${Math.round(100 * cartFeitos / Math.max(1, total))}%`;
     document.getElementById('cartOrigem').innerHTML = cabecalhoCartao(atual);
     if (!_catalogoPedido[atual.prova]) carregarResumos([atual.prova]).then(() => { if (cartFila[0] === id) document.getElementById('cartOrigem').innerHTML = cabecalhoCartao(atual); });
     document.getElementById('cartOrfao').hidden = paresDosGrifos().has(id);
