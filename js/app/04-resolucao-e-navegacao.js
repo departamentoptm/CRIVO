@@ -282,4 +282,4 @@ function closeHistoricoModal() {
 }
 
 /* subtítulo da página da questão: banca - edição - disciplina */
-window.crivoSubtitulo = (banca, ano, num) => [banca, ano, disciplinaDe(banca, ano, num), temaDe(banca, ano, num)].filter(Boolean).join(' - ');
+window.crivoSubtitulo = (banca, ano, num) => [banca, ano, disciplinaDe(banca, ano, num)].filter(Boolean).join(' - ');

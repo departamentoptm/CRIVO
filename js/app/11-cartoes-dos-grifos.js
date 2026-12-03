@@ -223,9 +223,11 @@ function resumoDe(banca, ano, num) { return _resumosCatalogo[`${banca}-${ano}-Q$
 function cabecalhoCartao(c) {
     const disc = disciplinaDe(c.prova, c.ano, c.questao), tema = temaDe(c.prova, c.ano, c.questao), res = resumoDe(c.prova, c.ano, c.questao);
     const tipo = c.dir === 'cz' ? 'cloze' : c.dir === 'vf' ? 'verso → frente' : 'frente → verso';
-    return (disc || tema ? `<div class="cartao-cab-tema"><b>${escapeHtml(disc || '')}</b>${disc && tema ? ' · ' : ''}${escapeHtml(tema || '')}</div>` : '')
-        + (res ? `<div class="cartao-cab-resumo">${escapeHtml(res)}</div>` : '')
-        + `<div class="cartao-cab-origem">${escapeHtml(c.prova)} ${escapeHtml(c.ano)} · Questão ${escapeHtml(c.questao)} · cartão nº ${escapeHtml(c.numero)} · ${tipo}</div>`;
+    /* cada parte pode ser ocultada pelo 👁 do cartão (js/app/19); a escolha vale para todos os cartões */
+    return (disc || tema ? `<div class="cartao-cab-tema">${disc ? `<b class="cab-disciplina">${escapeHtml(disc)}</b>` : ''}`
+            + `${disc && tema ? '<span class="cab-sep"> · </span>' : ''}${tema ? `<span class="cab-tema">${escapeHtml(tema)}</span>` : ''}</div>` : '')
+        + (res ? `<div class="cartao-cab-resumo cab-assunto">${escapeHtml(res)}</div>` : '')
+        + `<div class="cartao-cab-origem cab-origem">${escapeHtml(c.prova)} ${escapeHtml(c.ano)} · Questão ${escapeHtml(c.questao)} · cartão nº ${escapeHtml(c.numero)} · ${tipo}</div>`;
 }
 const _paraHtml = linhas => linhas.map(t => escapeHtml(t)).join('<br><br>');
 function _rotuloCartao(c) {

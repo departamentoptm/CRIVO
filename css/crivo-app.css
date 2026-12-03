@@ -1468,3 +1468,16 @@ body.rodape-oculto #toggleBottomBtn { order: -2; }
     box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: .7rem .9rem; display: flex; flex-direction: column; gap: .45rem; font-size: .88rem; min-width: 16rem; }
 .cart-tempo-menu[hidden] { display: none; }
 .cart-tempo-menu input[type="number"] { width: 4.5rem; padding: .15rem .3rem; }
+
+/* ---- atualização 41: filtro de tag com rótulo e partes do cabeçalho do cartão ---- */
+.cart-tag-rotulo { display: inline-flex; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+.cart-tag-rotulo[hidden] { display: none; }
+.cart-tag-rotulo .cart-tag-filtro { font-weight: 400; color: var(--ink, #1b2445); background: #fff; cursor: pointer; }
+.cart-cab-ctrl { position: relative; float: right; align-self: flex-end; margin: 0 0 -.4rem .5rem; z-index: 5; }
+.cart-cab-olho { border: 1px solid var(--line, #d0d7e6); background: #fff; border-radius: 1rem; padding: .1rem .5rem; cursor: pointer; font-size: .9rem; }
+.cart-cab-olho.algo-oculto { background: #eef2ff; border-color: #6d8cff; }
+.cart-cab-menu { position: absolute; right: 0; top: 110%; background: #fff; border: 1px solid var(--line, #d0d7e6); border-radius: .8rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,.15); padding: .6rem .8rem; display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; min-width: 15rem; text-align: left; }
+.cart-cab-menu[hidden] { display: none; }
+#cartOrigem.oc-disciplina .cab-disciplina, #cartOrigem.oc-tema .cab-tema, #cartOrigem.oc-assunto .cab-assunto, #cartOrigem.oc-origem .cab-origem,
+#cartOrigem.oc-disciplina .cab-sep, #cartOrigem.oc-tema .cab-sep, #cartOrigem.oc-disciplina.oc-tema .cartao-cab-tema { display: none; }

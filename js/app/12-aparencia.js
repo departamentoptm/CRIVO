@@ -24,7 +24,7 @@ try {
     if (v && ESCALAS_LETRA.includes(+v.escala)) uiPrefs.escala = +v.escala;
     if (v && ESCALAS_ICONE.includes(+v.icones)) uiPrefs.icones = +v.icones;
     if (v && typeof v.prefsEm === 'string') uiPrefs.prefsEm = v.prefsEm;
-    if (v && v.ocultarOrigem === true) uiPrefs.ocultarOrigem = true;
+    if (v && v.cabecalhoOculto && typeof v.cabecalhoOculto === 'object') uiPrefs.cabecalhoOculto = v.cabecalhoOculto;
 } catch {}
 
 /* ---------- cores ---------- */
@@ -234,34 +234,9 @@ function _temaNoDocumento(doc, extraCss) {
 /* a alternativa escolhida tem fundo azul-claro (não é "quase branco"): no modo escuro ganha um azul escuro próprio */
 const CSS_QUADRO_ESCURO = `html.tema-escuro { background: ${_FUNDO_PAGINA} !important; color-scheme: dark; }
 html.tema-escuro .option.selected { background-color: #1f2b4d !important; border-color: #6d8cff !important; box-shadow: 0 0 10px rgba(109, 140, 255, 0.25) !important; }`;
-/* linha "banca - edição - disciplina - tema" abaixo do número: um botão 👁 a oculta ou mostra em todas as questões
-   (a escolha vale nos outros aparelhos pelo Drive, como a letra). Os rótulos dos botões vêm do CSS, para não
-   entrarem no texto da questão (os grifos são localizados pelo texto). */
-const CSS_ORIGEM = `.crivo-origem{position:relative}.crivo-origem .co-btn{border:none;background:none;cursor:pointer;font:inherit;
-font-size:12px;color:inherit;opacity:.65;padding:2px 6px;margin-left:6px;border-radius:10px;vertical-align:middle}
-.crivo-origem .co-btn:hover,.crivo-origem .co-btn:focus-visible{opacity:1;background:rgba(127,127,127,.15)}
-.crivo-origem .co-btn::before{content:"👁 ocultar"}
-.crivo-origem.co-oculta{font-size:0!important}.crivo-origem.co-oculta .co-btn{font-size:12px;margin-left:0}
-.crivo-origem.co-oculta .co-btn::before{content:"👁 mostrar banca, disciplina e tema"}`;
-function prepararOrigem(d) {
-    const el = d && d.querySelector('.crivo-origem');
-    if (!el) return;
-    if (!d.getElementById('crivoOrigemCss')) { const st = d.createElement('style'); st.id = 'crivoOrigemCss'; st.textContent = CSS_ORIGEM; (d.head || d.documentElement).appendChild(st); }
-    let b = el.querySelector('.co-btn');
-    if (!b) {
-        b = d.createElement('button'); b.type = 'button'; b.className = 'co-btn';
-        b.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); uiPrefs.ocultarOrigem = !uiPrefs.ocultarOrigem; guardarPrefsNoProgresso(); prepararOrigem(d); });
-        el.appendChild(b);
-    }
-    const oc = !!uiPrefs.ocultarOrigem;
-    el.classList.toggle('co-oculta', oc);
-    b.title = oc ? 'Mostrar banca, edição, disciplina e tema' : 'Ocultar banca, edição, disciplina e tema';
-    b.setAttribute('aria-label', b.title); b.setAttribute('aria-pressed', String(oc));
-}
 function aplicarAparenciaNoQuadro() {
     const d = docDaQuestao();
     if (!d || !d.documentElement) return;
-    try { prepararOrigem(d); } catch (e) { console.warn('linha da origem:', e); }
     _temaNoDocumento(d, CSS_QUADRO_ESCURO);
     if (d.body) d.body.style.zoom = uiPrefs.escala === 1 ? '' : String(uiPrefs.escala);
 }
@@ -293,7 +268,7 @@ function guardarPrefsNoProgresso() {
     uiPrefs.prefsEm = new Date().toISOString();
     salvarUi();
     if (!currentRA || !progress) return;
-    progress.preferencias = { escala: uiPrefs.escala, icones: uiPrefs.icones, ocultarOrigem: !!uiPrefs.ocultarOrigem, atualizado: uiPrefs.prefsEm };
+    progress.preferencias = { escala: uiPrefs.escala, icones: uiPrefs.icones, cabecalhoOculto: Object.assign({}, uiPrefs.cabecalhoOculto || {}), atualizado: uiPrefs.prefsEm };
     setDirty(true); salvarBackup();
 }
 /* aplica as preferências do progresso (vindas do Drive) se forem mais novas que as deste aparelho */
@@ -302,7 +277,7 @@ function aplicarPrefsDoProgresso() {
     if (!p || !p.atualizado || String(p.atualizado) <= String(uiPrefs.prefsEm || '')) return;
     if (ESCALAS_LETRA.includes(+p.escala)) uiPrefs.escala = +p.escala;
     if (ESCALAS_ICONE.includes(+p.icones)) uiPrefs.icones = +p.icones;
-    if (typeof p.ocultarOrigem === 'boolean') uiPrefs.ocultarOrigem = p.ocultarOrigem;
+    if (p.cabecalhoOculto && typeof p.cabecalhoOculto === 'object') uiPrefs.cabecalhoOculto = Object.assign({}, p.cabecalhoOculto);
     uiPrefs.prefsEm = String(p.atualizado);
     salvarUi(); aplicarAparencia();
 }

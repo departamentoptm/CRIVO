@@ -141,7 +141,7 @@ const GUIAS = {
         ['#ajudaBtn', 'Ajuda', 'Em cada tela há um ❓ que explica as funções dela. Este botão mostra este passeio de novo.'],
     ] },
     resolucao: { tela: 'resolvingScreen', passos: [
-        ['#questionFrame', 'A questão', 'Toque numa alternativa e em "Confirmar Resposta". Aparecem o resultado e a correção comentada. Depois, classifique como Difícil, Bom ou Fácil: isso define quando a questão volta na revisão espaçada. O 👁 ao lado da linha banca - edição - disciplina - tema a oculta em todas as questões.'],
+        ['#questionFrame', 'A questão', 'Toque numa alternativa e em "Confirmar Resposta". Aparecem o resultado e a correção comentada. Depois, classifique como Difícil, Bom ou Fácil: isso define quando a questão volta na revisão espaçada.'],
         ['#grupoAviso', 'Grupo de questões', 'Você está num grupo (plano de hoje, busca, pontos fracos, Meu gabarito…). O × volta aos filtros que você usava antes.'],
         ['#homeBtn', 'Início', 'Volta para a tela inicial. O progresso já está salvo.'],
         ['#progressBtnResolving', 'Meu gabarito', 'Abre as suas respostas por banca e edição.'],
@@ -172,7 +172,7 @@ const GUIAS = {
     cartoes: { tela: 'cartoesScreen', passos: [
         ['#cartPainelBtn', 'Painel', 'Estatísticas de todos os cartões, como no Anki: classificação (novo, aprendendo, reaprendendo, recente, maduro), previsão, retenção, intervalos e a lista completa. Toque num cartão da lista para ver os dados dele.'],
         ['#cartPainel .cart-rosca-wrap', 'Classificação', 'Quantos cartões estão em cada fase. Recente: intervalo menor que 21 dias; maduro: 21 dias ou mais.'],
-        ['#cartTagFiltro', 'Tags', 'Mostra só os cartões com uma tag (vale para a revisão do dia e para o painel). "Pediatria" também pega "Pediatria › Cardio".'],
+        ['#cartTagRotulo', 'Tags', 'Mostra só os cartões com uma tag (vale para a revisão do dia e para o painel). "Pediatria" também pega "Pediatria › Cardio".'],
         ['#cartListaPainel', 'Todos os cartões', 'Filtre por banca, edição, disciplina, tema e classificação, e ordene tocando no título de uma coluna.'],
         ['#cartListaArea .revisao-data', 'Dia', 'Use as setas ou a data: hoje mostra os vencidos e os novos; dias futuros, os programados (dá para adiantar); dias passados, o que você revisou.'],
         ['#cartLista', 'Cartões do dia', 'Toque num cartão para revisar só ele.'],
@@ -181,6 +181,7 @@ const GUIAS = {
         ['#cartMostrarBtn', 'Mostrar resposta', 'Mostra o verso (ou o trecho do cloze). Tecla: espaço.'],
         ['#cartNotas', 'Sua avaliação', 'Errei (o cartão volta no fim da sessão), Difícil, Bom ou Fácil. Teclas 1 a 4. Embaixo de cada botão aparece quando o cartão volta.'],
         ['#cartTempo', 'Cronômetro', 'Desativado, limite por cartão ou tempo total da sessão. Quando o tempo acaba, o site avisa; no limite por cartão, pode também mostrar a resposta sozinho.'],
+        ['#cartCabBtn', 'Cabeçalho', 'O 👁 escolhe o que aparece no alto do cartão: disciplina, tema, assunto da questão e origem. A escolha vale para todos os cartões.'],
         ['#cartEditarBtn', 'Editar', 'Reescreva a frente e o verso (ou o texto do cloze), com negrito, itálico e listas, e mude as tags. O cartão continua ligado ao grifo; "Restaurar o texto do grifo" desfaz.'],
         ['#cartInfoBtn', 'Dados do cartão', 'Classificação, datas, intervalo, estabilidade, dificuldade, retenção, tempos e a tabela de todas as revisões.'],
         ['#cartAbrirBtn', 'Abrir a questão', 'Abre a questão já no trecho grifado (que pisca). "Voltar aos cartões" retoma a revisão no mesmo cartão.'],

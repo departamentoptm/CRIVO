@@ -56,9 +56,10 @@ const _opcoesTag = (sel, rot) => `<option value="">${rot}</option>` + todasAsTag
 /* filtro de tag da tela dos cartões (revisão do dia e painel) */
 let cartTagFiltro = '';
 const cartTopo = document.querySelector('#cartoesScreen .cart-topo');
-cartTopo.insertAdjacentHTML('beforeend', '<select id="cartTagFiltro" class="cart-tag-filtro" aria-label="Filtrar cartões por tag"></select>');
+cartTopo.insertAdjacentHTML('beforeend', '<label class="cart-tag-rotulo" id="cartTagRotulo" for="cartTagFiltro">Filtrar por tag:'
+    + '<select id="cartTagFiltro" class="cart-tag-filtro"></select></label>');
 const cartTagSel = document.getElementById('cartTagFiltro');
-function preencherFiltroTag() { cartTagSel.innerHTML = _opcoesTag(cartTagFiltro, '🏷️ Todas as tags'); cartTagSel.hidden = !_cartoesAtivos().length; }
+function preencherFiltroTag() { cartTagSel.innerHTML = _opcoesTag(cartTagFiltro, 'Todas as tags'); document.getElementById('cartTagRotulo').hidden = !_cartoesAtivos().length; }
 cartTagSel.addEventListener('change', () => {
     cartTagFiltro = cartTagSel.value;
     if (!document.getElementById('cartPainel').hidden) renderPainelCartoes(); else if (!cartEmSessao) renderListaCartoes();
@@ -275,6 +276,40 @@ abrirEditorGrifo = function (spanEl) {
     const r = box.getBoundingClientRect(), win = doc.defaultView;
     if (r.bottom > win.innerHeight) box.style.top = Math.max(win.scrollY + 8, parseFloat(box.style.top) - (r.bottom - win.innerHeight) - 8) + 'px';
 };
+
+/* ---------- ocultar partes do cabeçalho do cartão ---------- */
+/* O 👁 abre a lista das partes (disciplina, tema, assunto, origem); a escolha vale para todos os cartões, fica
+   neste aparelho e vai para o Drive junto com a letra e os ícones (progress.preferencias). */
+const PARTES_CAB = [['disciplina', 'Disciplina'], ['tema', 'Tema'], ['assunto', 'Assunto da questão'], ['origem', 'Banca, edição, questão e nº do cartão']];
+if (!uiPrefs.cabecalhoOculto || typeof uiPrefs.cabecalhoOculto !== 'object') uiPrefs.cabecalhoOculto = {};
+const cartOrigemEl = document.getElementById('cartOrigem');
+cartOrigemEl.insertAdjacentHTML('beforebegin', '<div class="cart-cab-ctrl" id="cartCabCtrl">'
+    + '<button type="button" class="cart-cab-olho" id="cartCabBtn" aria-haspopup="true" aria-expanded="false" title="Mostrar ou ocultar partes do cabeçalho">👁</button>'
+    + '<div class="cart-cab-menu" id="cartCabMenu" hidden><b>Mostrar no cabeçalho</b>'
+    + PARTES_CAB.map(([k, r]) => `<label><input type="checkbox" data-parte="${k}"> ${r}</label>`).join('') + '</div></div>');
+function aplicarCabecalhoOculto() {
+    const oc = uiPrefs.cabecalhoOculto || {};
+    PARTES_CAB.forEach(([k]) => {
+        cartOrigemEl.classList.toggle('oc-' + k, !!oc[k]);
+        const cb = document.querySelector(`#cartCabMenu input[data-parte="${k}"]`); if (cb) cb.checked = !oc[k];
+    });
+    document.getElementById('cartCabBtn').classList.toggle('algo-oculto', PARTES_CAB.some(([k]) => oc[k]));
+}
+document.getElementById('cartCabBtn').addEventListener('click', e => {
+    const m = document.getElementById('cartCabMenu'); m.hidden = !m.hidden; e.currentTarget.setAttribute('aria-expanded', String(!m.hidden));
+});
+document.getElementById('cartCabMenu').addEventListener('change', e => {
+    const k = e.target.dataset.parte; if (!k) return;
+    uiPrefs.cabecalhoOculto = Object.assign({}, uiPrefs.cabecalhoOculto, { [k]: !e.target.checked });
+    salvarUi(); guardarPrefsNoProgresso(); aplicarCabecalhoOculto();
+});
+document.addEventListener('click', e => {
+    const m = document.getElementById('cartCabMenu');
+    if (!m.hidden && !e.target.closest('#cartCabCtrl')) { m.hidden = true; document.getElementById('cartCabBtn').setAttribute('aria-expanded', 'false'); }
+});
+const _aplicarPrefsDoProgressoCab = aplicarPrefsDoProgresso;
+aplicarPrefsDoProgresso = function (...a) { const r = _aplicarPrefsDoProgressoCab(...a); aplicarCabecalhoOculto(); return r; };
+aplicarCabecalhoOculto();
 
 /* ---------- cronômetro dos cartões ---------- */
 const _cartTempoPadrao = { modo: 'off', seg: 30, min: 20, auto: false };

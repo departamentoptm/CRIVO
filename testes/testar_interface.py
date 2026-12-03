@@ -747,9 +747,10 @@ def t_indicador(page, url):
 def t_cabecalho_historico(page, url):
     page.evaluate("showScreen(resolvingScreen)")
     quadro(page)
-    q = page.evaluate("[currentExam, currentYear, String(questoes[questaoAtualIndex].num), disciplinaDe(currentExam, currentYear, questoes[questaoAtualIndex].num), temaDe(currentExam, currentYear, questoes[questaoAtualIndex].num)]")
+    q = page.evaluate("[currentExam, currentYear, String(questoes[questaoAtualIndex].num), disciplinaDe(currentExam, currentYear, questoes[questaoAtualIndex].num)]")
     sub = page.frame_locator("#questionFrame").locator(".crivo-origem").inner_text().strip()
-    assert sub == " - ".join(x for x in q[:2] + q[3:] if x), f"subtítulo errado: {sub!r} {q}"
+    assert sub == " - ".join(x for x in q[:2] + [q[3]] if x), f"subtítulo errado (sem tema, como antes): {sub!r} {q}"
+    assert page.frame_locator("#questionFrame").locator(".crivo-origem button").count() == 0, "a linha da resolução não deve ter botão de ocultar"
     page.evaluate("""() => { const [b, a, n] = [currentExam, currentYear, String(questoes[questaoAtualIndex].num)];
         const d = new Date(Date.now() - 5000).toISOString();
         progress.registro.push({ data: d, prova: b, ano: a, questao: n, acao: 'confirmou', opcao: 'A', correta: 'B', tempoMs: 65000 });
@@ -1010,19 +1011,6 @@ def t_at39_cloze(page, url):
     page.evaluate("() => { const g = progress.grifados.find(g => g.numero === 11); g.numero = null; g.lado = null; delete g.frase; atualizarCorGrifos(); salvarBackup(); }")
 
 
-@teste("atualização 39: linha banca - edição - disciplina - tema pode ser ocultada (vale para todas e vai para o Drive)")
-def t_at39_origem(page, url):
-    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
-    f.locator(".crivo-origem .co-btn").click()
-    assert f.locator(".crivo-origem").evaluate("e => e.classList.contains('co-oculta') && getComputedStyle(e).fontSize === '0px'"), "a linha não foi ocultada"
-    assert page.evaluate("uiPrefs.ocultarOrigem === true && progress.preferencias.ocultarOrigem === true"), "a escolha não foi guardada no progresso"
-    page.click("#nextBtn"); f = quadro(page); page.wait_for_timeout(400)
-    assert f.locator(".crivo-origem").evaluate("e => e.classList.contains('co-oculta')"), "a próxima questão deveria vir com a linha oculta"
-    f.locator(".crivo-origem .co-btn").click()
-    assert not f.locator(".crivo-origem").evaluate("e => e.classList.contains('co-oculta')"), "a linha não voltou"
-    page.click("#prevBtn"); quadro(page)
-
-
 @teste("atualização 39: cabeçalho do cartão, abrir a questão no grifo e voltar aos cartões")
 def t_at39_cartao(page, url):
     page.evaluate("showScreen(resolvingScreen)"); quadro(page)
@@ -1038,6 +1026,14 @@ def t_at39_cartao(page, url):
     esperado = page.evaluate(f"(() => {{ const c = progress.cartoes['{cid}']; return [disciplinaDe(c.prova, c.ano, c.questao), resumoDe(c.prova, c.ano, c.questao), 'Questão ' + c.questao]; }})()")
     for x in esperado:
         assert not x or x in cab, f"o cabeçalho do cartão não mostra {x!r}: {cab!r}"
+    # 👁: cada parte pode ser ocultada, vale para todos os cartões e vai para o Drive
+    page.click("#cartCabBtn")
+    page.uncheck("#cartCabMenu input[data-parte='assunto']"); page.uncheck("#cartCabMenu input[data-parte='disciplina']")
+    vis = page.evaluate("['.cab-disciplina', '.cab-tema', '.cab-assunto', '.cab-origem'].map(s => { const e = document.querySelector('#cartOrigem ' + s); return e ? getComputedStyle(e).display !== 'none' : null; })")
+    assert vis[0] is not True and vis[2] is not True and vis[3] is True, f"ocultar disciplina e assunto falhou: {vis}"
+    assert page.evaluate("progress.preferencias.cabecalhoOculto.assunto === true && JSON.parse(localStorage.getItem('crivo_ui')).cabecalhoOculto.disciplina === true"), "a escolha do cabeçalho não foi guardada"
+    page.check("#cartCabMenu input[data-parte='assunto']"); page.check("#cartCabMenu input[data-parte='disciplina']")
+    page.click("#cartCabBtn")
     page.click("#cartAbrirBtn")
     page.wait_for_selector("#resolvingScreen:not(.hidden)")
     page.wait_for_selector("#cartVoltarBtn:not([hidden])", timeout=5000)
@@ -1316,7 +1312,7 @@ def main():
             for t in (t_inicio, t_resolucao, t_responder, t_grifar, t_cloze, t_fsrs, t_navegar, t_filtros, t_todas, t_gabarito, t_revisao, t_cartoes, t_cartoes_dias,
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
-                      t_at39_escuro, t_at39_cloze, t_at39_origem, t_at39_cartao, t_at39_simulado,
+                      t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
                       t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
