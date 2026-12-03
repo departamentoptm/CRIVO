@@ -64,15 +64,15 @@ function retencaoVerdadeira(itens, ini = 0, fim = Infinity) {
     r.total = { ok: r.recente.ok + r.maduro.ok, n: r.recente.n + r.maduro.n };
     return r;
 }
-const _pctTxt = z => z.n ? `${_pct(z.ok, z.n)}%` : '—';
+const _pctTxt = z => z.n ? `${_pct(z.ok, z.n)}%` : '-';
 function _fmtDias(d) {
-    if (d == null || !isFinite(d)) return '—';
+    if (d == null || !isFinite(d)) return '-';
     if (d < 1) return 'menos de 1 dia';
     if (d < 31) return `${Math.round(d)} ${Math.round(d) === 1 ? 'dia' : 'dias'}`;
     if (d < 365) return `${(d / 30).toFixed(1).replace('.', ',')} meses`;
     return `${(d / 365).toFixed(1).replace('.', ',')} anos`;
 }
-const _fmtSeg = ms => ms ? (ms < 60000 ? `${Math.round(ms / 1000)} s` : _tempoCurto(ms)) : '—';
+const _fmtSeg = ms => ms ? (ms < 60000 ? `${Math.round(ms / 1000)} s` : _tempoCurto(ms)) : '-';
 const _dataCurta = t => new Date(t).toLocaleDateString('pt-BR');
 const _dataHora = t => new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 const _difPct = d => Math.round((d - 1) / 9 * 100);
@@ -123,7 +123,7 @@ function _botoesResposta(itens, ini) {
             const c = { 1: 0, 2: 0, 3: 0, 4: 0 };
             itens.forEach(x => x.log.forEach(l => { if (l.t >= ini && f(l)) c[l.nota]++; }));
             const n = c[1] + c[2] + c[3] + c[4];
-            return `<tr><th>${rot}</th>${[1, 2, 3, 4].map(g => `<td>${c[g]}</td>`).join('')}<td>${n ? _pct(n - c[1], n) + '%' : '—'}</td></tr>`;
+            return `<tr><th>${rot}</th>${[1, 2, 3, 4].map(g => `<td>${c[g]}</td>`).join('')}<td>${n ? _pct(n - c[1], n) + '%' : '-'}</td></tr>`;
         }).join('') + '</tbody></table></div>';
 }
 function renderPainelCartoes() {
@@ -206,8 +206,8 @@ function renderListaPainel() {
         + lista.map(x => `<tr class="cart-linha" data-id="${escapeHtml(x.id)}" tabindex="0" role="button">`
             + `<td>${escapeHtml(`${x.c.prova} ${x.c.ano} Q${x.c.questao} · nº ${x.c.numero} · ${x.c.dir === 'cz' ? 'Cloze' : x.c.dir === 'vf' ? 'V→F' : 'F→V'}`)}${x.orfao ? ' ⚠️' : ''}</td>`
             + `<td><span class="cart-classe ${x.classe}">${ROTULO_CLASSE[x.classe]}</span></td>`
-            + `<td>${x.estado ? _dataCurta(x.estado.proxima) : '—'}</td><td>${x.estado ? _fmtDias(_ivlDias(x.estado)) : '—'}</td>`
-            + `<td>${x.estado ? _difPct(x.estado.d) + '%' : '—'}</td><td>${x.log.length}</td><td>${x.log.filter(l => l.nota === 1).length}</td></tr>`).join('')
+            + `<td>${x.estado ? _dataCurta(x.estado.proxima) : '-'}</td><td>${x.estado ? _fmtDias(_ivlDias(x.estado)) : '-'}</td>`
+            + `<td>${x.estado ? _difPct(x.estado.d) + '%' : '-'}</td><td>${x.log.length}</td><td>${x.log.filter(l => l.nota === 1).length}</td></tr>`).join('')
         + '</tbody></table></div>';
 }
 function abrirPainelCartoes(abrir) {
@@ -263,20 +263,20 @@ function abrirDadosCartao(id) {
             : `<div class="cart-info-faces"><div><small>Frente</small>${_paraHtml(c.frente || [])}</div><div><small>Verso</small>${_paraHtml(c.verso || [])}</div></div>`)
         + '<div class="cart-info-grade">'
         + lin('Classificação', `<span class="cart-classe ${classe}">${ROTULO_CLASSE[classe]}</span>`)
-        + lin('Criado em', c.criado ? _dataCurta(c.criado) : '—')
-        + lin('Primeira revisão', log.length ? _dataCurta(log[0].t) : '—')
-        + lin('Última revisão', log.length ? _dataCurta(log[log.length - 1].t) : '—')
+        + lin('Criado em', c.criado ? _dataCurta(c.criado) : '-')
+        + lin('Primeira revisão', log.length ? _dataCurta(log[0].t) : '-')
+        + lin('Última revisão', log.length ? _dataCurta(log[log.length - 1].t) : '-')
         + lin('Próxima revisão', estado ? _dataCurta(estado.proxima) : 'nova')
-        + lin('Intervalo', estado ? _fmtDias(_ivlDias(estado)) : '—')
-        + lin('Estabilidade', estado ? _fmtDias(estado.s) : '—')
-        + lin('Dificuldade', estado ? _difPct(estado.d) + '%' : '—')
-        + lin('Retenção atual', estado ? Math.round(100 * fsrsR(Math.max(0, (agora - estado.ultima) / DIA_MS), estado.s)) + '%' : '—')
+        + lin('Intervalo', estado ? _fmtDias(_ivlDias(estado)) : '-')
+        + lin('Estabilidade', estado ? _fmtDias(estado.s) : '-')
+        + lin('Dificuldade', estado ? _difPct(estado.d) + '%' : '-')
+        + lin('Retenção atual', estado ? Math.round(100 * fsrsR(Math.max(0, (agora - estado.ultima) / DIA_MS), estado.s)) + '%' : '-')
         + lin('Revisões', log.length) + lin('Erros (lapsos)', log.filter(l => l.nota === 1 && (l.antes === 'recente' || l.antes === 'maduro')).length)
         + lin('Tempo médio', _fmtSeg(tempos.length ? tot / tempos.length : 0)) + lin('Tempo total', _fmtSeg(tot))
         + '</div>'
         + (log.length ? '<div class="cart-tabela-wrap"><table class="cart-tabela"><thead><tr><th>Data</th><th>Tipo</th><th>Nota</th><th>Intervalo</th><th>Dificuldade</th><th>Tempo</th></tr></thead><tbody>'
             + log.slice().reverse().map(l => `<tr><td>${_dataHora(l.t)}</td><td>${_tipoRevisao(l.antes)}</td><td class="nota-${l.nota}">${NOTAS_CARTAO[l.nota]}</td>`
-                + `<td>${_fmtDias(l.ivl)}</td><td>${_difPct(l.d)}%</td><td>${l.tempoMs ? _fmtSeg(l.tempoMs) : '—'}</td></tr>`).join('')
+                + `<td>${_fmtDias(l.ivl)}</td><td>${_difPct(l.d)}%</td><td>${l.tempoMs ? _fmtSeg(l.tempoMs) : '-'}</td></tr>`).join('')
             + '</tbody></table></div>' : '<p class="desemp-nota">Este cartão ainda não foi revisado.</p>')
         + '<div class="escolha-botoes cart-info-botoes"><button type="button" class="aparencia-btn" data-acao="questao">📄 Abrir a questão de origem</button>'
         + '<button type="button" class="aparencia-btn" data-acao="fechar">Fechar</button></div></div>';
@@ -383,7 +383,7 @@ function miniCartoes(z) {
     const fundo = tot ? 'conic-gradient(' + CLASSES_CARTAO.map(([k, , cor]) => { const p = 100 * z.cont[k] / tot, seg = `${cor} ${acc.toFixed(2)}% ${(acc + p).toFixed(2)}%`; acc += p; return seg; }).join(', ') + ')' : '#e5e7eb';
     const tit = tot ? CLASSES_CARTAO.map(([k, r]) => `${r}: ${z.cont[k]}`).join(', ') : 'Nenhum cartão';
     return `<span class="graf-cartoes" title="${tit}"><span class="rosca-mini" style="background:${fundo}"></span>`
-        + `<small>🃏 ${tot}<br>Retenção ${tot && z.n ? _pct(z.ok, z.n) + '%' : '—'}</small></span>`;
+        + `<small>🃏 ${tot}<br>Retenção ${tot && z.n ? _pct(z.ok, z.n) + '%' : '-'}</small></span>`;
 }
 /* "🃏 Cartões" de um tema ou disciplina: todos os cartões dele (os que vencem primeiro), mesmo os que ainda não venceram */
 async function abrirCartoesDoGrupo(disc, tema) {

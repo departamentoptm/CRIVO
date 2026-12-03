@@ -261,6 +261,15 @@ function criarGrifoDaSelecao() {
     }
     if (!Array.isArray(progress.grifados)) progress.grifados = [];
     progress.grifados.push(h);
+    if (fora && fora.numero && fora.lado === 'verso' && !contidos.length) {
+        /* dentro de um verso: sugere a frente do mesmo cartão e abre a janela para confirmar */
+        h.numero = fora.numero; h.lado = 'frente'; h.atualizado = h.criadoEm;
+        envolverIntervalo(doc, T, s, e, h);
+        sel.removeAllRanges(); setDirty(true); salvarBackup();
+        const sp = doc.querySelector(`.crivo-highlight[data-grifo-id="${h.id}"]`);
+        if (sp) setTimeout(() => abrirEditorGrifo(sp), 30);
+        return;
+    }
     if (contidos.length) {
         /* os que ficam logo dentro do novo (não dentro de outro contido) passam a ser "de dentro" dele */
         const diretos = contidos.filter(([id, r]) => !contidos.some(([id2, r2]) => id2 !== id && r[0] >= r2[0] && r[1] <= r2[1] && (r2[1] - r2[0]) > (r[1] - r[0])));

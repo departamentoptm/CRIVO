@@ -120,7 +120,7 @@ function atualizarContagemPool() {
    se uma disciplina não tem questões suficientes (ex.: "só novas"), o que falta vai para as outras, na mesma
    proporção. Dentro de cada disciplina e na ordem final, a escolha é aleatória. */
 function _sortearProporcional(pool, cfg, semente) {
-    const disc = q => disciplinaDe(q.b, q.a, q.n) || '—';
+    const disc = q => disciplinaDe(q.b, q.a, q.n) || '-';
     const ref = new Map();
     for (const q of _questoesDoAcervo()) {
         if (cfg.bancas.length && !cfg.bancas.includes(q.b)) continue;
@@ -240,7 +240,7 @@ async function finalizarSimulado(motivo) {
 /* ---------- tela do simulado: montar, em andamento, resultado e histórico ---------- */
 function atualizarBotaoSimuladoHome() {
     const b = document.getElementById('simuladoBtnHome');
-    if (b) b.textContent = modoSimulado ? `📝 Simulado em andamento — ${_fmtRestante(modoSimulado.fimPrevisto - Date.now())}` : '📝 Simulado';
+    if (b) b.textContent = modoSimulado ? `📝 Simulado em andamento - ${_fmtRestante(modoSimulado.fimPrevisto - Date.now())}` : '📝 Simulado';
 }
 const _showHomeSim = showHome;
 showHome = function () { _showHomeSim(); try { atualizarBotaoSimuladoHome(); } catch {} };
@@ -288,7 +288,7 @@ function renderResultadoSimulado(id) {
     });
     const avaliadas = new Map();
     (progress.avaliacoes || []).forEach(v => { if (v.data >= r.fim) avaliadas.set(`${v.prova}|${v.ano}|${v.questao}`, +v.nota); });
-    el.innerHTML = `<section class="desemp-bloco"><h2 class="sim-res-titulo">📊 Resultado — ${new Date(r.inicio).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`
+    el.innerHTML = `<section class="desemp-bloco"><h2 class="sim-res-titulo">📊 Resultado - ${new Date(r.inicio).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}`
         + '<button type="button" class="sim-fechar" id="simFecharResultadoBtn" title="Fechar este resultado" aria-label="Fechar este resultado">✕</button></h2>'
         + `<div class="desemp-resumo"><div><b>${ac.certas}/${ac.n}</b><span>acertos</span></div><div><b>${_pct(ac.certas, ac.n)}%</b><span>de acerto</span></div>`
         + `<div><b>${_fmtRestante(r.usadoMs).replace(/^0:/, '')}</b><span>de ${r.duracaoMin} min${r.motivo === 'tempo' ? ' (tempo esgotado)' : ''}</span></div></div>`

@@ -243,7 +243,7 @@ function openHistoricoModal(banca, ano, num) {
     overlay.id = 'historicoModalOverlay';
     overlay.innerHTML = `
         <div class="modal">
-            <h3>📜 Histórico — ${escapeHtml(banca)} ${escapeHtml(ano)} Q${escapeHtml(num)}</h3>
+            <h3>📜 Histórico - ${escapeHtml(banca)} ${escapeHtml(ano)} Q${escapeHtml(num)}</h3>
             <div id="historicoList"></div>
             <button class="back-btn" style="margin-top:1rem;background:#6c757d;color:white;width:100%;" id="closeHistoricoBtn">Fechar</button>
         </div>`;
@@ -256,10 +256,10 @@ function openHistoricoModal(banca, ano, num) {
         const label = ev.acao === 'confirmou' ? 'Confirmou' : 'Restaurou';
         const corretaTxt = ev.correta ? ` (correta: ${escapeHtml(ev.correta)})` : '';
         const conf = ev.tempoMs != null ? +ev.tempoMs : null, leit = (progress.leituras || {})[ev.data];
-        const fmt = ms => ms == null ? '—' : fmtTempo(ms);
+        const fmt = ms => ms == null ? '-' : fmtTempo(ms);
         const tempoTxt = ev.acao === 'confirmou'
             ? `<span class="hist-tempos">⏱ até confirmar: <b>${fmt(conf)}</b> · na correção: <b>${fmt(leit != null ? +leit : null)}</b>`
-              + ` · total: <b>${conf == null && leit == null ? '—' : fmtTempo((conf || 0) + (+leit || 0))}</b></span>` : '';
+              + ` · total: <b>${conf == null && leit == null ? '-' : fmtTempo((conf || 0) + (+leit || 0))}</b></span>` : '';
         item.innerHTML = `<span style="font-size:.9rem;">${label} <b>${escapeHtml(ev.opcao || '?')}</b>${corretaTxt} em ${dataStr}</span>${tempoTxt}`;
         list.appendChild(item);
     });

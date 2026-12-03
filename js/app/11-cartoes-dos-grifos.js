@@ -60,7 +60,8 @@ function paresDosGrifos() {
     const pares = new Map();
     for (const [k, p] of porNumero) {
         if (!p.frente.length || !p.verso.length) continue;
-        const frente = unicos(p.frente).map(f => _semVersosDentro(f, p.verso)), verso = ordenar(p.verso);
+        /* um lado dentro do outro: o de fora mostra "[...]" no lugar do de dentro (vale nos dois sentidos) */
+        const frente = unicos(p.frente).map(f => _semVersosDentro(f, p.verso)), verso = unicos(p.verso).map(v => _semVersosDentro(v, p.frente));
         const [prova, ano, questao, numero] = k.split('|');
         for (const dir of ['fv', 'vf']) pares.set(`${k}|${dir}`, { prova, ano, questao, numero, dir, frente, verso });
     }
@@ -188,7 +189,7 @@ let cartDiaSel = null, cartFila = [], cartFeitos = 0, cartMostrando = false, car
 function atualizarContagemCartoes() {
     if (!cartoesBtnHome || !currentRA) return;
     const n = cartoesDeHoje().length;
-    cartoesBtnHome.textContent = `🃏 Cartões dos grifos${n ? ` — ${n} para hoje` : ''}`;
+    cartoesBtnHome.textContent = `🃏 Cartões dos grifos${n ? ` - ${n} para hoje` : ''}`;
 }
 const _showHomeCartoes = showHome;
 showHome = function () { _showHomeCartoes(); try { atualizarContagemCartoes(); } catch (e) { console.warn('cartões:', e); } };

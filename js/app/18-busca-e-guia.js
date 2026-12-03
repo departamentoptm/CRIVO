@@ -126,7 +126,7 @@ const GUIA_KEY = 'crivo_guia_visto';
 const GUIAS = {
     inicio: { tela: 'authScreen', passos: [
         ['#startBtnHome', 'Resolver questões', 'Abre as questões. Na barra de cima você escolhe banca, edição e disciplina. Dentro da resolução, o ❓ explica cada botão.'],
-        ['#metaPlanoHoje', 'Meta de hoje', 'Quantas questões o seu plano de estudo pede para hoje e quantas você já fez. Toque para abrir o plano.'],
+        ['#planoHome', 'Plano de hoje', 'Quantos dias faltam para a prova principal e quanto do plano de hoje você já fez (cartões, revisões e questões novas). O botão passa por tudo na ordem do seu plano; tocar na contagem abre o plano.'],
         ['#revisaoBtnHome', 'Revisão espaçada', 'As questões que você errou ou classificou como Difícil voltam no dia certo, calculado pelo FSRS (o algoritmo do Anki).'],
         ['#cartoesBtnHome', 'Cartões dos grifos', 'Os trechos que você grifa viram cartões de memorização (frente e verso ou cloze), revisados aqui no mesmo esquema do Anki.'],
         ['#viewProgressBtn', 'Meu gabarito', 'Todas as suas respostas por banca e edição, com acertos e erros. Dá para refazer grupos de questões e ver o que você fez num dia.'],
@@ -214,11 +214,11 @@ const GUIAS = {
         ['#painelDesempenho .desemp-filtros', 'Filtros do gráfico', 'Banca, edição, disciplina, forma de agrupar, só erros ou acertos e filtro por data.'],
         ['.dm-btn', 'Medida do acerto', 'Troca o gráfico entre a última resposta e a 1ª resposta de cada questão.'],
         ['#desempGrafico', 'Por disciplina e tema', 'Barras das questões (acertos, erros, não respondidas) e, à esquerda, a rosca dos cartões. Toque numa disciplina para ver os temas. "Praticar" abre as questões; "🃏 Cartões" abre os cartões.'],
-        ['#planoProva', 'Prova e data', 'Escolha a prova principal e a data dela.'],
-        ['#painelPlano .plano-dias', 'Dias e horários', 'Marque os dias e os horários em que você pode estudar. O plano calcula quantas questões cabem pelo seu tempo médio.'],
-        ['#planoLimiteChk <label', 'Limite diário', 'Opcional: um máximo de questões (revisões e novas) por dia.'],
-        ['#planoSalvarBtn', 'Salvar o plano', 'Calcula o plano e mostra se o ritmo é suficiente para terminar até a prova.'],
-        ['#planoComecarBtn', 'Questões de hoje', 'Abre as questões novas do plano de hoje, distribuídas pelo peso de cada disciplina.'],
+        ['#planoCriarBtn', 'Criar plano', 'Abre a janela do plano: provas em ordem de prioridade, dias e horários, ordem do dia e limite.'],
+        ['#painelPlano .plano-hoje', 'Hoje', 'O que o plano pede hoje, na ordem que você escolheu: cartões, revisões e questões novas. Os cartões que não cabem no seu tempo ficam para amanhã.'],
+        ['#planoComecarBtn', 'Estudar o plano de hoje', 'Passa por todas as etapas do dia em sequência. Entre uma etapa e outra, você escolhe continuar ou parar.'],
+        ['#painelPlano .plano-provas', 'Provas', 'O ranking: a 1ª é a principal. Cada prova recebe uma parte das questões novas e mostra se está no ritmo para terminar até a data.'],
+        ['#planoEditarBtn', 'Editar plano', 'Muda as provas e a ordem delas, os dias e horários, a ordem do dia e o limite diário.'],
     ] },
     busca: { tela: 'buscaScreen', passos: [
         ['#buscaInput', 'Palavras', 'Digite uma ou mais palavras. Aparecem as questões que têm todas elas; acentos e maiúsculas não importam.'],

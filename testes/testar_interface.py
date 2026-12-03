@@ -367,37 +367,45 @@ def t_desempenho(page, url):
     page.click("#grupoSairBtn"); page.wait_for_timeout(300)
 
 
-@teste("plano de estudo: cria o plano e começa as questões de hoje")
+@teste("plano de estudo: ranking de provas, dias, ordem do dia, limite e sessão guiada")
 def t_plano(page, url):
     page.click("#homeBtn"); page.wait_for_selector("#desempenhoBtnHome", state="visible")
     page.click("#desempenhoBtnHome"); page.click("#abaPlano")
-    page.fill("#planoData", page.evaluate("somarDias(isoDoDia(Date.now()), 60)"))
-    page.select_option("#planoProva", "AMP")
+    page.click("#planoCriarBtn"); page.wait_for_selector("#planoEdOverlay")
+    ov = "#planoEdOverlay"
+    page.fill(f"{ov} .plano-ed-prova[data-i='0'] input[type=date]", page.evaluate("somarDias(isoDoDia(Date.now()), 60)"))
+    if page.locator(f"{ov} #planoEdNova").count():
+        page.click(f"{ov} button[data-acao='incluir']")
+        assert page.locator(f"{ov} .plano-ed-prova").count() == 2, "não incluiu a segunda prova"
+        pcts = page.evaluate("[...document.querySelectorAll('#planoEdOverlay .plano-ed-pct')].map(e => e.textContent)")
+        assert pcts == ["60%", "40%"], f"as porcentagens do ranking deveriam ser 60/40: {pcts}"
     hoje = page.evaluate("new Date().getDay()")
-    linha = f'.plano-dia[data-dia="{hoje}"]'
-    if not page.locator(f"{linha} input[data-acao=dia]").is_checked():
-        page.check(f"{linha} input[data-acao=dia]"); page.wait_for_timeout(100)
-    page.click(f"{linha} [data-acao=add]"); page.wait_for_timeout(100)      # segundo horário no dia de hoje
-    assert page.locator(f"{linha} .plano-horario").count() == 2, "não acrescentou o segundo horário"
+    if page.get_attribute(f"{ov} .plano-ed-dia[data-dia='{hoje}']", "aria-pressed") != "true":
+        page.click(f"{ov} .plano-ed-dia[data-dia='{hoje}']")
+    page.click(f"{ov} .plano-ed-horas[data-dia='{hoje}'] button[data-acao='add']")
+    assert page.locator(f"{ov} .plano-ed-horas[data-dia='{hoje}'] .plano-horario").count() == 2, "não acrescentou o segundo horário"
+    page.click(f"{ov} .plano-ed-ordem[data-i='2'] button[data-acao='osubir']")     # novas antes das revisões
+    page.click(f"{ov} .plano-ed-ordem[data-i='1'] button[data-acao='osubir']")     # novas primeiro
     page.click("#planoSalvarBtn")
+    page.wait_for_selector("#planoEdOverlay", state="detached")
+    pl = page.evaluate("progress.plano")
+    assert pl["ordem"] == ["novas", "cartoes", "revisoes"], f"a ordem do dia não foi salva: {pl['ordem']}"
+    assert pl["disponibilidade"][str(hoje)].__len__() == 2 and pl["prova"] == pl["provas"][0]["banca"], "o plano não foi salvo"
     txt = page.inner_text("#painelPlano")
-    assert "Faltam 60 dias" in txt and "Questões novas para hoje" in txt, "o plano não foi calculado: " + txt[:200]
-    assert "Ritmo" in txt or "Todas as questões" in txt, "faltou a situação do plano (ritmo)"
-    assert "No ritmo do plano" not in txt, "a frase antiga do ritmo deveria ter saído"
-    assert page.evaluate(f"!!progress.plano && progress.plano.disponibilidade[{hoje}].length === 2"), "o plano não foi salvo com os horários"
-    assert page.locator("#metaValor").count() == 0, "a meta diária não deve ser escolhida à mão"
-    assert "cabem" in page.inner_text(".plano-capacidade"), "faltou quantas questões cabem hoje"
-    page.check("#planoLimiteChk"); page.fill("#planoLimite", "4"); page.click("#planoSalvarBtn")
-    assert page.evaluate("progress.plano.limiteDiario") == 4, "o limite diário não foi salvo"
-    txt = page.inner_text(".plano-capacidade")
-    assert "limite de 4" in txt and "min por questão" in txt, "faltou o tempo por questão com o limite: " + txt
-    assert page.evaluate("calcularPlano(planoAtivo()).metaHoje") <= 4, "a meta do dia deve respeitar o limite"
-    page.uncheck("#planoLimiteChk"); page.click("#planoSalvarBtn")
+    assert "principal" in txt and "Questões novas" in txt and "Estudar o plano de hoje" in txt, "o resumo do plano não apareceu: " + txt[:300]
+    page.click("#planoEditarBtn"); page.check("#planoLimiteChk"); page.fill("#planoLimite", "4"); page.click("#planoSalvarBtn")
+    assert page.evaluate("progress.plano.limiteDiario") == 4 and page.evaluate("calcularPlano(planoAtivo()).etapas.novas.n") <= 4, "o limite diário não vale"
+    page.click("#planoEditarBtn"); page.uncheck("#planoLimiteChk"); page.click("#planoSalvarBtn")
     assert not page.evaluate("progress.plano.limiteDiario"), "o limite deveria ter sido desligado"
-    page.click("#planoComecarBtn")
-    page.wait_for_selector("#resolvingScreen:not(.hidden)")
-    assert "Plano de hoje" in page.inner_text("#grupoAviso"), "as questões do plano não abriram"
-    page.click("#grupoSairBtn"); page.wait_for_timeout(300)
+    if page.evaluate("calcularPlano(planoAtivo()).lista.length"):
+        page.click("#planoComecarBtn")
+        page.wait_for_selector("#resolvingScreen:not(.hidden)")
+        assert "Plano de hoje" in page.inner_text("#grupoAviso"), "a sessão guiada não abriu as questões novas"
+        page.evaluate("planoGuiado.lista = []")                       # finge que terminou a etapa
+        page.wait_for_selector("#planoTransicao", timeout=4000)
+        page.click("#planoTransicao button[data-acao='parar']")
+        page.wait_for_selector("#authScreen:not(.hidden)")
+    page.evaluate("planoGuiado = null")
 
 
 @teste("meta do dia calculada pelo plano (tela inicial) e sequência no desempenho")
@@ -406,8 +414,9 @@ def t_meta(page, url):
     page.evaluate("abrirTelaDesempenho()"); page.click("#abaDesempenho"); page.wait_for_selector("#painelDesempenho", state="visible")
     assert "dias seguidos" in page.inner_text("#painelDesempenho"), "a sequência deveria estar na aba Desempenho"
     page.click("#backFromDesempenhoBtn"); page.wait_for_timeout(200)
-    page.wait_for_selector("#metaPlanoHoje", state="visible")
-    assert "Plano de hoje" in page.inner_text("#metaPlanoHoje"), "a meta do plano deveria aparecer na tela inicial"
+    page.wait_for_selector("#planoHome", state="visible")
+    assert "Faltam" in page.inner_text("#metaPlanoHoje") and "Hoje:" in page.inner_text("#planoHomeTexto"), "a contagem e o andamento do plano deveriam aparecer na tela inicial"
+    assert page.is_visible("#planoHomeBtn"), "faltou o botão do plano na tela inicial"
     html = page.evaluate("document.body.innerHTML")
     assert "🔥" not in html and "👏" not in html, "ainda há emojis de fogo ou palmas"
     m = page.evaluate("mesclarProgresso({ registro: [], metaDiaria: { valor: 3, atualizado: '2026-01-01' } }, { registro: [], metaDiaria: { valor: 9, atualizado: '2026-02-01' } }).metaDiaria.valor")
@@ -688,7 +697,7 @@ def t_tempos(page, url):
 def t_filtro_plano(page, url):
     page.evaluate("showScreen(resolvingScreen)")
     page.click("#filtrosBtn"); page.check("#soPlanoHoje"); page.wait_for_timeout(500)
-    esperado = page.evaluate("questoesDoPlanoDeHoje(planoAtivo(), calcularPlano(planoAtivo()).dist).length")
+    esperado = page.evaluate("calcularPlano(planoAtivo()).lista.length")
     if esperado:
         assert page.evaluate("filtros.listaNome") == "Plano de hoje" and page.evaluate("questoes.length") == esperado, "o filtro do plano não abriu as questões de hoje"
         assert page.is_checked("#soPlanoHoje"), "o filtro do plano deveria ficar marcado"
@@ -1196,9 +1205,11 @@ def t_rot_varios(page, url):
     page.evaluate("showHome(); showScreen(authScreen)")
     page.click("#desempenhoBtnHome"); page.click("#abaPlano")
     antes = page.evaluate("JSON.stringify(progress.plano)")
-    page.fill("#planoData", page.evaluate("somarDias(isoDoDia(Date.now()), -3)"))
+    page.click("#planoEditarBtn" if page.locator("#planoEditarBtn").count() else "#planoCriarBtn")
+    page.fill("#planoEdOverlay .plano-ed-prova[data-i='0'] input[type=date]", page.evaluate("somarDias(isoDoDia(Date.now()), -3)"))
     page.click("#planoSalvarBtn")
     assert "já passou" in page.inner_text("#planoMsg") and page.evaluate("JSON.stringify(progress.plano)") == antes, "data no passado deveria ser recusada"
+    page.click("#planoEdOverlay button[data-acao='cancelar'] >> nth=0")
     page.evaluate("showHome(); showScreen(authScreen)")
     page.click("#buscaBtnHome"); page.wait_for_selector("#buscaScreen:not(.hidden)")
     page.uncheck("#buscaCorrecoes")
@@ -1351,6 +1362,23 @@ def t_at42_inverso(page, url):
     page.click("#nextBtn"); quadro(page); page.click("#prevBtn"); quadro(page)
 
 
+@teste("atualização 43: frente dentro do verso (o verso mostra [...] no lugar da frente)")
+def t_at43_frente_no_verso(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
+    fora = grifar_trecho(page, 0, 40)
+    page.evaluate(f"() => {{ const g = progress.grifados.find(g => g.id === '{fora}'); g.numero = 34; g.lado = 'verso'; atualizarCorGrifos(); }}")
+    dentro = grifar_dentro(page, fora, 30, 38)
+    assert f.locator("#crivoEditor").is_visible(), "a janela deveria abrir para confirmar"
+    g = page.evaluate(f"progress.grifados.find(g => g.id === '{dentro}')")
+    assert g["numero"] == 34 and g["lado"] == "frente", f"o de dentro do verso deveria vir sugerido como frente do mesmo cartão: {g}"
+    page.keyboard.press("Escape")
+    c = page.evaluate("[...paresDosGrifos().entries()].find(([k]) => k.endsWith('|34|fv'))[1]")
+    assert c["frente"] == [g["texto"]] and "[...]" in c["verso"][0] and g["texto"] not in c["verso"][0], f"cartão errado: {c}"
+    page.evaluate(f"""() => {{ progress.grifados = progress.grifados.filter(g => !['{fora}', '{dentro}'].includes(g.id));
+        Object.keys(progress.cartoes).filter(k => k.includes('|34|')).forEach(k => delete progress.cartoes[k]); salvarBackup(); }}""")
+    page.click("#nextBtn"); quadro(page); page.click("#prevBtn"); quadro(page)
+
+
 @teste("atualização 42: revisão dos cartões com o texto em foco (barra, contexto, ações e rodapé)")
 def t_at42_sessao(page, url):
     cid = _cartao_de_teste(page, 32)
@@ -1394,7 +1422,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at42_sessao,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

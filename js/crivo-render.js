@@ -1,9 +1,9 @@
 /* ============================================================
-   CRIVO — Renderizador de questões a partir dos JSONs de prova
+   CRIVO - Renderizador de questões a partir dos JSONs de prova
    ------------------------------------------------------------
    Lê  dados/indice.json                      (quais bancas/edições existem)
-       dados/<BANCA>/<ANO>/questoes.json      (enunciado, alternativas, gabarito — fixo)
-       dados/<BANCA>/<ANO>/correcoes.json     (correções — geradas por IA e corrigíveis)
+       dados/<BANCA>/<ANO>/questoes.json      (enunciado, alternativas, gabarito - fixo)
+       dados/<BANCA>/<ANO>/correcoes.json     (correções - geradas por IA e corrigíveis)
    junta os dois e monta, para cada questão, a MESMA página do template
    (mesmo CSS, mesmos IDs, mesmas funções selectOption/checkAnswer
    e o mesmo protocolo postMessage usado pelo index.html).

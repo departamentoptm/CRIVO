@@ -23,7 +23,7 @@ Faça tudo com a conta Google que é **proprietária** do projeto no Google Clou
 3. **Acesso a dados** (Data access) → a lista de escopos deve ter **só**
    `https://www.googleapis.com/auth/drive.file`. Se houver outros, remova.
 4. **Branding** (Informações da marca):
-   - Nome do app: `CRIVO - UNIOESTE`
+   - Nome do app: `CRIVO`
    - E-mail de suporte do usuário: `departamento.ptm@gmail.com`
    - Logo: envie `img/crivo-logo-120.png` (120 × 120 pixels, deste repositório)
    - Página inicial do app: `https://departamentoptm.github.io/CRIVO/sobre.html`

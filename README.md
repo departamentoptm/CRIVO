@@ -1,4 +1,4 @@
-# CRIVO - UNIOESTE
+# CRIVO
 
 Plataforma **gratuita** para estudar para as provas de residência médica: questões de provas anteriores com
 correção comentada, revisão espaçada, cartões de memorização, simulados, desempenho e plano de estudo.
@@ -6,7 +6,7 @@ correção comentada, revisão espaçada, cartões de memorização, simulados, 
 **Acesse:** https://departamentoptm.github.io/CRIVO/ — sem cadastro; funciona no computador e no celular.
 
 O projeto tem por objetivo dar a todos os estudantes de Medicina acesso a um estudo de qualidade, de forma
-igualitária. É mantido pelo centro acadêmico e pela liga do curso de Medicina da UNIOESTE.
+igualitária. É mantido pelo centro acadêmico e pela liga do curso de Medicina.
 
 ## O que tem no CRIVO
 

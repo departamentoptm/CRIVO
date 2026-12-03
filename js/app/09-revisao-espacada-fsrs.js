@@ -155,7 +155,7 @@ const revisaoBtnHome = document.getElementById('revisaoBtnHome');
 function atualizarContagemRevisao() {
     const n = contarRevisoesPendentes();
     if (revisaoConta) revisaoConta.textContent = n ? `(${n})` : '';
-    if (revisaoBtnHome) revisaoBtnHome.textContent = `🔁 Revisão espaçada${n ? ` — ${n} para hoje` : ''}`;
+    if (revisaoBtnHome) revisaoBtnHome.textContent = `🔁 Revisão espaçada${n ? ` - ${n} para hoje` : ''}`;
 }
 const _renderBottomFiltersRev = renderBottomFilters;
 renderBottomFilters = function () {
@@ -206,7 +206,7 @@ function opcoesRevisao(exam, year, num) {
     const intervalos = {};
     [2, 3, 4].forEach(n => { intervalos[n] = textoIntervalo(fsrsRevisar(u.antes ? { ...u.antes } : null, notaFsrs(n, u.certa), u.t)); });
     let mensagem;
-    if (u.nota) mensagem = `${NOTAS[u.nota]}: próxima revisão ${c ? textoIntervalo(c) : '—'}. Você pode mudar a escolha.`;
+    if (u.nota) mensagem = `${NOTAS[u.nota]}: próxima revisão ${c ? textoIntervalo(c) : '-'}. Você pode mudar a escolha.`;
     else if (!u.certa) mensagem = `Você errou: sem escolha, a questão volta ${c ? textoIntervalo(c) : 'amanhã'}. Se foi só desatenção, classifique.`;
     else if (c) mensagem = `Você acertou: sem escolha, conta como Bom (próxima revisão ${textoIntervalo(c)}).`;
     else mensagem = 'Você acertou. Classifique para incluir esta questão na revisão espaçada.';

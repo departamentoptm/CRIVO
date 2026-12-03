@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CRIVO — Pré-visualização das questões</title>
+<title>CRIVO - Pré-visualização das questões</title>
 <style>
   * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
   body { margin: 0; display: flex; flex-direction: column; height: 100vh; background: #f3eef6; }
@@ -59,7 +59,7 @@ function mostrar() {
   if (r.status === 'sem_correcao') linhas.push('sem correção');
   (r.alertas || []).forEach(a => linhas.push('alerta: ' + a));
   $('avisos').style.display = linhas.length ? 'block' : 'none';
-  $('avisos').textContent = `${q.id} — ` + linhas.join(' | ');
+  $('avisos').textContent = `${q.id} - ` + linhas.join(' | ');
   const html = CrivoRender.montarPagina(edicao, $('num').value);
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html;charset=utf-8' }));
   if (urlAtual) URL.revokeObjectURL(urlAtual);

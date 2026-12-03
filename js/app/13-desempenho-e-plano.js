@@ -309,10 +309,10 @@ function renderDesempenho() {
         + `<div title="O resultado da primeira vez que você respondeu cada questão"><b>${_pct(est1.certas, est1.n)}%</b><span>de acerto na 1ª resposta</span></div>`
         + `<div title="O resultado da última vez que você respondeu cada questão"><b>${_pct(est.certas, est.n)}%</b><span>de acerto na última resposta</span></div>`
         + `<div><b>${sequenciaDeDias()}</b><span>dias seguidos</span></div>`
-        + (() => { const t = temposMedios(); const f = ms => t.nConf ? _tempoCurto(ms) : '—';
+        + (() => { const t = temposMedios(); const f = ms => t.nConf ? _tempoCurto(ms) : '-';
             return `<div title="Média de ${t.nConf} respostas"><b>${f(t.conf)}</b><span>até confirmar (média)</span></div>`
-                + `<div title="Média de ${t.nLeit} leituras"><b>${t.nLeit ? _tempoCurto(t.leit) : '—'}</b><span>na correção (média)</span></div>`
-                + `<div><b>${t.nConf ? _tempoCurto(t.conf + t.leit) : '—'}</b><span>total por questão</span></div>`; })()
+                + `<div title="Média de ${t.nLeit} leituras"><b>${t.nLeit ? _tempoCurto(t.leit) : '-'}</b><span>na correção (média)</span></div>`
+                + `<div><b>${t.nConf ? _tempoCurto(t.conf + t.leit) : '-'}</b><span>total por questão</span></div>`; })()
         + '</div>'
         + '<p class="desemp-nota">Acerto na 1ª resposta: como você foi da primeira vez (não muda ao refazer). Acerto na última: o que você sabe agora. '
         + 'Anuladas, excluídas e questões sem imagem ficam de fora. '
@@ -417,8 +417,6 @@ function _novasDeHojePorDisciplina() {
     }
     return m;
 }
-function planoAtivo() { return progress.plano && !progress.plano.removido && progress.plano.prova ? progress.plano : null; }
-const _priorizar = pl => pl.priorizar !== false;
 
 /* revisões que o FSRS vai gerar: dias depois da primeira resposta em que uma questão "Bom" volta */
 function _deslocamentosTipicos(horizonteDias) {
@@ -463,221 +461,402 @@ function simularPlano(pl, faltam, minQ, fator) {
     }
     return { dias, novasTotal, resta: Math.max(0, resta), fim };
 }
-function _faltamDoPlano(pl) {
-    const nao = _questoesDoAcervo().filter(q => !isRealizada(q.b, q.a, q.n) && !(typeof ehExcluida === 'function' && ehExcluida(q.b, q.a, q.n)));
-    return { prova: nao.filter(q => q.b === pl.prova).length, todas: nao.length };
+
+/* ============================================================
+   PLANO DE ESTUDO (ranking de provas, ordem do dia e sessão guiada)
+   progress.plano = { provas: [{ banca, data }], ordem: ['cartoes','revisoes','novas'], disponibilidade,
+                      limiteDiario, prova, data (= a 1ª do ranking, a principal), atualizado }
+   - Ranking: as questões novas do dia são divididas entre as provas pela posição (1 prova 100%; 2: 60/40;
+     3: 50/30/20; 4: 40/30/20/10; mais: em escada). Uma prova sem questões por fazer ou com a data passada
+     sai da conta e a parte dela vai para as outras. Terminadas as do ranking, entram as outras bancas.
+   - Ordem do dia (escolhida pelo usuário): cada etapa usa o tempo de que precisa e a seguinte fica com o que
+     sobra. Os cartões que não cabem ficam para o dia seguinte, os das provas do ranking primeiro (a
+     principal antes). As questões novas, quando não são a última etapa, ficam no ritmo para terminar a tempo.
+   - Tempo de um cartão: a média medida dos seus cartões (20 s até haver 10 medidas).
+   ============================================================ */
+const ETAPAS_PLANO = { cartoes: '🃏 Cartões', revisoes: '🔁 Revisões', novas: '📝 Questões novas' };
+const ORDEM_PADRAO = ['cartoes', 'revisoes', 'novas'];
+const PESOS_RANK = { 1: [1], 2: [0.6, 0.4], 3: [0.5, 0.3, 0.2], 4: [0.4, 0.3, 0.2, 0.1] };
+function pesosDoRanking(n) {
+    if (PESOS_RANK[n]) return PESOS_RANK[n];
+    const t = n * (n + 1) / 2; return Array.from({ length: n }, (_, i) => (n - i) / t);
 }
-function calcularPlano(pl, leve) {
-    const hoje = isoDoDia(Date.now()), dow = new Date().getDay();
-    const disp = disponibilidadeDoPlano(pl);
-    const dias = Math.round((+new Date(pl.data + 'T12:00:00') - +new Date(hoje + 'T12:00:00')) / DIA_MS);
-    const mq = minutosPorQuestaoMedidos(), minQ = mq.min;
-    const minSemana = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp, d), 0);
-    const minDia = minutosDoDia(disp, dow);
-    const revQ = contarRevisoesPendentes(), revC = cartoesDeHoje().length;
-    const minRev = revQ * minQ + revC * SEGUNDOS_POR_CARTAO / 60;
-    const novasPeloTempo = Math.max(0, Math.floor((minDia - minRev) / minQ));
-    /* quantas questões cabem hoje pelo tempo médio (descontados os cartões) e o limite diário, se houver:
-       o limite conta revisões + novas; o tempo que sobra vira mais tempo por questão (a previsão do plano
-       continua usando o tempo medido) */
-    const minCartoes = revC * SEGUNDOS_POR_CARTAO / 60;
-    const cabem = Math.max(0, Math.floor((minDia - minCartoes) / minQ));
-    const limite = +pl.limiteDiario > 0 ? +pl.limiteDiario : 0;
-    const novas = limite ? Math.max(0, Math.min(novasPeloTempo, limite - revQ)) : novasPeloTempo;
-    const minPorQuestaoNoLimite = limite ? Math.max(0, minDia - minCartoes) / limite : null;
-    const { anos, pesos } = pesosDaProva(_priorizar(pl) ? pl.prova : null);
-    const feitas = _novasDeHojePorDisciplina();
-    const dist = _distribuir(novas, pesos).map(x => Object.assign(x, { feitas: feitas.get(x.d) || 0 }));
-    const falt = _faltamDoPlano(pl);
-    const alvo = _priorizar(pl) ? falt.prova : falt.todas;
-    const sim = dias > 0 && !leve ? simularPlano(pl, alvo, minQ, 1) : { novasTotal: 0, resta: alvo, fim: null };
-    let horasExtra = 0;
-    if (!leve && dias > 0 && sim.resta > 0 && minSemana > 0) {
-        let lo = 1, hi = 1;
-        while (hi < 16 && simularPlano(pl, alvo, minQ, hi).resta > 0) hi *= 2;
-        if (hi < 16) { for (let i = 0; i < 12; i++) { const m = (lo + hi) / 2; if (simularPlano(pl, alvo, minQ, m).resta > 0) lo = m; else hi = m; } horasExtra = Math.ceil(minSemana * (hi - 1) / 60); }
-        else horasExtra = null;
-    }
-    const metaHoje = limite ? Math.min(limite, novas + revQ) : novas + revQ;
-    return { dias, minDia, minSemana, dow, minQ, mq, revQ, revC, minRev, novas, anos, dist, falt, alvo, sim, horasExtra, metaHoje,
-             cabem, limite, minPorQuestaoNoLimite };
+function provasDoPlano(pl) {
+    if (!pl) return [];
+    const l = Array.isArray(pl.provas) && pl.provas.length ? pl.provas : (pl.prova ? [{ banca: pl.prova, data: pl.data }] : []);
+    return l.filter(p => p && p.banca);
 }
-function questoesDoPlanoDeHoje(pl, dist, so) {
-    let naoFeitas = _questoesDoAcervo().filter(q => !isRealizada(q.b, q.a, q.n));
-    if (_priorizar(pl)) naoFeitas.sort((x, y) => (x.b === pl.prova ? 0 : 1) - (y.b === pl.prova ? 0 : 1) || y.a.localeCompare(x.a) || (+x.n) - (+y.n));
-    else naoFeitas = embaralharComSemente(naoFeitas, +isoDoDia(Date.now()).replace(/-/g, ''));     /* mistas, iguais no dia todo */
-    const out = [];
-    for (const x of dist) {
-        if (so && x.d !== so) continue;
-        const resta = Math.max(0, x.q - x.feitas);
-        if (!resta) continue;
-        out.push(...naoFeitas.filter(q => disciplinaDe(q.b, q.a, q.n) === x.d).slice(0, resta).map(q => _chaveQ(q.b, q.a, q.n)));
+function planoAtivo() { const p = progress.plano; return p && !p.removido && provasDoPlano(p).length ? p : null; }
+function ordemDoDia(pl) {
+    const o = Array.isArray(pl && pl.ordem) ? pl.ordem.filter(x => ORDEM_PADRAO.includes(x)) : [];
+    return o.length === 3 && new Set(o).size === 3 ? o : ORDEM_PADRAO.slice();
+}
+const _diasAte = data => Math.round((+new Date(data + 'T12:00:00') - +new Date(isoDoDia(Date.now()) + 'T12:00:00')) / DIA_MS);
+function segundosPorCartao() {
+    const t = [];
+    for (const c of Object.values(progress.cartoes || {})) for (const r of (c && c.revisoes) || []) if (+r.tempoMs > 0) t.push(+r.tempoMs);
+    if (t.length < 10) return 20;
+    const u = t.slice(-200);
+    return Math.max(5, Math.round(u.reduce((a, b) => a + b, 0) / u.length / 1000));
+}
+const _rankDe = pl => { const m = new Map(); provasDoPlano(pl).forEach((p, i) => m.set(p.banca, i)); return b => (m.has(b) ? m.get(b) : 999); };
+/* cartões do dia, os das provas do ranking primeiro (a principal antes); dentro de cada prova, a ordem de sempre */
+function cartoesDoPlanoDeHoje(pl) {
+    const r = _rankDe(pl);
+    return cartoesDeHoje().map((x, i) => ({ x, i })).sort((a, b) => r(a.x.c.prova) - r(b.x.c.prova) || a.i - b.i).map(o => o.x);
+}
+const _listarCartoesDoDiaPlano = listarCartoesDoDia;
+listarCartoesDoDia = function (dia) {
+    const l = _listarCartoesDoDiaPlano(dia), pl = planoAtivo();
+    if (!pl) return l;
+    const r = _rankDe(pl);
+    return l.map((x, i) => ({ x, i })).sort((a, b) => r(a.x.c.prova) - r(b.x.c.prova) || a.i - b.i).map(o => o.x);
+};
+function _diasDeEstudoAte(pl, data) {
+    const disp = disponibilidadeDoPlano(pl), hoje = isoDoDia(Date.now()), D = Math.min(Math.max(0, _diasAte(data)), 1100);
+    let n = 0;
+    for (let t = 0; t < D; t++) if (minutosDoDia(disp, new Date(+new Date(hoje + 'T12:00:00') + t * DIA_MS).getDay()) > 0) n++;
+    return n;
+}
+/* divide n vagas pelos pesos, sem passar do que cada um tem; o que não cabe vai para os outros */
+function _cotas(n, itens) {
+    const cota = itens.map(() => 0);
+    let resta = n;
+    for (let volta = 0; volta < 20 && resta > 0; volta++) {
+        const abertos = itens.map((x, i) => i).filter(i => cota[i] < itens[i].max);
+        if (!abertos.length) break;
+        const tot = abertos.reduce((t, i) => t + itens[i].peso, 0) || abertos.length;
+        const partes = abertos.map(i => { const x = resta * (itens[i].peso || (tot === abertos.length ? 1 : 0)) / tot; return { i, x, f: Math.floor(x) }; });
+        let dado = 0;
+        for (const p of partes) { const k = Math.min(p.f, itens[p.i].max - cota[p.i]); cota[p.i] += k; dado += k; }
+        resta -= dado;
+        for (const p of partes.sort((a, b) => (b.x - b.f) - (a.x - a.f) || a.i - b.i)) {
+            if (resta <= 0) break;
+            if (cota[p.i] < itens[p.i].max) { cota[p.i]++; resta--; dado++; }
+        }
+        if (!dado) break;
     }
+    return cota;
+}
+/* questões novas de uma banca: pelo peso das disciplinas dela, as edições mais recentes primeiro */
+function _novasDaBanca(banca, n, naoFeitas) {
+    if (n <= 0) return [];
+    const daBanca = naoFeitas.filter(q => q.b === banca).sort((x, y) => y.a.localeCompare(x.a) || (+x.n) - (+y.n));
+    const { pesos } = pesosDaProva(banca), usadas = new Set(), out = [];
+    for (const x of _distribuir(n, pesos)) {
+        for (const q of daBanca) { if (out.length >= n || x.q <= 0) break; if (!usadas.has(q) && disciplinaDe(q.b, q.a, q.n) === x.d) { usadas.add(q); out.push(q); x.q--; } }
+    }
+    for (const q of daBanca) { if (out.length >= n) break; if (!usadas.has(q)) { usadas.add(q); out.push(q); } }
     return out;
 }
+function calcularPlano(pl) {
+    const hoje = isoDoDia(Date.now()), dow = new Date().getDay(), disp = disponibilidadeDoPlano(pl);
+    const mq = minutosPorQuestaoMedidos(), minQ = mq.min, segC = segundosPorCartao();
+    const minDia = minutosDoDia(disp, dow), minSemana = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp, d), 0);
+    const ordem = ordemDoDia(pl), limite = +pl.limiteDiario > 0 ? +pl.limiteDiario : 0;
+    const naoFeitas = _questoesDoAcervo().filter(q => !isRealizada(q.b, q.a, q.n) && !(typeof ehExcluida === 'function' && ehExcluida(q.b, q.a, q.n)));
+    const faltamPor = new Map(); naoFeitas.forEach(q => faltamPor.set(q.b, (faltamPor.get(q.b) || 0) + 1));
+    const provas = provasDoPlano(pl).map((p, i) => ({ banca: p.banca, data: p.data || '', pos: i, dias: p.data ? _diasAte(p.data) : null, faltam: faltamPor.get(p.banca) || 0 }));
+    const ativas = provas.filter(p => p.faltam > 0 && (p.dias == null || p.dias >= 0));
+    const pesos = pesosDoRanking(ativas.length);
+    ativas.forEach((p, i) => { p.peso = pesos[i]; });
+    /* ritmo: quantas questões novas por dia de estudo para terminar cada prova até a data dela */
+    const ritmo = ativas.reduce((s, p) => s + (p.data && p.dias > 0 ? p.faltam / Math.max(1, _diasDeEstudoAte(pl, p.data)) : 0), 0);
+    const cartoes = cartoesDoPlanoDeHoje(pl), revQ = contarRevisoesPendentes();
+    const feitasHoje = [...primeirasRespostas().values()].filter(r => isoDoDia(+new Date(r.data)) === hoje).length;
+    let livre = minDia;
+    const etapas = {};
+    ordem.forEach((et, idx) => {
+        if (et === 'cartoes') {
+            const n = Math.min(cartoes.length, Math.max(0, Math.floor(livre * 60 / segC)));
+            etapas.cartoes = { total: cartoes.length, n, ids: cartoes.slice(0, n).map(x => x.id), min: n * segC / 60 };
+            livre -= etapas.cartoes.min;
+        } else if (et === 'revisoes') {
+            etapas.revisoes = { n: revQ, min: revQ * minQ };
+            livre = Math.max(0, livre - etapas.revisoes.min);
+        } else {
+            let n = Math.max(0, Math.floor(livre / minQ));
+            if (idx < ordem.length - 1) n = Math.min(n, Math.ceil(ritmo));
+            if (limite) n = Math.min(n, limite);
+            const rest = Math.max(0, n - feitasHoje);
+            etapas.novas = { n, feitas: Math.min(feitasHoje, n), rest, min: rest * minQ };
+            livre -= etapas.novas.min;
+        }
+    });
+    /* as questões novas que faltam hoje, divididas pelo ranking (depois as outras bancas) */
+    const rest = minDia ? etapas.novas.rest : 0;
+    let lista = [];
+    if (ativas.length) {
+        const cotas = _cotas(rest, ativas.map(p => ({ peso: p.peso, max: p.faltam })));
+        ativas.forEach((p, i) => { p.hoje = cotas[i]; lista.push(..._novasDaBanca(p.banca, cotas[i], naoFeitas)); });
+    }
+    if (lista.length < rest) {                                  /* ranking terminado: as outras bancas, pelo que falta em cada uma */
+        const outras = [...faltamPor.keys()].filter(b => !ativas.some(p => p.banca === b));
+        const cotas = _cotas(rest - lista.length, outras.map(b => ({ peso: faltamPor.get(b), max: faltamPor.get(b) })));
+        outras.forEach((b, i) => lista.push(..._novasDaBanca(b, cotas[i], naoFeitas)));
+    }
+    lista = lista.map(q => _chaveQ(q.b, q.a, q.n));
+    /* situação de cada prova: no ritmo se a parte dela nas questões novas de cada dia de estudo dá conta até a data */
+    const diasSem = ORDEM_DIAS.filter(d => minutosDoDia(disp, d) > 0).length;
+    let porDia = Math.floor(Math.max(0, minSemana / Math.max(1, diasSem) - (etapas.revisoes.min + etapas.cartoes.min)) / minQ);
+    if (limite) porDia = Math.min(porDia, limite);
+    provas.forEach(p => {
+        if (!p.faltam) p.situacao = 'concluida';
+        else if (p.dias != null && p.dias < 0) p.situacao = 'passou';
+        else if (!p.data) p.situacao = 'sem-data';
+        else p.situacao = porDia * (p.peso || 0) * _diasDeEstudoAte(pl, p.data) >= p.faltam ? 'ritmo' : 'atrasada';
+    });
+    const principal = provas[0];
+    const metaHoje = etapas.cartoes.n + revQ + etapas.novas.n;
+    return { dias: principal && principal.dias != null ? principal.dias : -1, principal, provas, ativas, ordem, etapas, lista, minDia, minSemana, dow,
+             minQ, mq, segC, limite, revQ, metaHoje, dist: [], cabem: Math.floor(minDia / minQ) };
+}
+function questoesDoPlanoDeHoje(pl) { return calcularPlano(pl).lista; }
 const _hm = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + Math.round(m % 60) + ' min' : ''}` : `${Math.round(m)} min`;
 const _dataBr = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR');
+const _dataCurtaPlano = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+const SITUACAO = { ritmo: ['no ritmo', 'ok'], atrasada: ['atrasada', 'alerta'], concluida: ['concluída', 'ok'], passou: ['data passou', 'nota'], 'sem-data': ['sem data', 'nota'] };
 
-/* rascunho do formulário (horários são editados antes de salvar) */
-function _rascunhoPlano(el) {
-    if (el._rasc) return el._rasc;
+/* ---------- aba "Plano de estudo": resumo ---------- */
+function renderPlano() {
+    const el = document.getElementById('painelPlano'), pl = planoAtivo();
+    el._calc = null;
+    if (!pl) {
+        el.innerHTML = '<section class="desemp-bloco plano-vazio"><h2>📆 Plano de estudo</h2>'
+            + '<p>Diga quais provas você vai fazer, em ordem de prioridade, e os seus dias e horários. O CRIVO monta o que estudar em cada dia: cartões, revisões e questões novas.</p>'
+            + '<button type="button" class="auth-btn home-btn-start" id="planoCriarBtn">Criar plano</button></section>';
+        return;
+    }
+    const c = calcularPlano(pl);
+    el._calc = c;
+    const hojeTxt = c.minDia ? `${_hm(c.minDia)} (${(disponibilidadeDoPlano(pl)[c.dow] || []).map(x => `${x.ini} às ${x.fim}`).join(', ')})` : '';
+    const linha = (i, et) => {
+        const e = c.etapas[et];
+        const qtd = et === 'cartoes' ? (e.n < e.total ? `${e.n} de ${e.total}` : `${e.n}`) : et === 'revisoes' ? `${e.n}` : `${e.feitas}/${e.n}`;
+        return `<div class="plano-etapa"><span class="plano-etapa-n">${i + 1}</span><span>${ETAPAS_PLANO[et]}</span><b>${qtd}</b></div>`;
+    };
+    let h = '<section class="desemp-bloco plano-hoje"><h2>📆 Hoje</h2>';
+    if (!c.minDia) h += '<p class="desemp-nota">Hoje não é dia de estudo no seu plano. Se quiser, faça os cartões e as revisões.</p>';
+    else h += `<p class="desemp-nota">Seu tempo hoje: <b>${hojeTxt}</b></p>`;
+    h += '<div class="plano-etapas">' + c.ordem.map((et, i) => linha(i, et)).join('') + '</div>';
+    if (c.etapas.cartoes.total > c.etapas.cartoes.n) h += `<p class="desemp-nota">${_plural(c.etapas.cartoes.total - c.etapas.cartoes.n, 'cartão fica', 'cartões ficam')} para amanhã (não cabem no tempo de hoje).</p>`;
+    if (c.limite) h += `<p class="desemp-nota">Limite: no máximo ${c.limite} questões novas por dia.</p>`;
+    h += '<button type="button" class="auth-btn home-btn-start revisao-iniciar" id="planoComecarBtn">▶ Estudar o plano de hoje</button></section>';
+    h += '<section class="desemp-bloco"><h2>🏁 Provas</h2><div class="plano-provas">' + c.provas.map((p, i) => {
+        const [st, cls] = SITUACAO[p.situacao];
+        const pct = p.peso ? ` · ${Math.round(p.peso * 100)}% das novas` : '';
+        return `<div class="plano-prova"><span class="plano-etapa-n">${i + 1}</span><span class="plano-prova-nome">${escapeHtml(p.banca)}${i === 0 ? ' <span class="plano-principal">principal</span>' : ''}</span>`
+            + `<span class="plano-prova-info">${p.data ? `${_dataCurtaPlano(p.data)} · ${p.dias >= 0 ? _plural(p.dias, 'dia', 'dias') : 'passou'}` : 'sem data'}${pct} · ${p.faltam} por fazer</span>`
+            + `<span class="plano-sit ${cls}">${st}</span></div>`;
+    }).join('') + '</div>'
+        + `<p class="desemp-nota">Tempo por questão: ${String(c.minQ).replace('.', ',')} min${c.mq.medido ? ' (medido)' : ' (valor inicial)'}; por cartão: ${c.segC} s.</p></section>`;
+    const dias = ORDEM_DIAS.filter(d => (disponibilidadeDoPlano(pl)[d] || []).length).map(d => DIAS_SEMANA[d].slice(0, 3).toLowerCase());
+    h += '<section class="desemp-bloco"><h2>⚙️ Seu plano</h2><div class="plano-resumo">'
+        + `<div><span>Estudo</span><b>${dias.join(', ') || 'nenhum dia'} · ${_hm(c.minSemana)} por semana</b></div>`
+        + `<div><span>Ordem do dia</span><b>${c.ordem.map(x => ETAPAS_PLANO[x].replace(/^\S+\s/, '')).join(' → ')}</b></div>`
+        + `<div><span>Limite diário</span><b>${c.limite ? `${c.limite} questões novas` : 'sem limite'}</b></div></div>`
+        + '<div class="plano-botoes"><button type="button" class="aparencia-btn" id="planoEditarBtn">✏️ Editar plano</button>'
+        + '<button type="button" class="aparencia-btn" id="planoRemoverBtn">Remover plano</button></div></section>';
+    el.innerHTML = h;
+}
+document.getElementById('painelPlano').addEventListener('click', async e => {
+    const id = e.target.id;
+    if (id === 'planoCriarBtn' || id === 'planoEditarBtn') abrirEdicaoPlano();
+    else if (id === 'planoRemoverBtn') {
+        if (!confirm('Remover o plano de estudo?')) return;
+        progress.plano = { removido: true, atualizado: new Date().toISOString() };
+        setDirty(true); salvarBackup(); renderPlano();
+    } else if (id === 'planoComecarBtn') await estudarPlanoDeHoje();
+});
+
+/* ---------- janela "Editar plano" ---------- */
+function abrirEdicaoPlano() {
     const pl = planoAtivo(), bancas = Object.keys(exams || {}).sort();
     const disp = JSON.parse(JSON.stringify(disponibilidadeDoPlano(pl)));
     ORDEM_DIAS.forEach(d => { if (!Array.isArray(disp[d])) disp[d] = []; });
     if (!pl) [1, 2, 3, 4, 5].forEach(d => { disp[d] = [{ ini: '19:00', fim: '21:00' }]; });
-    el._rasc = { prova: pl ? pl.prova : (bancas[0] || ''), data: pl ? pl.data : '', priorizar: pl ? _priorizar(pl) : true, disponibilidade: disp,
-                 limiteDiario: pl && +pl.limiteDiario > 0 ? +pl.limiteDiario : 0 };
-    return el._rasc;
-}
-function _formPlanoHtml(r, pl) {
-    const bancas = Object.keys(exams || {}).sort();
-    const minSem = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(r.disponibilidade, d), 0);
-    const mq = minutosPorQuestaoMedidos();
-    return '<section class="desemp-bloco"><h2>⚙️ Meu plano</h2><div class="plano-form">'
-        + `<label>Prova principal <select id="planoProva">${bancas.map(b => `<option ${b === r.prova ? 'selected' : ''}>${escapeHtml(b)}</option>`).join('')}</select></label>`
-        + `<label>Data da prova <input type="date" id="planoData" value="${escapeHtml(r.data || '')}" min="${isoDoDia(Date.now())}"></label>`
-        + `<label class="plano-check"><span><input type="checkbox" id="planoPriorizar" ${r.priorizar ? 'checked' : ''}> Priorizar a prova principal</span>`
-        + '<small>Desmarcado: as questões novas vêm misturadas de todas as bancas.</small></label>'
-        + `<label class="plano-check"><span><input type="checkbox" id="planoLimiteChk" ${r.limiteDiario ? 'checked' : ''}> Limitar as questões por dia</span>`
-        + `<span class="plano-limite" ${r.limiteDiario ? '' : 'hidden'}><input type="number" id="planoLimite" min="1" max="500" value="${r.limiteDiario || ''}" aria-label="Máximo de questões por dia"> questões no máximo (revisões + novas)</span></label>`
-        + '<div class="plano-dias"><div class="plano-dias-tit">Dias e horários disponíveis</div>'
-        + ORDEM_DIAS.map(d => {
-            const lista = r.disponibilidade[d] || [], on = lista.length > 0;
-            return `<div class="plano-dia" data-dia="${d}"><label class="plano-dia-nome"><input type="checkbox" data-acao="dia" ${on ? 'checked' : ''}> ${DIAS_SEMANA[d]}</label>`
-                + `<div class="plano-horarios">${lista.map((x, i) => `<span class="plano-horario"><input type="time" data-campo="ini" data-i="${i}" value="${escapeHtml(x.ini)}" aria-label="${DIAS_SEMANA[d]}: início">`
-                    + `<span>às</span><input type="time" data-campo="fim" data-i="${i}" value="${escapeHtml(x.fim)}" aria-label="${DIAS_SEMANA[d]}: fim">`
-                    + `<button type="button" class="dia-btn" data-acao="del" data-i="${i}" aria-label="Remover horário">×</button></span>`).join('')}`
-                + (on ? '<button type="button" class="aparencia-btn plano-add" data-acao="add">+ horário</button>' : '<span class="desemp-nota">sem estudo</span>')
-                + `</div><span class="desemp-num">${on ? _hm(minutosDoDia(r.disponibilidade, d)) : ''}</span></div>`;
-        }).join('') + '</div>'
-        + `<p class="desemp-nota plano-total">Total: <b>${_hm(minSem)} por semana</b>. Tempo por questão: <b>${String(mq.min).replace('.', ',')} min</b>`
-        + (mq.medido ? ` (medido nas suas últimas ${mq.n} respostas, até confirmar e lendo a correção).` : ` (valor inicial; passa a ser medido depois de 20 respostas — você tem ${mq.n}).`) + '</p>'
-        + `<div class="plano-botoes"><button type="button" class="auth-btn home-btn-start" id="planoSalvarBtn">${pl ? 'Atualizar plano' : 'Criar plano'}</button>`
-        + (pl ? '<button type="button" class="aparencia-btn" id="planoRemoverBtn">Remover plano</button>' : '') + '</div>'
-        + '<p class="desemp-nota" id="planoMsg"></p></div></section>';
-}
-function renderPlano() {
-    const el = document.getElementById('painelPlano');
-    const pl = planoAtivo(), r = _rascunhoPlano(el);
-    let h = _formPlanoHtml(r, pl);
-    el._calc = null;
-    if (pl && pl.data) {
-        const c = calcularPlano(pl);
-        if (c.dias < 0) h += '<section class="desemp-bloco"><p class="desemp-nota">A data da prova já passou. Atualize o plano com a próxima prova.</p></section>';
-        else {
-            const prov = escapeHtml(pl.prova);
-            h += `<section class="desemp-bloco"><h2>📆 Hoje</h2><p class="plano-destaque">Faltam <b>${_plural(c.dias, 'dia', 'dias')}</b> para a prova ${prov} (${_dataBr(pl.data)}).</p>`
-                + `<p>Tempo de estudo hoje (${DIAS_SEMANA[c.dow].toLowerCase()}): <b>${c.minDia ? _hm(c.minDia) : 'nenhum'}</b> · na semana: <b>${_hm(c.minSemana)}</b>.</p>`
-                + `<p>Revisões de hoje: ${_plural(c.revQ, 'questão', 'questões')} e ${_plural(c.revC, 'cartão', 'cartões')} (≈ ${_hm(c.minRev)}).</p>`
-                + (c.minDia ? `<p class="plano-capacidade">Pelo seu tempo médio (${String(c.minQ).replace('.', ',')} min por questão), cabem <b>${_plural(c.cabem, 'questão', 'questões')}</b> hoje.`
-                    + (c.limite ? ` Com o seu limite de <b>${c.limite}</b>, você tem <b>${_hm(c.minDia)}</b> hoje e cerca de <b>${String(Math.round(c.minPorQuestaoNoLimite * 10) / 10).replace('.', ',')} min por questão</b>`
-                        + (c.minPorQuestaoNoLimite < c.minQ ? ' — menos que o seu tempo médio: talvez não dê para fazer todas.' : '.')
-                        + (c.revQ >= c.limite ? ' As revisões já ocupam o limite: hoje não entram questões novas.' : '') : '') + '</p>' : '')
-                + '<div class="plano-botoes"><button type="button" class="aparencia-btn" id="planoRevisaoBtn">🔁 Revisão espaçada</button><button type="button" class="aparencia-btn" id="planoCartoesBtn">🃏 Cartões</button></div>'
-                + (c.minDia ? `<p>Questões novas para hoje: <b>${c.novas}</b>${c.novas ? (_priorizar(pl) ? `, distribuídas pelo peso de cada disciplina na ${prov} (${escapeHtml(c.anos.slice(-1)[0] || '')}–${escapeHtml(c.anos[0] || '')}):` : ', misturadas de todas as bancas, pelo peso de cada disciplina no acervo:') : '. As revisões ocupam todo o tempo de hoje.'}</p>`
-                    : '<p>Hoje não é um dia de estudo no seu plano: sem questões novas. Se quiser, faça as revisões.</p>');
-            const linhas = c.dist.filter(x => x.q > 0);
-            if (c.minDia && linhas.length) {
-                h += '<div class="desemp-lista">' + linhas.map(x => `<div class="desemp-linha"><span class="desemp-nome">${escapeHtml(x.d)} <small>${Math.round(x.p * 100)}%</small></span>`
-                    + `<span class="desemp-num">${Math.min(x.feitas, x.q)}/${x.q}${x.feitas >= x.q ? ' ✅' : ''}</span>${_barra(Math.min(x.feitas, x.q), x.q)}`
-                    + `<button type="button" class="aparencia-btn plano-praticar" data-d="${escapeHtml(x.d)}" ${x.feitas >= x.q ? 'disabled' : ''}>Praticar</button></div>`).join('') + '</div>'
-                    + '<button type="button" class="auth-btn home-btn-start revisao-iniciar" id="planoComecarBtn">▶ Começar as questões de hoje</button>';
-            }
-            h += '</section>';
-            const qual = _priorizar(pl) ? `da ${prov}` : 'do acervo';
-            let sit;
-            if (!c.alvo) sit = `<p class="plano-ok"><b>Todas as questões ${qual} já foram feitas.</b> ${_priorizar(pl) && c.falt.todas ? `As questões novas passam a vir das outras bancas (${c.falt.todas} por fazer).` : ''}</p>`;
-            else if (!c.minSemana) sit = '<p class="plano-alerta">Marque pelo menos um dia e um horário para calcular o ritmo.</p>';
-            else if (!c.sim.resta) sit = `<p class="plano-ok"><b>Ritmo adequado:</b> você deve terminar a tempo as ${c.alvo} questões ${qual}, por volta de ${_dataBr(c.sim.fim)}.</p>`;
-            else sit = `<p class="plano-alerta"><b>Ritmo insuficiente:</b> até a prova, você deve resolver cerca de ${c.sim.novasTotal} das ${c.alvo} questões ${qual}`
-                + (c.horasExtra ? `. Para terminar a tempo, seriam necessárias cerca de <b>${c.horasExtra} h a mais por semana</b>.` : c.horasExtra === null ? '. Nem com o dobro de horas daria tempo: priorize as disciplinas de maior peso.' : '.') + '</p>';
-            h += `<section class="desemp-bloco"><h2>🧭 Situação do plano</h2>${sit}`
-                + `<p class="desemp-nota">Faltam ${c.falt.prova} questões da ${prov} e ${c.falt.todas} no acervo inteiro. A previsão considera os seus horários, `
-                + `${String(c.minQ).replace('.', ',')} min por questão e as revisões que o FSRS vai programar.</p></section>`;
-            el._calc = c;
-        }
-    }
-    el.innerHTML = h;
-}
-function _lerRascunho(el) {
-    const r = _rascunhoPlano(el);
-    r.prova = document.getElementById('planoProva')?.value || r.prova;
-    r.data = document.getElementById('planoData')?.value || '';
-    r.priorizar = !!document.getElementById('planoPriorizar')?.checked;
-    const lim = parseInt(document.getElementById('planoLimite')?.value);
-    r.limiteDiario = document.getElementById('planoLimiteChk')?.checked && lim > 0 ? Math.min(500, lim) : 0;
-    el.querySelectorAll('.plano-dia').forEach(linha => {
-        const d = +linha.dataset.dia;
-        linha.querySelectorAll('input[type=time]').forEach(inp => { const x = r.disponibilidade[d][+inp.dataset.i]; if (x) x[inp.dataset.campo] = inp.value; });
+    const r = { provas: pl ? provasDoPlano(pl).map(p => ({ banca: p.banca, data: p.data || '' })) : (bancas[0] ? [{ banca: bancas[0], data: '' }] : []),
+                ordem: ordemDoDia(pl), disponibilidade: disp, limite: pl && +pl.limiteDiario > 0 ? +pl.limiteDiario : 0 };
+    const ov = document.createElement('div');
+    ov.className = 'modal-overlay'; ov.id = 'planoEdOverlay';
+    ov.innerHTML = '<div class="modal plano-ed" role="dialog" aria-modal="true" aria-labelledby="planoEdTit"><div class="plano-ed-topo"><h3 id="planoEdTit">✏️ ' + (pl ? 'Editar plano' : 'Criar plano') + '</h3>'
+        + '<button type="button" class="plano-ed-x" data-acao="cancelar" aria-label="Fechar">✕</button></div><div class="plano-ed-corpo"></div>'
+        + '<p class="plano-ed-msg" id="planoMsg" role="alert"></p><div class="escolha-botoes"><button type="button" class="aparencia-btn" data-acao="cancelar">Cancelar</button>'
+        + '<button type="button" class="auth-btn home-btn-start" id="planoSalvarBtn" data-acao="salvar">Salvar plano</button></div></div>';
+    const corpo = ov.querySelector('.plano-ed-corpo');
+    const desenhar = () => {
+        const pesos = pesosDoRanking(r.provas.length), fora = bancas.filter(b => !r.provas.some(p => p.banca === b));
+        const minSem = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(r.disponibilidade, d), 0);
+        corpo.innerHTML = '<section class="plano-ed-bloco"><h4>1. Provas, em ordem de prioridade</h4><p class="desemp-nota">A 1ª é a principal (contagem na página inicial). As questões novas são divididas pela posição.</p>'
+            + r.provas.map((p, i) => `<div class="plano-ed-prova" data-i="${i}"><span class="plano-etapa-n">${i + 1}</span><b>${escapeHtml(p.banca)}</b>`
+                + `<input type="date" data-campo="data" value="${escapeHtml(p.data)}" min="${isoDoDia(Date.now())}" aria-label="Data da prova ${escapeHtml(p.banca)}">`
+                + `<span class="plano-ed-pct">${Math.round(pesos[i] * 100)}%</span>`
+                + `<button type="button" data-acao="subir" ${i ? '' : 'disabled'} aria-label="Subir ${escapeHtml(p.banca)}">↑</button><button type="button" data-acao="descer" ${i < r.provas.length - 1 ? '' : 'disabled'} aria-label="Descer ${escapeHtml(p.banca)}">↓</button>`
+                + `<button type="button" data-acao="tirar" aria-label="Tirar ${escapeHtml(p.banca)}">✕</button></div>`).join('')
+            + (fora.length ? `<div class="plano-ed-incluir"><select id="planoEdNova" aria-label="Prova para incluir">${fora.map(b => `<option>${escapeHtml(b)}</option>`).join('')}</select><button type="button" class="aparencia-btn" data-acao="incluir">+ Incluir prova</button></div>` : '')
+            + '<p class="desemp-nota">As bancas fora do ranking entram depois que as do ranking terminarem.</p></section>'
+            + '<section class="plano-ed-bloco"><h4>2. Dias e horários</h4><div class="plano-ed-dias">'
+            + ORDEM_DIAS.map(d => `<button type="button" class="plano-ed-dia ${r.disponibilidade[d].length ? 'on' : ''}" data-acao="dia" data-dia="${d}" aria-pressed="${!!r.disponibilidade[d].length}" title="${DIAS_SEMANA[d]}">${DIAS_SEMANA[d][0]}</button>`).join('') + '</div>'
+            + ORDEM_DIAS.filter(d => r.disponibilidade[d].length).map(d => `<div class="plano-ed-horas" data-dia="${d}"><span class="plano-ed-nome">${DIAS_SEMANA[d].slice(0, 3)}</span><span class="plano-ed-lista">`
+                + r.disponibilidade[d].map((x, i) => `<span class="plano-horario"><input type="time" data-campo="ini" data-i="${i}" value="${escapeHtml(x.ini)}" aria-label="${DIAS_SEMANA[d]}: início"> às `
+                    + `<input type="time" data-campo="fim" data-i="${i}" value="${escapeHtml(x.fim)}" aria-label="${DIAS_SEMANA[d]}: fim"><button type="button" data-acao="del" data-i="${i}" aria-label="Remover horário">×</button></span>`).join('')
+                + `<button type="button" class="plano-ed-mais" data-acao="add" aria-label="Mais um horário na ${DIAS_SEMANA[d]}">+ horário</button></span></div>`).join('')
+            + `<p class="desemp-nota plano-total">Total: <b>${_hm(minSem)} por semana</b></p></section>`
+            + '<section class="plano-ed-bloco"><h4>3. Ordem do dia</h4><p class="desemp-nota">Cada etapa usa o tempo de que precisa; a seguinte fica com o que sobra.</p>'
+            + r.ordem.map((et, i) => `<div class="plano-ed-ordem" data-i="${i}"><span class="plano-etapa-n">${i + 1}</span><span>${ETAPAS_PLANO[et]}</span>`
+                + `<button type="button" data-acao="osubir" ${i ? '' : 'disabled'} aria-label="Subir ${ETAPAS_PLANO[et]}">↑</button><button type="button" data-acao="odescer" ${i < 2 ? '' : 'disabled'} aria-label="Descer ${ETAPAS_PLANO[et]}">↓</button></div>`).join('') + '</section>'
+            + '<section class="plano-ed-bloco"><h4>4. Limite diário (opcional)</h4>'
+            + `<label class="plano-check"><span><input type="checkbox" id="planoLimiteChk" ${r.limite ? 'checked' : ''}> No máximo <input type="number" id="planoLimite" min="1" max="500" value="${r.limite || 30}" aria-label="Máximo de questões novas por dia"> questões novas por dia</span></label></section>`;
+    };
+    const lerCampos = () => {
+        corpo.querySelectorAll('.plano-ed-prova').forEach(l => { r.provas[+l.dataset.i].data = l.querySelector('input[type=date]').value || ''; });
+        corpo.querySelectorAll('.plano-ed-horas').forEach(l => {
+            const d = +l.dataset.dia;
+            l.querySelectorAll('input[type=time]').forEach(inp => { const x = r.disponibilidade[d][+inp.dataset.i]; if (x) x[inp.dataset.campo] = inp.value; });
+        });
+        const lim = parseInt(corpo.querySelector('#planoLimite').value);
+        r.limite = corpo.querySelector('#planoLimiteChk').checked && lim > 0 ? Math.min(500, lim) : 0;
+    };
+    const fechar = () => { ov.remove(); document.removeEventListener('keydown', esc, true); };
+    const esc = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fechar(); } };
+    const msg = t => { ov.querySelector('#planoMsg').textContent = t; };
+    ov.addEventListener('change', ev => {
+        lerCampos();
+        if (ev.target.type === 'time') { const t = ov.querySelector('.plano-total b'); if (t) t.textContent = `${_hm(ORDEM_DIAS.reduce((s, d) => s + minutosDoDia(r.disponibilidade, d), 0))} por semana`; }
+        if (ev.target.id === 'planoLimiteChk' && ev.target.checked) ov.querySelector('#planoLimite').focus();
     });
-    return r;
-}
-document.getElementById('painelPlano').addEventListener('change', e => {
-    const el = e.currentTarget, r = _lerRascunho(el), linha = e.target.closest('.plano-dia');
-    if (e.target.id === 'planoLimiteChk') {
-        const box = el.querySelector('.plano-limite'); box.hidden = !e.target.checked;
-        if (e.target.checked) { const i = document.getElementById('planoLimite'); if (!i.value) i.value = 30; i.focus(); }
-    } else if (linha && e.target.dataset.acao === 'dia') {
-        const d = +linha.dataset.dia;
-        r.disponibilidade[d] = e.target.checked ? [{ ini: '19:00', fim: '21:00' }] : [];
-        renderPlano();
-    } else if (e.target.type === 'time') {
-        const tot = el.querySelector('.plano-total b'); if (tot) tot.textContent = `${_hm(ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(r.disponibilidade, d), 0))} por semana`;
-        if (linha) linha.querySelector(':scope > .desemp-num').textContent = _hm(minutosDoDia(r.disponibilidade, +linha.dataset.dia));
-    }
-});
-document.getElementById('painelPlano').addEventListener('click', async e => {
-    const el = e.currentTarget, id = e.target.id, linha = e.target.closest('.plano-dia');
-    if (linha && (e.target.dataset.acao === 'add' || e.target.dataset.acao === 'del')) {
-        const r = _lerRascunho(el), d = +linha.dataset.dia, lista = r.disponibilidade[d];
-        if (e.target.dataset.acao === 'add') { const ult = lista[lista.length - 1]; lista.push({ ini: ult ? ult.fim : '07:00', fim: ult ? (_min(ult.fim) + 60 < 1440 ? `${String(Math.floor((_min(ult.fim) + 60) / 60)).padStart(2, '0')}:${ult.fim.slice(3)}` : '23:59') : '08:00' }); }
-        else lista.splice(+e.target.dataset.i, 1);
-        return renderPlano();
-    }
-    if (id === 'planoSalvarBtn') {
-        const r = _lerRascunho(el);
-        const msg = t => { document.getElementById('planoMsg').textContent = t; };
-        if (!r.data) return msg('Escolha a data da prova.');
-        if (r.data < isoDoDia(Date.now())) return msg('A data da prova já passou. Escolha hoje ou uma data futura.');
-        for (const d of ORDEM_DIAS) for (const x of r.disponibilidade[d]) {
-            if (_min(x.ini) == null || _min(x.fim) == null || _min(x.fim) <= _min(x.ini)) return msg(`${DIAS_SEMANA[d]}: o fim de cada horário deve ser depois do início.`);
+    ov.addEventListener('click', ev => {
+        if (ev.target === ov) return fechar();
+        const b = ev.target.closest('button[data-acao]');
+        if (!b) return;
+        lerCampos();
+        const a = b.dataset.acao, i = +(b.closest('[data-i]') || {}).dataset?.i;
+        if (a === 'cancelar') return fechar();
+        if (a === 'subir' || a === 'descer') { const j = a === 'subir' ? i - 1 : i + 1; [r.provas[i], r.provas[j]] = [r.provas[j], r.provas[i]]; }
+        else if (a === 'tirar') r.provas.splice(i, 1);
+        else if (a === 'incluir') { const v = ov.querySelector('#planoEdNova').value; if (v) r.provas.push({ banca: v, data: '' }); }
+        else if (a === 'osubir' || a === 'odescer') { const j = a === 'osubir' ? i - 1 : i + 1; [r.ordem[i], r.ordem[j]] = [r.ordem[j], r.ordem[i]]; }
+        else if (a === 'dia') { const d = +b.dataset.dia; r.disponibilidade[d] = r.disponibilidade[d].length ? [] : [{ ini: '19:00', fim: '21:00' }]; }
+        else if (a === 'add' || a === 'del') {
+            const d = +b.closest('.plano-ed-horas').dataset.dia, lista = r.disponibilidade[d];
+            if (a === 'del') lista.splice(+b.dataset.i, 1);
+            else { const u = lista[lista.length - 1], f = u ? _min(u.fim) : 7 * 60; const g = Math.min(f + 60, 23 * 60 + 59); lista.push({ ini: u ? u.fim : '07:00', fim: `${String(Math.floor(g / 60)).padStart(2, '0')}:${String(g % 60).padStart(2, '0')}` }); }
+        } else if (a === 'salvar') {
+            if (!r.provas.length) return msg('Inclua pelo menos uma prova.');
+            if (!r.provas[0].data) return msg(`Escolha a data da prova principal (${r.provas[0].banca}).`);
+            const hoje = isoDoDia(Date.now());
+            const passada = r.provas.find(p => p.data && p.data < hoje);
+            if (passada) return msg(`A data da ${passada.banca} já passou. Escolha hoje ou uma data futura.`);
+            for (const d of ORDEM_DIAS) for (const x of r.disponibilidade[d]) {
+                if (_min(x.ini) == null || _min(x.fim) == null || _min(x.fim) <= _min(x.ini)) return msg(`${DIAS_SEMANA[d]}: o fim de cada horário deve ser depois do início.`);
+            }
+            if (!ORDEM_DIAS.some(d => r.disponibilidade[d].length)) return msg('Marque pelo menos um dia de estudo.');
+            if (corpo.querySelector('#planoLimiteChk').checked && !r.limite) return msg('Informe o número máximo de questões novas por dia.');
+            progress.plano = { provas: r.provas.map(p => ({ banca: p.banca, data: p.data || '' })), prova: r.provas[0].banca, data: r.provas[0].data, priorizar: true,
+                               ordem: r.ordem.slice(), disponibilidade: JSON.parse(JSON.stringify(r.disponibilidade)), limiteDiario: r.limite || null,
+                               atualizado: new Date().toISOString() };
+            setDirty(true); salvarBackup();
+            fechar(); renderPlano(); atualizarMetaDoPlano();
+            return;
         }
-        if (!ORDEM_DIAS.some(d => r.disponibilidade[d].length)) return msg('Marque pelo menos um dia de estudo.');
-        if (document.getElementById('planoLimiteChk')?.checked && !r.limiteDiario) return msg('Informe o número máximo de questões por dia.');
-        progress.plano = { prova: r.prova, data: r.data, priorizar: r.priorizar, disponibilidade: JSON.parse(JSON.stringify(r.disponibilidade)),
-                           limiteDiario: r.limiteDiario || null, atualizado: new Date().toISOString() };
-        el._rasc = null;
-        setDirty(true); salvarBackup(); renderPlano();
-    } else if (id === 'planoRemoverBtn') {
-        if (!confirm('Remover o plano de estudo?')) return;
-        progress.plano = { removido: true, atualizado: new Date().toISOString() };
-        el._rasc = null;
-        setDirty(true); salvarBackup(); renderPlano();
-    } else if (id === 'planoRevisaoBtn') abrirTelaRevisao();
-    else if (id === 'planoCartoesBtn') abrirTelaCartoes();
-    else if (id === 'planoComecarBtn' && el._calc) await estudarGrupo(questoesDoPlanoDeHoje(planoAtivo(), el._calc.dist), 'Plano de hoje');
-    else if (e.target.closest('.plano-praticar') && el._calc) {
-        const d = e.target.closest('.plano-praticar').dataset.d;
-        await estudarGrupo(questoesDoPlanoDeHoje(planoAtivo(), el._calc.dist, d), `Plano de hoje — ${d}`);
-    }
-});
+        desenhar();
+    });
+    document.addEventListener('keydown', esc, true);
+    desenhar();
+    document.body.appendChild(ov);
+}
 
-/* ---------- meta do dia na tela inicial (calculada pelo plano) ---------- */
-function atualizarMetaDoPlano() {
-    const el = document.getElementById('metaPlanoHoje');
-    if (!el) return;
+/* ---------- sessão guiada: "Estudar o plano de hoje" ---------- */
+/* Passa pelas etapas na ordem do plano. Ao terminar uma etapa, uma tela curta mostra a próxima (Continuar ou
+   Parar por hoje). Saindo no meio, o botão continua de onde parou (as etapas já feitas ficam vazias). */
+let planoGuiado = null;
+function _itensDaEtapa(et, c) {
+    if (et === 'cartoes') return c.etapas.cartoes.ids.length;
+    if (et === 'revisoes') return contarRevisoesPendentes();
+    return c.lista.length;
+}
+async function estudarPlanoDeHoje() {
     const pl = planoAtivo();
-    if (!currentRA || !pl || !pl.data || !Object.keys(exams || {}).length) { el.hidden = true; return; }
+    if (!pl) { await abrirTelaDesempenho('plano'); return; }
+    planoGuiado = { i: -1 };
+    await _proximaEtapaPlano();
+}
+async function _proximaEtapaPlano() {
+    const pl = planoAtivo();
+    if (!planoGuiado || !pl) return;
+    const c = calcularPlano(pl);
+    while (++planoGuiado.i < c.ordem.length) {
+        const et = c.ordem[planoGuiado.i];
+        if (_itensDaEtapa(et, c) > 0) return _iniciarEtapaPlano(et, c);
+    }
+    planoGuiado = null;
+    _telaPlano('🎉 Plano de hoje concluído', 'Você fez tudo o que o plano pedia para hoje.', null);
+}
+async function _iniciarEtapaPlano(et, c) {
+    planoGuiado.etapa = et;
+    if (et === 'cartoes') { planoGuiado.ids = c.etapas.cartoes.ids.slice(); await abrirTelaCartoes(); iniciarSessaoCartoes(planoGuiado.ids.slice()); }
+    else if (et === 'revisoes') { await abrirTelaRevisao(); document.getElementById('revIniciarBtn').click(); }
+    else { planoGuiado.lista = c.lista.slice(); await estudarGrupo(planoGuiado.lista, 'Plano de hoje'); }
+}
+function _etapaTerminou() {
+    const g = planoGuiado, hoje = isoDoDia(Date.now());
+    if (!g || !g.etapa) return false;
+    if (g.etapa === 'cartoes') return !cartEmSessao && g.ids.every(id => { const c = progress.cartoes[id]; return !c || (c.revisoes || []).some(r => isoDoDia(+new Date(r.data)) === hoje); });
+    if (g.etapa === 'revisoes') return contarRevisoesPendentes() === 0;
+    return g.lista.every(k => { const [b, a, n] = k.split('|'); return isRealizada(b, a, n); });
+}
+function _telaPlano(titulo, texto, proxima) {
+    document.getElementById('planoTransicao')?.remove();
+    const ov = document.createElement('div');
+    ov.className = 'modal-overlay'; ov.id = 'planoTransicao';
+    ov.innerHTML = `<div class="modal plano-transicao" role="dialog" aria-modal="true" aria-labelledby="planoTrTit"><h3 id="planoTrTit">${titulo}</h3><p>${texto}</p>`
+        + '<div class="escolha-botoes">' + (proxima ? '<button type="button" class="aparencia-btn" data-acao="parar">Parar por hoje</button><button type="button" class="auth-btn home-btn-start" data-acao="continuar">Continuar</button>'
+            : '<button type="button" class="auth-btn home-btn-start" data-acao="parar">Fechar</button>') + '</div></div>';
+    ov.addEventListener('click', async e => {
+        const a = e.target.closest('button[data-acao]')?.dataset.acao;
+        if (!a) return;
+        ov.remove();
+        if (a === 'continuar') await _proximaEtapaPlano();
+        else { planoGuiado = null; showHome(); showScreen(authScreen); }
+    });
+    document.body.appendChild(ov);
+    ov.querySelector('button[data-acao]:last-child').focus();
+}
+setInterval(() => {
+    if (!planoGuiado || !planoGuiado.etapa || document.getElementById('planoTransicao') || !_etapaTerminou()) return;
+    const feita = planoGuiado.etapa, pl = planoAtivo();
+    planoGuiado.etapa = null;
+    if (!pl) { planoGuiado = null; return; }
+    const c = calcularPlano(pl);
+    const prox = c.ordem.slice(planoGuiado.i + 1).find(et => _itensDaEtapa(et, c) > 0);
+    if (!prox) { planoGuiado = null; _telaPlano('🎉 Plano de hoje concluído', `${ETAPAS_PLANO[feita]}: feito ✓. Era a última etapa de hoje.`, null); return; }
+    _telaPlano(`${ETAPAS_PLANO[feita]}: feito ✓`, `Próximo: ${ETAPAS_PLANO[prox]} (${_itensDaEtapa(prox, c)}).`, prox);
+}, 1000);
+
+/* ---------- página inicial: contagem da prova principal, andamento de hoje e botão do plano ---------- */
+function _feitosHoje() {
+    const hoje = isoDoDia(Date.now());
+    const cartoes = Object.values(progress.cartoes || {}).filter(c => c && (c.revisoes || []).some(r => isoDoDia(+new Date(r.data)) === hoje)).length;
+    return cartoes + questoesDeHoje();
+}
+function atualizarMetaDoPlano() {
+    const box = document.getElementById('planoHome');
+    if (!box) return;
+    const pl = planoAtivo();
+    if (!currentRA || !pl || !Object.keys(exams || {}).length) { box.hidden = true; return; }
     try {
-        const c = calcularPlano(pl, true);
-        if (c.dias < 0) { el.hidden = true; return; }
-        const feitas = questoesDeHoje();
-        el.textContent = c.metaHoje ? `🎯 Plano de hoje: ${Math.min(feitas, c.metaHoje)}/${c.metaHoje} questões${feitas >= c.metaHoje ? ' ✅' : ''}`
-            : '🎯 Plano de hoje: sem questões programadas';
-        el.hidden = false;
-    } catch (e) { el.hidden = true; console.warn('plano:', e); }
+        const c = calcularPlano(pl), p = c.principal;
+        document.getElementById('metaPlanoHoje').innerHTML = p.dias >= 0
+            ? `📅 Faltam <b>${_plural(p.dias, 'dia', 'dias')}</b> para a ${escapeHtml(p.banca)} (${_dataCurtaPlano(p.data)})` : `📅 A data da ${escapeHtml(p.banca)} já passou: atualize o plano`;
+        const feitos = _feitosHoje(), restam = c.etapas.cartoes.n + c.revQ + c.etapas.novas.rest, total = feitos + restam;
+        document.getElementById('planoHomeTexto').textContent = total ? `Hoje: ${Math.min(feitos, total)} de ${total} itens do plano${!restam ? ' ✅' : ''}` : 'Hoje: nada programado';
+        document.getElementById('planoHomeBarra').style.width = `${total ? Math.round(100 * Math.min(feitos, total) / total) : 0}%`;
+        document.getElementById('planoHomeBtn').textContent = restam ? (feitos ? '▶ Continuar o plano de hoje' : '▶ Estudar o plano de hoje') : '✅ Plano de hoje feito';
+        box.hidden = false;
+    } catch (e) { box.hidden = true; console.warn('plano:', e); }
 }
 document.getElementById('metaPlanoHoje')?.addEventListener('click', () => abrirTelaDesempenho('plano'));
+document.getElementById('planoHomeBtn')?.addEventListener('click', () => estudarPlanoDeHoje());
 const _showHomePlano = showHome;
 showHome = function () { _showHomePlano(); setTimeout(atualizarMetaDoPlano, 0); };
 
@@ -697,9 +876,8 @@ soPlanoHoje.addEventListener('change', async () => {
         return;
     }
     const pl = planoAtivo();
-    if (!pl || !pl.data) { soPlanoHoje.checked = false; alert('Você ainda não tem um plano de estudo. Crie o seu em Desempenho → Plano.'); return; }
-    const c = calcularPlano(pl);
-    const lista = c.dias < 0 ? [] : questoesDoPlanoDeHoje(pl, c.dist);
+    if (!pl) { soPlanoHoje.checked = false; alert('Você ainda não tem um plano de estudo. Crie o seu em Desempenho → Plano.'); return; }
+    const lista = calcularPlano(pl).lista;
     if (!lista.length) { soPlanoHoje.checked = false; alert('Não há questões novas do plano para hoje.'); return; }
     await estudarGrupo(lista, 'Plano de hoje');
 });

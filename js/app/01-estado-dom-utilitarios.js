@@ -126,7 +126,7 @@ function escapeHtml(s) {
         .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 function fmtTempo(ms) {
-    if (ms == null || ms < 0) return '—';
+    if (ms == null || ms < 0) return '-';
     const sec = Math.round(ms / 1000);
     if (sec < 60) return `${sec}s`;
     const m = Math.floor(sec / 60), s = sec % 60;

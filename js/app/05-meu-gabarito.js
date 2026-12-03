@@ -254,7 +254,7 @@ function renderChipHtml(q) {
             <span class="qn">Q${num}</span><span class="ans">${escapeHtml(selected || '')}</span><span class="fix">✓</span></button>`;
     }
     if (status === 'bad') {
-        return `<button class="chip bad" ${dataAttr} title="Errou — correta: ${escapeHtml(correctAnswer || '')}${dateStr ? ' · ' + dateStr : ''}">
+        return `<button class="chip bad" ${dataAttr} title="Errou - correta: ${escapeHtml(correctAnswer || '')}${dateStr ? ' · ' + dateStr : ''}">
             <span class="qn">Q${num}</span><span class="ans">${escapeHtml(selected || '')}</span><span class="fix">✗ ${escapeHtml(correctAnswer || '')}</span></button>`;
     }
     return `<button class="chip gray" ${dataAttr} title="Não realizada"><span class="qn">Q${num}</span></button>`;

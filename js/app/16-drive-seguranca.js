@@ -22,7 +22,7 @@ function resumoProgresso(p) {
     return { questoes: qs, nQuestoes: qs.size, acoes: reg.length, grifos: ((p && p.grifados) || []).length,
              cartoes: Object.keys((p && p.cartoes) || {}).length, ultima };
 }
-const _quando = t => t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+const _quando = t => t ? new Date(t).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-';
 function _linhaResumo(r) {
     return `${r.nQuestoes} questões feitas · ${r.acoes} ações · ${r.grifos} grifos · ${r.cartoes} cartões · última atividade: ${_quando(r.ultima)}`;
 }
@@ -131,9 +131,9 @@ function mostrarIndicadorDrive(estado) {
         salvando: ['☁️', 'Salvando…', 'Salvando no Drive…'],
         salvo: ['☁️', hh ? `Salvo ${hh}` : 'Salvo', hh ? `Salvo no Drive às ${hh}` : 'Salvo no Drive'],
         pendente: ['☁️', 'A salvar…', 'Alterações a salvar no Drive'],
-        reconectar: ['⚠️', 'Não salvo', `Não salvo na nuvem${hh ? ` (último: ${hh})` : ''} — toque para reconectar`],
-        offline: ['📴', 'Sem internet', 'Sem internet — salvo neste aparelho'],
-        erro: ['⚠️', 'Falha', 'Falha ao salvar no Drive — toque para tentar de novo'],
+        reconectar: ['⚠️', 'Não salvo', `Não salvo na nuvem${hh ? ` (último: ${hh})` : ''} - toque para reconectar`],
+        offline: ['📴', 'Sem internet', 'Sem internet - salvo neste aparelho'],
+        erro: ['⚠️', 'Falha', 'Falha ao salvar no Drive - toque para tentar de novo'],
     };
     const [ico, curto, longo] = textos[_indicadorEstado] || textos.salvo;
     if (barra) {
@@ -249,7 +249,7 @@ async function abrirRestaurarCopia() {
                      : `cópia de ${f.name.slice(DRIVE_PREFIXO_COPIA.length, -5).split('-').reverse().join('/')}`; };
         const escolha = await escolherOpcao('Restaurar uma cópia do Drive',
             `<p>Progresso atual: ${_linhaResumo(resumoProgresso(progress))}</p><p>Escolha a cópia:</p>`,
-            [...dados.map(d => ({ texto: `${nomeCopia(d.f)} — ${d.r.nQuestoes} questões, última atividade ${_quando(d.r.ultima)}`, valor: d })), { texto: 'Cancelar', valor: null }]);
+            [...dados.map(d => ({ texto: `${nomeCopia(d.f)} - ${d.r.nQuestoes} questões, última atividade ${_quando(d.r.ultima)}`, valor: d })), { texto: 'Cancelar', valor: null }]);
         if (!escolha) return;
         const ok = await escolherOpcao('Restaurar esta cópia?', `<p>${_linhaResumo(escolha.r)}</p><p>O progresso atual será trocado por esta cópia `
             + '(antes, ele é guardado como mais uma cópia no Drive). Outros aparelhos ainda sincronizados podem trazer de volta respostas que não estão na cópia; '
