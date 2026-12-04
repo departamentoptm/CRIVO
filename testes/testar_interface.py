@@ -1180,7 +1180,14 @@ def t_at40_tempo(page, url):
     cid = _cartao_de_teste(page, 25)
     page.evaluate(f"(async () => {{ await abrirTelaCartoes(); iniciarSessaoCartoes(['{cid}']); }})()")
     page.wait_for_selector("#cartSessao:not([hidden])")
+    assert page.inner_text("#cartTempoBtn").strip() == "⏱️", "o botão do cronômetro não é um relógio"
     page.click("#cartTempoBtn")
+    fora = page.evaluate("""(() => { const m = document.getElementById('cartTempoMenu'), r = m.getBoundingClientRect(), W = innerWidth;
+        if (r.left < 0 || r.right > W) return 'fora da tela: ' + r.left + '..' + r.right + ' de ' + W;
+        for (const [x, y] of [[r.left + 4, r.top + 4], [r.right - 4, r.top + 4], [r.left + 4, r.bottom - 4], [r.right - 4, r.bottom - 4]]) {
+            const el = document.elementFromPoint(x, y); if (el && el.closest('#crivoToast')) continue; if (!el || !m.contains(el)) return 'coberto/cortado em ' + x + ',' + y; }
+        return ''; })()""")
+    assert not fora, "menu do cronômetro incompleto: " + fora
     page.check("#cartTempoMenu input[value='cartao']"); page.fill("#cartTempoSeg", "5"); page.dispatch_event("#cartTempoSeg", "change")
     page.check("#cartTempoAuto")
     assert page.evaluate("uiPrefs.cartTempo.modo === 'cartao' && uiPrefs.cartTempo.seg === 5 && uiPrefs.cartTempo.auto"), "a escolha do cronômetro não foi guardada"

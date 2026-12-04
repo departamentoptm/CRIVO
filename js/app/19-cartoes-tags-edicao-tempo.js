@@ -346,12 +346,12 @@ try { const v = JSON.parse(localStorage.getItem(UI_KEY)); if (v && v.cartTempo) 
 if (!['off', 'cartao', 'total'].includes(uiPrefs.cartTempo.modo)) uiPrefs.cartTempo.modo = 'off';
 document.getElementById('cartBarraTempo').insertAdjacentHTML('beforeend',
     '<div class="cart-tempo" id="cartTempo"><span class="cart-tempo-relogio" id="cartTempoRelogio" aria-live="off"></span>'
-    + '<button type="button" class="cart-engrenagem" id="cartTempoBtn" aria-haspopup="true" aria-expanded="false">⚙️</button>'
+    + '<button type="button" class="cart-engrenagem" id="cartTempoBtn" aria-haspopup="true" aria-expanded="false">⏱️</button>'
     + '<div class="cart-tempo-menu" id="cartTempoMenu" hidden><b>Cronômetro dos cartões</b>'
-    + '<label><input type="radio" name="cartTempoModo" value="off"> Desativado</label>'
-    + '<label><input type="radio" name="cartTempoModo" value="cartao"> Limite por cartão: <input type="number" id="cartTempoSeg" min="5" max="600" step="5"> s</label>'
-    + '<label><input type="radio" name="cartTempoModo" value="total"> Tempo total da sessão: <input type="number" id="cartTempoMin" min="1" max="300"> min</label>'
-    + '<label><input type="checkbox" id="cartTempoAuto"> Mostrar a resposta sozinho quando o tempo do cartão acabar</label>'
+    + '<label><input type="radio" name="cartTempoModo" value="off"> <span>Desativado</span></label>'
+    + '<label><input type="radio" name="cartTempoModo" value="cartao"> <span>Limite por cartão: <span class="cart-tempo-num"><input type="number" id="cartTempoSeg" min="5" max="600" step="5"> s</span></span></label>'
+    + '<label><input type="radio" name="cartTempoModo" value="total"> <span>Tempo total da sessão: <span class="cart-tempo-num"><input type="number" id="cartTempoMin" min="1" max="300"> min</span></span></label>'
+    + '<hr><label><input type="checkbox" id="cartTempoAuto"> <span>Mostrar a resposta sozinho quando o tempo do cartão acabar</span></label>'
     + '</div></div>');
 let _cartTempoIni = 0, _cartSessaoIni = 0, _cartAvisouCartao = false, _cartAvisouTotal = false, _cartTempoTimer = null;
 const _fmtMS = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
@@ -368,10 +368,10 @@ function _tickCartTempo() {
     const t = uiPrefs.cartTempo, rel = document.getElementById('cartTempoRelogio');
     if (!cartEmSessao || cartoesScreen.classList.contains('hidden')) { rel.textContent = ''; return; }
     const agora = Date.now();
-    if (t.modo === 'off') { rel.textContent = cartMostrando ? '' : '⏱ ' + _fmtMS(agora - _cartTempoIni - 999); rel.classList.remove('acabou'); return; }
+    if (t.modo === 'off') { rel.textContent = cartMostrando ? '' : _fmtMS(agora - _cartTempoIni - 999); rel.classList.remove('acabou'); return; }
     if (t.modo === 'cartao') {
         const resta = t.seg * 1000 - (agora - _cartTempoIni);
-        rel.textContent = cartMostrando ? '' : '⏱ ' + _fmtMS(resta);
+        rel.textContent = cartMostrando ? '' : _fmtMS(resta);
         rel.classList.toggle('acabou', resta <= 0 && !cartMostrando);
         if (resta <= 0 && !cartMostrando && !_cartAvisouCartao) {
             _cartAvisouCartao = true;
@@ -380,7 +380,7 @@ function _tickCartTempo() {
         }
     } else {
         const resta = t.min * 60000 - (agora - _cartSessaoIni);
-        rel.textContent = resta > 0 ? `⏱ ${_fmtMS(resta)} restantes` : '⏱ tempo esgotado';
+        rel.textContent = resta > 0 ? `${_fmtMS(resta)} restantes` : 'tempo esgotado';
         rel.classList.toggle('acabou', resta <= 0);
         if (resta <= 0 && !_cartAvisouTotal) { _cartAvisouTotal = true; avisoGrifo('⏰ Tempo total da sessão de cartões esgotado.'); }
     }

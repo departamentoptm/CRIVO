@@ -1568,3 +1568,11 @@ body.rodape-oculto #toggleBottomBtn { order: -2; }
 .plano-ed-mais { border: 1px dashed var(--line-strong, #c9d1e6); background: none; border-radius: .5rem; padding: .2rem .5rem; cursor: pointer; font-size: .8rem; }
 .plano-ed-msg { color: #b91c1c; font-size: .85rem; min-height: 1em; }
 .plano-transicao { max-width: 420px; text-align: center; }
+
+/* ---- atualização 44: menu do cronômetro abre para a esquerda e cabe na tela ---- */
+#cartTempoMenu { left: auto; right: 0; width: max-content; min-width: 0; max-width: min(19rem, calc(100vw - 1.5rem)); box-sizing: border-box; }
+#cartTempoMenu label { display: flex; align-items: flex-start; gap: .45rem; line-height: 1.4; white-space: normal; cursor: pointer; }
+#cartTempoMenu label > input { margin: .2rem 0 0; flex: none; }
+#cartTempoMenu .cart-tempo-num { white-space: nowrap; display: inline-block; }
+#cartTempoMenu hr { border: none; border-top: 1px solid var(--line, #e3e8f2); margin: .15rem 0; }
+#cartTempoMenu b { white-space: nowrap; }
