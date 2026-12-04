@@ -2245,153 +2245,1157 @@
    }
   },
   "AMP-2025-Q81": {
-   "tema": "Doença Venosa Crônica: Classificação CEAP",
+   "tema": "Cirurgia: Classificação CEAP da doença venosa crônica",
    "aviso_diretriz": null,
    "gabarito_usado": "D",
    "secoes_html": {
-    "2.1": "<p><strong>Disciplina:</strong> Cirurgia Vascular / Angiologia.</p> <p><strong>Tema:</strong> Doença Venosa Crônica (DVC) — classificação CEAP (Clínica, Etiologia, Anatomia, Fisiopatologia).</p> <p><strong>Contextualização:</strong> A DVC é uma das doenças vasculares mais prevalentes no mundo, com grande impacto na qualidade de vida e nos custos em saúde. A classificação CEAP padroniza a descrição clínica e orienta a conduta. É tema de incidência crescente em provas de residência, frequentemente cobrado em conjunto com semiologia vascular, úlceras de perna e diagnóstico diferencial com doença arterial periférica.</p>",
-    "2.2": "<p>A classificação CEAP é um sistema descritivo que avalia quatro domínios: <strong>C</strong> (clínico), <strong>E</strong> (etiológico), <strong>A</strong> (anatômico) e <strong>P</strong> (fisiopatológico). A classe clínica (C) vai de C0 a C6, conforme a gravidade das manifestações. Fisiopatologicamente, a DVC resulta de hipertensão venosa ambulatorial por refluxo valvular e/ou obstrução, levando a extravasamento de fibrinogênio, hemossiderina, inflamação crônica, lipodermatoesclerose e, por fim, ulceração. As alterações tróficas cutâneas (C4) incluem pigmentação (hemossiderina), eczema venoso (dermatite de estase), lipodermatoesclerose e atrofia branca.</p>",
-    "2.3": "<p>A alternativa correta é a <strong>D</strong>. A classe C4 engloba as alterações tróficas da pele e do subcutâneo secundárias à DVC, incluindo eczema venoso, lipodermatoesclerose e pigmentação. Subdivide-se em C4a (pigmentação/eczema) e C4b (lipodermatoesclerose/atrofia branca). Em provas anteriores (2016 – Q58), a banca já cobrou os sinais de insuficiência venosa crônica, incluindo hiperpigmentação, eczema, lipodermatoesclerose e úlcera em face interna da perna, reforçando a importância desse conhecimento.</p>",
-    "2.4": "<p><strong>Alternativa A</strong> - Errada. Lipodermatoesclerose e atrofia branca correspondem à classe C4b, não C5. C5 é úlcera venosa cicatrizada.</p> <p><strong>Alternativa B</strong> - Errada. C2 corresponde apenas a varizes; edema é C3. A associação de varizes e edema já apareceu em questões sobre sinais de DVC (2016 – Q58).</p> <p><strong>Alternativa C</strong> - Errada. Úlcera venosa ativa é C6; C5 é úlcera cicatrizada. Edema é C3, não C5.</p> <p><strong>Alternativa D</strong> - Correta. C4 = eczema venoso, lipodermatoesclerose e pigmentação.</p> <p><strong>Alternativa E</strong> - Errada. C3 é apenas edema; lipodermatoesclerose é C4b. A banca já cobrou a distinção entre edema e alterações tróficas em provas anteriores (2022 – Q64).</p>",
-    "2.5": "<ul> <li><strong>CEAP:</strong> acrônimo de Clinical, Etiology, Anatomy, Pathophysiology — classificação da DVC.</li> <li><strong>Lipodermatoesclerose:</strong> fibrose subcutânea, classe C4b.</li> <li><strong>Atrofia branca:</strong> área de pele esbranquiçada e atrófica, classe C4b.</li> <li><strong>Eczema venoso:</strong> dermatite de estase, classe C4a.</li> <li><strong>Úlcera ativa/cicatrizada:</strong> C6 (ativa) versus C5 (cicatrizada).</li> </ul>",
-    "2.6": "<ol> <li><strong>Primeiro:</strong> identificar a classe clínica (C) — presença de sinais visíveis/palpáveis.</li> <li><strong>Segundo:</strong> diferenciar C2 (varizes), C3 (edema) e C4 (alterações tróficas).</li> <li><strong>Terceiro:</strong> dentro de C4, distinguir C4a (pigmentação/eczema) e C4b (lipodermatoesclerose/atrofia branca).</li> <li><strong>Quarto:</strong> identificar C5 (úlcera cicatrizada) e C6 (úlcera ativa).</li> <li><strong>Quinto:</strong> complementar com E, A e P (Doppler venoso) para planejamento terapêutico.</li> </ol> <p>Isso treina a habilidade de resolver questões de \"conduta inicial\" e \"próximo passo\".</p>",
-    "2.7": "<ul> <li><strong>Fatos que definem:</strong> CEAP C0–C6; C4 = alterações tróficas; C4a = pigmentação/eczema; C4b = lipodermatoesclerose/atrofia branca; C5 = úlcera cicatrizada; C6 = úlcera ativa.</li> <li><strong>Números e doses:</strong> compressão elástica 20–30 mmHg (C1–C2), 30–40 mmHg (C3–C4), 40–50 mmHg (C5–C6).</li> <li><strong>Mnemônicos:</strong> \"0-1-2-3-4a-4b-5-6\" — do normal à úlcera ativa.</li> </ul> <p>Esses dados já foram cobrados em provas anteriores, especialmente em questões de semiologia vascular (2016 – Q58) e sintomas de DVC (2022 – Q64; 2023 – Q43).</p>",
-    "2.8": "<table class=\"data-table\"> <thead> <tr> <th>Condição</th> <th>Sinais/Sintomas que diferenciam</th> <th>Exame/Diagnóstico</th> <th>Conduta</th> </tr> </thead> <tbody> <tr> <td>Doença venosa crônica (caso)</td> <td>Varizes, edema, hiperpigmentação, eczema, lipodermatoesclerose, úlcera em face interna</td> <td>Doppler venoso, CEAP</td> <td>Compressão elástica, flebotônicos, tratamento cirúrgico/endovascular</td> </tr> <tr> <td>Insuficiência arterial periférica</td> <td>Claudicação, pulsos reduzidos, pele fria, úlcera em face externa/pontas</td> <td>Índice tornozelo-braquial, Doppler, angiografia</td> <td>Antiagregante, estatina, revascularização</td> </tr> <tr> <td>Linfedema</td> <td>Edema duro, não depressível, sinal de Stemmer positivo, pele espessada</td> <td>Linfocintilografia, clínica</td> <td>Fisioterapia complexa descongestiva, compressão</td> </tr> <tr> <td>Celulite/dermatite de estase</td> <td>Eritema, calor, dor, febre; dermatite de estase é crônica e pruriginosa</td> <td>Clínica, hemograma</td> <td>Antibiótico (celulite); corticoide tópico (dermatite)</td> </tr> </tbody> </table> <p>Isso permite acertar questões que cobram o diagnóstico diferencial, não apenas o diagnóstico em si.</p>",
-    "2.9": "<ul> <li><strong>Se a questão fosse sobre tratamento:</strong> a resposta envolveria compressão elástica, flebotônicos e procedimentos cirúrgicos/endovasculares conforme CEAP.</li> <li><strong>Se fosse sobre exame diagnóstico:</strong> a resposta seria Doppler venoso com mapeamento.</li> <li><strong>Se fosse sobre complicações:</strong> a resposta envolveria úlcera de estase, trombose venosa e dermatite ocre.</li> <li><strong>Se fosse sobre prevenção:</strong> a resposta incluiria controle de peso, atividade física e meias de compressão.</li> </ul>",
-    "2.10": "<p><strong>Questões das provas de 2006_2026 que abordaram o mesmo tema:</strong></p> <table class=\"data-table\"> <thead> <tr> <th>Ano/Questão</th> <th>Enunciado resumido</th> <th>O que foi cobrado</th> <th>Resposta correta</th> <th>Relação com a questão atual</th> </tr> </thead> <tbody> <tr> <td>2016 – Q58</td> <td>Exame físico de paciente com insuficiência venosa crônica.</td> <td>Sinais clínicos: hiperpigmentação, eczema, úlcera em face interna, lipodermatoesclerose.</td> <td>C</td> <td>Reforça o reconhecimento das alterações tróficas que correspondem ao C4 da CEAP.</td> </tr> <tr> <td>2022 – Q64</td> <td>Sintomas da insuficiência venosa crônica.</td> <td>Claudicação venosa, dor, edema.</td> <td>C</td> <td>Contextualiza a semiologia da DVC e a importância da classificação para conduta.</td> </tr> <tr> <td>2023 – Q43</td> <td>Fatores de risco e sintomas da insuficiência venosa primária.</td> <td>Claudicação venosa, fatores de risco.</td> <td>E</td> <td>Complementa o entendimento clínico da DVC.</td> </tr> <tr> <td>2014 – Q75</td> <td>Tromboflebite superficial.</td> <td>Manejo da tromboflebite.</td> <td>D</td> <td>Tema vascular venoso correlato, mas não CEAP.</td> </tr> <tr> <td>2019 – Q43/Q44</td> <td>Doença arterial periférica: classificação de Rutherford.</td> <td>Classificação vascular (arterial).</td> <td>E / A</td> <td>Paralelo didático: outra classificação vascular (arterial) cobrada em prova.</td> </tr> </tbody> </table> <p><strong>Padrão de cobrança identificado:</strong> O tema apareceu em pelo menos 3 provas (2016, 2022, 2023) com foco em sinais e sintomas da DVC. A classificação CEAP específica não havia sido cobrada diretamente até esta questão.</p> <p><strong>Abordagem ainda não cobrada:</strong> detalhamento das subclasses C4a e C4b, distinção entre úlcera ativa (C6) e cicatrizada (C5), e uso do Doppler para os componentes E, A e P. Essas abordagens podem surgir na próxima prova.</p> <p><strong>Evolução da cobrança:</strong> Em 2016 e 2022, a banca focou em semiologia (sinais e sintomas). Em 2025, avançou para a classificação CEAP, exigindo conhecimento mais estruturado.</p> <p><strong>O que isso sugere para a próxima prova:</strong> revisar as classes C0–C6, o significado de C4a/C4b, a diferença entre C5 e C6 e a correlação com o tratamento.</p>",
-    "2.11": "<ul> <li><strong>Conexão 1:</strong> Úlcera de perna — a DVC é a principal causa de úlcera venosa; diferenciar de úlcera arterial é essencial.</li> <li><strong>Conexão 2:</strong> Trombose venosa profunda — a síndrome pós-trombótica é uma causa importante de DVC.</li> <li><strong>Conexão 3:</strong> Insuficiência arterial periférica — o diagnóstico diferencial é fundamental para a conduta (compressão vs revascularização).</li> </ul>",
-    "2.12": "<p>O erro mais provável é confundir C4 com C5 (úlcera cicatrizada) ou C3 (edema) com C4 (alterações tróficas). Trata-se de <strong>lacuna de conhecimento</strong> sobre a classificação CEAP. A ação corretiva é memorizar a sequência C0–C6 e as subdivisões C4a/C4b.</p>",
-    "2.13": "<p>Na prática, a classificação CEAP orienta a escolha terapêutica: C1–C2 podem ser tratados com escleroterapia ou laser; C3–C4 exigem compressão elástica e flebotônicos; C5–C6 demandam compressão mais intensa, curativos e, por vezes, cirurgia. O Doppler venoso é essencial para o planejamento.</p>",
-    "2.14": "<ul> <li>Classificação CEAP completa (C, E, A, P).</li> <li>Doppler venoso e mapeamento.</li> <li>Úlcera de estase e diagnóstico diferencial com úlcera arterial.</li> <li>Compressão elástica e seu papel no tratamento.</li> <li>Síndrome pós-trombótica.</li> </ul>",
-    "2.15": "<p>1. Diretrizes Brasileiras de Doença Venosa Crônica — Sociedade Brasileira de Angiologia e Cirurgia Vascular (SBACV).</p> <p>2. CEAP Classification of Venous Disorders — American Venous Forum.</p> <p>3. Rutherford, Cirurgia Vascular.</p> <p>4. UpToDate: Classification of chronic venous disease.</p> <p>5. Maffei, Doenças Vasculares Periféricas.</p>"
+    "2.1": "<p><strong>Disciplina:</strong> Cirurgia Vascular.</p><p><strong>Tema:</strong> Classificação CEAP (Clinical, Etiology, Anatomy, Pathophysiology) da doença venosa crônica, com ênfase na classe clínica C.</p><p><strong>Contextualização:</strong> A doença venosa crônica (DVC) é uma das afecções vasculares mais prevalentes na população, com grande impacto na qualidade de vida e nos custos de saúde. A classificação CEAP é o sistema padronizado internacionalmente para descrever a gravidade clínica, a etiologia, a anatomia e a fisiopatologia da DVC. Na prova de residência, o conhecimento das classes clínicas (C0 a C6) é cobrado com frequência, especialmente a distinção entre sinais de hipertensão venosa (edema, pigmentação, eczema, lipodermatoesclerose) e úlcera ativa ou cicatrizada. A questão exige que o candidato associe corretamente cada classe clínica aos seus descritores.</p>",
+    "2.2": "<p><strong>Conceito-chave:</strong> A classificação CEAP é dividida em quatro componentes: C (clínica), E (etiologia), A (anatomia) e P (fisiopatologia). O componente clínico é subdividido em classes de 0 a 6, de acordo com os sinais e sintomas apresentados. A progressão da doença venosa leva ao aumento da pressão venosa (hipertensão venosa ambulatorial), que desencadeia uma cascata de eventos: extravasamento de líquido (edema), diapedese de hemácias e degradação da hemoglobina (hemossiderina, causando pigmentação), inflamação crônica da pele e do tecido subcutâneo (eczema e lipodermatoesclerose) e, por fim, ulceração. A úlcera venosa é o estágio mais avançado (C6 quando ativa, C5 quando cicatrizada). A lipodermatoesclerose é uma fibrose do tecido subcutâneo que confere aspecto endurecido e hiperpigmentado, sendo um sinal de doença avançada (C4). A atrofia branca é uma cicatriz esbranquiçada atrófica, também incluída no C4. Portanto, a correta identificação desses sinais é fundamental para o estadiamento e a conduta.</p>",
+    "2.3": "<p><strong>Justificativa da resposta correta:</strong> A alternativa D está correta porque descreve precisamente os sinais que compõem a classe C4 da CEAP: eczema venoso, lipodermatoesclerose e pigmentação. A classe C4 é definida pela presença de alterações cutâneas decorrentes da hipertensão venosa crônica, sem úlcera ativa. O eczema venoso (dermatite de estase) é uma inflamação da pele, a lipodermatoesclerose é a fibrose do subcutâneo e a pigmentação é a deposição de hemossiderina. Esses três achados são classicamente agrupados no C4. A alternativa D, portanto, reflete o conhecimento esperado para o manejo da DVC.</p>",
+    "2.4": "<p><strong>Alternativa A — Errada.</strong> A CEAP 5 é definida pela presença de úlcera venosa cicatrizada, e não por lipodermatoesclerose e atrofia branca. Esses sinais (lipodermatoesclerose e atrofia branca) pertencem à classe C4. A alternativa confunde a classe 5 com a 4.</p><p><strong>Alternativa B — Errada.</strong> A CEAP 2 é caracterizada por varizes (veias dilatadas, tortuosas e palpáveis), sem edema. O edema é um sinal de classe C3. Portanto, a associação de varizes e edema não corresponde ao C2, mas sim a uma combinação de C2 e C3 (quando o edema está presente, a classificação é C3).</p><p><strong>Alternativa C — Errada.</strong> A CEAP 5 corresponde à úlcera venosa cicatrizada, e não à úlcera ativa. A úlcera ativa é classificada como C6. Além disso, o edema é típico do C3, não do C5. A alternativa mistura conceitos de classes diferentes.</p><p><strong>Alternativa D — Correta.</strong> Como explicado, o C4 engloba as alterações cutâneas da DVC: eczema venoso, lipodermatoesclerose e pigmentação. A descrição está precisa e de acordo com a classificação CEAP.</p><p><strong>Alternativa E — Errada.</strong> A CEAP 3 é definida apenas pelo edema, sem varizes ou lipodermatoesclerose. A presença de varizes caracteriza C2, e a lipodermatoesclerose é C4. A alternativa combina elementos de classes distintas, tornando-se incorreta.</p>",
+    "2.5": "<p><strong>Palavras-chave e pistas no enunciado:</strong></p><ul><li><strong>CEAP:</strong> sigla que remete à classificação clínica, etiológica, anatômica e fisiopatológica; o foco da questão é o componente clínico (C).</li><li><strong>Lipodermatoesclerose:</strong> sinal de fibrose subcutânea, típico da classe C4; sua presença indica doença avançada, mas não ulcerada.</li><li><strong>Úlcera venosa ativa:</strong> corresponde à classe C6; se cicatrizada, C5. A palavra \"ativa\" é a pista para diferenciar C5 de C6.</li><li><strong>Eczema venoso e pigmentação:</strong> alterações cutâneas da classe C4, decorrentes de inflamação crônica e hemossiderina.</li><li><strong>Edema:</strong> sinal de classe C3, que pode estar presente em outras classes, mas isoladamente define C3.</li></ul>",
+    "2.6": "<p><strong>Algoritmo de decisão:</strong></p><ol><li>Identifique se há úlcera: se ativa, C6; se cicatrizada, C5.</li><li>Se não há úlcera, verifique a presença de alterações cutâneas crônicas (eczema, lipodermatoesclerose, pigmentação, atrofia branca): se presentes, C4.</li><li>Se não há alterações cutâneas, verifique edema: se presente, C3.</li><li>Se não há edema, verifique varizes: se presentes, C2.</li><li>Se não há varizes, verifique veias reticulares ou telangiectasias: C1.</li><li>Se nenhum sinal, C0.</li></ol>",
+    "2.7": "<p><strong>Dados para memorizar:</strong></p><ul><li><strong>Fatos que definem:</strong> A classe clínica da CEAP vai de C0 (sem sinais) a C6 (úlcera ativa). C4 inclui eczema, lipodermatoesclerose, pigmentação e atrofia branca. C5 é úlcera cicatrizada; C6 é úlcera ativa.</li><li><strong>Números e doses:</strong> O tema não depende de números ou doses; a classificação é qualitativa.</li><li><strong>Mnemônicos:</strong> Não há mnemônico consagrado na literatura para a CEAP; a memorização é feita pela sequência lógica de gravidade.</li></ul>",
+    "2.8": "<table class=\"data-table\"><thead><tr><th>Condição</th><th>Sinais/Sintomas que diferenciam</th><th>Exame/Diagnóstico</th><th>Conduta</th></tr></thead><tbody><tr><td>Doença venosa crônica C4</td><td>Eczema, lipodermatoesclerose, pigmentação, atrofia branca; sem úlcera ativa</td><td>Exame clínico + Doppler venoso</td><td>Compressão elástica, cuidados com a pele, tratamento de varizes</td></tr><tr><td>Doença venosa crônica C6</td><td>Úlcera ativa, geralmente em região perimaleolar</td><td>Exame clínico + Doppler; excluir causas arteriais</td><td>Curativo úmido, compressão, tratamento cirúrgico/endovascular</td></tr><tr><td>Insuficiência arterial periférica</td><td>Claudicação, dor em repouso, úlceras em pressão, pulsos diminuídos</td><td>Índice tornozelo-braquial (ITB) &lt; 0,9</td><td>Controle de fatores de risco, antiagregantes, revascularização</td></tr></tbody></table>",
+    "2.9": "<p><strong>Variações de abordagem em provas:</strong></p><ul><li><strong>Diagnóstico:</strong> identificar a classe CEAP de um paciente com base na descrição clínica; resposta depende dos sinais presentes.</li><li><strong>Tratamento:</strong> indicar a melhor conduta para cada classe (ex.: C2-C3: compressão e esclerosoterapia; C4-C6: tratamento cirúrgico ou endovascular).</li><li><strong>Complicação:</strong> reconhecer úlcera venosa e diferenciar de úlcera arterial; resposta inclui avaliação do ITB.</li><li><strong>Prevenção:</strong> orientar medidas de compressão e elevação de membros para evitar progressão.</li></ul>",
+    "2.10": "<p class=\"hist-contagem\"><strong>No acervo:</strong> 6 questões relacionadas em 6 das 21 provas da AMP (2006–2026): 2 do mesmo tema, 4 de tema relacionado, 0 com caso semelhante.</p><p><strong>Padrão de cobrança identificado:</strong> A banca tem cobrado o tema em questões que envolvem desde a identificação de sinais clínicos até a conduta inicial. Há uma alternância entre questões de diagnóstico (identificação de sinais e sintomas) e de conduta (orientação terapêutica).</p><p><strong>Abordagem ainda não cobrada:</strong> Não foi identificada questão que cobrasse diretamente a classificação CEAP de forma isolada, como nesta prova; as questões anteriores focaram em sinais específicos ou condutas.</p><p><strong>Evolução da cobrança:</strong> As questões anteriores mostraram uma tendência a explorar o reconhecimento clínico da insuficiência venosa crônica, com ênfase em sinais como hiperpigmentação, eczema e úlcera. A presente questão avança ao exigir o conhecimento sistematizado da classificação CEAP.</p><p><strong>O que isso sugere para a próxima prova:</strong> É provável que a banca continue a cobrar a CEAP, seja por meio da identificação de classes, seja pela correlação com condutas. O estudo detalhado das classes C0 a C6 é essencial.</p>",
+    "2.11": "<p><strong>Conexões com outros temas:</strong></p><ul><li>Se você viu insuficiência venosa crônica, lembre-se de que a úlcera venosa é a complicação mais comum e deve ser diferenciada da úlcera arterial (que cursa com dor intensa e pulsos diminuídos).</li><li>Se você viu classificação CEAP, lembre-se de que o componente clínico (C) é o mais cobrado e que a progressão da doença segue uma ordem lógica de gravidade.</li><li>Se você viu tratamento de varizes, lembre-se de que a compressão elástica é a base do tratamento conservador e que a cirurgia é indicada em casos refratários ou complicados.</li></ul>",
+    "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><p>O erro mais comum é confundir as classes C4, C5 e C6. Quem marca a alternativa A pode ter confundido a classe 5 com a 4, associando lipodermatoesclerose à úlcera cicatrizada. A ação corretiva é revisar a definição de cada classe, com ênfase na diferença entre úlcera ativa (C6) e cicatrizada (C5), e que a lipodermatoesclerose é C4.</p><p>Quem marca a alternativa B pode ter pensado que edema é sinal de C2, mas o edema define C3. A correção é memorizar que C2 é apenas varizes, sem edema.</p><p>Quem marca a alternativa C pode ter confundido úlcera ativa com cicatrizada; a correção é fixar que C5 é úlcera cicatrizada e C6 é ativa.</p><p>Quem marca a alternativa E pode ter associado edema e varizes à lipodermatoesclerose, mas esta é C4. A correção é revisar a sequência de gravidade.</p><p>O tipo de erro predominante é lacuna de conhecimento sobre a classificação CEAP. A estratégia é estudar a tabela da CEAP e resolver questões similares.</p>",
+    "2.13": "<p><strong>Conexão com a prática:</strong> Na prática clínica, a classificação CEAP orienta a conduta. Pacientes com C2-C3 podem ser manejados com medidas conservadoras (compressão, elevação, esclerosoterapia). Pacientes com C4-C6 necessitam de avaliação especializada e frequentemente de intervenção cirúrgica ou endovascular. A identificação correta da classe permite estratificar o risco e indicar o tratamento adequado, além de padronizar a comunicação entre profissionais e em pesquisas clínicas.</p>",
+    "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Fisiopatologia da insuficiência venosa crônica (hipertensão venosa ambulatorial).</li><li>Diferença entre úlcera venosa e arterial (características clínicas e ITB).</li><li>Tratamento compressivo e suas contraindicações (ITB &lt; 0,5).</li><li>Indicações de cirurgia vascular na DVC.</li><li>Complicações da DVC: tromboflebite superficial, hemorragia, úlcera.</li></ul>",
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Doenças venosas crônicas e classificação CEAP.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Insuficiência venosa crônica.</p><p>3. Thibert A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/35810994/\">Systematic review of adapted physical activity and therapeutic education of patients with chronic venous disease</a>. <em>J Vasc Surg Venous Lymphat Disord</em>, 2022. PMID 35810994. DOI: <a href=\"https://doi.org/10.1016/j.jvsv.2022.05.004\">10.1016/j.jvsv.2022.05.004</a>.</p><p>4. Clemett VJ et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/42358464/\">A Systematic Review of the Effectiveness of Assessing Skin Changes for Chronic Venous Insufficiency in People With Dark Skin Tones and the Impact on the Patient Journey and Clinical Care</a>. <em>Int J Vasc Med</em>, 2026. PMID 42358464. DOI: <a href=\"https://doi.org/10.1155/ijvm/8034303\">10.1155/ijvm/8034303</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=CEAP%20classification%20chronic%20venous%20disease%20clinical%20presentation%20venous%20ulcer\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Classifica%C3%A7%C3%A3o%20CEAP%20da%20doen%C3%A7a%20venosa%20cr%C3%B4nica\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=CEAP%20classification%20chronic%20venous%20disease%20clinical%20presentation%20venous%20ulcer\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
-   "historico": null,
-   "origem": "convertido_html_v1",
+   "historico": [
+    {
+     "id": "AMP-2015-Q80",
+     "ano": "2015",
+     "numero": 80,
+     "gabarito": "D",
+     "resumo": "paciente com varizes de membros inferiores CEAP IV e pulsos normais: melhor orientação",
+     "cobrado": "conduta inicial",
+     "resposta": "D (II, IV, I)",
+     "relacao": "Mesmo tema: Classificação CEAP da insuficiência venosa crônica e conduta por estágio",
+     "tipo": "mesmo_tema"
+    },
+    {
+     "id": "AMP-2020-Q58",
+     "ano": "2020",
+     "numero": 58,
+     "gabarito": "C",
+     "resumo": "paciente com insuficiência venosa crônica: identificação dos sinais ao exame físico",
+     "cobrado": "diagnóstico",
+     "resposta": "C (hiperpigmentação secundária à deposição de hemossiderina, eczema, úlcera em face interna d…)",
+     "relacao": "Mesmo tema: Sinais de insuficiência venosa crônica: lipodermatoesclerose e dermatite ocre",
+     "tipo": "mesmo_tema"
+    },
+    {
+     "id": "AMP-2009-Q8",
+     "ano": "2009",
+     "numero": 8,
+     "gabarito": "B",
+     "resumo": "afirmação correta sobre dermatopatias, incluindo dermatite seborreica, de estase, candidíase e acne",
+     "cobrado": "diagnóstico",
+     "resposta": "B (A localização mais comum da dermatite seborreica é no couro cabeludo, levando aos aparecim…)",
+     "relacao": "Tema relacionado: dermatite de estase, manifestação cutânea da doença venosa crônica",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2022-Q64",
+     "ano": "2022",
+     "numero": 64,
+     "gabarito": "C",
+     "resumo": "sintomas da insuficiência venosa crônica dos membros inferiores: identificar a alternativa correta",
+     "cobrado": "diagnóstico",
+     "resposta": "C (Cãibras nas pernas que ocorrem durante ou após o exercício e que aliviam com repouso e ele…)",
+     "relacao": "Tema relacionado: Sintomas da insuficiência venosa crônica e varizes",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2023-Q43",
+     "ano": "2023",
+     "numero": 43,
+     "gabarito": "E",
+     "resumo": "Fatores de risco e sintomas da insuficiência venosa primária: identificação da afirmativa correta",
+     "cobrado": "fisiopatologia",
+     "resposta": "E (Claudicação venosa é quando o paciente relata cãibras que ocorrem durante ou após oexercíc…)",
+     "relacao": "Tema relacionado: Fatores de risco e sintomas da insuficiência venosa primária",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2024-Q43",
+     "ano": "2024",
+     "numero": 43,
+     "gabarito": "D",
+     "resumo": "feridas crônicas: análise de assertivas sobre etiologia e fatores que interferem na cicatrização",
+     "cobrado": "fisiopatologia",
+     "resposta": "D (apenas as I, II e IV.)",
+     "relacao": "Tema relacionado: feridas crônicas e úlcera venosa, cicatrização e etiologia",
+     "tipo": "tema_relacionado"
+    }
+   ],
+   "historico_meta": {
+    "metodo": "catalogo+disciplina+lexico+ia_v2",
+    "questoes_da_banca_avaliadas": 2074,
+    "candidatas_pela_triagem": 100,
+    "relevantes": 6,
+    "triagem_truncada": true,
+    "provas_no_acervo": 21,
+    "anos": [
+     "2006",
+     "2026"
+    ],
+    "provas_com_relacionadas": 6,
+    "por_tipo": {
+     "mesmo_tema": 2,
+     "tema_relacionado": 4,
+     "caso_semelhante": 0
+    }
+   },
+   "referencias": {
+    "livros": [
+     {
+      "fonte": "Sabiston — Tratado de Cirurgia",
+      "secao": "Doenças venosas crônicas e classificação CEAP"
+     },
+     {
+      "fonte": "Schwartz — Princípios de Cirurgia",
+      "secao": "Insuficiência venosa crônica"
+     }
+    ],
+    "busca_pubmed": "CEAP classification chronic venous disease clinical presentation venous ulcer",
+    "artigos": [
+     {
+      "pmid": "35810994",
+      "titulo": "Systematic review of adapted physical activity and therapeutic education of patients with chronic venous disease",
+      "revista": "J Vasc Surg Venous Lymphat Disord",
+      "ano": "2022",
+      "doi": "10.1016/j.jvsv.2022.05.004",
+      "autores": "Thibert A et al."
+     },
+     {
+      "pmid": "42358464",
+      "titulo": "A Systematic Review of the Effectiveness of Assessing Skin Changes for Chronic Venous Insufficiency in People With Dark Skin Tones and the Impact on the Patient Journey and Clinical Care",
+      "revista": "Int J Vasc Med",
+      "ano": "2026",
+      "doi": "10.1155/ijvm/8034303",
+      "autores": "Clemett VJ et al."
+     }
+    ],
+    "fontes_web": []
+   },
+   "afirmacoes_criticas": [
+    "A classe C4 da CEAP inclui eczema venoso, lipodermatoesclerose, pigmentação e atrofia branca.",
+    "A classe C5 é definida por úlcera venosa cicatrizada, enquanto C6 é úlcera ativa.",
+    "A classe C3 é definida pela presença de edema, sem varizes ou alterações cutâneas.",
+    "A classe C2 é definida por varizes, sem edema.",
+    "A classificação CEAP é composta por componentes clínico, etiológico, anatômico e fisiopatológico."
+   ],
+   "resolucao_cega": {
+    "alternativa": "D",
+    "confianca": 0.99,
+    "concorda_com_gabarito": true
+   },
+   "verificacao": {
+    "aprovado": true,
+    "rodada": 1,
+    "modelo": "deepseek-flash",
+    "tipo": "completa",
+    "problemas_leves": []
+   },
+   "origem": "api_v2",
+   "modelo": "deepseek-flash",
+   "gerado_em": "2026-12-04T22:46:48Z",
    "revisao": {
-    "status": "regerar",
-    "alertas": [
-     "texto_da_questao_mudou"
-    ]
+    "status": "nao_revisado",
+    "alertas": [],
+    "reportes": [],
+    "reportes_atendidos": []
    }
   },
   "AMP-2025-Q82": {
-   "tema": "Trombose Venosa Profunda: Tratamento e Anticoagulação",
-   "aviso_diretriz": null,
+   "tema": "Cirurgia: Tratamento da Trombose Venosa Profunda",
+   "aviso_diretriz": "A banca considerou correta a generalização de que todo paciente com trombofilia que desenvolve TVP deve receber anticoagulação por toda a vida. As diretrizes atuais individualizam a duração: trombofilias de baixo risco (fator V de Leiden heterozigoto, mutação da protrombina heterozigota, deficiências de proteína C ou S) após evento provocado geralmente recebem 3 meses; anticoagulação indefinida é reservada às trombofilias de alto risco (deficiência de antitrombina, síndrome antifosfolípide, homozigoses, múltiplas trombofilias) ou a eventos não provocados/recorrentes. Além disso, o alvo de RNI na TVP é 2,0-3,0 em praticamente todas as situações, inclusive na síndrome antifosfolípide; RNI 3,0-4,0 é exceção rara, reservada a casos selecionados de SAF de alto risco com falha da anticoagulação ",
    "gabarito_usado": "A",
    "secoes_html": {
-    "2.1": "<p><strong>Disciplina:</strong> Cirurgia Vascular / Hematologia / Clínica Médica.</p> <p><strong>Tema:</strong> Trombose venosa profunda (TVP) — duração da anticoagulação, alvo de RNI, manejo na gestação, indicações de trombolíticos.</p> <p><strong>Contextualização:</strong> A TVP é uma das doenças vasculares mais prevalentes e com grande impacto em morbimortalidade. É tema de alta incidência em provas de residência, frequentemente associado a tromboembolismo pulmonar, gestação, câncer, pós-operatório e trombofilias. A banca costuma cobrar a duração da anticoagulação conforme o fator desencadeante, o alvo de RNI, a contraindicação de varfarina na gestação e o papel dos trombolíticos em casos de trombose com risco de perda de membro.</p>",
-    "2.2": "<p>A TVP resulta da tríade de Virchow (estase venosa, lesão endotelial e hipercoagulabilidade). O tratamento baseia-se em anticoagulação plena para prevenir extensão do trombo, embolia pulmonar e recorrência. A duração depende do fator desencadeante: 3 meses para TVP provocada por fator transitório; duração prolongada para TVP não provocada ou recorrente; indefinida para pacientes com trombofilia grave, síndrome antifosfolípide ou câncer ativo, sempre ponderando o risco de sangramento. O RNI-alvo para varfarina na TVP é 2,0–3,0. Na gestação, a varfarina é contraindicada (teratogênica), e a heparina de baixo peso molecular (LMWH) é o tratamento de escolha. Em casos de flegmasia cerúlea dolens (trombose maciça com isquemia), os trombolíticos ou a trombectomia podem ser indicados para salvar o membro.</p>",
-    "2.3": "<p>A alternativa correta é a <strong>A</strong>. Pacientes com trombofilias (estado de hipercoagulabilidade) que desenvolvem TVP têm risco elevado de recorrência, e a anticoagulação por tempo indeterminado é recomendada na ausência de contraindicações, com reavaliação periódica do risco de sangramento. Esse é um conceito já cobrado em provas anteriores (2018 – Q58 e 2024 – Q58), que utilizaram exatamente essa mesma afirmação como alternativa correta.</p>",
-    "2.4": "<p><strong>Alternativa A</strong> - Correta. Anticoagulação indefinida em trombofilia + TVP, na ausência de contraindicações.</p> <p><strong>Alternativa B</strong> - Errada. O RNI-alvo para varfarina na TVP é <strong>2,0–3,0</strong>, não 3,0–4,0. Este último é reservado a situações específicas (próteses valvares mecânicas, síndrome antifosfolípide com eventos recorrentes). Em 2014 – Q28, a banca já cobrou a anticoagulação na gestação.</p> <p><strong>Alternativa C</strong> - Errada. Na gestação, a varfarina é contraindicada pelo efeito teratogênico (embriopatia warfarínica). O tratamento de escolha é a heparina de baixo peso molecular (LMWH), que não atravessa a placenta e não é teratogênica. Em 2014 – Q28 e 2022 – Q34, a banca já cobrou o uso de LMWH na gestação.</p> <p><strong>Alternativa D</strong> - Errada. Toda TVP confirmada deve ser tratada com anticoagulação plena, independentemente da topografia, incluindo TVP distal de membros inferiores e TVP de veias torácicas/upper extremity. Em 2017 – Q39, a banca já cobrou a tríade de Virchow e a etiologia da TVP pós-operatória.</p> <p><strong>Alternativa E</strong> - Errada. A flegmasia cerúlea dolens é uma trombose maciça com isquemia e risco de perda do membro; nesses casos, os trombolíticos (ou a trombectomia) estão indicados como tratamento de salvamento. Em 2018 – Q58 e 2024 – Q58, a banca já testou o tratamento da TVP.</p>",
-    "2.5": "<ul> <li><strong>Trombofilia (hipercoagulabilidade):</strong> condição que aumenta o risco de recorrência, justificando anticoagulação prolongada.</li> <li><strong>\"Por toda a vida\":</strong> expressão que remete à anticoagulação indefinida.</li> <li><strong>\"Na ausência de contraindicações\":</strong> ressalva importante — a decisão deve ponderar risco hemorrágico.</li> <li><strong>Varfarina/RNI:</strong> alvo correto é 2,0–3,0.</li> <li><strong>Gestantes:</strong> varfarina contraindicada; usar LMWH.</li> </ul>",
-    "2.6": "<ol> <li><strong>Primeiro:</strong> confirmar o diagnóstico de TVP com Doppler venoso.</li> <li><strong>Segundo:</strong> classificar a TVP como provocada por fator transitório, não provocada, recorrente ou associada a trombofilia/câncer.</li> <li><strong>Terceiro:</strong> definir a duração da anticoagulação (3 meses para provocada; prolongada/indefinida para não provocada recorrente ou trombofilia grave).</li> <li><strong>Quarto:</strong> escolher o anticoagulante (DOAC, varfarina com RNI 2,0–3,0 ou LMWH na gestação).</li> <li><strong>Quinto:</strong> avaliar risco de sangramento e reavaliar periodicamente a necessidade de manutenção.</li> </ol> <p>Isso treina a habilidade de resolver questões de \"conduta inicial\" e \"próximo passo\".</p>",
-    "2.7": "<ul> <li><strong>Fatos que definem:</strong> TVP provocada = 3 meses; TVP não provocada = ≥ 3 meses (considerar prolongada); trombofilia/recorrente/câncer = indefinida; gestação = LMWH.</li> <li><strong>Números e doses:</strong> RNI-alvo 2,0–3,0 para varfarina na TVP; enoxaparina 1 mg/kg 12/12h ou 1,5 mg/kg/dia.</li> <li><strong>Mnemônicos:</strong> \"Provocada → 3 meses; Não provocada → estende; Trombofilia → indefinida; Gestante → LMWH.\"</li> </ul> <p>Esses dados já foram cobrados em provas anteriores, especialmente em 2018 – Q58 e 2024 – Q58, que usaram a mesma afirmação.</p>",
-    "2.8": "<table class=\"data-table\"> <thead> <tr> <th>Condição</th> <th>Sinais/Sintomas que diferenciam</th> <th>Exame/Diagnóstico</th> <th>Conduta</th> </tr> </thead> <tbody> <tr> <td>TVP (caso)</td> <td>Edema unilateral, dor, empastamento da panturrilha, sinal de Homans</td> <td>Doppler venoso, D-dímero</td> <td>Anticoagulação plena conforme etiologia</td> </tr> <tr> <td>Celulite/erisipela</td> <td>Eritema, calor, febre, porta de entrada</td> <td>Clínica, hemograma</td> <td>Antibiótico</td> </tr> <tr> <td>Ruptura de cisto de Baker</td> <td>Dor súbita na panturrilha, sinal do crescente</td> <td>Ultrassom</td> <td>Sintomático</td> </tr> <tr> <td>Insuficiência venosa crônica</td> <td>Edema crônico, hiperpigmentação, lipodermatoesclerose</td> <td>Doppler venoso, CEAP</td> <td>Compressão elástica, flebotônicos</td> </tr> </tbody> </table> <p>Isso permite acertar questões que cobram o diagnóstico diferencial, não apenas o diagnóstico em si.</p>",
-    "2.9": "<ul> <li><strong>Se a questão fosse sobre TEP:</strong> a resposta envolveria anticoagulação plena com heparina de baixo peso molecular e, em casos de instabilidade, trombólise.</li> <li><strong>Se fosse sobre profilaxia:</strong> a resposta envolveria heparina não fracionada 5000 UI 8/8h ou 12/12h, meias de compressão e deambulação precoce.</li> <li><strong>Se fosse sobre gestação:</strong> a resposta seria LMWH por toda a gestação e até 6 semanas pós-parto.</li> <li><strong>Se fosse sobre flegmasia cerúlea dolens:</strong> a resposta seria trombólise ou trombectomia.</li> </ul>",
-    "2.10": "<p><strong>Questões das provas de 2006_2026 que abordaram o mesmo tema:</strong></p> <table class=\"data-table\"> <thead> <tr> <th>Ano/Questão</th> <th>Enunciado resumido</th> <th>O que foi cobrado</th> <th>Resposta correta</th> <th>Relação com a questão atual</th> </tr> </thead> <tbody> <tr> <td>2014 – Q28</td> <td>Tromboembolismo venoso na gestação e puerpério.</td> <td>LMWH como escolha; contraindicação de varfarina.</td> <td>C</td> <td>Fundamenta o erro da alternativa C.</td> </tr> <tr> <td>2015 – Q21</td> <td>Paciente com TVP e TEP: melhor conduta diagnóstica e terapêutica.</td> <td>Angiotomografia + heparina de baixo peso molecular.</td> <td>E</td> <td>Complementa o tratamento anticoagulante.</td> </tr> <tr> <td>2017 – Q39</td> <td>TVP no pós-operatório de colectomia.</td> <td>Tríade de Virchow (estase, lesão endotelial, hipercoagulabilidade).</td> <td>D</td> <td>Fundamenta a fisiopatologia da TVP.</td> </tr> <tr> <td>2018 – Q58</td> <td>Profilaxia e tratamento da TVP.</td> <td>Anticoagulação indefinida em hipercoagulabilidade.</td> <td>E</td> <td>Mesma afirmação da alternativa correta atual.</td> </tr> <tr> <td>2021 – Q81</td> <td>Tríade de Virchow.</td> <td>Etiologia da TVP.</td> <td>D</td> <td>Contextualiza a fisiopatologia.</td> </tr> <tr> <td>2022 – Q34</td> <td>Tromboembolismo venoso na gestação.</td> <td>LMWH; contraindicação de varfarina.</td> <td>C</td> <td>Fundamenta o erro da alternativa C.</td> </tr> <tr> <td>2024 – Q58</td> <td>Profilaxia e tratamento da TVP.</td> <td>Anticoagulação indefinida em hipercoagulabilidade; RNI 2,0–3,0; LMWH na gestação.</td> <td>E</td> <td>Repete exatamente a alternativa correta atual, com os mesmos distratores.</td> </tr> </tbody> </table> <p><strong>Padrão de cobrança identificado:</strong> O tema apareceu em pelo menos 7 das provas anteriores. A banca alterna entre cobrar fisiopatologia (tríade de Virchow), profilaxia, tratamento, gestação e duração da anticoagulação. Em 2018 e 2024, as questões foram praticamente idênticas, com a mesma resposta correta (anticoagulação indefinida em hipercoagulabilidade) e os mesmos distratores.</p> <p><strong>Abordagem ainda não cobrada:</strong> uso de DOACs vs varfarina na TVP, trombólise na flegmasia cerúlea dolens, e síndrome pós-trombótica. Essas abordagens podem surgir na próxima prova.</p> <p><strong>Evolução da cobrança:</strong> A banca tem repetido o mesmo padrão (2018 e 2024) com a mesma afirmação correta, sugerindo que o tema é de alta prioridade e a afirmação sobre anticoagulação indefinida em trombofilia é um \"must know\".</p> <p><strong>O que isso sugere para a próxima prova:</strong> revisar duração da anticoagulação conforme etiologia, alvo de RNI, contraindicação de varfarina na gestação e papel dos trombolíticos na flegmasia cerúlea dolens.</p>",
-    "2.11": "<ul> <li><strong>Conexão 1:</strong> Tromboembolismo pulmonar — a TVP é a principal fonte de êmbolos; o tratamento anticoagulante é o mesmo.</li> <li><strong>Conexão 2:</strong> Síndrome antifosfolípide — condição de hipercoagulabilidade que exige anticoagulação prolongada/indefinida.</li> <li><strong>Conexão 3:</strong> Gestação — a TVP na gestação exige LMWH, com contraindicação absoluta de varfarina.</li> </ul>",
-    "2.12": "<p>O erro mais provável é confundir o alvo de RNI (2,0–3,0 vs 3,0–4,0) ou achar que a varfarina pode ser usada na gestação. Trata-se de <strong>lacuna de conhecimento</strong> sobre o manejo da TVP. A ação corretiva é memorizar o alvo de RNI (2,0–3,0), a contraindicação da varfarina na gestação e a indicação de anticoagulação indefinida em trombofilias.</p>",
-    "2.13": "<p>Na prática, o médico deve estratificar a TVP (provocada, não provocada, recorrente, trombofilia, câncer) para definir a duração da anticoagulação. Na gestante, usar LMWH. Na suspeita de flegmasia cerúlea dolens, considerar trombólise ou trombectomia. Reavaliar periodicamente o risco de sangramento e a necessidade de manutenção.</p>",
-    "2.14": "<ul> <li>Tríade de Virchow.</li> <li>Estratificação da duração da anticoagulação.</li> <li>Alvo de RNI na varfarina.</li> <li>Manejo da TVP na gestação.</li> <li>Flegmasia cerúlea dolens e indicação de trombolíticos.</li> </ul>",
-    "2.15": "<p>1. Diretrizes Brasileiras de Tromboembolismo Venoso — Sociedade Brasileira de Angiologia e Cirurgia Vascular (SBACV).</p> <p>2. 2021 CHEST Guideline for Antithrombotic Therapy for VTE Disease.</p> <p>3. 2019 ESC Guidelines for the diagnosis and management of acute pulmonary embolism.</p> <p>4. Harrison, Princípios de Medicina Interna.</p> <p>5. UpToDate: Treatment, prognosis, and follow-up of acute pulmonary embolism in adults.</p>"
+    "2.1": "<p><strong>Disciplina:</strong> Cirurgia (Cirurgia Vascular).</p><p><strong>Tema:</strong> Tratamento da trombose venosa profunda (TVP), com ênfase na duração da anticoagulação em pacientes com trombofilia, alvos de RNI, manejo na gestação, indicações de anticoagulação plena e uso de trombolíticos.</p><p><strong>Contextualização:</strong> A TVP é uma das principais complicações do paciente cirúrgico e clínico, com risco de embolia pulmonar fatal e síndrome pós-trombótica. O domínio das indicações e da duração da anticoagulação é essencial na prática médica e é cobrado com frequência em provas de residência, especialmente em questões que envolvem situações especiais como trombofilias, gestação e trombose de vasos incomuns. A banca AMP tem histórico de cobrar o tema em diferentes contextos, desde fisiopatologia até condutas terapêuticas.</p>",
+    "2.2": "<p><strong>Conceito-chave:</strong> A anticoagulação é a base do tratamento da TVP. A duração depende do fator desencadeante e do perfil de risco trombótico: evento provocado por fator transitório, geralmente 3 meses; evento não provocado ou recorrrente, anticoagulação prolongada; trombofilias de alto risco (deficiência de antitrombina, síndrome antifosfolípide, homozigoses, múltiplas trombofilias) ou recorrência, anticoagulação indefinida, desde que não haja contraindicações. A banca adotou a generalização de que trombofilia + TVP indica anticoagulação por toda a vida; as diretrizes atuais individualizam conforme o risco da trombofilia e o caráter provocado ou não do evento.</p><p><strong>Fisiopatologia:</strong> A trombose resulta da interação da tríade de Virchow (estase venosa, lesão endotelial e hipercoagulabilidade). As trombofilias hereditárias (deficiência de antitrombina, proteína C, proteína S, fator V de Leiden, mutação da protrombina) ou adquiridas (síndrome antifosfolípide, neoplasia) aumentam a trombogenicidade. A anticoagulação contínua previne a recorrência e suas complicações nos pacientes de maior risco.</p>",
+    "2.3": "<p><strong>Justificativa da resposta correta:</strong> A alternativa A está correta porque a banca considerou que, em pacientes com trombofilia que apresentam um episódio de TVP, o risco de recorrência é significativamente aumentado e justifica anticoagulação por tempo indeterminado (ou até que haja contraindicação). Trata-se de uma generalização adotada pela banca: as diretrizes atuais individualizam a duração — trombofilias de baixo risco (fator V de Leiden heterozigoto, mutação da protrombina heterozigota, deficiências de proteína C ou S) após evento provocado costumam receber 3 meses; anticoagulação indefinida é reservada às trombofilias de alto risco (deficiência de antitrombina, síndrome antifosfolípide, homozigoses, múltiplas trombofilias) ou a eventos não provocados/recorrentes. A banca, porém, cobrou a afirmação ampla como verdadeira.</p>",
+    "2.4": "<p><strong>Alternativa A — Correta.</strong> A banca considerou verdadeira a afirmação de que pacientes com trombofilia e TVP devem receber anticoagulação por toda a vida, na ausência de contraindicações, pela maior probabilidade de recorrência. As diretrizes atuais individualizam: baixo risco com evento provocado tende a 3 meses; alto risco (antitrombina, SAF, homozigoses, múltiplas) ou evento não provocado/recorrente indica anticoagulação indefinida.</p><p><strong>Alternativa B — Errada.</strong> O alvo de RNI para tratamento de TVP com varfarina é entre 2,0 e 3,0, não 3,0 a 4,0. O alvo padrão é 2,0-3,0 em praticamente todas as indicações de TVP, inclusive na síndrome antifosfolípide; RNI 3,0-4,0 é exceção rara, reservada a casos muito selecionados de SAF de alto risco com falha da anticoagulação padrão, e não é a regra.</p><p><strong>Alternativa C — Errada.</strong> Gestantes com trombose devem receber anticoagulação com heparina de baixo peso molecular (HBPM) durante toda a gestação e no pós-parto, mas não anticoagulantes orais (exceto em situações muito específicas e com cautela). A varfarina é contraindicada na gestação por teratogenicidade. Além disso, a anticoagulação não deve ser interrompida 30 dias após o parto; deve-se manter por pelo menos 6 semanas no pós-parto (total mínimo de 3 meses).</p><p><strong>Alternativa D — Errada.</strong> A anticoagulação plena está indicada para TVP em qualquer território, incluindo veias de membros inferiores (proximais ou distais sintomáticas), veias ilíacas, femorais, poplíteas, e também tromboses em veias de outros territórios (como veias esplâncnicas, cerebrais, etc.), de acordo com a gravidade e extensão. Não se restringe a vasos abdominais, ilíacos e femorais.</p><p><strong>Alternativa E — Errada.</strong> A flegmasia alba dolens e a flegmasia cerúlea dolens são formas graves de TVP, com risco de gangrena e amputação. Nessas situações, o uso de trombolíticos ou trombectomia pode ser considerado, não sendo contraindicado. Pelo contrário, a trombólise é uma opção terapêutica para casos graves com comprometimento arterial.</p>",
+    "2.5": "<p><strong>Palavras-chave e pistas no enunciado:</strong></p><ul><li><strong>Trombofilias:</strong> condição de hipercoagulabilidade que aumenta o risco de recorrência; a banca tratou como justificativa de anticoagulação prolongada, embora as diretrizes individualizem conforme o risco.</li><li><strong>Anticoagulação por toda a vida:</strong> expressão que indica tratamento indefinido, típico de situações de alto risco trombótico.</li><li><strong>RNI entre 3,0 e 4,0:</strong> valor incorreto para a maioria das indicações; o alvo habitual é 2,0-3,0.</li><li><strong>Gestantes:</strong> grupo especial em que anticoagulantes orais são contraindicados; a heparina é a escolha.</li><li><strong>Trombolíticos:</strong> medicamentos usados em casos graves, como flegmasia cerúlea, não sendo contraindicados.</li></ul>",
+    "2.6": "<p><strong>Algoritmo de decisão:</strong></p><ol><li>Primeiro, identificar se há trombofilia ou fator de risco persistente: nesses casos, a anticoagulação tende a ser prolongada ou indefinida, individualizando pelo risco da trombofilia (alto risco: antitrombina, SAF, homozigoses, múltiplas) e pelo caráter provocado ou não do evento.</li><li>Segundo, verificar o alvo de RNI para varfarina: na TVP, o alvo é 2,0-3,0, inclusive na síndrome antifosfolípide; alvos mais altos são exceção.</li><li>Terceiro, em gestantes, a anticoagulação deve ser feita com heparina de baixo peso molecular, nunca com varfarina (contraindicada).</li><li>Quarto, a anticoagulação plena está indicada para TVP em qualquer território, desde que não haja contraindicação absoluta.</li><li>Quinto, em casos de flegmasia cerúlea ou alba com comprometimento vascular, considerar trombólise ou trombectomia, não sendo contraindicadas.</li></ol>",
+    "2.7": "<p><strong>Dados para memorizar:</strong></p><ul><li><strong>Fatos que definem:</strong> a banca considerou que TVP em paciente com trombofilia indica anticoagulação por tempo indeterminado; nas diretrizes, o baixo risco com evento provocado tende a 3 meses e o alto risco (antitrombina, SAF, homozigoses, múltiplas) ou evento não provocado/recorrente indica anticoagulação indefinida; RNI alvo para varfarina na TVP é 2,0-3,0 (inclusive na SAF); gestantes usam HBPM, não varfarina; anticoagulação plena é para qualquer TVP; trombolíticos são opção em flegmasia grave.</li><li><strong>Números e doses:</strong> RNI alvo 2,0-3,0; duração mínima de anticoagulação na gestação: pelo menos 6 semanas pós-parto e total mínimo de 3 meses.</li><li><strong>Mnemônicos:</strong> Não há mnemônico consagrado para o tema.</li></ul>",
+    "2.8": "<p><strong>Near-neighbours e diagnósticos diferenciais:</strong></p><table class=\"data-table\"><thead><tr><th>Condição</th><th>Sinais/Sintomas que diferenciam</th><th>Exame/Diagnóstico</th><th>Conduta</th></tr></thead><tbody><tr><td>Trombofilia de alto risco com TVP</td><td>História familiar, episódios recorrentes, idade jovem; defeitos de alto risco (antitrombina, SAF, homozigoses, múltiplas)</td><td>Pesquisa de trombofilia (fator V Leiden, mutação da protrombina, deficiências de antitrombina, proteína C e S, anticorpos antifosfolípides)</td><td>Anticoagulação indefinida, na ausência de contraindicações</td></tr><tr><td>Trombofilia de baixo risco com TVP provocada</td><td>Fator desencadeante transitório; defeito de baixo risco (fator V Leiden heterozigoto, mutação da protrombina heterozigota, deficiência de PC/PS)</td><td>Ultrassonografia com Doppler e pesquisa de trombofilia</td><td>Anticoagulação por 3 meses, individualizando</td></tr><tr><td>TVP sem trombofilia (provocada por fator transitório)</td><td>Fator desencadeante claro (cirurgia, imobilização, viagem prolongada)</td><td>Ultrassonografia com Doppler</td><td>Anticoagulação por 3 meses</td></tr><tr><td>TVP em gestante</td><td>Gestante ou puérpera com edema assimétrico de membro</td><td>Ultrassonografia com Doppler</td><td>HBPM durante toda a gestação e pós-parto (mínimo 6 semanas)</td></tr></tbody></table>",
+    "2.9": "<p><strong>Variações de abordagem em provas:</strong></p><ul><li><strong>Diagnóstico:</strong> poderia ser cobrado o melhor exame para TVP (ultrassonografia com Doppler) ou o escore de Wells.</li><li><strong>Tratamento:</strong> escolha do anticoagulante (HBPM, varfarina, DOACs) e duração conforme o fator desencadeante.</li><li><strong>Complicação:</strong> reconhecimento de flegmasia cerúlea e indicação de trombólise.</li><li><strong>Prevenção:</strong> profilaxia em pacientes cirúrgicos com heparina.</li><li><strong>Situações especiais:</strong> gestação, trombofilias, câncer, síndrome antifosfolípide.</li></ul>",
+    "2.10": "<p class=\"hist-contagem\"><strong>No acervo:</strong> 13 questões relacionadas em 12 das 21 provas da AMP (2006–2026): 1 do mesmo tema, 10 de tema relacionado, 2 com caso semelhante.</p><p><strong>Padrão de cobrança identificado:</strong> A banca AMP tem cobrado o tema TVP de forma variada, alternando entre fisiopatologia (tríade de Virchow), diagnóstico clínico, situações especiais (gestação, trombofilias) e tratamento. Há uma tendência a explorar detalhes do manejo anticoagulante, como duração e alvos de RNI.</p><p><strong>Abordagem ainda não cobrada:</strong> Não foi identificada, no histórico, uma questão que abordasse especificamente o uso de anticoagulantes orais diretos (DOACs) no tratamento da TVP, nem o manejo da trombose em sítios incomuns (como veias esplâncnicas ou cerebrais).</p><p><strong>Evolução da cobrança:</strong> As questões anteriores mostram uma progressão de temas básicos (fisiopatologia, diagnóstico) para condutas mais específicas (tratamento em gestantes, trombofilias). A questão atual foca em afirmações sobre o tratamento, exigindo conhecimento das indicações e contraindicações.</p><p><strong>O que isso sugere para a próxima prova:</strong> É provável que a banca continue explorando situações especiais e detalhes do tratamento, como o papel dos DOACs, duração da anticoagulação em diferentes contextos e manejo de complicações. O estudo das diretrizes atualizadas é fundamental.</p>",
+    "2.11": "<p><strong>Conexão com outros temas:</strong></p><ul><li>Se você viu tromboembolismo pulmonar, lembre-se de que a TVP é a principal fonte de êmbolos e o tratamento anticoagulante é semelhante.</li><li>Se você viu gestação e anticoagulação, lembre-se de que a varfarina é contraindicada e a HBPM é a escolha.</li><li>Se você viu síndrome antifosfolípide, lembre-se de que é uma trombofilia adquirida que exige anticoagulação prolongada e, por vezes, alvo de RNI mais alto.</li></ul>",
+    "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong> O erro mais comum é escolher a alternativa B, por confundir o alvo de RNI para TVP (2,0-3,0) com o de situações como válvulas mecânicas (2,5-3,5). O alvo 3,0-4,0 não é regra nem na síndrome antifosfolípide, em que o padrão é 2,0-3,0, reservando-se alvo mais alto apenas a casos muito selecionados com falha da anticoagulação padrão. Isso é uma lacuna de conhecimento sobre os alvos de anticoagulação. A correção envolve revisar as indicações e alvos de RNI. Outro erro é escolher a alternativa C, por não saber que a varfarina é contraindicada na gestação e que a anticoagulação pós-parto deve ser mantida por mais tempo. Erro de leitura/interpretação. A correção é revisar o manejo da TVP na gestação. A alternativa D pode atrair quem pensa que apenas tromboses proximais são tratadas, mas todas as TVPs sintomáticas merecem anticoagulação. Erro conceitual. A alternativa E pode ser escolhida por desconhecimento do papel da trombólise em flegmasia grave. Lacuna de conhecimento. A estratégia geral é revisar as diretrizes de tratamento da TVP, com ênfase em situações especiais.</p>",
+    "2.13": "<p><strong>Conexão com a prática:</strong> Na prática clínica, o médico deve individualizar a duração da anticoagulação na TVP, considerando o risco de recorrência versus sangramento. Pacientes com trombofilia de alto risco (deficiência de antitrombina, síndrome antifosfolípide, homozigoses, múltiplas trombofilias) ou episódio recorrente/não provocado geralmente necessitam de anticoagulação indefinida; trombofilias de baixo risco após evento provocado costumam receber 3 meses. Gestantes devem ser tratadas com HBPM e monitoradas. O reconhecimento de flegmasia cerúlea é uma emergência vascular que pode exigir trombólise ou trombectomia. O conhecimento dos alvos de RNI (2,0-3,0, inclusive na SAF) evita complicações hemorrágicas ou subtratamento.</p>",
+    "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Tríade de Virchow</li><li>Trombofilias hereditárias e adquiridas</li><li>Anticoagulação na gestação</li><li>Flegmasia alba e cerúlea dolens</li><li>Alvos de RNI e monitorização</li><li>Escore de Wells e diagnóstico de TVP</li></ul>",
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Trombose venosa profunda e anticoagulação.</p><p>2. <strong>Harrison — Medicina Interna</strong> — Tromboembolismo venoso: tratamento e anticoagulação.</p><p>3. Asmis L et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/37057948/\">Thrombophilia Testing - a Systematic Review</a>. <em>Clin Lab</em>, 2023. PMID 37057948. DOI: <a href=\"https://doi.org/10.7754/Clin.Lab.2022.220817\">10.7754/Clin.Lab.2022.220817</a>.</p><p>4. Adam MP et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/20301327/\">Prothrombin Thrombophilia</a>. <em></em>, 1993. PMID 20301327.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=venous%20thromboembolism%20anticoagulation%20duration%20thrombophilia%20pregnancy\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Tratamento%20da%20Trombose%20Venosa%20Profunda\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=venous%20thromboembolism%20anticoagulation%20duration%20thrombophilia%20pregnancy\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
-   "historico": null,
-   "origem": "convertido_html_v1",
+   "historico": [
+    {
+     "id": "AMP-2024-Q58",
+     "ano": "2024",
+     "numero": 58,
+     "gabarito": "E",
+     "resumo": "afirmações sobre profilaxia e tratamento da trombose venosa profunda",
+     "cobrado": "tratamento",
+     "resposta": "E (Em pacientes com trombose venosa profunda que apresentam um estado de hipercoagulabilidade…)",
+     "relacao": "Mesmo tema: Afirmações sobre profilaxia e tratamento da TVP, incluindo anticoagulação e hipercoagulabilidade",
+     "tipo": "mesmo_tema"
+    },
+    {
+     "id": "AMP-2006-Q76",
+     "ano": "2006",
+     "numero": 76,
+     "gabarito": "C",
+     "resumo": "Situações clínicas em que não está indicado o implante de filtro de veia cava",
+     "cobrado": "tratamento",
+     "resposta": "C (Segundo episódio de trombose venosa profunda femoral e poplítea em paciente de 25 anos.)",
+     "relacao": "Tema relacionado: Indicações de filtro de veia cava na TVP/TEP e anticoagulação",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2009-Q40",
+     "ano": "2009",
+     "numero": 40,
+     "gabarito": "A",
+     "resumo": "afirmação correta sobre o diagnóstico clínico da trombose venosa profunda aguda",
+     "cobrado": "diagnóstico",
+     "resposta": "A (a tumefação unilateral da extremidade é um dos sinais clínicos mais confiáveis)",
+     "relacao": "Tema relacionado: Diagnóstico clínico de TVP aguda, mesma doença",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2010-Q75",
+     "ano": "2010",
+     "numero": 75,
+     "gabarito": "D",
+     "resumo": "Questão sobre anticoagulação na embolia pulmonar: escolha e manejo dos anticoagulantes",
+     "cobrado": "tratamento",
+     "resposta": "D (É necessário o ajuste da posologia da heparina de baixo peso molecular na vigência de insu…)",
+     "relacao": "Tema relacionado: Escolha e manejo de anticoagulantes no tromboembolismo",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2012-Q81",
+     "ano": "2012",
+     "numero": 81,
+     "gabarito": "C",
+     "resumo": "Identificar qual condição não é estado de hipercoagulabilidade entre as listadas",
+     "cobrado": "fisiopatologia",
+     "resposta": "C (Deficiência de vitamina C.)",
+     "relacao": "Tema relacionado: Estados de hipercoagulabilidade/trombofilia, tema da alternativa A",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2014-Q28",
+     "ano": "2014",
+     "numero": 28,
+     "gabarito": "C",
+     "resumo": "Tromboembolismo venoso na gestação: diagnóstico e anticoagulação",
+     "cobrado": "exame complementar",
+     "resposta": "C (A Tomografia computadorizada de tórax é o primeiro exame a ser solicitado para o diagnósti…)",
+     "relacao": "Tema relacionado: TVP na gestação e anticoagulação, tema da alternativa C",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2019-Q94",
+     "ano": "2019",
+     "numero": 94,
+     "gabarito": "C",
+     "resumo": "tromboembolismo venoso na gestação: fatores associados, diagnóstico e anticoagulação",
+     "cobrado": "diagnóstico",
+     "resposta": "C (A Tomografia computadorizada de tórax é o primeiro exame a ser solicitado para o diagnósti…)",
+     "relacao": "Tema relacionado: TVP na gestação e anticoagulação na gravidez",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2021-Q34",
+     "ano": "2021",
+     "numero": 34,
+     "gabarito": "C",
+     "resumo": "tromboembolismo venoso na gestação: análise de afirmativas sobre etiologia, diagnóstico e anticoagulação",
+     "cobrado": "diagnóstico",
+     "resposta": "C (I, II e IV.)",
+     "relacao": "Tema relacionado: Trombofilias e anticoagulação no tromboembolismo venoso",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2021-Q81",
+     "ano": "2021",
+     "numero": 81,
+     "gabarito": "D",
+     "resumo": "definição dos componentes da tríade de Virchow na trombose venosa profunda",
+     "cobrado": "fisiopatologia",
+     "resposta": "D (hipercoagulabilidade, estase venosa e lesão endotelial.)",
+     "relacao": "Tema relacionado: Tríade de Virchow e fatores de risco na TVP",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2023-Q66",
+     "ano": "2023",
+     "numero": 66,
+     "gabarito": "C",
+     "resumo": "paciente com fibrilação atrial em uso de varfarina com RNI terapêutico e indicação de endoscopia digestiva alta: avaliação da manutenção do anticoagulante e do risco de sangramento",
+     "cobrado": "conduta inicial",
+     "resposta": "C (A asserção I é uma proposição verdadeira e a asserção II é uma proposição falsa.)",
+     "relacao": "Tema relacionado: Manejo da varfarina e RNI terapêutico",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2026-Q52",
+     "ano": "2026",
+     "numero": 52,
+     "gabarito": "A",
+     "resumo": "Mulher com TEP não provocado e anticorpos antifosfolípides positivos confirmados: conduta anticoagulante no seguimento",
+     "cobrado": "tratamento",
+     "resposta": "A (Anticoagulação com varfarina, mantendo RNI-alvo entre 2,0 e 3,0, por tempo indeterminado.)",
+     "relacao": "Tema relacionado: Anticoagulação com varfarina em trombofilia/síndrome antifosfolípide",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2013-Q21",
+     "ano": "2013",
+     "numero": 21,
+     "gabarito": "E",
+     "resumo": "paciente no pós-operatório de fratura de fêmur com edema de membro, dispneia e dor torácica: melhor conduta diagnóstica e terapêutica",
+     "cobrado": "tratamento",
+     "resposta": "E (Angiotomografia pulmonar e heparina de baixo peso molecular.)",
+     "relacao": "Caso semelhante: Pós-operatório com edema de membro e suspeita de TVP/TEP",
+     "tipo": "caso_semelhante"
+    },
+    {
+     "id": "AMP-2017-Q39",
+     "ano": "2017",
+     "numero": 39,
+     "gabarito": "D",
+     "resumo": "pós-operatório de colectomia com dor e edema de panturrilha: análise de assertivas sobre trombose venosa profunda",
+     "cobrado": "fisiopatologia",
+     "resposta": "D (A etiologia desta complicação envolve estase venosa, lesão endotelial e hipercoagulabilida…)",
+     "relacao": "Caso semelhante: Pós-operatório com TVP: assertivas sobre a doença e profilaxia",
+     "tipo": "caso_semelhante"
+    }
+   ],
+   "historico_meta": {
+    "metodo": "catalogo+disciplina+lexico+ia_v2",
+    "questoes_da_banca_avaliadas": 2074,
+    "candidatas_pela_triagem": 100,
+    "relevantes": 13,
+    "triagem_truncada": true,
+    "provas_no_acervo": 21,
+    "anos": [
+     "2006",
+     "2026"
+    ],
+    "provas_com_relacionadas": 12,
+    "por_tipo": {
+     "mesmo_tema": 1,
+     "tema_relacionado": 10,
+     "caso_semelhante": 2
+    }
+   },
+   "referencias": {
+    "livros": [
+     {
+      "fonte": "Sabiston — Tratado de Cirurgia",
+      "secao": "Trombose venosa profunda e anticoagulação"
+     },
+     {
+      "fonte": "Harrison — Medicina Interna",
+      "secao": "Tromboembolismo venoso: tratamento e anticoagulação"
+     }
+    ],
+    "busca_pubmed": "venous thromboembolism anticoagulation duration thrombophilia pregnancy",
+    "artigos": [
+     {
+      "pmid": "37057948",
+      "titulo": "Thrombophilia Testing - a Systematic Review",
+      "revista": "Clin Lab",
+      "ano": "2023",
+      "doi": "10.7754/Clin.Lab.2022.220817",
+      "autores": "Asmis L et al."
+     },
+     {
+      "pmid": "20301327",
+      "titulo": "Prothrombin Thrombophilia",
+      "revista": "",
+      "ano": "1993",
+      "doi": null,
+      "autores": "Adam MP et al."
+     }
+    ],
+    "fontes_web": []
+   },
+   "afirmacoes_criticas": [
+    "Pacientes com trombofilia e TVP devem receber anticoagulação por tempo indeterminado, na ausência de contraindicações.",
+    "O alvo de RNI para varfarina no tratamento da TVP é 2,0-3,0.",
+    "Gestantes com TVP devem ser tratadas com heparina de baixo peso molecular, não com varfarina.",
+    "A anticoagulação plena está indicada para TVP em qualquer território, não apenas em vasos abdominais, ilíacos e femorais.",
+    "Trombolíticos não são contraindicados na flegmasia alba ou cerúlea; podem ser considerados em casos graves."
+   ],
+   "resolucao_cega": {
+    "alternativa": "A",
+    "confianca": 0.82,
+    "concorda_com_gabarito": true
+   },
+   "verificacao": {
+    "aprovado": true,
+    "rodada": 2,
+    "modelo": "deepseek-flash",
+    "tipo": "conferencia",
+    "problemas_leves": []
+   },
+   "origem": "api_v2",
+   "modelo": "deepseek-flash",
+   "gerado_em": "2026-12-04T22:47:27Z",
    "revisao": {
-    "status": "regerar",
-    "alertas": [
-     "texto_da_questao_mudou"
-    ]
+    "status": "nao_revisado",
+    "alertas": [],
+    "reportes": [],
+    "reportes_atendidos": []
    }
   },
   "AMP-2025-Q83": {
-   "tema": "Trauma Maxilofacial Contuso: Manejo da Hemorragia Potencialmente Fatal",
+   "tema": "Cirurgia: Trauma maxilofacial — manejo da hemorragia potencialmente fatal no trauma facial contuso",
    "aviso_diretriz": null,
    "gabarito_usado": "E",
    "secoes_html": {
-    "2.1": "<p><strong>Disciplina:</strong> Cirurgia e Traumatologia Buco-Maxilo-Facial / Cirurgia Geral / Emergência.</p> <p><strong>Tema:</strong> Manejo da hemorragia potencialmente fatal no trauma facial contuso.</p> <p><strong>Contextualização:</strong> O trauma maxilofacial contuso pode cursar com hemorragia grave, especialmente em fraturas de face média, com risco de obstrução de via aérea e choque hemorrágico. O atendimento segue o ATLS: via aérea e coluna cervical primeiro, controle de hemorragia e estabilização hemodinâmica. É tema de alta relevância em provas de residência, frequentemente cobrado em conjunto com trauma cranioencefálico, trauma de face e prioridades no politraumatizado.</p>",
-    "2.2": "<p>No trauma facial contuso, a hemorragia pode ter origem em vasos da face média, como a artéria maxilar interna e seus ramos. O sangramento pode ser difuso e de difícil controle por tamponamento convencional. A redução e a fixação urgente da fratura podem reposicionar os fragmentos ósseos e comprimir os vasos sangrantes, funcionando como medida de controle de dano. Em pacientes instáveis, a redução/fixação urgente pode ser realizada na mesa de angiografia, permitindo associação com embolização se necessário. A via aérea deve ser garantida antes de qualquer procedimento definitivo.</p>",
-    "2.3": "<p>A alternativa correta é a <strong>E</strong>. No paciente com trauma facial contuso, hemorragia de face média e instabilidade hemodinâmica, a redução e/ou fixação urgente da fratura pode controlar o sangramento por compressão dos vasos. A realização na mesa de angiografia permite, se necessário, complementar com embolização. Essa conduta é descrita no manejo do trauma maxilofacial grave e já foi cobrada em provas anteriores, que reforçam a prioridade da via aérea e do controle de hemorragia (2014 – Q95; 2019 – Q41).</p>",
-    "2.4": "<p><strong>Alternativa A</strong> - O tamponamento nasal anteroposterior pode ser útil, mas não é a primeira e principal medida em todos os casos. A primeira prioridade é a via aérea e a estabilização; o tamponamento pode ser insuficiente em hemorragias de face média.</p> <p><strong>Alternativa B</strong> - Errada. A proteção das vias aéreas com controle da coluna cervical deve ser realizada antes do diagnóstico definitivo da fratura, seguindo o ATLS.</p> <p><strong>Alternativa C</strong> - Errada. Hemorragia de base do crânio não é tratada com redução e fixação formal da fratura; o manejo é de suporte e, se necessário, embolização ou intervenção neurocirúrgica.</p> <p><strong>Alternativa D</strong> - Errada. No paciente estável, a prioridade é a pesquisa completa do trauma (exames de imagem, avaliação de lesões associadas) e não a embolização angiográfica de rotina. A embolização é reservada para hemorragias refratárias.</p> <p><strong>Alternativa E</strong> - Correta. Redução/fixação urgente da fratura de face média na mesa de angiografia em paciente instável.</p>",
-    "2.5": "<ul> <li><strong>Trauma facial contuso:</strong> mecanismo que pode causar fraturas de face média e hemorragia grave.</li> <li><strong>Hemorragia potencialmente fatal:</strong> exige controle rápido, além de via aérea e reposição volêmica.</li> <li><strong>Instável hemodinamicamente:</strong> prioriza controle do sangramento; redução/fixação urgente pode ser necessária.</li> <li><strong>Face média:</strong> território da artéria maxilar interna, principal fonte de sangramento grave.</li> <li><strong>Mesa de angiografia:</strong> permite redução/fixação e embolização no mesmo ambiente.</li> </ul>",
-    "2.6": "<ol> <li><strong>Primeiro:</strong> garantir via aérea definitiva e proteção da coluna cervical.</li> <li><strong>Segundo:</strong> controlar hemorragia com compressão, tamponamento e medidas iniciais.</li> <li><strong>Terceiro:</strong> avaliar estabilidade hemodinâmica e iniciar reposição volêmica.</li> <li><strong>Quarto:</strong> se instável e hemorragia de face média, realizar redução/fixação urgente da fratura, preferencialmente na mesa de angiografia.</li> <li><strong>Quinto:</strong> se sangramento persistir, associar embolização angiográfica.</li> </ol> <p>Isso treina a habilidade de resolver questões de \"conduta inicial\" e \"próximo passo\".</p>",
-    "2.7": "<ul> <li><strong>Fatos que definem:</strong> trauma facial contuso grave → via aérea primeiro; hemorragia de face média → redução/fixação urgente pode controlar sangramento; embolização é adjuvante.</li> <li><strong>Números e doses:</strong> não há dose específica; priorizar ATLS e controle de dano.</li> <li><strong>Mnemônicos:</strong> \"ABC do trauma: Airway, Breathing, Circulation\" — no trauma facial, a via aérea vem antes da fratura.</li> </ul> <p>Esses dados já foram cobrados em provas anteriores, especialmente em 2014 – Q95 e 2019 – Q41.</p>",
-    "2.8": "<table class=\"data-table\"> <thead> <tr> <th>Condição</th> <th>Sinais/Sintomas que diferenciam</th> <th>Exame/Diagnóstico</th> <th>Conduta</th> </tr> </thead> <tbody> <tr> <td>Hemorragia de face média (caso)</td> <td>Trauma contuso, instabilidade, sangramento difuso</td> <td>Clínica + angiotomografia/angiografia</td> <td>Via aérea, redução/fixação urgente, embolização</td> </tr> <tr> <td>Hemorragia de base de crânio</td> <td>Sinal de Battle, olhos de guaxinim, otorragia</td> <td>Tomografia de crânio</td> <td>Suporte, embolização, neurocirurgia</td> </tr> <tr> <td>Fraturas nasais isoladas</td> <td>Epistaxe, deformidade nasal, obstrução</td> <td>Clínica + radiografia/TC</td> <td>Redução fechada, tamponamento se necessário</td> </tr> <tr> <td>Fraturas zigomáticas</td> <td>Diplopia, enoftalmia, hipoestesia infraorbitária</td> <td>TC de face</td> <td>Redução e fixação conforme indicação</td> </tr> </tbody> </table> <p>Isso permite acertar questões que cobram o diagnóstico diferencial, não apenas o diagnóstico em si.</p>",
-    "2.9": "<ul> <li><strong>Se a questão fosse sobre via aérea:</strong> a resposta seria intubação precoce, cricotireoidostomia ou traqueostomia conforme o caso.</li> <li><strong>Se fosse sobre fratura nasal:</strong> a resposta envolveria diagnóstico clínico, redução e avaliação de hematoma septal.</li> <li><strong>Se fosse sobre fratura zigomática:</strong> a resposta envolveria diplopia, enoftalmia e indicação cirúrgica.</li> <li><strong>Se fosse sobre trauma ocular:</strong> a resposta envolveria avaliação de acuidade visual e emergência cirúrgica em lesões da fissura orbital superior.</li> </ul>",
-    "2.10": "<p><strong>Questões das provas de 2006_2026 que abordaram o mesmo tema:</strong></p> <table class=\"data-table\"> <thead> <tr> <th>Ano/Questão</th> <th>Enunciado resumido</th> <th>O que foi cobrado</th> <th>Resposta correta</th> <th>Relação com a questão atual</th> </tr> </thead> <tbody> <tr> <td>2014 – Q95</td> <td>Trauma facial: prioridades, fraturas nasal, zigomática e orbital.</td> <td>Via aérea antes do fechamento de feridas; fratura nasal; hematoma septal; lesão orbital.</td> <td>C</td> <td>Reforça que a via aérea é prioridade e que fraturas faciais têm manejo específico.</td> </tr> <tr> <td>2019 – Q41</td> <td>Traumas maxilofaciais: afirmativa incorreta.</td> <td>Intubação com lesões faciais; ATLS; hemorragia; fratura malar.</td> <td>E</td> <td>Mostra que não se deve priorizar cirurgia plástica antes da via aérea.</td> </tr> <tr> <td>2021 – Q96</td> <td>Trauma facial: prioridades e fraturas.</td> <td>Via aérea, fratura nasal, zigomática e orbital.</td> <td>A</td> <td>Complementa o entendimento do manejo do trauma facial.</td> </tr> <tr> <td>2025 – Q83</td> <td>Hemorragia potencialmente fatal no trauma facial contuso.</td> <td>Conduta na instabilidade com hemorragia de face média.</td> <td>E</td> <td>Questão atual.</td> </tr> </tbody> </table> <p><strong>Padrão de cobrança identificado:</strong> O tema apareceu em pelo menos 4 das provas anteriores. A banca alterna entre cobrar prioridades do ATLS, fraturas faciais específicas e manejo da hemorragia grave.</p> <p><strong>Abordagem ainda não cobrada:</strong> embolização angiográfica seletiva, tamponamento com balão e redução/fixação urgente na mesa de angiografia. Essas abordagens podem surgir na próxima prova.</p> <p><strong>Evolução da cobrança:</strong> Em 2014 e 2021, a banca focou em fraturas específicas e prioridades; em 2019, na ordem do ATLS; em 2025, no manejo da hemorragia grave com instabilidade.</p> <p><strong>O que isso sugere para a próxima prova:</strong> revisar ATLS no trauma facial, fontes de hemorragia de face média, indicação de redução/fixação urgente e embolização.</p>",
-    "2.11": "<ul> <li><strong>Conexão 1:</strong> Trauma cranioencefálico — frequentemente associado ao trauma facial; a via aérea e a estabilização são prioritárias.</li> <li><strong>Conexão 2:</strong> Trauma de coluna cervical — imobilização e proteção cervical durante o manejo da via aérea.</li> <li><strong>Conexão 3:</strong> Choque hemorrágico — controle de sangramento e reposição volêmica no politraumatizado.</li> </ul>",
-    "2.12": "<p>O erro mais provável é priorizar o tratamento definitivo da fratura ou tamponamento antes da via aérea, ou não reconhecer a redução/fixação urgente como medida de controle de hemorragia. Trata-se de <strong>lacuna de conhecimento</strong> sobre o manejo do trauma maxilofacial grave. A ação corretiva é memorizar a sequência do ATLS e as opções de controle de hemorragia de face média.</p>",
-    "2.13": "<p>Na prática, o médico deve garantir via aérea, controlar hemorragia e estabilizar o paciente. Em hemorragias de face média com instabilidade, a redução/fixação urgente da fratura pode ser salvadora, e a mesa de angiografia permite associar embolização. A abordagem multidisciplinar com cirurgia bucomaxilofacial, radiologia intervencionista e terapia intensiva é essencial.</p>",
-    "2.14": "<ul> <li>ATLS e prioridades no trauma.</li> <li>Fraturas de face média e artéria maxilar interna.</li> <li>Tamponamento nasal e embolização angiográfica.</li> <li>Via aérea difícil no trauma facial.</li> <li>Choque hemorrágico e controle de danos.</li> </ul>",
-    "2.15": "<p>1. ATLS — Advanced Trauma Life Support, 10ª edição.</p> <p>2. Diretrizes de Trauma Maxilofacial — Colégio Brasileiro de Cirurgia e Traumatologia Buco-Maxilo-Facial.</p> <p>3. Fonseca, Trauma Buco-Maxilo-Facial Contemporâneo.</p> <p>4. UpToDate: Initial evaluation and management of facial trauma.</p> <p>5. Harrison, Princípios de Medicina Interna.</p>"
+    "2.1": "<p><strong>Disciplina:</strong> Cirurgia — Trauma.</p><p><strong>Tema:</strong> Manejo da hemorragia potencialmente fatal no trauma facial contuso, com ênfase na sequência de atendimento inicial (via aérea e coluna cervical), no controle de danos e nas indicações de redução/fixação urgente da fratura e de embolização angiográfica.</p><p><strong>Contextualização:</strong> O trauma maxilofacial é tema recorrente nas provas de residência, especialmente em questões que cobram a prioridade do atendimento inicial e a conduta diante de hemorragia com instabilidade hemodinâmica. A banca explora a aplicação dos princípios do ATLS (Advanced Trauma Life Support) ao trauma de face, diferenciando o paciente estável do instável e a origem do sangramento (face média versus base do crânio). A questão exige raciocínio sobre controle de danos e disponibilidade de recursos (angiografia), tema de grande relevância prática no pronto-socorro.</p>",
+    "2.2": "<p><strong>Conceito-chave:</strong> No trauma facial contuso com hemorragia potencialmente fatal, o atendimento segue a sequência do ATLS: primeiro, garantir a perviedade das vias aéreas com proteção da coluna cervical; em seguida, controlar o sangramento. A hemorragia facial pode ser controlada por medidas escalonadas: tamponamento nasal, redução da fratura, ligadura arterial e embolização angiográfica. A escolha depende da estabilidade hemodinâmica e da origem do sangramento.</p><p><strong>Fisiopatologia:</strong> Fraturas da face média (maxila, complexo zigomático-maxilar, etc.) podem lesar ramos da artéria maxilar interna (esfenopalatina, palatina descendente) e do sistema da carótida externa, gerando sangramento intenso. A redução e a estabilização da fratura podem promover tamponamento mecânico ao reposicionar os fragmentos e comprimir os vasos sangrantes. Quando isso não é suficiente ou quando o sangramento é de difícil controle, a angiografia com embolização seletiva é o método definitivo. No paciente instável, a prioridade é o controle rápido do sangramento (controle de danos), muitas vezes com redução urgente da fratura em ambiente com angiografia disponível. No paciente estável, a prioridade é completar a investigação do trauma (pesquisa de lesões associadas) e tratar a hemorragia de forma escalonada, reservando a embolização para casos refratários.</p>",
+    "2.3": "<p><strong>Justificativa da alternativa E (correta):</strong> A alternativa E afirma que, se após o atendimento inicial o paciente estiver instável hemodinamicamente e a hemorragia tiver origem na face média, realiza-se a redução e/ou fixação urgente da fratura na mesa de angiografia. Essa conduta está alinhada com o princípio de controle de danos: a redução da fratura maxilar pode reduzir o sangramento por tamponamento mecânico, e a realização do procedimento em ambiente com angiografia permite complementar o controle com embolização se necessário. A banca considera que essa é a estratégia mais adequada para o paciente instável com hemorragia de face média, pois associa o controle cirúrgico urgente à possibilidade de tratamento endovascular.</p>",
+    "2.4": "<p><strong>Alternativa A — Errada.</strong> O tamponamento nasal anteroposterior é uma medida adjuvante, mas não é a primeira e principal medida no manejo da hemorragia potencialmente fatal no trauma facial contuso. A primeira prioridade é sempre a via aérea com proteção da coluna cervical, seguida do controle do sangramento de acordo com a estabilidade e a origem. O tamponamento pode ser insuficiente e não substitui a redução da fratura ou a embolização.</p><p><strong>Alternativa B — Errada.</strong> A proteção das vias aéreas com controle da coluna cervical é parte do atendimento inicial e deve ser realizada antes ou durante o diagnóstico da fratura, e não após. O enunciado da alternativa inverte a ordem, tornando-a incorreta. No trauma, a via aérea é prioridade absoluta.</p><p><strong>Alternativa C — Errada.</strong> Se o paciente está instável e a hemorragia é da base do crânio, a redução e fixação formal da fratura não é a conduta indicada. A hemorragia de base de crânio pode estar associada a lesões vasculares intracranianas ou de grandes vasos, e a fixação formal não controla esse tipo de sangramento. Além disso, a fixação formal não é procedimento de urgência para controle de hemorragia; o manejo deve ser individualizado, com avaliação neurocirúrgica e possivelmente endovascular.</p><p><strong>Alternativa D — Errada.</strong> No paciente estável hemodinamicamente, a prioridade é completar a investigação do trauma (pesquisa de lesões associadas). A embolização angiográfica não é conduta de rotina apenas pela estabilidade; ela é reservada para sangramento persistente ou refratário às medidas iniciais. Portanto, a alternativa D está incorreta ao propor a embolização como conduta imediata no paciente estável.</p><p><strong>Alternativa E — Correta.</strong> Conforme explicado na seção 2.3, a redução e/ou fixação urgente da fratura na mesa de angiografia é a conduta adequada para o paciente instável com hemorragia de face média, pois permite o controle mecânico e a embolização complementar.</p>",
+    "2.5": "<ul><li><strong>Trauma facial contuso:</strong> mecanismo de lesão que pode causar fraturas e sangramento intenso, exigindo abordagem sistemática.</li><li><strong>Hemorragia potencialmente fatal:</strong> sangramento que ameaça a vida, exigindo controle rápido e eficaz; direciona para medidas de controle de danos.</li><li><strong>Instabilidade hemodinâmica:</strong> sinal de gravidade que prioriza o controle do sangramento sobre a investigação completa.</li><li><strong>Face média:</strong> região anatômica cuja fratura pode ser tratada com redução urgente para tamponamento; a alternativa E foca nessa origem.</li><li><strong>Mesa de angiografia:</strong> ambiente que permite realizar a redução e, se necessário, embolização complementar.</li></ul>",
+    "2.6": "<ol><li><strong>Primeiro:</strong> Avaliar e garantir a via aérea com proteção da coluna cervical (ATLS).</li><li><strong>Segundo:</strong> Avaliar a estabilidade hemodinâmica e identificar a origem do sangramento.</li><li><strong>Terceiro:</strong> Se instável e sangramento de face média, indicar redução e/ou fixação urgente da fratura, preferencialmente em ambiente com angiografia disponível.</li><li><strong>Quarto:</strong> Se instável e sangramento de base do crânio, considerar outras medidas (avaliação neurocirúrgica, endovascular) e não a fixação formal.</li><li><strong>Quinto:</strong> Se estável, completar a investigação do trauma e tratar a hemorragia de forma escalonada, reservando a embolização para casos refratários.</li></ol>",
+    "2.7": "<ul><li><strong>Fatos que definem:</strong> No trauma facial com hemorragia, a prioridade inicial é a via aérea com proteção da coluna cervical; o controle do sangramento segue a estabilidade e a origem; a redução da fratura pode tamponar o sangramento; a embolização é adjuvante ou definitiva em casos selecionados.</li><li><strong>Números e doses:</strong> O tema não depende de números específicos para a resolução da questão; as condutas são baseadas em princípios de controle de danos e recursos disponíveis.</li><li><strong>Mnemônicos:</strong> Não há mnemônico consagrado para esse tema específico; a sequência do ATLS (ABC) é o guia universal.</li></ul>",
+    "2.8": "<table class=\"data-table\"><thead><tr><th>Condição</th><th>Sinais/Sintomas que diferenciam</th><th>Exame/Diagnóstico</th><th>Conduta</th></tr></thead><tbody><tr><td>Hemorragia de face média com instabilidade</td><td>Sangramento intenso pela cavidade nasal/oral, fratura de maxila, instabilidade hemodinâmica</td><td>Avaliação clínica, tomografia computadorizada se possível</td><td>Redução e/ou fixação urgente da fratura, preferencialmente em ambiente com angiografia; embolização se necessário</td></tr><tr><td>Hemorragia de base do crânio</td><td>Otorragia, equimose periorbitária (sinal de guaxinim), fístula liquórica, fratura de base</td><td>Tomografia de crânio e face, angiografia se suspeita vascular</td><td>Avaliação neurocirúrgica; tratamento endovascular se lesão vascular; evitar fixação formal urgente</td></tr><tr><td>Hemorragia facial sem instabilidade</td><td>Sangramento controlável, paciente estável</td><td>Investigação completa do trauma</td><td>Medidas escalonadas; embolização reservada para sangramento refratário</td></tr></tbody></table>",
+    "2.9": "<ul><li><strong>Diagnóstico:</strong> Reconhecer a origem do sangramento (face média vs. base do crânio) e a estabilidade do paciente.</li><li><strong>Tratamento:</strong> Indicar redução urgente da fratura na instabilidade com sangramento de face média; embolização para casos refratários.</li><li><strong>Complicação:</strong> Identificar sinais de choque hemorrágico e complicações neurológicas em fraturas de base de crânio.</li><li><strong>Prevenção:</strong> Uso de medidas de proteção da coluna cervical e via aérea durante o atendimento inicial.</li></ul>",
+    "2.10": "<p class=\"hist-contagem\"><strong>No acervo:</strong> 22 questões relacionadas em 15 das 21 provas da AMP (2006–2026): 2 do mesmo tema, 19 de tema relacionado, 1 com caso semelhante.</p><p><strong>Padrão de cobrança identificado:</strong> A banca tem cobrado o manejo inicial do trauma maxilofacial, com ênfase na prioridade da via aérea e no controle de hemorragia, além de questões sobre condutas em politraumatizados. As questões anteriores exploram desde o diagnóstico clínico de fraturas até a sequência de atendimento e medidas de controle de danos.</p><p><strong>Abordagem ainda não cobrada:</strong> O tema específico da hemorragia potencialmente fatal no trauma facial contuso com indicação de redução urgente da fratura em ambiente angiográfico não foi abordado diretamente em questões anteriores, sendo esta uma abordagem mais detalhada e específica.</p><p><strong>Evolução da cobrança:</strong> As questões anteriores focaram em aspectos gerais do trauma maxilofacial e do politraumatizado, enquanto esta questão aprofunda o manejo da hemorragia grave, exigindo conhecimento de controle de danos e recursos endovasculares.</p><p><strong>O que isso sugere para a próxima prova:</strong> A tendência é que a banca continue explorando situações de trauma com instabilidade e necessidade de decisões rápidas, incluindo o papel da embolização e da redução de fraturas no controle de hemorragia. É importante revisar os princípios do ATLS e as particularidades do trauma facial.</p>",
+    "2.11": "<ul><li><strong>Se você viu trauma de face, lembre-se de trauma de coluna cervical:</strong> a proteção da coluna é parte do atendimento inicial e deve ser mantida durante a abordagem da via aérea.</li><li><strong>Se você viu hemorragia facial, lembre-se de choque hemorrágico:</strong> a avaliação da estabilidade hemodinâmica é crucial para definir a conduta.</li><li><strong>Se você viu fratura de face média, lembre-se de lesões vasculares:</strong> a artéria maxilar interna é frequentemente envolvida e pode exigir embolização.</li></ul>",
+    "2.12": "<p><strong>Erro do usuário:</strong> O aluno que escolheu a alternativa D provavelmente focou na importância da investigação completa no paciente estável, mas ignorou que a embolização não é conduta de rotina nesse cenário. Isso configura uma <strong>confusão conceitual</strong> entre a prioridade de investigação e a indicação de procedimentos invasivos. A ação corretiva é revisar as indicações de embolização angiográfica no trauma facial, enfatizando que ela é reservada para sangramento refratário ou instabilidade com falha de outras medidas. Além disso, deve-se reforçar a leitura atenta do enunciado, que destaca a hemorragia potencialmente fatal e a instabilidade como fatores determinantes.</p>",
+    "2.13": "<p>Na prática clínica, o atendimento ao trauma facial contuso com hemorragia grave exige rápida avaliação da via aérea e da estabilidade hemodinâmica. A decisão entre redução urgente da fratura, tamponamento ou embolização deve ser baseada na origem do sangramento e nos recursos disponíveis. A redução da fratura pode ser realizada na sala de emergência ou na mesa de angiografia, permitindo controle imediato e complementação endovascular. O atraso no controle do sangramento pode levar a choque irreversível e morte. Portanto, o conhecimento dessa sequência é vital para o médico que atua no pronto-socorro.</p>",
+    "2.14": "<ul><li>Sequência do ATLS (via aérea, respiração, circulação).</li><li>Manejo da hemorragia facial: tamponamento, redução de fratura, ligadura arterial, embolização.</li><li>Fraturas da face média e suas complicações vasculares.</li><li>Fraturas de base de crânio: sinais clínicos e conduta.</li><li>Controle de danos no trauma.</li></ul>",
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Trauma maxilofacial e controle de hemorragia.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Trauma de face e pescoço.</p><p>3. <a href=\"https://publishing.rcseng.ac.uk/doi/pdf/10.1308/fdj.2010.1.3.86?download=true&amp;__cf_chl_tk=r_YuyYuTkkyOX4lT6Q47sLJbtgAsL481ZCcmngDB.bI-1781453776-1.0.1.1-cEBnN2kfwM0SgxlTNPe_6byZtC.A85OnD8VtyZX3D9w#1#2#1\">Developments and controversies in maxillofacial trauma: initial considerations in getting the patient to theatre by Michael Perr...</a>. Royal College of Surgeons.</p><p>4. <a href=\"https://www.sciencedirect.com/science/article/abs/pii/S1748681506002646?fr=RR-1&amp;ref=cra_js_challenge#1\">The management of life-threatening haemorrhage following blunt facial trauma - Skip to main contentSkip to article</a>. ScienceDirect.com (2006).</p><p>5. <a href=\"https://www.sciencedirect.com/science/article/abs/pii/S0901502707010375#1\">Advanced Trauma Life Support (ATLS) and facial trauma: can one size fit all? Part 3: Hypovolaemia and facial injuries in the multiply injured patient - Skip to main contentSkip to article</a>. ScienceDirect.com (2008).</p><p>6. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=maxillofacial%20trauma%20hemorrhage%20management%20blunt%20facial%20trauma%20life-threatening%20bleeding%20angiographic%20embolization%20facial%20trauma%20airway%20management%20facial%20trauma%20damage%20control%20maxillofacial\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Trauma%20maxilofacial%20manejo%20da%20hemorragia%20potencialmente%20fatal%20no%20trauma%20facial%20contuso\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=maxillofacial%20trauma%20hemorrhage%20management%20blunt%20facial%20trauma%20life-threatening%20bleeding%20angiographic%20embolization%20facial%20trauma%20airway%20management%20facial%20trauma%20damage%20control%20maxillofacial\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
-   "historico": null,
-   "origem": "convertido_html_v1",
-   "revisao": {
-    "status": "regerar",
-    "alertas": [
-     "texto_da_questao_mudou"
+   "historico": [
+    {
+     "id": "AMP-2010-Q95",
+     "ano": "2010",
+     "numero": 95,
+     "gabarito": "C",
+     "resumo": "Trauma facial: qual afirmação sobre diagnóstico e manejo das fraturas faciais é correta",
+     "cobrado": "conduta inicial",
+     "resposta": "C (O diagnóstico de uma fratura nasal é basicamente clínico e sua redução deve ser imediata ,…)",
+     "relacao": "Mesmo tema: Trauma facial: diagnóstico e manejo de fraturas faciais",
+     "tipo": "mesmo_tema"
+    },
+    {
+     "id": "AMP-2019-Q41",
+     "ano": "2019",
+     "numero": 41,
+     "gabarito": "E",
+     "resumo": "Trauma maxilofacial: afirmação incorreta sobre manejo e emergências",
+     "cobrado": "conduta inicial",
+     "resposta": "E (Se um paciente vítima de trauma maxilofacial chegar ao pronto-socorro inconsciente, respir…)",
+     "relacao": "Mesmo tema: Trauma maxilofacial: manejo e emergências, incluindo via aérea",
+     "tipo": "mesmo_tema"
+    },
+    {
+     "id": "AMP-2009-Q26",
+     "ano": "2009",
+     "numero": 26,
+     "gabarito": "E",
+     "resumo": "vítima de ferimento por arma de fogo no abdome em choque hipovolêmico a 10 minutos do centro de trauma: melhor conduta",
+     "cobrado": "conduta inicial",
+     "resposta": "E (Aquece o paciente, fornece oxigênio a 12 litros por minuto em máscara facial e desloca ao …)",
+     "relacao": "Tema relacionado: Controle de hemorragia e manejo do choque hemorrágico no trauma",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2010-Q82",
+     "ano": "2010",
+     "numero": 82,
+     "gabarito": "A",
+     "resumo": "Tratamento das lesões por inalação em queimados: manejo das vias aéreas e trocas gasosas",
+     "cobrado": "tratamento",
+     "resposta": "A (Manter a patência das vias aéreas e a maximização das trocas gasosas enquanto o pulmão cic…)",
+     "relacao": "Tema relacionado: Manejo de vias aéreas e hemorragia em trauma/queimadura de face e via aérea",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2011-Q81",
+     "ano": "2011",
+     "numero": 81,
+     "gabarito": "D",
+     "resumo": "Politraumatizado: afirmação incorreta sobre avaliação e manejo inicial, incluindo fraturas expostas e instabilidade pélvica",
+     "cobrado": "conduta inicial",
+     "resposta": "D (A remoção dos curativos estéreis e a limpeza das fraturas expostas devem iniciar na sala d…)",
+     "relacao": "Tema relacionado: Manejo inicial do politraumatizado com instabilidade",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2013-Q45",
+     "ano": "2013",
+     "numero": 45,
+     "gabarito": "B",
+     "resumo": "politraumatizado: conduta correta no atendimento inicial",
+     "cobrado": "conduta inicial",
+     "resposta": "B (A contusão pulmonar parenquimática pode levar à troca gasosa e a oxigenação inadequadas, c…)",
+     "relacao": "Tema relacionado: Atendimento inicial ao politraumatizado e via aérea",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2014-Q65",
+     "ano": "2014",
+     "numero": 65,
+     "gabarito": "A",
+     "resumo": "Politraumatizada após atropelamento com instabilidade e rebaixamento: condutas iniciais corretas",
+     "cobrado": "conduta inicial",
+     "resposta": "A (Apenas I e IV.)",
+     "relacao": "Tema relacionado: Via aérea no trauma e condutas iniciais no politraumatizado",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2016-Q62",
+     "ano": "2016",
+     "numero": 62,
+     "gabarito": "A",
+     "resumo": "Politraumatizado inconsciente com crepitações e murmúrio diminuído à esquerda e hipotensão: prováveis diagnósticos e conduta inicial.",
+     "cobrado": "conduta inicial",
+     "resposta": "A (Pneumotórax/hemotórax, choque hipovolêmico - Obtenção de via aérea definitiva.)",
+     "relacao": "Tema relacionado: Politraumatizado com instabilidade e via aérea definitiva",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2016-Q66",
+     "ano": "2016",
+     "numero": 66,
+     "gabarito": "C",
+     "resumo": "Paciente com cervicalgia após queda e intoxicação alcoólica, sem déficit focal: conduta inicial.",
+     "cobrado": "conduta inicial",
+     "resposta": "C (Tomografia computadorizada de crânio e da coluna cervical.)",
+     "relacao": "Tema relacionado: Trauma de coluna cervical e imobilização cervical",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2017-Q30",
+     "ano": "2017",
+     "numero": 30,
+     "gabarito": "D",
+     "resumo": "vítima de atropelamento com fratura pélvica e instabilidade hemodinâmica: análise de assertivas sobre fisiopatologia do choque e conduta",
+     "cobrado": "fisiopatologia",
+     "resposta": "D (I, II e IV apenas.)",
+     "relacao": "Tema relacionado: Instabilidade hemodinâmica no politraumatizado e conduta no choque",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2018-Q46",
+     "ano": "2018",
+     "numero": 46,
+     "gabarito": "C",
+     "resumo": "Politraumatizado com choque hemorrágico e hipotermia: análise de condutas na reanimação de controle de danos",
+     "cobrado": "conduta inicial",
+     "resposta": "C (III e IV apenas.)",
+     "relacao": "Tema relacionado: Reanimação de controle de danos no trauma grave",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2019-Q76",
+     "ano": "2019",
+     "numero": 76,
+     "gabarito": "B",
+     "resumo": "paciente com hemoptise maciça (>650 ml/24h): conduta terapêutica inicial",
+     "cobrado": "conduta inicial",
+     "resposta": "B (A broncoscopia rígida e lavagem com água gelada da lesão.)",
+     "relacao": "Tema relacionado: Controle de hemorragia grave e manejo de sangramento",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2020-Q50",
+     "ano": "2020",
+     "numero": 50,
+     "gabarito": "A",
+     "resumo": "politraumatizado com rebaixamento de consciência e instabilidade: conduta inicial de via aérea",
+     "cobrado": "conduta inicial",
+     "resposta": "A (Intubação orotraqueal.)",
+     "relacao": "Tema relacionado: Via aérea definitiva no politraumatizado com instabilidade",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2021-Q97",
+     "ano": "2021",
+     "numero": 97,
+     "gabarito": "B",
+     "resumo": "politraumatizado: definição de via aérea definitiva e situações que indicam seu estabelecimento",
+     "cobrado": "conduta inicial",
+     "resposta": "B (I e II apenas.)",
+     "relacao": "Tema relacionado: Via aérea definitiva no politraumatizado",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2022-Q72",
+     "ano": "2022",
+     "numero": 72,
+     "gabarito": "A",
+     "resumo": "paciente com rebaixamento de consciência e obstrução de via aérea: relação entre manobras de elevação do mento e lesão cervical",
+     "cobrado": "conduta inicial",
+     "resposta": "A (As duas assertivas são proposições verdadeiras, e a segunda é uma justificativa correta da…)",
+     "relacao": "Tema relacionado: Manobras de via aérea e restrição de movimento cervical",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2023-Q50",
+     "ano": "2023",
+     "numero": 50,
+     "gabarito": "C",
+     "resumo": "Politraumatizado com rebaixamento de consciência: indicação e técnica de obtenção de via aérea definitiva.",
+     "cobrado": "conduta inicial",
+     "resposta": "C (A primeira assertiva é uma proposição verdadeira, e a segunda é falsa.)",
+     "relacao": "Tema relacionado: Via aérea definitiva e imobilização cervical no trauma",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2023-Q53",
+     "ano": "2023",
+     "numero": 53,
+     "gabarito": "C",
+     "resumo": "Paciente após queda de altura respondendo adequadamente: avaliação da via aérea e sequência do atendimento inicial.",
+     "cobrado": "conduta inicial",
+     "resposta": "C (A primeira assertiva é uma proposição verdadeira, e a segunda é falsa.)",
+     "relacao": "Tema relacionado: Avaliação primária do trauma: via aérea e respiração",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2023-Q58",
+     "ano": "2023",
+     "numero": 58,
+     "gabarito": "A",
+     "resumo": "Paciente com ferimento por arma de fogo na coxa, torniquete e instabilidade hemodinâmica: conduta mais adequada",
+     "cobrado": "conduta inicial",
+     "resposta": "A (O paciente deve ser encaminhado ao centro cirúrgico para controle cirúrgico do sangramento…)",
+     "relacao": "Tema relacionado: Controle de sangramento e instabilidade hemodinâmica no trauma",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2024-Q50",
+     "ano": "2024",
+     "numero": 50,
+     "gabarito": "C",
+     "resumo": "politraumatizado: avaliação da via aérea e relação entre resposta verbal e necessidade de via aérea definitiva",
+     "cobrado": "conduta inicial",
+     "resposta": "C (A primeira assertiva é uma proposição verdadeira, e a segunda é falsa.)",
+     "relacao": "Tema relacionado: Avaliação da via aérea no politraumatizado",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2025-Q96",
+     "ano": "2025",
+     "numero": 96,
+     "gabarito": "C",
+     "resumo": "jovem com ferida torácica penetrante e enfisema subcutâneo: conduta e exames iniciais no trauma",
+     "cobrado": "conduta inicial",
+     "resposta": "C (Gasometria arterial, TAP, tipagem e dosagem de plaquetas são exames laboratoriais a serem …)",
+     "relacao": "Tema relacionado: Atendimento inicial ao trauma com foco em via aérea e conduta no politraumatizado",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2025-Q100",
+     "ano": "2025",
+     "numero": 100,
+     "gabarito": "B",
+     "resumo": "jovem com TCE após queda de altura e anisocoria: conduta inicial mais apropriada",
+     "cobrado": "conduta inicial",
+     "resposta": "B (Estabelecimento de uma via aérea definitiva através da realização de intubação orotraqueal…)",
+     "relacao": "Tema relacionado: Via aérea definitiva no atendimento inicial ao politraumatizado",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2013-Q46",
+     "ano": "2013",
+     "numero": 46,
+     "gabarito": "C",
+     "resumo": "vítima de ferimento por arma branca em hemitórax com dispneia e timpanismo: conduta imediata",
+     "cobrado": "conduta inicial",
+     "resposta": "C (Descompressão do espaço pleural através de uma toracocentese no segundo espaço intercostal…)",
+     "relacao": "Caso semelhante: Trauma com instabilidade e conduta imediata de controle de hemorragia/descompressão",
+     "tipo": "caso_semelhante"
+    }
+   ],
+   "historico_meta": {
+    "metodo": "catalogo+disciplina+lexico+ia_v2",
+    "questoes_da_banca_avaliadas": 2074,
+    "candidatas_pela_triagem": 100,
+    "relevantes": 22,
+    "triagem_truncada": true,
+    "provas_no_acervo": 21,
+    "anos": [
+     "2006",
+     "2026"
+    ],
+    "provas_com_relacionadas": 15,
+    "por_tipo": {
+     "mesmo_tema": 2,
+     "tema_relacionado": 19,
+     "caso_semelhante": 1
+    }
+   },
+   "referencias": {
+    "livros": [
+     {
+      "fonte": "Sabiston — Tratado de Cirurgia",
+      "secao": "Trauma maxilofacial e controle de hemorragia"
+     },
+     {
+      "fonte": "Schwartz — Princípios de Cirurgia",
+      "secao": "Trauma de face e pescoço"
+     }
+    ],
+    "busca_pubmed": "maxillofacial trauma hemorrhage management blunt facial trauma life-threatening bleeding angiographic embolization facial trauma airway management facial trauma damage control maxillofacial",
+    "artigos": [],
+    "fontes_web": [
+     {
+      "titulo": "Developments and controversies in maxillofacial trauma: initial considerations in getting the patient to theatre by Michael Perr...",
+      "url": "https://publishing.rcseng.ac.uk/doi/pdf/10.1308/fdj.2010.1.3.86?download=true&__cf_chl_tk=r_YuyYuTkkyOX4lT6Q47sLJbtgAsL481ZCcmngDB.bI-1781453776-1.0.1.1-cEBnN2kfwM0SgxlTNPe_6byZtC.A85OnD8VtyZX3D9w#1#2#1",
+      "site": "Royal College of Surgeons",
+      "data": "",
+      "autoridade": 4
+     },
+     {
+      "titulo": "The management of life-threatening haemorrhage following blunt facial trauma - Skip to main contentSkip to article",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1748681506002646?fr=RR-1&ref=cra_js_challenge#1",
+      "site": "ScienceDirect.com",
+      "data": "2006-06-14",
+      "autoridade": 4
+     },
+     {
+      "titulo": "Advanced Trauma Life Support (ATLS) and facial trauma: can one size fit all? Part 3: Hypovolaemia and facial injuries in the multiply injured patient - Skip to main contentSkip to article",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0901502707010375#1",
+      "site": "ScienceDirect.com",
+      "data": "2008-02-10",
+      "autoridade": 4
+     },
+     {
+      "titulo": "Reducing Risks for Midface and Mandible Fracture Repair - Skip to main contentSkip to article",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1064740623000147#1",
+      "site": "ScienceDirect.com",
+      "data": "2023-02-25",
+      "autoridade": 4
+     },
+     {
+      "titulo": "Maxillary Fracture - Thin-section axial images with coronal and sagittal multiplanar reformations allow accurate assessment of fracture lines, displa...",
+      "url": "https://www.statpearls.com/articlelibrary/viewarticle/24783/#link_29291388#2",
+      "site": "StatPearls",
+      "data": "2026-11-01",
+      "autoridade": 3
+     },
+     {
+      "titulo": "Facial Trauma: Approach, Pearls, and Pitfalls",
+      "url": "https://www.acepnow.com/article/facial-trauma-approach-pearls-and-pitfalls/?singlepage=1",
+      "site": "ACEP Now",
+      "data": "2026-09-11",
+      "autoridade": 3
+     }
     ]
+   },
+   "afirmacoes_criticas": [
+    "No trauma facial contuso com hemorragia, a primeira prioridade é a via aérea com proteção da coluna cervical.",
+    "No paciente instável com hemorragia de face média, a redução e/ou fixação urgente da fratura é conduta de controle de danos, preferencialmente em ambiente com angiografia.",
+    "No paciente estável, a embolização angiográfica não é conduta de rotina; reserva-se para sangramento refratário.",
+    "A hemorragia de base do crânio não é tratada com redução e fixação formal da fratura.",
+    "O tamponamento nasal é medida adjuvante, não a primeira e principal medida."
+   ],
+   "resolucao_cega": {
+    "alternativa": "D",
+    "confianca": 0.7,
+    "concorda_com_gabarito": false
+   },
+   "verificacao": {
+    "aprovado": true,
+    "rodada": 1,
+    "modelo": "deepseek-flash",
+    "tipo": "completa",
+    "problemas_leves": []
+   },
+   "origem": "api_v2",
+   "modelo": "deepseek-flash",
+   "gerado_em": "2026-12-04T22:49:55Z",
+   "revisao": {
+    "status": "nao_revisado",
+    "alertas": [
+     "ia_discorda_do_gabarito"
+    ],
+    "reportes": [],
+    "reportes_atendidos": []
    }
   },
   "AMP-2025-Q84": {
-   "tema": "Quelóide: Prevenção Pós-Operatória",
+   "tema": "Dermatologia: cicatrização patológica — queloides e cicatrizes hipertróficas",
    "aviso_diretriz": null,
    "gabarito_usado": "D",
    "secoes_html": {
-    "2.1": "<p><strong>Disciplina:</strong> Cirurgia Plástica / Cirurgia Geral / Dermatologia.</p> <p><strong>Tema:</strong> Quelóide — prevenção pós-operatória e diferenciação da cicatriz hipertrófica.</p> <p><strong>Contextualização:</strong> Cicatrizes patológicas são tema recorrente em provas de residência, especialmente em cirurgia plástica, dermatologia e cirurgia geral. A banca costuma cobrar a diferenciação entre quelóide e cicatriz hipertrófica, fatores de risco, prevenção e tratamento. O caso descreve uma paciente com múltiplos fatores de risco (afrodescendência, incisão em área de tensão) e uma cicatriz que ultrapassa as bordas da ferida original, sem regressão, típica de quelóide.</p>",
-    "2.2": "<p>O quelóide é uma cicatriz patológica caracterizada por proliferação fibroblástica excessiva e deposição desordenada de colágeno (tipos I e III), com crescimento além das bordas da ferida original e sem tendência à regressão espontânea. Fisiopatologicamente, há desequilíbrio entre síntese e degradação de colágeno, com aumento de TGF-beta, inflamação persistente, tensão mecânica na ferida e predisposição genética. A pele negra e a localização em áreas de tensão (como a incisão subcostal) aumentam o risco. A prevenção inclui fechamento sem tensão, silicone, pressão terapêutica e evitar trauma adicional.</p>",
-    "2.3": "<p>A alternativa correta é a <strong>D</strong>. O uso de bandagem pós-cirúrgica compressiva na ferida por três meses é uma medida de pressão terapêutica que reduz a tensão, a hipóxia e a síntese de colágeno, ajudando a prevenir a formação exuberante de quelóide. A terapia compressiva é uma estratégia consolidada na prevenção e no tratamento de cicatrizes patológicas, especialmente em pacientes de risco. As demais alternativas não têm relação comprovada com a prevenção de quelóide.</p>",
-    "2.4": "<p><strong>Alternativa A</strong> - Curativo glicerinado não tem efeito comprovado na prevenção de quelóide; pode ser usado para hidratação, mas não altera a fisiopatologia da cicatriz patológica.</p> <p><strong>Alternativa B</strong> - O tipo de fio de sutura não é o principal determinante do quelóide; a tensão e a técnica de fechamento são mais importantes. Fios absorvíveis podem ser usados, mas não previnem quelóide por si só.</p> <p><strong>Alternativa C</strong> - A incisão mediana supraumbilical não é estratégia de prevenção; a escolha da incisão deve considerar acesso cirúrgico e tensão, mas não é a medida que reduziria o quelóide já formado.</p> <p><strong>Alternativa D</strong> - Correta. Bandagem compressiva por meses é medida de prevenção.</p> <p><strong>Alternativa E</strong> - Roupas frouxas não previnem quelóide; a pressão terapêutica é o oposto de evitar pressão.</p>",
-    "2.5": "<ul> <li><strong>Afro-americana:</strong> fator de risco para quelóide.</li> <li><strong>Crescimento além das bordas:</strong> definição de quelóide.</li> <li><strong>Sem regressão:</strong> diferencia da cicatriz hipertrófica.</li> <li><strong>Pigmentação escura:</strong> comum em quelóides e em pele negra.</li> <li><strong>Incisão subcostal:</strong> área de tensão que favorece cicatriz patológica.</li> </ul>",
-    "2.6": "<ol> <li><strong>Primeiro:</strong> diferenciar quelóide de cicatriz hipertrófica (quelóide ultrapassa bordas; hipertrófica fica dentro).</li> <li><strong>Segundo:</strong> identificar fatores de risco (pele negra, tensão, trauma, histórico familiar).</li> <li><strong>Terceiro:</strong> na prevenção, usar fechamento sem tensão, silicone e pressão terapêutica.</li> <li><strong>Quarto:</strong> no tratamento, considerar corticoide intralesional, silicone, crioterapia, laser e excisão com adjuvância.</li> <li><strong>Quinto:</strong> evitar trauma e acompanhar recorrência.</li> </ol> <p>Isso treina a habilidade de resolver questões de \"conduta inicial\" e \"próximo passo\".</p>",
-    "2.7": "<ul> <li><strong>Fatos que definem:</strong> quelóide = além das bordas; cicatriz hipertrófica = dentro das bordas.</li> <li><strong>Números e doses:</strong> pressão terapêutica por 3–6 meses; triancinolona intralesional 10–40 mg/mL.</li> <li><strong>Mnemônicos:</strong> \"Quelóide ultrapassa; hipertrófica não passa.\"</li> </ul> <p>Esses dados são importantes e já foram cobrados indiretamente em questões de cicatrização.</p>",
-    "2.8": "<table class=\"data-table\"> <thead> <tr> <th>Condição</th> <th>Sinais/Sintomas que diferenciam</th> <th>Exame/Diagnóstico</th> <th>Conduta</th> </tr> </thead> <tbody> <tr> <td>Quelóide (caso)</td> <td>Ultrapassa bordas, não regride, pigmentação escura</td> <td>Clínica</td> <td>Corticoide intralesional, silicone, pressão, laser</td> </tr> <tr> <td>Cicatriz hipertrófica</td> <td>Fica dentro das bordas, regride parcialmente</td> <td>Clínica</td> <td>Silicone, pressão, corticoide tópico/intralesional</td> </tr> <tr> <td>Cicatriz normal</td> <td>Plana, clara, sem sintomas</td> <td>Clínica</td> <td>Nenhuma</td> </tr> <tr> <td>Dermatofibroma</td> <td>Nódulo firme, sinal do poço</td> <td>Dermatoscopia/biópsia</td> <td>Excisão se sintomático</td> </tr> </tbody> </table> <p>Isso permite acertar questões que cobram o diagnóstico diferencial, não apenas o diagnóstico em si.</p>",
-    "2.9": "<ul> <li><strong>Se a questão fosse sobre tratamento:</strong> a resposta envolveria corticoide intralesional, silicone, crioterapia e excisão com adjuvância.</li> <li><strong>Se fosse sobre diagnóstico:</strong> a resposta destacaria crescimento além das bordas e ausência de regressão.</li> <li><strong>Se fosse sobre prevenção:</strong> a resposta incluiria fechamento sem tensão, silicone e pressão.</li> <li><strong>Se fosse sobre fatores de risco:</strong> a resposta incluiria pele negra, tensão, trauma e histórico familiar.</li> </ul>",
-    "2.10": "<p><strong>Questões das provas de 2006_2026 que abordaram o mesmo tema:</strong></p> <p><strong>Tema não abordado diretamente nas provas de 2006_2026.</strong> Não foram identificadas questões específicas sobre quelóide ou cicatriz hipertrófica. Foram encontradas apenas questões correlatas sobre cicatrização e feridas:</p> <table class=\"data-table\"> <thead> <tr> <th>Ano/Questão</th> <th>Enunciado resumido</th> <th>O que foi cobrado</th> <th>Resposta correta</th> <th>Relação com a questão atual</th> </tr> </thead> <tbody> <tr> <td>2013 – Q93</td> <td>Fase regenerativa da cicatrização.</td> <td>Fase proliferativa.</td> <td>B</td> <td>Contextualiza a fisiologia da cicatrização.</td> </tr> <tr> <td>2024 – Q43</td> <td>Feridas crônicas e fatores que retardam a cicatrização.</td> <td>Infecção, tabagismo, diabetes.</td> <td>D</td> <td>Relaciona-se aos fatores de risco para cicatriz patológica.</td> </tr> <tr> <td>2012 – Q83</td> <td>Úlceras de pressão.</td> <td>Prevenção e estadiamento.</td> <td>C</td> <td>Tema de feridas, mas não quelóide.</td> </tr> <tr> <td>2010 – Q94</td> <td>Fechamento de ferida no pronto-socorro.</td> <td>Desbridamento e curativo.</td> <td>D</td> <td>Correlato ao manejo de feridas.</td> </tr> </tbody> </table> <p><strong>Padrão de cobrança identificado:</strong> O tema específico de quelóide não apareceu nas provas anteriores. A banca cobrou apenas cicatrização geral e feridas crônicas.</p> <p><strong>Abordagem ainda não cobrada:</strong> prevenção de quelóide com pressão/silicone, tratamento com corticoide intralesional e diferenciação entre quelóide e cicatriz hipertrófica. Essas abordagens podem surgir na próxima prova.</p> <p><strong>Evolução da cobrança:</strong> Não há evolução específica; esta é uma possível inovação da banca em 2025.</p> <p><strong>O que isso sugere para a próxima prova:</strong> revisar quelóide e cicatriz hipertrófica, fatores de risco, prevenção e tratamento.</p>",
-    "2.11": "<ul> <li><strong>Conexão 1:</strong> Cicatrização — fases e fatores que influenciam a qualidade da cicatriz.</li> <li><strong>Conexão 2:</strong> Cirurgia plástica — técnicas de fechamento sem tensão e uso de silicone.</li> <li><strong>Conexão 3:</strong> Dermatologia — tratamento de cicatrizes patológicas e diagnóstico diferencial.</li> </ul>",
-    "2.12": "<p>O erro mais provável é confundir quelóide com cicatriz hipertrófica ou não reconhecer a pressão terapêutica como medida preventiva. Trata-se de <strong>lacuna de conhecimento</strong> sobre cicatrizes patológicas. A ação corretiva é memorizar a diferença entre quelóide e cicatriz hipertrófica e as medidas preventivas.</p>",
-    "2.13": "<p>Na prática, o cirurgião deve identificar pacientes de risco e adotar fechamento sem tensão, silicone e pressão. No seguimento, monitorar a cicatriz e tratar precocemente sinais de quelóide com corticoide intralesional. A orientação sobre cuidados com a ferida é essencial.</p>",
-    "2.14": "<ul> <li>Quelóide versus cicatriz hipertrófica.</li> <li>Fases da cicatrização.</li> <li>Fatores de risco para cicatriz patológica.</li> <li>Tratamento com corticoide intralesional.</li> <li>Terapia compressiva e silicone.</li> </ul>",
-    "2.15": "<p>1. Sabiston, Tratado de Cirurgia.</p> <p>2. Diretrizes da Sociedade Brasileira de Cirurgia Plástica sobre cicatrizes patológicas.</p> <p>3. UpToDate: Keloids and hypertrophic scars.</p> <p>4. Fitzpatrick, Dermatologia.</p> <p>5. Harrison, Princípios de Medicina Interna.</p>"
+    "2.1": "<p><strong>Disciplina:</strong> Dermatologia / Cirurgia Geral</p><p><strong>Tema:</strong> Cicatrização patológica — prevenção de queloides e cicatrizes hipertróficas no pós-operatório.</p><p><strong>Contextualização:</strong> O tema integra os capítulos de cicatrização tecidual da cirurgia e da dermatologia. A questão descreve uma paciente com cicatriz que ultrapassa as bordas da ferida original, sem regressão e com pigmentação escura, quadro típico de queloide. Pergunta-se qual estratégia pós-operatória poderia ter reduzido o desenvolvimento exuberante da cicatriz. O conhecimento das medidas preventivas — em especial a compressão mecânica — é essencial para provas de residência e para a prática cirúrgica.</p>",
+    "2.2": "<p>A cicatrização é um processo dinâmico que envolve hemostasia, inflamação, proliferação e remodelamento. Em indivíduos predispostos, ocorre desequilíbrio entre a síntese e a degradação de colágeno, com produção excessiva de matriz extracelular. O queloide caracteriza-se por proliferação fibroblástica além dos limites da ferida original, com depósito desordenado de colágeno (tipos I e III) e tendência a recidiva após excisão. A cicatriz hipertrófica permanece restrita às bordas da ferida e costuma regredir espontaneamente.</p><p>A pressão mecânica contínua atua reduzindo a perfusão local, a síntese de colágeno e a atividade fibroblástica, além de promover alinhamento das fibras e diminuição da resposta inflamatória. Por isso, a compressão precoce e prolongada é uma das principais medidas preventivas no pós-operatório de pacientes com risco de cicatrização patológica.</p>",
+    "2.3": "<p><strong>Alternativa D — Correta.</strong> O uso de bandagem compressiva na ferida por período prolongado (cerca de três meses) é a estratégia que reduz a tensão sobre a cicatriz e a atividade fibroblástica, diminuindo a chance de queloide e cicatriz hipertrófica. A compressão é particularmente útil em regiões de maior tensão cutânea, como o abdome e o tórax, e deve ser iniciada precocemente após a retirada de pontos, mantendo-se por meses. A paciente apresenta fatores de risco (pele negra, incisão subcostal transversa) e desenvolveu cicatriz exuberante; a compressão poderia ter atenuado esse processo.</p>",
+    "2.4": "<p><strong>Alternativa A — Errada.</strong> Curativo glicerinado tem ação umectante e é utilizado em feridas abertas para facilitar a limpeza e a granulação, não tendo efeito comprovado na prevenção de queloides.</p><p><strong>Alternativa B — Errada.</strong> A sutura com fio absorvível não previne queloide; o tipo de fio não é fator determinante na patogênese da cicatriz patológica. O que importa é a técnica cirúrgica e a tensão sobre a ferida.</p><p><strong>Alternativa C — Errada.</strong> A incisão mediana supraumbilical não é isenta de risco; queloides podem ocorrer em qualquer incisão, embora incisões transversais em linhas de força sejam preferíveis. Além disso, a questão pergunta sobre estratégia pós-operatória, e a escolha da incisão é decisão intraoperatória.</p><p><strong>Alternativa D — Correta.</strong> Conforme explicado, a bandagem compressiva por três meses é medida preventiva eficaz.</p><p><strong>Alternativa E — Errada.</strong> Roupas frouxas e sem pressão não exercem compressão terapêutica; ao contrário, a compressão é que é benéfica. Roupas apertadas poderiam até aumentar o atrito, mas não é a recomendação.</p>",
+    "2.5": "<ul><li><strong>Crescimento além das bordas:</strong> sugere queloide, e não cicatriz hipertrófica.</li><li><strong>Pigmentação escura:</strong> comum em queloides, especialmente em peles mais pigmentadas.</li><li><strong>Afro-americana:</strong> fator de risco para queloides.</li><li><strong>Incisão subcostal direita (Kocher):</strong> área de tensão, favorecendo cicatriz patológica.</li><li><strong>Estratégia pós-operatória:</strong> direciona para medidas após a cirurgia, como compressão.</li></ul>",
+    "2.6": "<ol><li>Reconhecer o quadro clínico: cicatriz que ultrapassa bordas, sem regressão, pigmentada → queloide.</li><li>Identificar fatores de risco: pele negra, incisão em área de tensão, história pregressa.</li><li>Diferenciar de cicatriz hipertrófica: esta fica restrita à ferida e regride.</li><li>Lembrar das medidas preventivas: compressão, silicone, evitar tensão, técnica cirúrgica adequada.</li><li>Correlacionar com a pergunta: qual estratégia pós-operatória reduziria a cicatriz? → compressão prolongada.</li></ol>",
+    "2.7": "<ul><li><strong>Fatos que definem:</strong> queloide ultrapassa bordas; cicatriz hipertrófica não ultrapassa e regride.</li><li><strong>Números e doses:</strong> compressão por cerca de 3 meses; não há dose medicamentosa envolvida.</li><li><strong>Mnemônicos:</strong> não há mnemônico consagrado para prevenção de queloide.</li></ul>",
+    "2.8": "<table class=\"data-table\"><thead><tr><th>Condição</th><th>Sinais/Sintomas que diferenciam</th><th>Exame/Diagnóstico</th><th>Conduta</th></tr></thead><tbody><tr><td>Queloide</td><td>Crescimento além das bordas, sem regressão, pigmentação escura, recidiva frequente</td><td>Clínico</td><td>Compressão, silicone, corticosteroide intralesional, excisão com adjuvantes</td></tr><tr><td>Cicatriz hipertrófica</td><td>Restrita às bordas, regressão espontânea, eritematosa</td><td>Clínico</td><td>Observação, compressão, silicone</td></tr><tr><td>Fibroma cicatricial</td><td>Nódulo firme na cicatriz, sem crescimento exuberante</td><td>Clínico</td><td>Excisão simples</td></tr></tbody></table>",
+    "2.9": "<ul><li><strong>Diagnóstico diferencial:</strong> queloide vs cicatriz hipertrófica — resposta baseada na extensão além das bordas.</li><li><strong>Tratamento:</strong> injeção intralesional de corticosteroide, crioterapia, excisão cirúrgica com radioterapia adjuvante.</li><li><strong>Prevenção:</strong> compressão, silicone, evitar tensão, técnica cirúrgica.</li><li><strong>Complicações:</strong> recidiva após excisão isolada, contratura.</li></ul>",
+    "2.10": "<p class=\"hist-contagem\"><strong>No acervo:</strong> 6 questões relacionadas em 5 das 21 provas da AMP (2006–2026): 0 do mesmo tema, 6 de tema relacionado, 0 com caso semelhante.</p><p><strong>Padrão de cobrança identificado:</strong> A banca tem cobrado temas de cicatrização em diferentes aspectos, alternando entre fisiopatologia (fases da cicatrização, fatores que interferem) e tratamento (úlceras de pressão, curativos).</p><p><strong>Abordagem ainda não cobrada:</strong> A prevenção específica de queloides com compressão pós-operatória não havia sido abordada diretamente, sendo esta a primeira questão com esse enfoque.</p><p><strong>Evolução da cobrança:</strong> As questões anteriores focaram em feridas crônicas e úlceras de pressão; esta traz a cicatrização patológica em ferida cirúrgica, ampliando o espectro.</p><p><strong>O que isso sugere para a próxima prova:</strong> A banca pode voltar a cobrar medidas preventivas de cicatrizes patológicas, diagnóstico diferencial entre queloide e cicatriz hipertrófica, ou tratamento de queloides.</p>",
+    "2.11": "<ul><li>Se você viu cicatrização, lembre-se das fases e dos fatores que interferem (infecção, nutrição, tensão).</li><li>Se você viu queloides, lembre-se de outras lesões fibróticas cutâneas, como dermatofibroma e cicatriz hipertrófica.</li></ul>",
+    "2.12": "<p>O erro mais comum é confundir queloide com cicatriz hipertrófica e escolher alternativas que não têm relação com prevenção. Quem marca A pode pensar em cuidado com a ferida, mas desconhece a ação da compressão. Quem marca B supervaloriza o tipo de fio. Quem marca C acredita que a incisão mediana seja preventiva, mas a questão é sobre pós-operatório. Quem marca E confunde conforto com prevenção. A ação corretiva é revisar o manejo de cicatrizes patológicas e o papel da compressão.</p>",
+    "2.13": "<p>Na prática clínica, pacientes com risco de queloide devem receber orientação para uso de compressão precoce e prolongada, além de silicone tópico. O reconhecimento precoce evita tratamentos tardios e recidivas.</p>",
+    "2.14": "<ul><li>Fases da cicatrização</li><li>Fatores de risco para queloide</li><li>Diferença entre queloide e cicatriz hipertrófica</li><li>Medidas preventivas: compressão, silicone</li><li>Tratamento de queloides: corticosteroide intralesional, crioterapia, excisão</li></ul>",
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Cicatrização de feridas e cicatrizes patológicas.</p><p>2. <strong>Robbins &amp; Cotran — Patologia</strong> — Reparo tecidual e cicatrização.</p><p>3. Monstrey S et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/24888226/\">Updated scar management practical guidelines: non-invasive and invasive measures</a>. <em>J Plast Reconstr Aesthet Surg</em>, 2014. PMID 24888226. DOI: <a href=\"https://doi.org/10.1016/j.bjps.2014.04.011\">10.1016/j.bjps.2014.04.011</a>.</p><p>4. Chi HM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/43065798/\">Scar Treatments in Hand Surgery</a>. <em>J Hand Surg Glob Online</em>, 2027. PMID 43065798. DOI: <a href=\"https://doi.org/10.1016/j.jhsg.2026.101197\">10.1016/j.jhsg.2026.101197</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=keloid%20prevention%20compression%20therapy%20hypertrophic%20scar%20prevention%20keloid%20treatment%20scar%20management%20postoperative\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20cicatriza%C3%A7%C3%A3o%20patol%C3%B3gica%20queloides%20e%20cicatrizes%20hipertr%C3%B3ficas\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=keloid%20prevention%20compression%20therapy%20hypertrophic%20scar%20prevention%20keloid%20treatment%20scar%20management%20postoperative\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
-   "historico": null,
-   "origem": "convertido_html_v1",
+   "historico": [
+    {
+     "id": "AMP-2008-Q92",
+     "ano": "2008",
+     "numero": 92,
+     "gabarito": "C",
+     "resumo": "aspectos dos enxertos de pele e retalhos e momento ideal dos procedimentos reconstrutivos",
+     "cobrado": "tratamento",
+     "resposta": "C (Os procedimentos reconstrutivos ou complementares tem melhor chance de sucesso quando real…)",
+     "relacao": "Tema relacionado: cicatrização de feridas e cirurgia reconstrutiva",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2008-Q95",
+     "ano": "2008",
+     "numero": 95,
+     "gabarito": "D",
+     "resumo": "fatores que interferem na cicatrização de feridas cirúrgicas",
+     "cobrado": "fisiopatologia",
+     "resposta": "D (deficiências nutricionais com albumina < 3,5mg/dl.)",
+     "relacao": "Tema relacionado: fatores que interferem na cicatrização de feridas cirúrgicas",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2011-Q93",
+     "ano": "2011",
+     "numero": 93,
+     "gabarito": "B",
+     "resumo": "processo de cicatrização: identificação da fase regenerativa",
+     "cobrado": "fisiopatologia",
+     "resposta": "B (Fase proliferativa.)",
+     "relacao": "Tema relacionado: fases do processo de cicatrização de feridas",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2022-Q67",
+     "ano": "2022",
+     "numero": 67,
+     "gabarito": "B",
+     "resumo": "úlceras de pressão em paciente imobilizado: assertivas sobre estágios, locais de acometimento, cultura e ressecção óssea",
+     "cobrado": "tratamento",
+     "resposta": "B (I e IV apenas.)",
+     "relacao": "Tema relacionado: Cicatrização e tratamento de feridas, incluindo cuidados locais de úlceras",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2024-Q43",
+     "ano": "2024",
+     "numero": 43,
+     "gabarito": "D",
+     "resumo": "feridas crônicas: análise de assertivas sobre etiologia e fatores que interferem na cicatrização",
+     "cobrado": "fisiopatologia",
+     "resposta": "D (apenas as I, II e IV.)",
+     "relacao": "Tema relacionado: cicatrização de feridas e fatores que a interferem",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2026-Q69",
+     "ano": "2026",
+     "numero": 69,
+     "gabarito": "A",
+     "resumo": "paciente em UTI com lesão por pressão sacral estágio 3: condições que o curativo deve proporcionar",
+     "cobrado": "tratamento",
+     "resposta": "A (Ambiente úmido, limpo e quente.)",
+     "relacao": "Tema relacionado: curativo e cicatrização de feridas em ambiente úmido",
+     "tipo": "tema_relacionado"
+    }
+   ],
+   "historico_meta": {
+    "metodo": "catalogo+disciplina+lexico+ia_v2",
+    "questoes_da_banca_avaliadas": 2074,
+    "candidatas_pela_triagem": 100,
+    "relevantes": 6,
+    "triagem_truncada": true,
+    "provas_no_acervo": 21,
+    "anos": [
+     "2006",
+     "2026"
+    ],
+    "provas_com_relacionadas": 5,
+    "por_tipo": {
+     "mesmo_tema": 0,
+     "tema_relacionado": 6,
+     "caso_semelhante": 0
+    }
+   },
+   "referencias": {
+    "livros": [
+     {
+      "fonte": "Sabiston — Tratado de Cirurgia",
+      "secao": "Cicatrização de feridas e cicatrizes patológicas"
+     },
+     {
+      "fonte": "Robbins & Cotran — Patologia",
+      "secao": "Reparo tecidual e cicatrização"
+     }
+    ],
+    "busca_pubmed": "keloid prevention compression therapy hypertrophic scar prevention keloid treatment scar management postoperative",
+    "artigos": [
+     {
+      "pmid": "24888226",
+      "titulo": "Updated scar management practical guidelines: non-invasive and invasive measures",
+      "revista": "J Plast Reconstr Aesthet Surg",
+      "ano": "2014",
+      "doi": "10.1016/j.bjps.2014.04.011",
+      "autores": "Monstrey S et al."
+     },
+     {
+      "pmid": "43065798",
+      "titulo": "Scar Treatments in Hand Surgery",
+      "revista": "J Hand Surg Glob Online",
+      "ano": "2027",
+      "doi": "10.1016/j.jhsg.2026.101197",
+      "autores": "Chi HM et al."
+     }
+    ],
+    "fontes_web": []
+   },
+   "afirmacoes_criticas": [
+    "Queloide ultrapassa as bordas da ferida original e não regride espontaneamente; cicatriz hipertrófica fica restrita às bordas e regride.",
+    "A compressão mecânica precoce e prolongada (cerca de 3 meses) reduz a tensão e a síntese de colágeno, sendo medida preventiva de cicatrizes patológicas.",
+    "Pele negra e incisões em áreas de tensão são fatores de risco para queloides.",
+    "O curativo glicerinado não previne queloides; é usado em feridas abertas.",
+    "O tipo de fio de sutura não é fator determinante na prevenção de queloides."
+   ],
+   "resolucao_cega": {
+    "alternativa": "D",
+    "confianca": 0.86,
+    "concorda_com_gabarito": true
+   },
+   "verificacao": {
+    "aprovado": true,
+    "rodada": 1,
+    "modelo": "deepseek-flash",
+    "tipo": "completa",
+    "problemas_leves": []
+   },
+   "origem": "api_v2",
+   "modelo": "deepseek-flash",
+   "gerado_em": "2026-12-04T22:50:13Z",
    "revisao": {
-    "status": "regerar",
-    "alertas": [
-     "texto_da_questao_mudou"
-    ]
+    "status": "nao_revisado",
+    "alertas": [],
+    "reportes": [],
+    "reportes_atendidos": []
    }
   },
   "AMP-2025-Q85": {
-   "tema": "Avaliação Pré-Operatória: Jejum e Preparo para Cirurgia",
+   "tema": "Cirurgia: Jejum pré-operatório e preparo para cirurgia eletiva",
    "aviso_diretriz": null,
    "gabarito_usado": "D",
    "secoes_html": {
-    "2.1": "<p><strong>Disciplina:</strong> Cirurgia Geral / Anestesiologia.</p> <p><strong>Tema:</strong> Preparo pré-operatório — jejum e prevenção de aspiração pulmonar.</p> <p><strong>Contextualização:</strong> O jejum pré-operatório é tema de alta relevância em provas de residência, especialmente após a difusão dos protocolos ERAS (Enhanced Recovery After Surgery), que recomendam abreviar o jejum para reduzir desidratação, desconforto e resistência à insulina, sem aumentar o risco de aspiração. A banca costuma cobrar as recomendações atuais para líquidos claros, sólidos e a diferença entre cirurgia laparotômica e laparoscópica.</p>",
-    "2.2": "<p>O jejum pré-operatório visa reduzir o volume e a acidez gástrica para diminuir o risco de aspiração durante a indução anestésica. No entanto, o jejum prolongado não é necessário e pode causar desidratação, hipoglicemia, desconforto e resposta catabólica. As diretrizes atuais recomendam: líquidos claros até 2 horas antes da cirurgia; leite materno até 4 horas; fórmula infantil e refeição leve até 6 horas; refeições gordurosas até 8 horas. A suplementação de carboidratos é opcional e não contraindicada. Estimulantes gastrointestinais não são rotina. A cirurgia laparotômica não elimina o risco de aspiração, pois a anestesia geral e a posição supina podem favorecer refluxo.</p>",
-    "2.3": "<p>A alternativa correta é a <strong>D</strong>. A recomendação atual é permitir líquidos claros, com ou sem suplementação de carboidratos, até 2 horas antes da cirurgia. Essa conduta é segura, reduz o desconforto e melhora a recuperação, conforme protocolos ERAS e diretrizes de anestesiologia. O jejum prolongado de 12 horas (alternativa B) é desnecessário e prejudicial. A alternativa A é imprecisa: sólidos exigem pelo menos 6 horas, mas refeições gordurosas exigem 8 horas ou mais; além disso, a orientação mais específica e segura é a de líquidos claros até 2 horas. A alternativa C não é rotina. A alternativa E está errada porque a laparotomia não elimina o risco de aspiração.</p>",
-    "2.4": "<p><strong>Alternativa A</strong> - Imprecisa. Sólidos leves exigem 6 horas, mas refeições gordurosas exigem 8 horas ou mais. Não é a recomendação mais adequada para a pergunta.</p> <p><strong>Alternativa B</strong> - Errada. Jejum de 12 horas não é recomendado; aumenta desconforto, desidratação e resistência à insulina.</p> <p><strong>Alternativa C</strong> - Errada. Estimulantes gastrointestinais não são usados de rotina para preparo pré-operatório em esplenectomia.</p> <p><strong>Alternativa D</strong> - Correta. Líquidos claros até 2 horas antes da cirurgia.</p> <p><strong>Alternativa E</strong> - Errada. A cirurgia laparotômica não dispensa jejum; a anestesia geral e a possibilidade de refluxo mantêm o risco de aspiração.</p>",
-    "2.5": "<ul> <li><strong>Esplenectomia laparotomia:</strong> cirurgia de médio porte, com anestesia geral.</li> <li><strong>Anestesia geral:</strong> risco de aspiração e necessidade de jejum.</li> <li><strong>Recomendação pré-operatória:</strong> remete às diretrizes atuais de jejum.</li> <li><strong>Líquidos claros:</strong> principal avanço dos protocolos ERAS.</li> <li><strong>Suplementação de carboidratos:</strong> opcional, não contraindicada.</li> </ul>",
-    "2.6": "<ol> <li><strong>Primeiro:</strong> classificar o tipo de ingestão (líquidos claros, leite, sólidos leves, gordurosos).</li> <li><strong>Segundo:</strong> aplicar o tempo mínimo de jejum conforme diretrizes (2 h para líquidos claros, 4 h para leite materno, 6 h para fórmula/refeição leve, 8 h para gordurosos).</li> <li><strong>Terceiro:</strong> considerar suplementação de carboidratos como opcional.</li> <li><strong>Quarto:</strong> não indicar jejum prolongado nem estimulantes gastrointestinais de rotina.</li> <li><strong>Quinto:</strong> individualizar em casos de gastroparesia, obesidade grave ou refluxo importante.</li> </ol> <p>Isso treina a habilidade de resolver questões de \"conduta inicial\" e \"próximo passo\".</p>",
-    "2.7": "<ul> <li><strong>Fatos que definem:</strong> líquidos claros = 2 h; leite materno = 4 h; fórmula/refeição leve = 6 h; gordurosos = 8 h.</li> <li><strong>Números e doses:</strong> carboidratos orais 12,5% ou 25% até 2 h antes; não há dose fixa.</li> <li><strong>Mnemônicos:</strong> \"2-4-6-8\": líquidos claros 2 h, leite materno 4 h, fórmula/leve 6 h, gordurosos 8 h.</li> </ul> <p>Esses dados são importantes e já foram cobrados indiretamente em questões de preparo pré-operatório.</p>",
-    "2.8": "<table class=\"data-table\"> <thead> <tr> <th>Condição</th> <th>Sinais/Sintomas que diferenciam</th> <th>Exame/Diagnóstico</th> <th>Conduta</th> </tr> </thead> <tbody> <tr> <td>Jejum adequado (caso)</td> <td>Líquidos claros até 2 h; sólidos leves até 6 h</td> <td>Anamnese e protocolo institucional</td> <td>Permitir líquidos claros até 2 h antes</td> </tr> <tr> <td>Jejum prolongado</td> <td>Desidratação, hipoglicemia, desconforto</td> <td>Clínica</td> <td>Evitar; abreviar conforme ERAS</td> </tr> <tr> <td>Risco de aspiração elevado</td> <td>Gastroparesia, obesidade grave, refluxo importante</td> <td>Avaliação clínica</td> <td>Individualizar; considerar procinéticos e jejum maior</td> </tr> <tr> <td>Cirurgia laparoscópica</td> <td>Pneumoperitônio, aumento da pressão intra-abdominal</td> <td>Clínica</td> <td>Mesmas recomendações de jejum</td> </tr> </tbody> </table> <p>Isso permite acertar questões que cobram o diagnóstico diferencial, não apenas o diagnóstico em si.</p>",
-    "2.9": "<ul> <li><strong>Se a questão fosse sobre risco de aspiração:</strong> a resposta envolveria condições como gastroparesia, obesidade grave e refluxo.</li> <li><strong>Se fosse sobre ERAS:</strong> a resposta incluiria abreviação do jejum, carboidratos orais e deambulação precoce.</li> <li><strong>Se fosse sobre anestesia:</strong> a resposta envolveria avaliação de via aérea e risco de aspiração.</li> <li><strong>Se fosse sobre cirurgia laparoscópica:</strong> a resposta manteria as mesmas recomendações de jejum.</li> </ul>",
-    "2.10": "<p><strong>Questões das provas de 2006_2026 que abordaram o mesmo tema:</strong></p> <table class=\"data-table\"> <thead> <tr> <th>Ano/Questão</th> <th>Enunciado resumido</th> <th>O que foi cobrado</th> <th>Resposta correta</th> <th>Relação com a questão atual</th> </tr> </thead> <tbody> <tr> <td>2024 – Q85</td> <td>Mulher de 52 anos, esplenectomia laparotomia com anestesia geral, orientação pré-operatória.</td> <td>Jejum pré-operatório e líquidos claros até 2 horas.</td> <td>D</td> <td>Questão idêntica à atual, repetida em 2025.</td> </tr> <tr> <td>2012 – Q96</td> <td>Na avaliação e preparo do paciente cirúrgico, é errado afirmar.</td> <td>Avaliação pré-operatória, exames de rotina e manejo de comorbidades.</td> <td>B</td> <td>Contextualiza o preparo pré-operatório, mas não o jejum especificamente.</td> </tr> <tr> <td>2022 – Q96</td> <td>Na avaliação e preparo do paciente cirúrgico, é errado afirmar.</td> <td>Avaliação pré-operatória e exames complementares.</td> <td>B</td> <td>Reforça a importância da avaliação pré-operatória global.</td> </tr> <tr> <td>2016 – Q60</td> <td>Paciente de 25 anos em avaliação pré-operatória para colecistectomia.</td> <td>Indicações de encaminhamento e exames pré-operatórios.</td> <td>D</td> <td>Relaciona-se ao preparo pré-operatório, mas não ao jejum.</td> </tr> <tr> <td>2023 – Q85</td> <td>Paciente com diabetes tipo 2 e seguimento na ESF.</td> <td>Manejo de doença crônica, não pré-operatório.</td> <td>D</td> <td>Não aborda jejum; incluída apenas como contraste de tema.</td> </tr> </tbody> </table> <p><strong>Padrão de cobrança identificado:</strong> O tema específico de jejum pré-operatório apareceu de forma idêntica em 2024 (Q85) e foi repetido em 2025 (Q85). A banca também cobra avaliação pré-operatória global em 2012, 2022 e 2016.</p> <p><strong>Abordagem ainda não cobrada:</strong> protocolos ERAS detalhados, suplementação de carboidratos, risco de aspiração em gastroparesia e manejo em obesidade grave. Essas abordagens podem surgir na próxima prova.</p> <p><strong>Evolução da cobrança:</strong> A questão foi repetida exatamente em 2024 e 2025, indicando que o tema é de alta prioridade e a recomendação de líquidos claros até 2 horas é um \"must know\".</p> <p><strong>O que isso sugere para a próxima prova:</strong> revisar as recomendações de jejum (2-4-6-8), protocolos ERAS e risco de aspiração.</p>",
-    "2.11": "<ul> <li><strong>Conexão 1:</strong> Anestesiologia — avaliação de via aérea e risco de aspiração.</li> <li><strong>Conexão 2:</strong> Cirurgia Geral — preparo pré-operatório e protocolos ERAS.</li> <li><strong>Conexão 3:</strong> Diabetes e obesidade — condições que podem alterar o esvaziamento gástrico e o risco de aspiração.</li> </ul>",
-    "2.12": "<p>O erro mais provável é indicar jejum prolongado (12 horas) por medo de aspiração. Trata-se de <strong>lacuna de conhecimento</strong> sobre as diretrizes atuais. A ação corretiva é memorizar os tempos de jejum (2-4-6-8) e entender que o jejum prolongado não é necessário.</p>",
-    "2.13": "<p>Na prática, o cirurgião e o anestesiologista devem orientar o paciente conforme protocolos ERAS, permitindo líquidos claros até 2 horas antes da cirurgia e sólidos leves até 6 horas. Isso melhora o conforto, reduz a resistência à insulina e acelera a recuperação.</p>",
-    "2.14": "<ul> <li>Protocolos ERAS.</li> <li>Risco de aspiração pulmonar.</li> <li>Jejum pré-operatório (2-4-6-8).</li> <li>Suplementação de carboidratos.</li> <li>Avaliação pré-operatória global.</li> </ul>",
-    "2.15": "<p>1. Diretrizes ERAS Society.</p> <p>2. American Society of Anesthesiologists (ASA) — Practice Guidelines for Preoperative Fasting.</p> <p>3. Sabiston, Tratado de Cirurgia.</p> <p>4. Diretrizes Brasileiras de Avaliação Pré-Operatória.</p> <p>5. UpToDate: Preoperative fasting and aspiration risk.</p>"
+    "2.1": "<p><strong>Disciplina:</strong> Cirurgia</p><p><strong>Tema:</strong> Jejum pré-operatório e preparo para cirurgia eletiva</p><p><strong>Contextualização:</strong> O jejum pré-operatório é um tema clássico e recorrente em provas de cirurgia, anestesiologia e clínica cirúrgica. Tradicionalmente, recomendava-se jejum prolongado (8-12 horas) para prevenir aspiração pulmonar durante a indução anestésica. No entanto, diretrizes modernas baseadas em evidências demonstram que jejuns prolongados não trazem benefícios e podem causar desconforto, desidratação e hiperglicemia. A questão aborda a recomendação atual para uma paciente de 52 anos submetida a esplenectomia por laparotomia com anestesia geral, testando o conhecimento sobre diretrizes de jejum e a possibilidade de ingestão de líquidos claros até 2 horas antes da cirurgia, com ou sem suplementação de carboidratos. Esse é um tema relevante para a prática clínica e para provas que cobram condutas perioperatórias atualizadas.</p>",
+    "2.2": "<p><strong>Conceito-Chave e Fisiopatologia:</strong> O objetivo do jejum pré-operatório é reduzir o risco de aspiração de conteúdo gástrico durante a indução anestésica, especialmente quando há relaxamento do esfíncter esofágico inferior. O esvaziamento gástrico de líquidos claros é rápido (cerca de 1-2 horas), enquanto alimentos sólidos levam mais tempo (6-8 horas). Diretrizes atuais, como as da American Society of Anesthesiologists (ASA) e da Sociedade Brasileira de Anestesiologia (SBA), recomendam jejum de 2 horas para líquidos claros (água, sucos sem polpa, chá, café sem leite) e de 6 horas para alimentos leves (torradas, leite, etc.) e 8 horas para refeições gordurosas. A suplementação de carboidratos (bebidas com maltodextrina) é permitida até 2 horas antes da cirurgia, pois melhora o conforto e reduz a resistência à insulina. A alternativa correta reflete essa recomendação.</p>",
+    "2.3": "<p><strong>Justificativa da Resposta Correta:</strong> A alternativa D está correta porque as diretrizes atuais de jejum pré-operatório permitem a ingestão de líquidos claros, com ou sem suplementação de carboidratos, até 2 horas antes da cirurgia. Isso se baseia no rápido esvaziamento gástrico de líquidos e na evidência de que jejuns prolongados não reduzem complicações e podem ser prejudiciais. A paciente será submetida a esplenectomia por laparotomia com anestesia geral, e a orientação de permitir líquidos claros até 2 horas antes é segura e recomendada. A suplementação de carboidratos é opcional e pode ser utilizada dentro desse intervalo.</p>",
+    "2.4": "<p><strong>Alternativa A — Errada.</strong> A ingestão de alimentos sólidos até 6 horas antes não é a recomendação padrão. O jejum para sólidos é geralmente de 6 a 8 horas, dependendo do tipo de alimento. Alimentos gordurosos ou fritos requerem jejum maior (8 horas). Portanto, a afirmação não está correta.</p><p><strong>Alternativa B — Errada.</strong> O jejum de 12 horas é excessivo e não é recomendado por diretrizes atuais. Jejuns prolongados podem causar desidratação, hipoglicemia e desconforto, sem benefício adicional na prevenção de aspiração.</p><p><strong>Alternativa C — Errada.</strong> A administração rotineira de estimulantes gastrointestinais (como metoclopramida) não é indicada de rotina para todas as cirurgias. Ela pode ser considerada em pacientes com risco elevado de aspiração (ex.: gastroparesia, obesidade mórbida, refluxo grave), mas não é rotina para esplenectomia.</p><p><strong>Alternativa D — Correta.</strong> Conforme explicado, líquidos claros são permitidos até 2 horas antes da cirurgia, com ou sem suplementação de carboidratos, conforme diretrizes atuais.</p><p><strong>Alternativa E — Errada.</strong> A necessidade de jejum não depende da utilização de pneumoperitônio. A anestesia geral e a manipulação cirúrgica podem aumentar o risco de aspiração independentemente da via de acesso. Portanto, o jejum é necessário.</p>",
+    "2.5": "<p><strong>Palavras-Chave e \"Pistas\" no Enunciado:</strong></p><ul><li><strong>Jejum pré-operatório:</strong> Tema central; indica a necessidade de conhecer as recomendações atuais sobre tempo de jejum para sólidos e líquidos.</li><li><strong>Líquidos claros:</strong> Termo que aparece na alternativa D; remete à possibilidade de ingestão de líquidos transparentes até 2 horas antes.</li><li><strong>Suplementação de carboidratos:</strong> Reforça a atualização das diretrizes que permitem bebidas carboidratadas até 2 horas antes.</li><li><strong>Esplenectomia laparotomia com anestesia geral:</strong> Procedimento de médio porte; não há indicação de jejum prolongado ou medidas especiais além das recomendações gerais.</li></ul>",
+    "2.6": "<p><strong>Algoritmo de Decisão:</strong></p><ol><li>Primeiro, identificar o tipo de cirurgia e anestesia: esplenectomia por laparotomia com anestesia geral.</li><li>Segundo, recordar as diretrizes atuais de jejum pré-operatório: 2 horas para líquidos claros, 6 horas para alimentos leves e 8 horas para refeições gordurosas.</li><li>Terceiro, considerar a possibilidade de suplementação de carboidratos até 2 horas antes, conforme protocolos de recuperação acelerada (ERAS).</li><li>Quarto, avaliar se há condições que aumentam o risco de aspiração (ex.: obesidade, refluxo, gastroparesia) que poderiam indicar jejum mais prolongado ou uso de pró-cinéticos.</li><li>Quinto, na ausência de contraindicações, orientar a paciente conforme a alternativa D.</li></ol>",
+    "2.7": "<p><strong>Dados para Memorizar:</strong></p><ul><li><strong>Fatos que definem:</strong> O jejum pré-operatório visa prevenir aspiração pulmonar; diretrizes atuais recomendam jejum de 2 horas para líquidos claros e 6-8 horas para sólidos.</li><li><strong>Números e doses:</strong> Líquidos claros: até 2 horas antes; alimentos leves: até 6 horas antes; refeições gordurosas: até 8 horas antes. A suplementação de carboidratos é permitida até 2 horas antes.</li><li><strong>Mnemônicos:</strong> Não há mnemônico consagrado para o tema; a memorização baseia-se nas diretrizes da ASA e SBA.</li></ul>",
+    "2.8": "<p><strong>Near-Neighbours e Diagnósticos Diferenciais:</strong></p><table class=\"data-table\"><thead><tr><th>Condição</th><th>Sinais/Sintomas que diferenciam</th><th>Exame/Diagnóstico</th><th>Conduta</th></tr></thead><tbody><tr><td>Jejum pré-operatório padrão</td><td>Paciente sem fatores de risco para aspiração</td><td>Avaliação clínica</td><td>Líquidos claros até 2h; sólidos até 6-8h</td></tr><tr><td>Risco elevado de aspiração (ex.: obesidade mórbida, refluxo grave, gastroparesia)</td><td>História de refluxo, vômitos, distensão abdominal, uso de opioides</td><td>Avaliação clínica e eventualmente endoscopia</td><td>Considerar jejum mais prolongado, pró-cinéticos e intubação em sequência rápida</td></tr><tr><td>Cirurgia de emergência</td><td>Abdome agudo, trauma</td><td>Avaliação clínica</td><td>Jejum não é possível; adotar medidas para reduzir risco de aspiração (ex.: sonda gástrica, indução em sequência rápida)</td></tr></tbody></table>",
+    "2.9": "<p><strong>Variações de Abordagem em Provas:</strong></p><ul><li><strong>Diagnóstico:</strong> Pode-se perguntar qual o tempo de jejum recomendado para líquidos claros (resposta: 2 horas).</li><li><strong>Tratamento:</strong> Pode-se indagar sobre a conduta em paciente com risco elevado de aspiração (resposta: considerar pró-cinéticos e intubação em sequência rápida).</li><li><strong>Complicação:</strong> Pode-se questionar qual a complicação do jejum prolongado (resposta: desidratação, hipoglicemia, desconforto).</li><li><strong>Prevenção:</strong> Pode-se perguntar sobre a suplementação de carboidratos e seu benefício (resposta: reduz resistência à insulina e melhora o conforto).</li></ul>",
+    "2.10": "<p class=\"hist-contagem\"><strong>No acervo:</strong> 9 questões relacionadas em 8 das 21 provas da AMP (2006–2026): 0 do mesmo tema, 9 de tema relacionado, 0 com caso semelhante.</p><p><strong>Padrão de cobrança identificado:</strong> A banca tem cobrado temas de preparo pré-operatório de forma variada, incluindo condutas iniciais em situações de emergência, manejo de comorbidades (como diabetes), exames pré-operatórios e preparo intestinal. As questões costumam explorar situações clínicas específicas e exigem conhecimento de diretrizes atualizadas.</p><p><strong>Abordagem ainda não cobrada:</strong> O tema específico de jejum pré-operatório com a recomendação de líquidos claros até 2 horas antes e suplementação de carboidratos não havia sido cobrado diretamente em questões anteriores. Essa é uma abordagem mais atual e baseada em protocolos de recuperação acelerada (ERAS).</p><p><strong>Evolução da cobrança:</strong> As questões anteriores focaram em aspectos como avaliação de risco cardíaco, manejo glicêmico, preparo intestinal e condutas em emergências. A presente questão introduz um conceito de jejum moderno, alinhado com diretrizes internacionais, sugerindo uma atualização do conteúdo cobrado.</p><p><strong>O que isso sugere para a próxima prova:</strong> É provável que a banca continue a explorar temas de preparo pré-operatório, incluindo jejum, suplementação de carboidratos, protocolos ERAS e manejo de pacientes com condições especiais. Recomenda-se revisar as diretrizes da ASA e SBA sobre jejum e cuidados perioperatórios.</p>",
+    "2.11": "<p><strong>Conexão com Outros Temas:</strong></p><ul><li>Se você viu preparo pré-operatório, lembre-se de avaliar risco cardíaco e pulmonar, ajuste de medicações (ex.: anticoagulantes) e profilaxia antibiótica.</li><li>Se você viu jejum pré-operatório, lembre-se de que pacientes diabéticos podem necessitar de ajuste de insulina e monitorização glicêmica.</li><li>Se você viu suplementação de carboidratos, lembre-se de que ela faz parte dos protocolos ERAS para reduzir resistência à insulina e melhorar a recuperação.</li></ul>",
+    "2.12": "<p><strong>Erro do Usuário e Estratégia de Correção:</strong> O erro mais comum é escolher a alternativa B (jejum de 12 horas) por apego a conceitos antigos. Isso reflete lacuna de conhecimento sobre diretrizes atuais. A correção envolve revisar as recomendações da ASA e SBA, que enfatizam jejum de 2 horas para líquidos claros. Outro erro é escolher a alternativa A (sólidos até 6 horas), que é uma recomendação parcialmente correta, mas não a mais precisa para líquidos. A estratégia é estudar as tabelas de tempo de jejum e entender a fisiologia do esvaziamento gástrico. A alternativa E é um erro conceitual grave, pois ignora a necessidade de jejum independentemente da técnica cirúrgica.</p>",
+    "2.13": "<p><strong>Conexão com a Prática:</strong> Na prática clínica, a orientação correta do jejum pré-operatório reduz o desconforto do paciente, melhora a recuperação e diminui complicações como desidratação e hiperglicemia. Seguir as diretrizes atuais é fundamental para a segurança e o conforto do paciente cirúrgico.</p>",
+    "2.14": "<p><strong>Conceitos Relacionados para Revisar:</strong></p><ul><li>Diretrizes de jejum pré-operatório da ASA e SBA.</li><li>Protocolos ERAS (Enhanced Recovery After Surgery).</li><li>Fisiologia do esvaziamento gástrico.</li><li>Risco de aspiração pulmonar e medidas preventivas.</li><li>Manejo perioperatório de pacientes diabéticos.</li></ul>",
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Preparo pré-operatório e cuidados perioperatórios.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Avaliação pré-operatória e jejum.</p><p>3. Fawcett WJ et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30500064/\">Pre-operative fasting in adults and children: clinical practice and guidelines</a>. <em>Anaesthesia</em>, 2019. PMID 30500064. DOI: <a href=\"https://doi.org/10.1111/anae.14500\">10.1111/anae.14500</a>.</p><p>4. Ljungqvist O <a href=\"https://pubmed.ncbi.nlm.nih.gov/20108579/\">Modulating postoperative insulin resistance by preoperative carbohydrate loading</a>. <em>Best Pract Res Clin Anaesthesiol</em>, 2009. PMID 20108579. DOI: <a href=\"https://doi.org/10.1016/j.bpa.2009.08.004\">10.1016/j.bpa.2009.08.004</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=preoperative%20fasting%20guidelines%20clear%20fluids%20carbohydrate%20loading%20enhanced%20recovery%20after%20surgery%20aspiration%20risk\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Jejum%20pr%C3%A9-operat%C3%B3rio%20e%20preparo%20para%20cirurgia%20eletiva\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=preoperative%20fasting%20guidelines%20clear%20fluids%20carbohydrate%20loading%20enhanced%20recovery%20after%20surgery%20aspiration%20risk\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
-   "historico": null,
-   "origem": "convertido_html_v1",
+   "historico": [
+    {
+     "id": "AMP-2007-Q55",
+     "ano": "2007",
+     "numero": 55,
+     "gabarito": "B",
+     "resumo": "paciente com obstrução intestinal e choque hipovolêmico: conduta antes da anestesia",
+     "cobrado": "conduta inicial",
+     "resposta": "B (Infundir cristalóides.)",
+     "relacao": "Tema relacionado: Conduta pré-anestésica antes da cirurgia",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2008-Q70",
+     "ano": "2008",
+     "numero": 70,
+     "gabarito": "D",
+     "resumo": "recomendações para pacientes diabéticos tipo 2 durante cirurgia: identificação da afirmativa correta",
+     "cobrado": "tratamento",
+     "resposta": "D (utilizar insulina IV ou SC dependendo da glicemia.)",
+     "relacao": "Tema relacionado: Manejo perioperatório e recomendações pré-operatórias em paciente cirúrgico",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2012-Q96",
+     "ano": "2012",
+     "numero": 96,
+     "gabarito": "B",
+     "resumo": "avaliação e preparo do paciente cirúrgico: exames pré-operatórios, risco e manejo de comorbidades",
+     "cobrado": "conduta inicial",
+     "resposta": "B (A correção de uma hérnia umbilical num paciente com ascite devido à cirrose hepática, está…)",
+     "relacao": "Tema relacionado: Avaliação e preparo pré-operatório do paciente cirúrgico",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2012-Q97",
+     "ano": "2012",
+     "numero": 97,
+     "gabarito": "A",
+     "resumo": "preparo intestinal para cirurgias do cólon: soluções, antibióticos e situações especiais",
+     "cobrado": "tratamento",
+     "resposta": "A (O uso de fosfato de sódio confere uma limpeza de cólon superior ao polietilenoglicol com a…)",
+     "relacao": "Tema relacionado: Preparo pré-operatório intestinal, incluindo jejum e preparo para cirurgia colorretal",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2013-Q52",
+     "ano": "2013",
+     "numero": 52,
+     "gabarito": "A",
+     "resumo": "Avaliação pré-operatória do paciente cirúrgico: critérios e exames",
+     "cobrado": "exame complementar",
+     "resposta": "A (A creatinina sérica superior a 2,0 mg/dl é um dos critérios para identificação de risco ca…)",
+     "relacao": "Tema relacionado: Avaliação pré-operatória do paciente cirúrgico: critérios e exames",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2014-Q79",
+     "ano": "2014",
+     "numero": 79,
+     "gabarito": "E",
+     "resumo": "diabético insulinodependente em avaliação pré-operatória de herniorrafia inguinal: exames complementares indicados",
+     "cobrado": "exame complementar",
+     "resposta": "E (Hemograma, creatinina e eletrocardiograma.)",
+     "relacao": "Tema relacionado: Avaliação pré-operatória e exames complementares pré-cirúrgicos",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2016-Q60",
+     "ano": "2016",
+     "numero": 60,
+     "gabarito": "D",
+     "resumo": "paciente jovem sem comorbidades em avaliação pré-operatória de colecistectomia: indicação não atribuída ao encaminhamento",
+     "cobrado": "conduta inicial",
+     "resposta": "D (Detectar, a partir de exames complementares pré-operatórios rotineiros, a morbidade periop…)",
+     "relacao": "Tema relacionado: Avaliação pré-operatória de paciente cirúrgico",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2018-Q42",
+     "ano": "2018",
+     "numero": 42,
+     "gabarito": "B",
+     "resumo": "paciente com abdome agudo: investigação e preparo pré-operatório diante da gravidade do quadro",
+     "cobrado": "conduta inicial",
+     "resposta": "B (As duas assertivas são proposições verdadeiras, mas a segunda não é uma justificativa corr…)",
+     "relacao": "Tema relacionado: Preparo pré-operatório diante de quadro cirúrgico",
+     "tipo": "tema_relacionado"
+    },
+    {
+     "id": "AMP-2025-Q87",
+     "ano": "2025",
+     "numero": 87,
+     "gabarito": "A",
+     "resumo": "paciente com irritação peritoneal e distensão abdominal aguardando cirurgia de emergência: preparo pré-operatório",
+     "cobrado": "conduta inicial",
+     "resposta": "A (Administrar antibioticoterapia.)",
+     "relacao": "Tema relacionado: Preparo pré-operatório de paciente aguardando cirurgia",
+     "tipo": "tema_relacionado"
+    }
+   ],
+   "historico_meta": {
+    "metodo": "catalogo+disciplina+lexico+ia_v2",
+    "questoes_da_banca_avaliadas": 2074,
+    "candidatas_pela_triagem": 100,
+    "relevantes": 9,
+    "triagem_truncada": true,
+    "provas_no_acervo": 21,
+    "anos": [
+     "2006",
+     "2026"
+    ],
+    "provas_com_relacionadas": 8,
+    "por_tipo": {
+     "mesmo_tema": 0,
+     "tema_relacionado": 9,
+     "caso_semelhante": 0
+    }
+   },
+   "referencias": {
+    "livros": [
+     {
+      "fonte": "Sabiston — Tratado de Cirurgia",
+      "secao": "Preparo pré-operatório e cuidados perioperatórios"
+     },
+     {
+      "fonte": "Schwartz — Princípios de Cirurgia",
+      "secao": "Avaliação pré-operatória e jejum"
+     }
+    ],
+    "busca_pubmed": "preoperative fasting guidelines clear fluids carbohydrate loading enhanced recovery after surgery aspiration risk",
+    "artigos": [
+     {
+      "pmid": "30500064",
+      "titulo": "Pre-operative fasting in adults and children: clinical practice and guidelines",
+      "revista": "Anaesthesia",
+      "ano": "2019",
+      "doi": "10.1111/anae.14500",
+      "autores": "Fawcett WJ et al."
+     },
+     {
+      "pmid": "20108579",
+      "titulo": "Modulating postoperative insulin resistance by preoperative carbohydrate loading",
+      "revista": "Best Pract Res Clin Anaesthesiol",
+      "ano": "2009",
+      "doi": "10.1016/j.bpa.2009.08.004",
+      "autores": "Ljungqvist O"
+     }
+    ],
+    "fontes_web": []
+   },
+   "afirmacoes_criticas": [
+    "O jejum pré-operatório para líquidos claros é recomendado por 2 horas antes da cirurgia.",
+    "A suplementação de carboidratos é permitida até 2 horas antes da cirurgia.",
+    "O jejum prolongado (12 horas) não é recomendado e pode causar desidratação e desconforto.",
+    "A necessidade de jejum não depende da técnica cirúrgica (laparotomia ou laparoscopia).",
+    "A administração rotineira de estimulantes gastrointestinais não é indicada para todas as cirurgias."
+   ],
+   "resolucao_cega": {
+    "alternativa": "D",
+    "confianca": 0.95,
+    "concorda_com_gabarito": true
+   },
+   "verificacao": {
+    "aprovado": true,
+    "rodada": 1,
+    "modelo": "deepseek-flash",
+    "tipo": "completa",
+    "problemas_leves": []
+   },
+   "origem": "api_v2",
+   "modelo": "deepseek-flash",
+   "gerado_em": "2026-12-04T22:50:36Z",
    "revisao": {
-    "status": "regerar",
-    "alertas": [
-     "texto_da_questao_mudou"
-    ]
+    "status": "nao_revisado",
+    "alertas": [],
+    "reportes": [],
+    "reportes_atendidos": []
    }
   },
   "AMP-2025-Q86": {
