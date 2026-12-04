@@ -23,7 +23,7 @@
     "2.12": "<p>O erro mais comum é escolher a alternativa A, que utiliza mulheres em idade fértil como denominador. Esse erro reflete uma confusão conceitual entre o coeficiente de mortalidade materna e o coeficiente de mortalidade em mulheres em idade fértil. A ação corretiva é revisar a definição de cada indicador e praticar a identificação do denominador adequado para diferentes eventos. Outro erro possível é escolher a alternativa E, que usa número de partos; isso pode ocorrer por erro de leitura ou por acreditar que partos e nascidos vivos são equivalentes. A correção é atentar para a definição precisa: o denominador é nascidos vivos, não partos. A alternativa B (pré-natal) e D (primíparas) são menos prováveis, mas indicam lacuna de conhecimento sobre o conceito de população exposta ao risco. Para todos os casos, recomenda-se estudar as definições dos principais coeficientes epidemiológicos e resolver questões similares.</p>",
     "2.13": "<p>Na prática clínica e na gestão em saúde, o coeficiente de mortalidade materna é utilizado para monitorar a qualidade da assistência obstétrica e orientar políticas públicas. Por exemplo, ao comparar municípios com diferentes coeficientes, gestores podem identificar áreas com pior desempenho e direcionar recursos para melhorar o pré-natal, o parto e o puerpério. Além disso, o profissional de saúde deve notificar corretamente os óbitos maternos para que os dados sejam confiáveis e possam embasar ações de prevenção. A compreensão da fórmula evita erros de interpretação que poderiam levar a conclusões equivocadas sobre a saúde da população.</p>",
     "2.14": "<p><ul><li>Definição de morte materna: precoce, tardia, direta e indireta.</li><li>Coeficiente de mortalidade infantil e seus componentes (neonatal e pós-neonatal).</li><li>Coeficiente de mortalidade em mulheres em idade fértil.</li><li>Razão de mortalidade materna e sua diferença em relação ao coeficiente.</li><li>Fontes de dados: SIM e SINASC.</li><li>Near miss materno e sua importância como indicador de morbidade grave.</li></ul></p>",
-    "2.15": "<p>1. <strong>Medronho — Epidemiologia</strong> — Indicadores de saúde; coeficientes de mortalidade.</p><p>2. <strong>Protocolos e cadernos do Ministério da Saúde</strong> — Mortalidade materna; indicadores de saúde da mulher.</p><p>3. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=maternal%20mortality%20ratio%20definition%20denominator%20live%20births%20epidemiology\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20indicadores%20de%20sa%C3%BAde%20coeficiente%20de%20mortalidade%20materna\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=maternal%20mortality%20ratio%20definition%20denominator%20live%20births%20epidemiology\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Medronho — Epidemiologia</strong> — Indicadores de saúde; coeficientes de mortalidade.</p><p>2. <strong>Protocolos e cadernos do Ministério da Saúde</strong> — Mortalidade materna; indicadores de saúde da mulher.</p><p>3. Morgan SA et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30534942/\">A review of methodology and tools for measuring maternal mortality in humanitarian settings</a>. <em>Health Policy Plan</em>, 2018. PMID 30534942. DOI: <a href=\"https://doi.org/10.1093/heapol/czy092\">10.1093/heapol/czy092</a>.</p><p>4. Erhardt-Ohren B et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/39702374/\">Maternal mortality estimation methodologies: a scoping review and evaluation of suitability for use in humanitarian settings</a>. <em>Confl Health</em>, 2024. PMID 39702374. DOI: <a href=\"https://doi.org/10.1186/s13031-024-00636-y\">10.1186/s13031-024-00636-y</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=maternal%20mortality%20ratio%20definition%20denominator%20live%20births%20epidemiology\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20indicadores%20de%20sa%C3%BAde%20coeficiente%20de%20mortalidade%20materna\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=maternal%20mortality%20ratio%20definition%20denominator%20live%20births%20epidemiology\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -211,8 +211,24 @@
      }
     ],
     "busca_pubmed": "maternal mortality ratio definition denominator live births epidemiology",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": [
+     {
+      "pmid": "30534942",
+      "titulo": "A review of methodology and tools for measuring maternal mortality in humanitarian settings",
+      "revista": "Health Policy Plan",
+      "ano": "2018",
+      "doi": "10.1093/heapol/czy092",
+      "autores": "Morgan SA et al."
+     },
+     {
+      "pmid": "39702374",
+      "titulo": "Maternal mortality estimation methodologies: a scoping review and evaluation of suitability for use in humanitarian settings",
+      "revista": "Confl Health",
+      "ano": "2024",
+      "doi": "10.1186/s13031-024-00636-y",
+      "autores": "Erhardt-Ohren B et al."
+     }
+    ]
    },
    "afirmacoes_criticas": [
     "O coeficiente de mortalidade materna é calculado dividindo-se o número de óbitos por causas maternas pelo número de nascidos vivos, multiplicado por 100.000.",
@@ -379,8 +395,7 @@
       "doi": "10.1016/j.arcped.2008.10.010",
       "autores": "de Onis M et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O escore Z é calculado por Z = (X − μ)/σ, em que X é o valor, μ a média e σ o desvio padrão.",
@@ -536,8 +551,7 @@
       "doi": "10.1590/s0034-89101995000100009",
       "autores": "Bastos FI et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A transmissão heterossexual do HIV no Brasil apresenta tendência crescente ou de estabilização em patamares elevados, não decrescente.",
@@ -792,8 +806,7 @@
       "doi": "10.1161/CIR.0000000000001184",
       "autores": "Ndumele CE et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O enfoque de risco é uma abordagem da epidemiologia tradicional que identifica indivíduos ou grupos vulneráveis a partir de características individuais.",
@@ -1147,8 +1160,7 @@
       "doi": "10.1016/j.ijnurstu.2020.103546",
       "autores": "Li Z et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Estudo transversal (seccional) é o delineamento mais adequado para medir prevalência de uma doença em uma população definida.",
@@ -1304,8 +1316,7 @@
       "doi": "10.1186/s40348-026-00238-z",
       "autores": "Kerth JL et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A vacina contra rotavírus é administrada em duas doses, aos 2 e 4 meses de idade, com limite para a primeira dose até 3 meses e 15 dias e para a segunda até 7 meses e 29 dias (esquema atual do Ministério da Saúde).",
@@ -1355,7 +1366,7 @@
     "2.12": "<p>Como não sabemos a alternativa marcada, vejamos os erros típicos:</p><ul><li><strong>Quem marcou B:</strong> acertou o número (10%) mas trocou o indicador — erro de <em>confusão conceitual</em> entre incidência e prevalência. Correção: revisar as definições com exemplos de numerador/denominador e treinar a pergunta \"há casos novos e tempo de seguimento? Se não, é prevalência\".</li><li><strong>Quem marcou A:</strong> errou o cálculo e o indicador — <em>lacuna de conhecimento</em> em proporções e <em>erro de leitura</em> dos números. Correção: praticar transformação de frações em percentuais e por mil, conferindo numerador e denominador.</li><li><strong>Quem marcou C:</strong> confundiu sensibilidade com proporção de casos identificados — <em>confusão conceitual</em> sobre testes diagnósticos. Correção: revisar tabela 2x2, sensibilidade, especificidade e exigência de padrão-ouro.</li><li><strong>Quem marcou E:</strong> aceitou termo inexistente para o contexto — <em>erro de estratégia</em> por não eliminar alternativas com vocabulário inadequado. Correção: antes de calcular, descartar indicadores que não se aplicam ao enunciado.</li></ul>",
     "2.13": "<p>Na prática da atenção primária, a equipe da USF usa a prevalência de hipertensão para dimensionar a demanda de consultas, medicamentos e grupos de promoção de saúde. Os dados de adesão (500 de 2.000 em acompanhamento) e de controle (400 de 500 com PA normal) orientam a busca ativa de faltosos e a qualificação do cuidado — mas não alteram a prevalência. Saber separar indicadores de frequência de indicadores de processo é essencial para interpretar relatórios do e-SUS, pactuar metas e avaliar o impacto real das ações na comunidade.</p>",
     "2.14": "<ul><li>Definição e cálculo de prevalência (pontual e de período).</li><li>Definição e cálculo de incidência (densidade e cumulativa).</li><li>Relação entre incidência, prevalência e duração da doença.</li><li>Sensibilidade, especificidade e valores preditivos.</li><li>Influência da prevalência sobre o valor preditivo positivo.</li><li>Estudo transversal como delineamento para medir prevalência.</li></ul>",
-    "2.15": "<p>1. <strong>Medronho — Epidemiologia</strong> — Medidas de frequência de doenças: prevalência e incidência.</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Atenção primária à saúde e indicadores de saúde da comunidade.</p><p>3. Flack JM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31521481/\">Blood pressure and the new ACC/AHA hypertension guidelines</a>. <em>Trends Cardiovasc Med</em>, 2020. PMID 31521481. DOI: <a href=\"https://doi.org/10.1016/j.tcm.2019.05.003\">10.1016/j.tcm.2019.05.003</a>.</p><p>4. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=prevalence%20incidence%20epidemiology%20measures%20sensitivity%20specificity%20predictive%20value%20hypertension%20prevalence%20primary%20care%20cross-sectional%20study%20prevalence%20chronic%20disease%20prevalence%20incidence%20treatment\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20epidemiologia%20c%C3%A1lculo%20e%20interpreta%C3%A7%C3%A3o%20de%20medidas%20de%20frequ%C3%AAncia%20%28preval%C3%AAncia%20incid%C3%AAncia%20sensibilidade%29%20em%20popula%C3%A7%C3%A3o%20adstrita%20d\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=prevalence%20incidence%20epidemiology%20measures%20sensitivity%20specificity%20predictive%20value%20hypertension%20prevalence%20primary%20care%20cross-sectional%20study%20prevalence%20chronic%20disease%20prevalence%20incidence%20treatment\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Medronho — Epidemiologia</strong> — Medidas de frequência de doenças: prevalência e incidência.</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Atenção primária à saúde e indicadores de saúde da comunidade.</p><p>3. Flack JM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31521481/\">Blood pressure and the new ACC/AHA hypertension guidelines</a>. <em>Trends Cardiovasc Med</em>, 2020. PMID 31521481. DOI: <a href=\"https://doi.org/10.1016/j.tcm.2019.05.003\">10.1016/j.tcm.2019.05.003</a>.</p><p>4. Soleimani H et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/39950476/\">Predictive Accuracy of 24-Hour Ambulatory Blood Pressure Monitoring Versus Clinic Blood Pressure for Cardiovascular and All-Cause Mortality: A Systematic Review and Meta-Analysis</a>. <em>Curr Hypertens Rev</em>, 2025. PMID 39950476. DOI: <a href=\"https://doi.org/10.2174/0115734021337639250203175636\">10.2174/0115734021337639250203175636</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=prevalence%20incidence%20epidemiology%20measures%20sensitivity%20specificity%20predictive%20value%20hypertension%20prevalence%20primary%20care%20cross-sectional%20study%20prevalence%20chronic%20disease%20prevalence%20incidence%20treatment\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20epidemiologia%20c%C3%A1lculo%20e%20interpreta%C3%A7%C3%A3o%20de%20medidas%20de%20frequ%C3%AAncia%20%28preval%C3%AAncia%20incid%C3%AAncia%20sensibilidade%29%20em%20popula%C3%A7%C3%A3o%20adstrita%20d\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=prevalence%20incidence%20epidemiology%20measures%20sensitivity%20specificity%20predictive%20value%20hypertension%20prevalence%20primary%20care%20cross-sectional%20study%20prevalence%20chronic%20disease%20prevalence%20incidence%20treatment\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -1595,9 +1606,16 @@
       "ano": "2020",
       "doi": "10.1016/j.tcm.2019.05.003",
       "autores": "Flack JM et al."
+     },
+     {
+      "pmid": "39950476",
+      "titulo": "Predictive Accuracy of 24-Hour Ambulatory Blood Pressure Monitoring Versus Clinic Blood Pressure for Cardiovascular and All-Cause Mortality: A Systematic Review and Meta-Analysis",
+      "revista": "Curr Hypertens Rev",
+      "ano": "2025",
+      "doi": "10.2174/0115734021337639250203175636",
+      "autores": "Soleimani H et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Prevalência = casos existentes ÷ população de referência em um momento; no caso, 2.000/20.000 = 10%.",
@@ -1648,7 +1666,7 @@
     "2.12": "<p><strong>Erro do Usuário e Estratégia de Correção:</strong> O erro mais comum é marcar a alternativa D como correta (ou seja, achar que ela está de acordo com o debate), quando na verdade ela é a INCORRETA. Isso ocorre por lacuna de conhecimento sobre a crítica ao controle da natalidade e por confusão conceitual entre desenvolvimento econômico e redução da pobreza. A ação corretiva é revisar os textos clássicos da saúde coletiva sobre o tema, como os citados na referência, e treinar a identificação de discursos acríticos. Outro erro possível é marcar a alternativa B ou C por não compreenderem a crítica ao capitalismo, mas essas são corretas. A estratégia é sempre ler o enunciado com atenção e buscar a alternativa que destoa do conjunto.</p>",
     "2.13": "<p><strong>Conexão com a Prática:</strong> Na prática clínica e na gestão em saúde, compreender a crítica ao controle da natalidade é fundamental para não reproduzir práticas coercitivas ou verticalizadas. O profissional de saúde deve respeitar os direitos reprodutivos e atuar de forma ética no planejamento familiar, considerando os determinantes sociais da saúde e evitando abordagens que estigmatizem a pobreza. Além disso, o conhecimento da transição demográfica orienta o planejamento de serviços para o envelhecimento populacional e as doenças crônicas.</p>",
     "2.14": "<p><strong>Conceitos Relacionados para Revisar:</strong></p><ul><li>Transição demográfica e epidemiológica.</li><li>Teorias populacionais (malthusiana, neomalthusiana, reformista).</li><li>Direitos reprodutivos e planejamento familiar.</li><li>Crítica ao neoliberalismo e às políticas de saúde.</li><li>Determinantes sociais da saúde.</li><li>História das políticas de saúde no Brasil.</li></ul>",
-    "2.15": "<p>1. <strong>Medronho — Epidemiologia</strong> — Transição demográfica e epidemiológica.</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Saúde da mulher e planejamento familiar.</p><p>3. Goudet SM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31204795/\">Nutritional interventions for preventing stunting in children (birth to 59 months) living in urban slums in low- and middle-income countries (LMIC)</a>. <em>Cochrane Database Syst Rev</em>, 2019. PMID 31204795. DOI: <a href=\"https://doi.org/10.1002/14651858.CD011695.pub2\">10.1002/14651858.CD011695.pub2</a>.</p><p>4. Shaikh BT et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/24386733/\">Family planning and contraception in Islamic countries: a critical review of the literature</a>. <em>J Pak Med Assoc</em>, 2013. PMID 24386733.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=birth%20control%20population%20growth%20developing%20countries%20capitalism%20poverty\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Transi%C3%A7%C3%A3o%20demogr%C3%A1fica%20e%20controle%20da%20natalidade%20no%20Brasil\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=birth%20control%20population%20growth%20developing%20countries%20capitalism%20poverty\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Medronho — Epidemiologia</strong> — Transição demográfica e epidemiológica.</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Saúde da mulher e planejamento familiar.</p><p>3. Goudet SM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31204795/\">Nutritional interventions for preventing stunting in children (birth to 59 months) living in urban slums in low- and middle-income countries (LMIC)</a>. <em>Cochrane Database Syst Rev</em>, 2019. PMID 31204795. DOI: <a href=\"https://doi.org/10.1002/14651858.CD011695.pub2\">10.1002/14651858.CD011695.pub2</a>.</p><p>4. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=birth%20control%20population%20growth%20developing%20countries%20capitalism%20poverty\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Transi%C3%A7%C3%A3o%20demogr%C3%A1fica%20e%20controle%20da%20natalidade%20no%20Brasil\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=birth%20control%20population%20growth%20developing%20countries%20capitalism%20poverty\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -1778,17 +1796,8 @@
       "ano": "2019",
       "doi": "10.1002/14651858.CD011695.pub2",
       "autores": "Goudet SM et al."
-     },
-     {
-      "pmid": "24386733",
-      "titulo": "Family planning and contraception in Islamic countries: a critical review of the literature",
-      "revista": "J Pak Med Assoc",
-      "ano": "2013",
-      "doi": null,
-      "autores": "Shaikh BT et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O ápice do crescimento populacional brasileiro ocorreu nas décadas de 1950 e 1960, com taxas em torno de 2,9% ao ano.",
@@ -2054,8 +2063,7 @@
       "doi": "10.1080/21645515.2026.2657111",
       "autores": "Gobe I et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O sarampo é doença de notificação compulsória imediata, incluindo casos suspeitos.",
@@ -2233,8 +2241,7 @@
       "doi": null,
       "autores": "Lewis KS et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A Resolução CFM nº 1.488/1998 elenca as atribuições do médico que presta assistência ao trabalhador, incluindo emissão de atestados, laudos, pareceres e relatórios, acesso do paciente ao prontuário e encaminhamentos.",
@@ -2284,7 +2291,7 @@
     "2.12": "<p><strong>Erro do Usuário e Estratégia de Correção:</strong> O erro mais comum é escolher a alternativa C por considerá-la incorreta, já que o termo \"aparência\" pode soar contraditório com a ideia de crise estrutural. Isso reflete uma confusão conceitual: a banca, na perspectiva adotada, aceita a formulação de que a crise é fenomênica e necessária ao capitalismo. A ação corretiva é revisar a teoria crítico-estrutural e compreender que a alternativa D é a que inverte a relação causal entre prática e ensino. Outro erro é escolher E por achar que ela é incorreta, mas E é justamente a tese dos autores. Para evitar, é preciso identificar a tese central e comparar cada alternativa com ela.</p>",
     "2.13": "<p><strong>Conexão com a Prática:</strong> Na prática clínica e na gestão em saúde, compreender que a formação médica é moldada pelo modelo assistencial vigente ajuda a planejar intervenções mais eficazes. Por exemplo, mudanças curriculares isoladas têm pouco impacto se não vierem acompanhadas de transformações na organização dos serviços e nas práticas de cuidado. Além disso, a crítica à especialização excessiva e à desumanização orienta a busca por uma atenção mais integral e centrada na pessoa.</p>",
     "2.14": "<p><strong>Conceitos Relacionados para Revisar:</strong></p><ul><li>Modelo flexneriano e suas críticas.</li><li>Determinação social do processo saúde-doença.</li><li>Reforma Sanitária e SUS.</li><li>Educação médica e metodologias ativas.</li><li>Indústria médico-farmacêutica e medicalização.</li></ul>",
-    "2.15": "<p>1. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Educação médica e prática profissional.</p><p>2. <strong>Medronho — Epidemiologia</strong> — Determinação social do processo saúde-doença.</p><p>3. Balch CM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/41877745/\">The global cancer crisis: a review of growing burden, deepening inequality and initiatives for prevention and early detection</a>. <em>Ecancermedicalscience</em>, 2026. PMID 41877745. DOI: <a href=\"https://doi.org/10.3332/ecancer.2026.2071\">10.3332/ecancer.2026.2071</a>.</p><p>4. Liu GY et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/38254241/\">Antimicrobial resistance crisis: could artificial intelligence be the solution?</a>. <em>Mil Med Res</em>, 2024. PMID 38254241. DOI: <a href=\"https://doi.org/10.1186/s40779-024-00510-1\">10.1186/s40779-024-00510-1</a>.</p><p>5. <a href=\"http://www.ensp.fiocruz.br/observarh/arquivos/med_brasil_sex_xx1.pdf#4#5#4\">Com este artigo, procuramos delinear alguns dos fatores que têm contribuído para singularizar o processo de ensino, seu dinamism...</a>. Escola Nacional de Saúde Pública Sergio Arouca (ENSP).</p><p>6. <a href=\"https://bvsms.saude.gov.br/bvs/publicacoes/cgqem_completo1.pdf#3#5#3\">No entanto, essas expectativas enfrentam o grave problema da &quot;crise médica&quot; que vem se manifestando cada vez com maior força</a>. Biblioteca Virtual em Saúde.</p><p>7. <a href=\"https://koreascience.kr/article/JAKO199024717587294.view#1\">Medical Technology of North Korea -with Special Reference to the Content Analysis of Medical Textbooks- - Medical Technology of North Korea -with Special Reference to the Content Analysis of Medical Textbooks-</a>. Korea Science (1990).</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=medical%20education%20crisis%20capitalism%20Brazil%20primary%20care\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20crise%20da%20Medicina%20e%20educa%C3%A7%C3%A3o%20m%C3%A9dica%20no%20Brasil\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=medical%20education%20crisis%20capitalism%20Brazil%20primary%20care\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Educação médica e prática profissional.</p><p>2. <strong>Medronho — Epidemiologia</strong> — Determinação social do processo saúde-doença.</p><p>3. Balch CM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/41877745/\">The global cancer crisis: a review of growing burden, deepening inequality and initiatives for prevention and early detection</a>. <em>Ecancermedicalscience</em>, 2026. PMID 41877745. DOI: <a href=\"https://doi.org/10.3332/ecancer.2026.2071\">10.3332/ecancer.2026.2071</a>.</p><p>4. Liu GY et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/38254241/\">Antimicrobial resistance crisis: could artificial intelligence be the solution?</a>. <em>Mil Med Res</em>, 2024. PMID 38254241. DOI: <a href=\"https://doi.org/10.1186/s40779-024-00510-1\">10.1186/s40779-024-00510-1</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=medical%20education%20crisis%20capitalism%20Brazil%20primary%20care\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20crise%20da%20Medicina%20e%20educa%C3%A7%C3%A3o%20m%C3%A9dica%20no%20Brasil\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=medical%20education%20crisis%20capitalism%20Brazil%20primary%20care\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -2478,50 +2485,6 @@
       "doi": "10.1186/s40779-024-00510-1",
       "autores": "Liu GY et al."
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Com este artigo, procuramos delinear alguns dos fatores que têm contribuído para singularizar o processo de ensino, seu dinamism...",
-      "url": "http://www.ensp.fiocruz.br/observarh/arquivos/med_brasil_sex_xx1.pdf#4#5#4",
-      "site": "Escola Nacional de Saúde Pública Sergio Arouca (ENSP)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "No entanto, essas expectativas enfrentam o grave problema da \"crise médica\" que vem se manifestando cada vez com maior força",
-      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/cgqem_completo1.pdf#3#5#3",
-      "site": "Biblioteca Virtual em Saúde",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Medical Technology of North Korea -with Special Reference to the Content Analysis of Medical Textbooks- - Medical Technology of North Korea -with Special Reference to the Content Analysis of Medical Textbooks-",
-      "url": "https://koreascience.kr/article/JAKO199024717587294.view#1",
-      "site": "Korea Science",
-      "data": "1990-11-30",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Educating Doctors: Crisis in Medical Education, Research and Practice",
-      "url": "https://jamanetwork.com/journals/jama/article-abstract/416786",
-      "site": "JAMA",
-      "data": "1997-06-10",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Is premedical education dehumanizing? A literature review - Journal of Medical Humanities - Is premedical education dehumanizing? A literature review",
-      "url": "https://link.springer.com/article/10.1007/BF01142235#1",
-      "site": "Springer",
-      "data": "1990-02-28",
-      "autoridade": 4
-     },
-     {
-      "titulo": "University of Glasgow :: Library / All Format - | Title | Metacognition, metahumanities, and medical education : thinking without the box / Dr Alan Bleakley, Dr Rachel Ellaway ...",
-      "url": "https://eleanor.lib.gla.ac.uk/search~S6?/XCome&see.&SORT=DX&searchscope=6/XCome&see.&SORT=DX&searchscope=6&SUBKEY=Come/1%2C8590%2C8590%2CB/frameset&FF=XCome&see.&SORT=DX&searchscope=6&21%2C21%2C#1",
-      "site": "University of Glasgow",
-      "data": "",
-      "autoridade": 3
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -2585,7 +2548,7 @@
     "2.12": "<p><strong>Erro típico de quem escolhe a alternativa B:</strong> O aluno pode interpretar que a presença de sintomas compatíveis com tuberculose contraindica a quimioprofilaxia, pois indicaria doença ativa. Essa leitura é, em si, correta: contato sintomático deve ser investigado e, se doença confirmada, tratado como tuberculose ativa, e não receber quimioprofilaxia. A alternativa B, tal como transcrita, é uma redação atípica (provavelmente erro de transcrição de “sem sintomatologia”), mas a banca não a apontou como errada; o erro que a questão cobra está em D. Ação corretiva: não se deixar atrair por alternativas com redação defeituosa e procurar a que contraria diretamente uma regra consolidada.</p><p><strong>Erro típico de quem escolhe a alternativa D (gabarito):</strong> O aluno pode não saber que, em comunicantes HIV positivos, a profilaxia é indicada independentemente do PPD. Isso é uma lacuna de conhecimento sobre populações especiais. Ação corretiva: memorizar que o PPD não é pré-requisito para profilaxia em contatos HIV positivos.</p><p><strong>Erro de leitura:</strong> O aluno pode não perceber que a questão pede a orientação <em>incorreta</em>. Ação corretiva: sempre circular a palavra “não” ou “incorreta” no enunciado.</p>",
     "2.13": "<p>Na prática clínica, o médico da atenção primária frequentemente atende pacientes com tuberculose e deve realizar a investigação de contatos. É fundamental saber que contatos HIV positivos devem ser avaliados com urgência e, após afastar doença ativa, iniciar quimioprofilaxia imediatamente, sem esperar o PPD. Além disso, crianças menores de 5 anos têm manejo específico. O desconhecimento dessas condutas pode levar a atraso na profilaxia e aumento do risco de adoecimento grave.</p>",
     "2.14": "<ul><li>Diferença entre infecção latente e doença ativa.</li><li>Indicações e interpretação da prova tuberculínica (PPD) em diferentes populações.</li><li>Esquemas de tratamento da tuberculose latente (isoniazida 6-9 meses, rifampicina 4 meses, isoniazida+rifapentina 3 meses).</li><li>Manejo de contatos de tuberculose.</li><li>Vacina BCG: indicações e contraindicações.</li><li>Tuberculose em pessoas vivendo com HIV.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Tuberculose e infecção latente pelo Mycobacterium tuberculosis.</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Tuberculose na atenção primária.</p><p>3. Caminero JA et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/41545280/\">Recommendations on the Diagnosis and Treatment of Tuberculosis Infection: SEPAR/SEIMC/Spanish Ministry of Health Consensus Statement</a>. <em>Arch Bronconeumol</em>, 2026. PMID 41545280. DOI: <a href=\"https://doi.org/10.1016/j.arbres.2025.10.021\">10.1016/j.arbres.2025.10.021</a>.</p><p>4. Harries AD et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31760848/\">Treatment for latent tuberculosis infection in low- and middle-income countries: progress and challenges with implementation and scale-up</a>. <em>Expert Rev Respir Med</em>, 2020. PMID 31760848. DOI: <a href=\"https://doi.org/10.1080/17476348.2020.1694907\">10.1080/17476348.2020.1694907</a>.</p><p>5. <a href=\"https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2024/informativo-iltb-para-enfermeiros.pdf/@@download/file#1#1#1\">MANEJO DA INFECÇÃO LATENTE OU DO TRATAMENTO PREVENTIVO DA TUBERCULOSE PELO PROFISSIONAL ENFERMEIRO</a>. GOV.BR.</p><p>6. <a href=\"https://stacks.cdc.gov/view/cdc/75878/cdc_75878_DS1.pdf#10#13#10\">tuberculosis</a>. Centers for Disease Control and Prevention | CDC (.gov).</p><p>7. <a href=\"https://www.dshs.texas.gov/sites/default/files/LIDS-TB/bn/BNTBManual-sp.pdf#8#24#8\">iii</a>. Texas Department of State Health Services (DSHS) (.gov).</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=latent%20tuberculosis%20infection%20treatment%20HIV%20contacts%20isoniazid\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20tuberculose%20quimioprofilaxia%20em%20comunicantes%20e%20popula%C3%A7%C3%B5es%20especiais\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=latent%20tuberculosis%20infection%20treatment%20HIV%20contacts%20isoniazid\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Tuberculose e infecção latente pelo Mycobacterium tuberculosis.</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Tuberculose na atenção primária.</p><p>3. Caminero JA et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/41545280/\">Recommendations on the Diagnosis and Treatment of Tuberculosis Infection: SEPAR/SEIMC/Spanish Ministry of Health Consensus Statement</a>. <em>Arch Bronconeumol</em>, 2026. PMID 41545280. DOI: <a href=\"https://doi.org/10.1016/j.arbres.2025.10.021\">10.1016/j.arbres.2025.10.021</a>.</p><p>4. Harries AD et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31760848/\">Treatment for latent tuberculosis infection in low- and middle-income countries: progress and challenges with implementation and scale-up</a>. <em>Expert Rev Respir Med</em>, 2020. PMID 31760848. DOI: <a href=\"https://doi.org/10.1080/17476348.2020.1694907\">10.1080/17476348.2020.1694907</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=latent%20tuberculosis%20infection%20treatment%20HIV%20contacts%20isoniazid\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20tuberculose%20quimioprofilaxia%20em%20comunicantes%20e%20popula%C3%A7%C3%B5es%20especiais\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=latent%20tuberculosis%20infection%20treatment%20HIV%20contacts%20isoniazid\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -2745,50 +2708,6 @@
       "ano": "2020",
       "doi": "10.1080/17476348.2020.1694907",
       "autores": "Harries AD et al."
-     }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "MANEJO DA INFECÇÃO LATENTE OU DO TRATAMENTO PREVENTIVO DA TUBERCULOSE PELO PROFISSIONAL ENFERMEIRO",
-      "url": "https://www.gov.br/aids/pt-br/central-de-conteudo/publicacoes/2024/informativo-iltb-para-enfermeiros.pdf/@@download/file#1#1#1",
-      "site": "GOV.BR",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "tuberculosis",
-      "url": "https://stacks.cdc.gov/view/cdc/75878/cdc_75878_DS1.pdf#10#13#10",
-      "site": "Centers for Disease Control and Prevention | CDC (.gov)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "iii",
-      "url": "https://www.dshs.texas.gov/sites/default/files/LIDS-TB/bn/BNTBManual-sp.pdf#8#24#8",
-      "site": "Texas Department of State Health Services (DSHS) (.gov)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "A",
-      "url": "https://beta.cdc.gov/tb/media/Core_Curriculum_TB_eBook.pdf#8#22#8",
-      "site": "Centers for Disease Control and Prevention | CDC (.gov)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Manual Técnico para o Controle da Tuberculose",
-      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/guia_controle_tuberculose3.pdf#1#5#1",
-      "site": "Biblioteca Virtual em Saúde",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "HIV-Infected Persons For HIV-infected patients with LTBI, 9H is perhaps more effective than 6H, on the basis of long-standing da...",
-      "url": "https://stacks.cdc.gov/view/cdc/90289/cdc_90289_DS1.pdf#4#6#4",
-      "site": "Centers for Disease Control and Prevention | CDC (.gov)",
-      "data": "",
-      "autoridade": 4
      }
     ]
    },
@@ -2992,8 +2911,7 @@
       "doi": "10.1024/0040-5930.62.6.413",
       "autores": "Zollinger U et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Em casos de morte violenta, a Declaração de Óbito deve ser preenchida pelo médico legista após necropsia no IML.",
@@ -3248,8 +3166,7 @@
       "doi": "10.1590/0102-311X00091918",
       "autores": "Sandoval JJ et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Estudo de mortalidade por causas exige numerador (óbitos por causa, idade e sexo, do SIM) e denominador (população residente por idade e sexo).",
@@ -3434,8 +3351,7 @@
       "doi": "10.1146/annurev.pu.16.050195.000425",
       "autores": "Morgenstern H"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Estudo ecológico é um delineamento observacional cuja unidade de análise é populacional (grupos, regiões), não indivíduos.",
@@ -3651,8 +3567,7 @@
      }
     ],
     "busca_pubmed": "case-control studies information bias interviewer blinding epidemiologic methods bias control observer bias case-control",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "O cegamento do entrevistador é a estratégia para evitar viés de informação em estudos caso-controle.",
@@ -3940,8 +3855,7 @@
       "doi": "10.1007/s11255-022-03131-6",
       "autores": "Desai R et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O estudo de coorte parte da exposição e segue até o desfecho, garantindo temporalidade e sendo o desenho mais adequado para identificar fatores prognósticos.",
@@ -3991,7 +3905,7 @@
     "2.12": "<p><strong>Erro típico de quem marca C (descentralização total):</strong> confusão conceitual. O aluno aplica um argumento normativo atual — de que descentralização exige coordenação e regulação federal — e conclui que \"total descentralização\" seria a exceção. O problema é que a questão não pede o desenho ideal na visão atual, e sim a característica que não pertence ao modelo assistencial; descentralização é um dos eixos do modelo no arcabouço da banca, ao lado da regulação estatal, e as duas não são mutuamente exclusivas. <em>Ação corretiva:</em> treinar a leitura do comando (EXCETO) e classificar cada alternativa como atributo do modelo ou variável de financiamento antes de julgar se é \"boa\" ou \"ruim\".</p><p><strong>Erro típico de quem marca A, B ou D:</strong> erro de leitura/interpretação. O aluno reconhece corretamente que a alternativa descreve uma característica do modelo e, ainda assim, a marca, esquecendo que a questão pede a exceção. <em>Ação corretiva:</em> sublinhar o comando e, ao final, reler a alternativa escolhida perguntando \"esta é a que NÃO se aplica?\".</p><p><strong>Erro típico de quem hesita em E por achar que \"mais dinheiro sempre melhora\":</strong> lacuna de conhecimento sobre a literatura de sistemas de saúde, que mostra sistemas com gasto per capita modesto obtendo bons indicadores quando o modelo é bem desenhado. <em>Ação corretiva:</em> revisar a distinção entre desenho do modelo e financiamento e o argumento de que gasto não é condição necessária nem suficiente para bom desempenho.</p>",
     "2.13": "<p>Na prática, gestores e equipes enfrentam constantemente a tentação de explicar problemas de saúde apenas por falta de recursos. A questão lembra que aumentar o orçamento sem mudar o modelo — sem atenção primária forte, territorialização, coordenação entre níveis e regulação — tende a produzir mais serviços sem necessariamente melhorar indicadores. Ao planejar a rede, o ponto de partida deve ser a população do território e suas necessidades, com regulação que oriente o fluxo e descentralização que aproxime a gestão do cuidado. A concepção ampliada de saúde como qualidade de vida orienta ações intersetoriais e de promoção, enquanto o financiamento é meio, não fim. Esse raciocínio é útil em discussões sobre alocação de recursos, contratualização e organização de redes de atenção.</p>",
     "2.14": "<ul><li>Modelo assistencial versus modelo de financiamento: atributos organizacionais versus volume de gasto.</li><li>Concepção ampliada de saúde e determinantes sociais.</li><li>Regulação estatal e descentralização da gestão como eixos complementares.</li><li>Territorialização e planejamento com base nas necessidades da população adscrita.</li><li>Atenção primária e atributos de Starfield (porta de entrada, integralidade, coordenação).</li><li>História dos modelos assistenciais no Brasil e o ideário da Reforma Sanitária.</li></ul>",
-    "2.15": "<p>1. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Atenção primária à saúde, territorialização e organização de sistemas de saúde.</p><p>2. <strong>Legislação do SUS (Constituição Federal de 1988, Lei 8.080/1990, Lei 8.142/1990)</strong> — Princípios e diretrizes do SUS: descentralização, regionalização e integralidade.</p><p>3. Rotulo A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/34239287/\">Fiscal federalism vs fiscal decentralization in healthcare: a conceptual framework</a>. <em>Hippokratia</em>, 2020. PMID 34239287.</p><p>4. Birk HO et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/38841877/\">Denmark: Health System Review</a>. <em>Health Syst Transit</em>, 2024. PMID 38841877.</p><p>5. <a href=\"https://www.paho.org/sites/default/files/body-data/2026/09/pt-01b-ppt-adriano-massuda-redes-brasilia-2026compactob.pdf#1#2#1\">Sistemas Integrais de Sa SUS, Exemplo Brasil.</a>. Pan American Health Organization (PAHO).</p><p>6. <a href=\"https://iris.who.int/bitstream/handle/10665/352451/9789240023345-ara.pdf?sequence=1&amp;isAllowed=y#7#23#7\">- إظهار توجه نحو الرعاية الصحية الأولية على امتداد كل أطر السياسات والاستراتيجيات ذات الصلة</a>. World Health Organization (WHO).</p><p>7. <a href=\"https://apps.who.int/gb/ebwha/pdf_files/EB146/B146_6-fr.pdf#2#2#2\">qu’ils allouent aux soins de santé primaires d’au moins 1 % de leur produit intérieur brut s’ils veulent</a>. World Health Organization (WHO).</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=Primary%20Health%20Care%20organization%20Health%20Systems%20performance%20Decentralization%20health%20services%20Health%20care%20reform%20Brazil%20Universal%20Health%20Coverage%20primary%20care\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20modelos%20assistenciais%20e%20organiza%C3%A7%C3%A3o%20de%20sistemas%20de%20sa%C3%BAde\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=Primary%20Health%20Care%20organization%20Health%20Systems%20performance%20Decentralization%20health%20services%20Health%20care%20reform%20Brazil%20Universal%20Health%20Coverage%20primary%20care\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Atenção primária à saúde, territorialização e organização de sistemas de saúde.</p><p>2. <strong>Legislação do SUS (Constituição Federal de 1988, Lei 8.080/1990, Lei 8.142/1990)</strong> — Princípios e diretrizes do SUS: descentralização, regionalização e integralidade.</p><p>3. Rotulo A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/34239287/\">Fiscal federalism vs fiscal decentralization in healthcare: a conceptual framework</a>. <em>Hippokratia</em>, 2020. PMID 34239287.</p><p>4. Birk HO et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/38841877/\">Denmark: Health System Review</a>. <em>Health Syst Transit</em>, 2024. PMID 38841877.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=Primary%20Health%20Care%20organization%20Health%20Systems%20performance%20Decentralization%20health%20services%20Health%20care%20reform%20Brazil%20Universal%20Health%20Coverage%20primary%20care\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20modelos%20assistenciais%20e%20organiza%C3%A7%C3%A3o%20de%20sistemas%20de%20sa%C3%BAde\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=Primary%20Health%20Care%20organization%20Health%20Systems%20performance%20Decentralization%20health%20services%20Health%20care%20reform%20Brazil%20Universal%20Health%20Coverage%20primary%20care\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -4339,50 +4253,6 @@
       "doi": null,
       "autores": "Birk HO et al."
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Sistemas Integrais de Sa SUS, Exemplo Brasil.",
-      "url": "https://www.paho.org/sites/default/files/body-data/2026/09/pt-01b-ppt-adriano-massuda-redes-brasilia-2026compactob.pdf#1#2#1",
-      "site": "Pan American Health Organization (PAHO)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "- إظهار توجه نحو الرعاية الصحية الأولية على امتداد كل أطر السياسات والاستراتيجيات ذات الصلة",
-      "url": "https://iris.who.int/bitstream/handle/10665/352451/9789240023345-ara.pdf?sequence=1&isAllowed=y#7#23#7",
-      "site": "World Health Organization (WHO)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "qu’ils allouent aux soins de santé primaires d’au moins 1 % de leur produit intérieur brut s’ils veulent",
-      "url": "https://apps.who.int/gb/ebwha/pdf_files/EB146/B146_6-fr.pdf#2#2#2",
-      "site": "World Health Organization (WHO)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "18 MILLION HEALTH WORKERS need to be recruited and trained globally to provide essential health services",
-      "url": "https://www.who.int/docs/default-source/globalreportspdffiles/who-results-report-1819-clean.pdf#7#19#7",
-      "site": "World Health Organization (WHO)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "• Fortalecer los protocolos de gestión orientados a la APS que fomenten las fichas de calificación del prestador de asistencia, ...",
-      "url": "https://iris.who.int/bitstream/handle/10665/351718/9789240023383-spa.pdf?sequence=1&isAllowed=y#7#16#7",
-      "site": "World Health Organization (WHO)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "- Apoyar los esfuerzos por dar a conocer los datos sobre el desempeño de los servicios de salud, aun cuando las conclusiones no ...",
-      "url": "https://www.who.int/docs/default-source/documents/operational-framework-for-primary-health-care-wha73-sp.pdf#7#22#7",
-      "site": "World Health Organization (WHO)",
-      "data": "",
-      "autoridade": 4
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -4607,8 +4477,7 @@
       "doi": "10.1080/07481187.2021.1890651",
       "autores": "Abed Alah M et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A causa básica da morte é a doença ou lesão que iniciou a cadeia de eventos patológicos que levou ao óbito.",
@@ -4830,8 +4699,7 @@
       "doi": "10.1016/j.cjca.2020.05.018",
       "autores": "Boukhris M et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "No Brasil, as doenças do aparelho circulatório são a principal causa de morte na população geral.",
@@ -5119,8 +4987,7 @@
       "doi": "10.1016/j.pcl.2022.07.006",
       "autores": "Boyer O et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A tríade da SHU é composta por anemia hemolítica microangiopática, trombocitopenia e insuficiência renal aguda.",
@@ -5331,8 +5198,7 @@
       "doi": "10.1542/neo.22-3-e148",
       "autores": "Russ JB et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A encefalopatia hipóxico-isquêmica é a principal causa de convulsão no período neonatal.",
@@ -5631,8 +5497,7 @@
       "doi": "10.1002/rmv.2024",
       "autores": "Naz R et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O vírus sincicial respiratório (VSR) é o principal agente etiológico da bronquiolite viral aguda.",
@@ -5843,8 +5708,7 @@
       "doi": "10.1002/rmv.2020",
       "autores": "Tapisiz A et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O rotavírus é a principal causa de diarreia aguda grave em crianças menores de 2 anos.",
@@ -6011,8 +5875,7 @@
       "doi": "10.1017/S1092852920001741",
       "autores": "Abdurrachid N et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A síndrome de Munchausen por procuração é uma forma de abuso infantil em que o cuidador simula ou produz sintomas na criança.",
@@ -6063,7 +5926,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><ul><li><strong>Se marcou A (2%):</strong> provavelmente subestimou a área, considerando apenas uma pequena parte. Erro de leitura/interpretação. Ação: revisar a regra dos nove e treinar a soma das áreas.</li><li><strong>Se marcou B (5%):</strong> pode ter considerado apenas o braço, ou não somou o hemitórax. Erro de conhecimento. Ação: memorizar os percentuais e praticar com exemplos.</li><li><strong>Se marcou C (10%):</strong> provavelmente considerou apenas o hemitórax (9%) ou apenas o membro superior completo (9%), esquecendo de somar. Erro de estratégia. Ação: ler atentamente o enunciado e listar todas as áreas antes de calcular.</li><li><strong>Se marcou E (20%):</strong> superestimou, talvez considerando o tórax anterior completo (18%) ou somando áreas incorretamente. Erro de conhecimento. Ação: revisar a regra dos nove e as diferenças pediátricas.</li></ul>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na emergência, a estimativa rápida da SCQ é crucial para iniciar a reposição volêmica precocemente e evitar choque hipovolêmico. Em crianças, a regra dos nove modificada é essencial para um cálculo preciso, pois a superfície corporal relativa é diferente da do adulto. Além disso, a SCQ influencia a decisão de transferir para centro de queimados e a indicação de internação.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Regra dos nove (adulto e criança)</li><li>Fórmula de Parkland e Brooke</li><li>Classificação das queimaduras quanto à profundidade</li><li>Critérios de internação em queimados</li><li>Atendimento inicial ao queimado (ABCDE)</li><li>Prevenção de queimaduras na infância</li></ul>",
-    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Queimaduras.</p><p>2. <strong>Nelson — Tratado de Pediatria</strong> — Queimaduras.</p><p>3. Giretzlehner M et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/33807630/\">Technical and Medical Aspects of Burn Size Assessment and Documentation</a>. <em>Medicina (Kaunas)</em>, 2021. PMID 33807630. DOI: <a href=\"https://doi.org/10.3390/medicina57030242\">10.3390/medicina57030242</a>.</p><p>4. Li P et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/40618177/\">Epidemiology and prognosis of burn injuries in China: a meta-analysis</a>. <em>Eur J Med Res</em>, 2025. PMID 40618177. DOI: <a href=\"https://doi.org/10.1186/s40001-025-02741-x\">10.1186/s40001-025-02741-x</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=burn%20surface%20area%20estimation%20children%20rule%20of%20nines\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Queimaduras%20estimativa%20da%20superf%C3%ADcie%20corporal%20queimada%20%28regra%20dos%20nove%29\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=burn%20surface%20area%20estimation%20children%20rule%20of%20nines\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Queimaduras.</p><p>2. <strong>Nelson — Tratado de Pediatria</strong> — Queimaduras.</p><p>3. Harshman J et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30452685/\">Emergency Care of the Burn Patient Before the Burn Center: A Systematic Review and Meta-analysis</a>. <em>J Burn Care Res</em>, 2019. PMID 30452685. DOI: <a href=\"https://doi.org/10.1093/jbcr/iry060\">10.1093/jbcr/iry060</a>.</p><p>4. Giretzlehner M et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/33807630/\">Technical and Medical Aspects of Burn Size Assessment and Documentation</a>. <em>Medicina (Kaunas)</em>, 2021. PMID 33807630. DOI: <a href=\"https://doi.org/10.3390/medicina57030242\">10.3390/medicina57030242</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=burn%20surface%20area%20estimation%20children%20rule%20of%20nines\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Queimaduras%20estimativa%20da%20superf%C3%ADcie%20corporal%20queimada%20%28regra%20dos%20nove%29\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=burn%20surface%20area%20estimation%20children%20rule%20of%20nines\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -6198,23 +6061,22 @@
     "busca_pubmed": "burn surface area estimation children rule of nines",
     "artigos": [
      {
+      "pmid": "30452685",
+      "titulo": "Emergency Care of the Burn Patient Before the Burn Center: A Systematic Review and Meta-analysis",
+      "revista": "J Burn Care Res",
+      "ano": "2019",
+      "doi": "10.1093/jbcr/iry060",
+      "autores": "Harshman J et al."
+     },
+     {
       "pmid": "33807630",
       "titulo": "Technical and Medical Aspects of Burn Size Assessment and Documentation",
       "revista": "Medicina (Kaunas)",
       "ano": "2021",
       "doi": "10.3390/medicina57030242",
       "autores": "Giretzlehner M et al."
-     },
-     {
-      "pmid": "40618177",
-      "titulo": "Epidemiology and prognosis of burn injuries in China: a meta-analysis",
-      "revista": "Eur J Med Res",
-      "ano": "2025",
-      "doi": "10.1186/s40001-025-02741-x",
-      "autores": "Li P et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Na regra dos nove pediátrica, a cabeça corresponde a 18% e cada membro inferior a 13,5%.",
@@ -6458,8 +6320,7 @@
       "doi": null,
       "autores": "Taxonera C et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A infecção por H. pylori é frequentemente assintomática e não equivale a doença péptica.",
@@ -6648,8 +6509,7 @@
       "doi": "10.1016/j.jtha.2026.01.011",
       "autores": "Hillier K et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A PTI na infância é geralmente aguda e autolimitada, com resolução espontânea na maioria dos casos.",
@@ -6849,8 +6709,7 @@
       "doi": "10.1016/s0924-8579(01)00321-1",
       "autores": "Brook I"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O Streptococcus pyogenes (estreptococo beta-hemolítico do grupo A) é universalmente sensível à penicilina, não havendo relatos de resistência.",
@@ -7116,8 +6975,7 @@
       "doi": "10.1097/00006454-199704000-00025",
       "autores": "Klein JO"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A pneumonia por Chlamydia trachomatis ocorre em lactentes jovens (2 semanas a 4 meses), é afebril e cursa com tosse, taquipneia e infiltrado intersticial bilateral.",
@@ -7465,8 +7323,7 @@
      }
     ],
     "busca_pubmed": "febrile seizure management acute otitis media antibiotic amoxicillin otitis media febrile seizure prophylaxis otitis media children treatment",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "Convulsão febril simples não requer punção lombar de rotina nem profilaxia anticonvulsivante contínua.",
@@ -7516,7 +7373,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong> O erro mais comum é escolher a alternativa B por excesso de cautela, supervalorizando o predomínio de polimorfonucleares e ignorando que proteína e glicose normais e Gram negativo afastam bactéria. Isso é uma lacuna de conhecimento sobre a interpretação do líquor. A correção é revisar os padrões liquóricos e treinar a decisão baseada no estado geral. Outro erro é escolher C por medo de meningite bacteriana; a correção é lembrar que o antibiótico empírico é para suspeita bacteriana com líquor compatível ou sinais de gravidade. A alternativa D é erro de leitura, pois não há choque. A E é confusão conceitual sobre o papel do antibiótico na virose.</p>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na emergência pediátrica, é frequente atender crianças com febre e irritabilidade. A punção lombar é indicada quando há suspeita de meningite. Saber interpretar o líquor evita internações e antibióticos desnecessários, reduzindo riscos e custos. A liberação com orientações claras de retorno é segura em casos de meningite viral sem sinais de gravidade.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Interpretação do líquor normal e nas meningites.</li><li>Meningite bacteriana: agentes etiológicos por faixa etária.</li><li>Indicações de punção lombar e contraindicações.</li><li>Quimioprofilaxia para contactantes de meningite meningocócica.</li><li>Convulsão febril e indicação de exames complementares.</li></ul>",
-    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Meningites virais e bacterianas.</p><p>2. <strong>Harrison — Medicina Interna</strong> — Meningites agudas.</p><p>3. Abdelrahim NA et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/36401437/\">Viral meningitis in Sudanese children: Differentiation, etiology and review of literature</a>. <em>Medicine (Baltimore)</em>, 2022. PMID 36401437. DOI: <a href=\"https://doi.org/10.1097/MD.0000000000031588\">10.1097/MD.0000000000031588</a>.</p><p>4. Saghazadeh A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/35298290/\">Central Inflammatory Cytokines in Tuberculous Meningitis: A Systematic Review and Meta-analysis</a>. <em>J Interferon Cytokine Res</em>, 2022. PMID 35298290. DOI: <a href=\"https://doi.org/10.1089/jir.2021.0176\">10.1089/jir.2021.0176</a>.</p><p>5. <a href=\"https://journals.asm.org/doi/10.1128/jcm.43.3.1491.2005?doi=10.1128/jcm.43.3.1491.2005#tab-metrics-inner#1\">Association between Cerebrospinal Fluid Pleocytosis and Enteroviral Meningitis | Journal of Clinical Microbiology - Association between Cerebrospinal Fluid Pleocytosis and Enteroviral Meningitis</a>. ASM Journals (2005).</p><p>6. <a href=\"http://medicine.sums.ac.ir/uploads/457/2026/Aug/22/14 Basic Principles of Meningitis.pdf#1#1#1\">Basic Principles of Meningitis &amp; Cerebrospinal Fluid (CSF) Analysis Interpretation</a>. دانشکده پزشکی شیراز.</p><p>7. <a href=\"http://revistanursing.com.br/index.php/revistanursing/article/download/4478/5731/18342#1#1#1\">Complicações Neurológicas da Infecção por Entero- vírus em Crianças</a>. Revista Nursing.</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=viral%20meningitis%20cerebrospinal%20fluid%20children%20aseptic%20meningitis%20diagnosis%20cerebrospinal%20fluid%20pleocytosis%20enterovirus%20meningitis%20meningitis%20differential%20diagnosis\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20meningite%20viral%20ass%C3%A9ptica%20na%20inf%C3%A2ncia%20interpreta%C3%A7%C3%A3o%20do%20l%C3%ADquor%20e%20conduta\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=viral%20meningitis%20cerebrospinal%20fluid%20children%20aseptic%20meningitis%20diagnosis%20cerebrospinal%20fluid%20pleocytosis%20enterovirus%20meningitis%20meningitis%20differential%20diagnosis\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Meningites virais e bacterianas.</p><p>2. <strong>Harrison — Medicina Interna</strong> — Meningites agudas.</p><p>3. Abdelrahim NA et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/36401437/\">Viral meningitis in Sudanese children: Differentiation, etiology and review of literature</a>. <em>Medicine (Baltimore)</em>, 2022. PMID 36401437. DOI: <a href=\"https://doi.org/10.1097/MD.0000000000031588\">10.1097/MD.0000000000031588</a>.</p><p>4. Saghazadeh A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/35298290/\">Central Inflammatory Cytokines in Tuberculous Meningitis: A Systematic Review and Meta-analysis</a>. <em>J Interferon Cytokine Res</em>, 2022. PMID 35298290. DOI: <a href=\"https://doi.org/10.1089/jir.2021.0176\">10.1089/jir.2021.0176</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=viral%20meningitis%20cerebrospinal%20fluid%20children%20aseptic%20meningitis%20diagnosis%20cerebrospinal%20fluid%20pleocytosis%20enterovirus%20meningitis%20meningitis%20differential%20diagnosis\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20meningite%20viral%20ass%C3%A9ptica%20na%20inf%C3%A2ncia%20interpreta%C3%A7%C3%A3o%20do%20l%C3%ADquor%20e%20conduta\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=viral%20meningitis%20cerebrospinal%20fluid%20children%20aseptic%20meningitis%20diagnosis%20cerebrospinal%20fluid%20pleocytosis%20enterovirus%20meningitis%20meningitis%20differential%20diagnosis\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -7798,50 +7655,6 @@
       "doi": "10.1089/jir.2021.0176",
       "autores": "Saghazadeh A et al."
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Association between Cerebrospinal Fluid Pleocytosis and Enteroviral Meningitis | Journal of Clinical Microbiology - Association between Cerebrospinal Fluid Pleocytosis and Enteroviral Meningitis",
-      "url": "https://journals.asm.org/doi/10.1128/jcm.43.3.1491.2005?doi=10.1128/jcm.43.3.1491.2005#tab-metrics-inner#1",
-      "site": "ASM Journals",
-      "data": "2005-02-28",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Basic Principles of Meningitis & Cerebrospinal Fluid (CSF) Analysis Interpretation",
-      "url": "http://medicine.sums.ac.ir/uploads/457/2026/Aug/22/14 Basic Principles of Meningitis.pdf#1#1#1",
-      "site": "دانشکده پزشکی شیراز",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Complicações Neurológicas da Infecção por Entero- vírus em Crianças",
-      "url": "http://revistanursing.com.br/index.php/revistanursing/article/download/4478/5731/18342#1#1#1",
-      "site": "Revista Nursing",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Processo inflamatório das meninges, membranas que envolvem o cérebro e a medula espinhal, causado por vírus",
-      "url": "https://saude.sorocaba.sp.gov.br/wp-content/uploads/2025/09/manual-de-normas-e-rotinas-ve-sorocaba-9-edico.pdf#15#33#15",
-      "site": "Prefeitura de Sorocaba",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "<table><tr><td>23</td><td>B) Orientar a mãe sobre a constatação de negligência, notificar a mãe sobre a constatação de negligênc...",
-      "url": "https://website.abem-educmed.org.br/wp-content/uploads/2025/12/TPN25_Gabarito_Prova_09h00.pdf#4#13#4",
-      "site": "ABEM | – Associação Brasileira de Educação Médica",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Meningites virais - Informes Técnicos Institucionais • Rev",
-      "url": "https://www.scielo.br/j/rsp/a/5hgR6c94mqcYGQKXntpMgsj/?format=html&lang=pt#1",
-      "site": "SciELO Brasil",
-      "data": "2006-08-25",
-      "autoridade": 3
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -7894,7 +7707,7 @@
     "2.12": "<p><strong>Erro típico de quem escolhe a alternativa D (dexametasona oral):</strong> o aluno aplica o conhecimento atualizado de que o corticoide é recomendado no crupe leve e desconsidera o contexto histórico da prova. Trata-se de erro de leitura/interpretação do enunciado e de lacuna sobre a evolução das diretrizes. A ação corretiva é revisar a história do tratamento do crupe, reconhecendo que a banca de 2006 adotava conduta conservadora, e treinar a identificação de questões que refletem práticas antigas.</p><p><strong>Erro típico de quem escolhe a alternativa A (ampicilina):</strong> o aluno confunde laringite viral com infecção bacteriana e indica antibiótico de forma indiscriminada. Trata-se de lacuna de conhecimento sobre etiologia viral do crupe. A ação corretiva é revisar os agentes etiológicos das infecções respiratórias na infância e as indicações de antibioticoterapia.</p><p><strong>Erro típico de quem escolhe a alternativa B (beta-2):</strong> o aluno confunde o tratamento do broncoespasmo com o do edema subglótico. Trata-se de confusão conceitual entre as vias aéreas inferior e superior. A ação corretiva é diferenciar os mecanismos de obstrução e os fármacos com ação em cada segmento.</p><p><strong>Erro típico de quem escolhe a alternativa C (AINE):</strong> o aluno tenta tratar a inflamação com anti-inflamatório não hormonal, sem evidência de benefício no crupe. Trata-se de lacuna de conhecimento sobre o papel dos AINEs nas infecções respiratórias virais. A ação corretiva é revisar as indicações e os riscos dos AINEs na pediatria.</p>",
     "2.13": "<p>Na prática clínica, o reconhecimento do crupe leve e a orientação adequada na alta são fundamentais para evitar intervenções desnecessárias e garantir que os pais saibam quando retornar. A criança com crupe leve deve ser observada, receber medidas de suporte e, conforme diretrizes atuais, dexametasona oral em dose única, que reduz a recorrência e a necessidade de retorno. A orientação deve incluir sinais de alerta como estridor em repouso, tiragem, cianose, sonolência e dificuldade de ingestão. O médico deve evitar antibióticos e broncodilatadores desnecessários, que não têm benefício e podem causar efeitos adversos. A compreensão da evolução histórica do tema ajuda o estudante a lidar com questões de provas antigas sem perder o conhecimento atualizado.</p>",
     "2.14": "<p><ul><li>Etiologia e epidemiologia do crupe viral (parainfluenza).</li><li>Classificação de gravidade do crupe e sinais de obstrução grave.</li><li>Diagnóstico diferencial de estridor na infância (epiglotite, laringomalácia, corpo estranho).</li><li>Tratamento do crupe: medidas de suporte, adrenalina nebulizada e corticoide sistêmico.</li><li>Indicações e riscos de antibióticos, broncodilatadores e AINEs em infecções respiratórias virais.</li><li>Orientação na alta e sinais de retorno em pediatria.</li></ul></p>",
-    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Laringite aguda viral (crupe).</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Infecções respiratórias agudas na infância.</p><p>3. Petrocheilou A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/24596395/\">Viral croup: diagnosis and a treatment algorithm</a>. <em>Pediatr Pulmonol</em>, 2014. PMID 24596395. DOI: <a href=\"https://doi.org/10.1002/ppul.22993\">10.1002/ppul.22993</a>.</p><p>4. <a href=\"https://www.merckmanuals.com/en-ca/professional/pediatrics/respiratory-disorders-in-young-children/croup?media=hybrid#1\">Croup - Pediatrics - Merck Manual Professional Edition - Croup</a>. Merck Manuals (2026).</p><p>5. <a href=\"https://pesquisa.bvsalud.org/bvsms/?lang=pt&amp;q=mh:%22Crupe/etiologia%22#1\">Pesquisa | BVS - BVS - MINISTÉRIO DA SAÚDE</a>. BVS (2020).</p><p>6. <a href=\"https://www.msdmanuals.com/uk/professional/pediatrics/respiratory-disorders-in-young-children/croup?client=vin#1\">Круп - Педіатрія - MSD Manual Professional Edition</a>. MSD Manuals (2026).</p><p>7. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=croup%20mild%20dexamethasone%20single%20dose%20laryngotracheobronchitis%20viral%20croup%20treatment%20corticosteroids%20croup%20severity%20assessment%20parainfluenza%20virus%20croup\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20laringite%20aguda%20viral%20%28crupe%29%20leve%20indica%C3%A7%C3%A3o%20de%20corticoide%20e%20conduta%20na%20alta\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=croup%20mild%20dexamethasone%20single%20dose%20laryngotracheobronchitis%20viral%20croup%20treatment%20corticosteroids%20croup%20severity%20assessment%20parainfluenza%20virus%20croup\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Laringite aguda viral (crupe).</p><p>2. <strong>Tratado de Medicina de Família e Comunidade (SBMFC)</strong> — Infecções respiratórias agudas na infância.</p><p>3. Petrocheilou A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/24596395/\">Viral croup: diagnosis and a treatment algorithm</a>. <em>Pediatr Pulmonol</em>, 2014. PMID 24596395. DOI: <a href=\"https://doi.org/10.1002/ppul.22993\">10.1002/ppul.22993</a>.</p><p>4. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=croup%20mild%20dexamethasone%20single%20dose%20laryngotracheobronchitis%20viral%20croup%20treatment%20corticosteroids%20croup%20severity%20assessment%20parainfluenza%20virus%20croup\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20laringite%20aguda%20viral%20%28crupe%29%20leve%20indica%C3%A7%C3%A3o%20de%20corticoide%20e%20conduta%20na%20alta\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=croup%20mild%20dexamethasone%20single%20dose%20laryngotracheobronchitis%20viral%20croup%20treatment%20corticosteroids%20croup%20severity%20assessment%20parainfluenza%20virus%20croup\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -8003,50 +7816,6 @@
       "doi": "10.1002/ppul.22993",
       "autores": "Petrocheilou A et al."
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Croup - Pediatrics - Merck Manual Professional Edition - Croup",
-      "url": "https://www.merckmanuals.com/en-ca/professional/pediatrics/respiratory-disorders-in-young-children/croup?media=hybrid#1",
-      "site": "Merck Manuals",
-      "data": "2026-03-01",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Pesquisa | BVS - BVS - MINISTÉRIO DA SAÚDE",
-      "url": "https://pesquisa.bvsalud.org/bvsms/?lang=pt&q=mh:%22Crupe/etiologia%22#1",
-      "site": "BVS",
-      "data": "2020-03-03",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Круп - Педіатрія - MSD Manual Professional Edition",
-      "url": "https://www.msdmanuals.com/uk/professional/pediatrics/respiratory-disorders-in-young-children/croup?client=vin#1",
-      "site": "MSD Manuals",
-      "data": "2026-03-01",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Oral Dexamethasone for Mild Croup - Article navigation",
-      "url": "https://publications.aap.org/aapgrandrounds/article-abstract/12/6/67/87567/Oral-Dexamethasone-for-Mild-Croup?redirectedFrom=fulltext#1",
-      "site": "AAP",
-      "data": "2004-11-30",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Oral dexamethasone led to fewer treatment failures than did nebulised dexamethasone or placebo in children with mild croup",
-      "url": "https://ebm.bmj.com/content/7/4/113.info",
-      "site": "BMJ Evidence-Based Medicine",
-      "data": "2002-06-30",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Group",
-      "url": "https://www.advocatechildrenshospital.com/assets/documents/pediatric-clinical-pathways/croup.pdf#1#1#1",
-      "site": "Advocate Children's Hospital",
-      "data": "",
-      "autoridade": 3
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -8100,7 +7869,7 @@
     "2.12": "<p><strong>Erro típico de quem escolhe a alternativa A:</strong> considerar que a idade de 35 dias é atípica, desconhecendo que a EHP ocorre classicamente entre 3 e 6 semanas. Tipo: lacuna de conhecimento. Ação: revisar a faixa etária de apresentação da EHP.</p><p><strong>Erro típico de quem escolhe a alternativa C:</strong> interpretar que a alcalose metabólica e a hipocalemia não condizem com EHP, quando na verdade são achados esperados. Tipo: confusão conceitual. Ação: revisar a fisiopatologia dos distúrbios ácido-básicos na EHP.</p><p><strong>Erro típico de quem escolhe a alternativa D:</strong> acreditar que a oliva pilórica é obrigatória ao exame físico, quando sua ausência não exclui o diagnóstico. Tipo: erro de interpretação. Ação: revisar a sensibilidade do exame físico na EHP.</p><p><strong>Erro típico de quem escolhe a alternativa E:</strong> desconhecer que o ultrassom é o exame de escolha para EHP, preferindo o raio X contrastado. Tipo: lacuna de conhecimento. Ação: revisar os métodos diagnósticos por imagem na EHP.</p>",
     "2.13": "<p>Na prática clínica, o pediatra deve suspeitar de EHP em lactentes com vômitos não biliosos, em jato, pós-prandiais, entre 3 e 6 semanas de vida. A presença de vômito bilioso muda completamente a investigação, direcionando para causas obstrutivas distais, como atresia duodenal ou volvo, que exigem avaliação cirúrgica urgente. O reconhecimento precoce dos distúrbios eletrolíticos (alcalose hipoclorêmica) evita complicações e prepara o paciente para a cirurgia. O ultrassom abdominal é ferramenta não invasiva e confiável para confirmar o diagnóstico.</p>",
     "2.14": "<ul><li>Estenose hipertrófica do piloro: quadro clínico, diagnóstico e tratamento.</li><li>Vômitos biliosos no lactente: principais causas obstrutivas.</li><li>Distúrbios ácido-básicos e eletrolíticos em pediatria.</li><li>Ultrassonografia abdominal no diagnóstico pediátrico.</li><li>Atresia duodenal e volvo por má rotação: diagnóstico diferencial.</li></ul>",
-    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Estenose hipertrófica do piloro.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Obstrução intestinal no lactente.</p><p>3. Lauriti G et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28701002/\">Atropine Treatment for Hypertrophic Pyloric Stenosis: A Systematic Review and Meta-Analysis</a>. <em>Eur J Pediatr Surg</em>, 2018. PMID 28701002. DOI: <a href=\"https://doi.org/10.1055/s-0037-1604116\">10.1055/s-0037-1604116</a>.</p><p>4. Mazurak M et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/34172284/\">A history of the surgical correction of pyloric stenosis</a>. <em>J Pediatr Surg</em>, 2021. PMID 34172284. DOI: <a href=\"https://doi.org/10.1016/j.jpedsurg.2021.05.009\">10.1016/j.jpedsurg.2021.05.009</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=hypertrophic%20pyloric%20stenosis%20infant%20diagnosis%20ultrasound%20metabolic%20alkalosis\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Estenose%20hipertr%C3%B3fica%20do%20piloro%20apresenta%C3%A7%C3%A3o%20cl%C3%ADnica%20e%20diagn%C3%B3stico%20diferencial\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=hypertrophic%20pyloric%20stenosis%20infant%20diagnosis%20ultrasound%20metabolic%20alkalosis\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Estenose hipertrófica do piloro.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Obstrução intestinal no lactente.</p><p>3. Lauriti G et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28701002/\">Atropine Treatment for Hypertrophic Pyloric Stenosis: A Systematic Review and Meta-Analysis</a>. <em>Eur J Pediatr Surg</em>, 2018. PMID 28701002. DOI: <a href=\"https://doi.org/10.1055/s-0037-1604116\">10.1055/s-0037-1604116</a>.</p><p>4. Hernanz-Schulman M <a href=\"https://pubmed.ncbi.nlm.nih.gov/12637675/\">Infantile hypertrophic pyloric stenosis</a>. <em>Radiology</em>, 2003. PMID 12637675. DOI: <a href=\"https://doi.org/10.1148/radiol.2272011329\">10.1148/radiol.2272011329</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=hypertrophic%20pyloric%20stenosis%20infant%20diagnosis%20ultrasound%20metabolic%20alkalosis\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Estenose%20hipertr%C3%B3fica%20do%20piloro%20apresenta%C3%A7%C3%A3o%20cl%C3%ADnica%20e%20diagn%C3%B3stico%20diferencial\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=hypertrophic%20pyloric%20stenosis%20infant%20diagnosis%20ultrasound%20metabolic%20alkalosis\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -8232,15 +8001,14 @@
       "autores": "Lauriti G et al."
      },
      {
-      "pmid": "34172284",
-      "titulo": "A history of the surgical correction of pyloric stenosis",
-      "revista": "J Pediatr Surg",
-      "ano": "2021",
-      "doi": "10.1016/j.jpedsurg.2021.05.009",
-      "autores": "Mazurak M et al."
+      "pmid": "12637675",
+      "titulo": "Infantile hypertrophic pyloric stenosis",
+      "revista": "Radiology",
+      "ano": "2003",
+      "doi": "10.1148/radiol.2272011329",
+      "autores": "Hernanz-Schulman M"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Estenose hipertrófica do piloro cursa com vômitos não biliosos, em jato, pós-prandiais, entre 3 e 6 semanas de vida.",
@@ -8638,8 +8406,7 @@
       "doi": "10.1007/s00381-023-06173-y",
       "autores": "Figaji A"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "No TCE grave com sinais de hipovolemia, o manitol deve ser evitado ou adiado até a estabilização hemodinâmica, pelo risco de agravar a hipotensão — não se trata de contraindicação formal, mas de cautela que, neste caso, torna a conduta inadequada.",
@@ -8903,8 +8670,7 @@
       "doi": "10.1007/s00381-023-06173-y",
       "autores": "Figaji A"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "No TCE grave, a cabeceira deve ser elevada a 30° para reduzir a PIC.",
@@ -9160,8 +8926,7 @@
       "doi": "10.1186/s13052-025-01868-1",
       "autores": "Venturini E et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O diagnóstico de rinossinusite bacteriana na infância é clínico, baseado em sintomas persistentes por mais de 10 dias, piora após melhora inicial ou febre alta com secreção purulenta por 3-4 dias.",
@@ -9317,8 +9082,7 @@
       "doi": "10.1007/s12519-024-00806-1",
       "autores": "Kim TH et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A posição supina (de costas) para dormir é a principal medida de prevenção da SMSL.",
@@ -9541,8 +9305,7 @@
       "doi": "10.1111/ejh.13930",
       "autores": "Mohinani A et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O tempo de sangramento (TS) avalia a hemostasia primária e está prolongado em trombocitopenias, trombocitopatias e vasculites.",
@@ -9592,7 +9355,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><p>Como não sabemos qual alternativa foi marcada, descrevemos os erros típicos:</p><ul><li><strong>Marcar A (diminuir sódio):</strong> erro de conhecimento, pois a redução de sódio é recomendada. Ação corretiva: revisar o efeito do sódio sobre a calciúria.</li><li><strong>Marcar C (diminuir proteína animal):</strong> erro de conhecimento, pois a redução de proteína animal é recomendada. Ação corretiva: estudar o efeito das proteínas na excreção de cálcio.</li><li><strong>Marcar D (aumentar potássio):</strong> erro de conhecimento, pois o potássio tem efeito hipocalciúrico. Ação corretiva: revisar o papel do potássio.</li><li><strong>Marcar E (aumentar líquidos):</strong> erro de conhecimento, pois a hidratação é universalmente recomendada. Ação corretiva: reforçar a importância da diluição urinária.</li><li><strong>Marcar B (diminuir cálcio) por achar que é a correta:</strong> erro conceitual grave, pois a restrição de cálcio é contraindicada. Ação corretiva: entender que a restrição de cálcio aumenta a oxalúria e prejudica o crescimento.</li></ul><p>Além disso, erro de leitura é comum: o aluno pode não perceber o “NÃO” e marcar uma alternativa recomendada. Estratégia: sempre circular a palavra “NÃO” em questões de exceção.</p>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na consulta de um paciente pediátrico com hematúria ou litíase, a investigação metabólica é essencial. Ao identificar hipercalciúria, o médico deve orientar a família sobre as mudanças dietéticas: reduzir sal e proteína animal, aumentar frutas e vegetais (potássio) e ingestão hídrica, mas <strong>nunca</strong> restringir leite e derivados. A restrição de cálcio pode agravar o quadro e comprometer o crescimento. O acompanhamento com nutricionista é fundamental.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Definição e valores de corte da hipercalciúria.</li><li>Fisiopatologia dos tipos de hipercalciúria.</li><li>Efeito dos nutrientes (sódio, proteína, potássio, cálcio) na calciúria.</li><li>Uso de tiazídicos e citrato no tratamento.</li><li>Complicações: litíase e nefrocalcinose.</li><li>Diagnóstico diferencial com hiperparatireoidismo e acidose tubular renal.</li></ul>",
-    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Hipercalciúria e litíase renal na infância.</p><p>2. <strong>Harrison — Medicina Interna</strong> — Nefrolitíase e distúrbios do cálcio.</p><p>3. Reusz G <a href=\"https://pubmed.ncbi.nlm.nih.gov/9879200/\">[Idiopathic hypercalciuria in childhood]</a>. <em>Orv Hetil</em>, 1998. PMID 9879200.</p><p>4. Escribano J et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/24519664/\">Dietary interventions for preventing complications in idiopathic hypercalciuria</a>. <em>Cochrane Database Syst Rev</em>, 2014. PMID 24519664. DOI: <a href=\"https://doi.org/10.1002/14651858.CD006022.pub4\">10.1002/14651858.CD006022.pub4</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=hypercalciuria%20children%20diet%20calcium%20restriction%20nephrolithiasis\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Hipercalci%C3%BAria%20na%20inf%C3%A2ncia%20orienta%C3%A7%C3%B5es%20diet%C3%A9ticas\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=hypercalciuria%20children%20diet%20calcium%20restriction%20nephrolithiasis\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Nelson — Tratado de Pediatria</strong> — Hipercalciúria e litíase renal na infância.</p><p>2. <strong>Harrison — Medicina Interna</strong> — Nefrolitíase e distúrbios do cálcio.</p><p>3. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=hypercalciuria%20children%20diet%20calcium%20restriction%20nephrolithiasis\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Hipercalci%C3%BAria%20na%20inf%C3%A2ncia%20orienta%C3%A7%C3%B5es%20diet%C3%A9ticas\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=hypercalciuria%20children%20diet%20calcium%20restriction%20nephrolithiasis\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -9692,25 +9455,7 @@
      }
     ],
     "busca_pubmed": "hypercalciuria children diet calcium restriction nephrolithiasis",
-    "artigos": [
-     {
-      "pmid": "9879200",
-      "titulo": "[Idiopathic hypercalciuria in childhood]",
-      "revista": "Orv Hetil",
-      "ano": "1998",
-      "doi": null,
-      "autores": "Reusz G"
-     },
-     {
-      "pmid": "24519664",
-      "titulo": "Dietary interventions for preventing complications in idiopathic hypercalciuria",
-      "revista": "Cochrane Database Syst Rev",
-      "ano": "2014",
-      "doi": "10.1002/14651858.CD006022.pub4",
-      "autores": "Escribano J et al."
-     }
-    ],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A restrição de cálcio na dieta não é recomendada na hipercalciúria pediátrica, pois pode aumentar a oxalúria e prejudicar o crescimento.",
@@ -9866,8 +9611,7 @@
       "doi": "10.7759/cureus.49954",
       "autores": "Le PH et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A vacina BCG-ID é indicada para comunicantes de pacientes com hanseníase multibacilar, mas não para comunicantes de paucibacilares.",
@@ -10146,8 +9890,7 @@
       "doi": null,
       "autores": "Arslanagić A et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A elevação de biomarcadores de necrose miocárdica (CK-MB, troponinas) diferencia o infarto do miocárdio da angina instável.",
@@ -10293,8 +10036,7 @@
       "doi": "10.46747/cfp.6912839",
       "autores": "Abbasi E et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Taquicardia de QRS estreito e regular é tipicamente supraventricular e responde a drogas que atuam no nó AV.",
@@ -10538,8 +10280,7 @@
       "doi": "10.1111/j.1469-0691.2012.03766.x",
       "autores": "ESCMID Sore Throat Guideline Group et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A faringite aguda é predominantemente viral; o estreptococo do grupo A é a causa bacteriana mais comum.",
@@ -10784,8 +10525,7 @@
       "doi": "10.1007/s10238-018-0536-z",
       "autores": "Dammacco F et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O vírus da hepatite C é o agente mais comumente associado à crioglobulinemia mista, presente em cerca de 80-90% dos casos.",
@@ -10835,7 +10575,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong> Como não sabemos a alternativa marcada, descrevemos os erros típicos:</p><ul><li><strong>Marcar C (deferoxamina):</strong> erro de confusão conceitual, pois o aluno lembra que deferoxamina é um quelante de ferro e associa à hemocromatose, mas não sabe que a flebotomia é a primeira linha. Ação corretiva: revisar as indicações de cada modalidade de depleção de ferro, enfatizando que a flebotomia é preferível na hemocromatose hereditária sem anemia.</li><li><strong>Marcar B (colchicina):</strong> erro de lacuna de conhecimento, confundindo com febre familiar do Mediterrâneo. Ação corretiva: estudar as doenças por depósito e seus tratamentos específicos.</li><li><strong>Marcar D (ciclosporina) ou E (prednisona):</strong> erro de leitura ou desconhecimento, pois são imunossupressores sem relação com sobrecarga de ferro. Ação corretiva: revisar os tratamentos das hepatites autoimunes e suas diferenças.</li><li><strong>Erro de estratégia:</strong> não considerar que a flebotomia é o tratamento mais fisiológico e eficaz, e optar por quelante por ser \"mais específico\". Ação corretiva: memorizar que a flebotomia é o padrão-ouro terapêutico na hemocromatose.</li></ul>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na prática clínica, o reconhecimento da hemocromatose é fundamental, pois o tratamento com flebotomia melhora a sobrevida e previne complicações como cirrose, diabetes e cardiomiopatia. O médico deve suspeitar em pacientes com hepatopatia crônica, diabetes, disfunção erétil, artropatia e hiperpigmentação. O diagnóstico precoce permite iniciar a depleção de ferro antes de danos irreversíveis. Além disso, o rastreamento familiar é essencial, pois parentes de primeiro grau podem ter a mesma mutação e se beneficiar do tratamento precoce.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Metabolismo do ferro: absorção, transporte (transferrina), armazenamento (ferritina) e regulação pela hepcidina.</li><li>Diagnóstico diferencial das hepatopatias crônicas: viral, alcoólica, autoimune, metabólica (hemocromatose, doença de Wilson, deficiência de alfa-1-antitripsina).</li><li>Manifestações clínicas da hemocromatose: tríade clássica, cardiomiopatia, artropatia, hipogonadismo.</li><li>Tratamento da sobrecarga de ferro: flebotomia, quelantes (deferoxamina, deferasirox, deferiprona) e suas indicações.</li><li>Complicações da hemocromatose: cirrose, carcinoma hepatocelular, diabetes, insuficiência cardíaca.</li><li>Rastreamento familiar e aconselhamento genético.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Hemocromatose e outras doenças por sobrecarga de ferro.</p><p>2. <strong>Robbins &amp; Cotran — Patologia</strong> — Distúrbios do metabolismo do ferro e hemocromatose.</p><p>3. Kane SF et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/34523883/\">Hereditary Hemochromatosis: Rapid Evidence Review</a>. <em>Am Fam Physician</em>, 2021. PMID 34523883.</p><p>4. Girelli D et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/39644049/\">Diagnosis and management of hereditary hemochromatosis: lifestyle modification, phlebotomy, and blood donation</a>. <em>Hematology Am Soc Hematol Educ Program</em>, 2024. PMID 39644049. DOI: <a href=\"https://doi.org/10.1182/hematology.2024000568\">10.1182/hematology.2024000568</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=hemochromatosis%20diagnosis%20treatment%20phlebotomy%20iron%20overload\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20hemocromatose%20heredit%C3%A1ria%20diagn%C3%B3stico%20e%20tratamento\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=hemochromatosis%20diagnosis%20treatment%20phlebotomy%20iron%20overload\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Hemocromatose e outras doenças por sobrecarga de ferro.</p><p>2. <strong>Robbins &amp; Cotran — Patologia</strong> — Distúrbios do metabolismo do ferro e hemocromatose.</p><p>3. Kowdley KV et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/31335359/\">ACG Clinical Guideline: Hereditary Hemochromatosis</a>. <em>Am J Gastroenterol</em>, 2019. PMID 31335359. DOI: <a href=\"https://doi.org/10.14309/ajg.0000000000000315\">10.14309/ajg.0000000000000315</a>.</p><p>4. Kane SF et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/34523883/\">Hereditary Hemochromatosis: Rapid Evidence Review</a>. <em>Am Fam Physician</em>, 2021. PMID 34523883.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=hemochromatosis%20diagnosis%20treatment%20phlebotomy%20iron%20overload\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20hemocromatose%20heredit%C3%A1ria%20diagn%C3%B3stico%20e%20tratamento\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=hemochromatosis%20diagnosis%20treatment%20phlebotomy%20iron%20overload\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -10948,23 +10688,22 @@
     "busca_pubmed": "hemochromatosis diagnosis treatment phlebotomy iron overload",
     "artigos": [
      {
+      "pmid": "31335359",
+      "titulo": "ACG Clinical Guideline: Hereditary Hemochromatosis",
+      "revista": "Am J Gastroenterol",
+      "ano": "2019",
+      "doi": "10.14309/ajg.0000000000000315",
+      "autores": "Kowdley KV et al."
+     },
+     {
       "pmid": "34523883",
       "titulo": "Hereditary Hemochromatosis: Rapid Evidence Review",
       "revista": "Am Fam Physician",
       "ano": "2021",
       "doi": null,
       "autores": "Kane SF et al."
-     },
-     {
-      "pmid": "39644049",
-      "titulo": "Diagnosis and management of hereditary hemochromatosis: lifestyle modification, phlebotomy, and blood donation",
-      "revista": "Hematology Am Soc Hematol Educ Program",
-      "ano": "2024",
-      "doi": "10.1182/hematology.2024000568",
-      "autores": "Girelli D et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A hemocromatose hereditária é confirmada pela quantificação de ferro hepático (padrão-ouro) e/ou teste genético HFE.",
@@ -11318,8 +11057,7 @@
       "doi": "10.1016/S0140-6736(17)31071-1",
       "autores": "Metra M et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Na insuficiência cardíaca com fração de ejeção reduzida, o IECA reduz mortalidade e hospitalizações ao bloquear o eixo renina-angiotensina-aldosterona.",
@@ -11519,8 +11257,7 @@
       "doi": "10.1002/pd.5728",
       "autores": "Rac MWF et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A reação de Jarisch-Herxheimer é uma reação febril que ocorre tipicamente 6 a 8 horas após a primeira dose de penicilina no tratamento da sífilis.",
@@ -11780,8 +11517,7 @@
      }
     ],
     "busca_pubmed": "hypertension asthma beta-blockers contraindication hypertension gout thiazide diuretics ACE inhibitor angioedema calcium channel blockers hypertension comorbidities",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "Betabloqueadores são contraindicados na asma grave pelo risco de broncoespasmo.",
@@ -11962,8 +11698,7 @@
       "doi": "10.12788/jhm.3154",
       "autores": "Makhnevich A et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Pneumonia aspirativa hospitalar tardia (mais de 5 a 7 dias de internação) exige cobertura para bacilos gram-negativos, incluindo Pseudomonas aeruginosa, e para anaeróbios.",
@@ -12207,8 +11942,7 @@
       "doi": "10.1007/s11739-018-1965-0",
       "autores": "Franchini S et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "SIRS é definida pela presença de dois ou mais critérios: temperatura >38°C ou <36°C; FC >90 bpm; FR >20 rpm ou PaCO2 <32 mmHg; leucócitos >12.000/mm³ ou <4.000/mm³ ou >10% de bastões.",
@@ -12259,7 +11993,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><ul><li><strong>Escolher B (PO2 &lt;60 ou SO2 &lt;90%):</strong> erro típico de quem lembra que a hipoxemia é grave, mas desconhece as pontuações do PSI. Tipo: lacuna de conhecimento. Ação: revisar as pontuações do PSI, com ênfase nas variáveis respiratórias.</li><li><strong>Escolher C (sódio &lt;130):</strong> erro de quem superestima a hiponatremia. Tipo: confusão conceitual. Ação: comparar as pontuações e entender que o pH tem peso maior (30 vs 20 pontos).</li><li><strong>Escolher D (glicose ≥250):</strong> erro de quem associa hiperglicemia a gravidade, mas desconhece o peso relativo. Tipo: lacuna de conhecimento. Ação: memorizar as pontuações.</li><li><strong>Escolher E (derrame pleural):</strong> erro de quem valoriza muito o achado radiológico, mas não sabe que sua pontuação é menor. Tipo: erro de leitura/interpretação. Ação: revisar o PSI e a importância relativa de cada variável.</li></ul>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na emergência, ao atender um paciente com PAC, é fundamental estratificar a gravidade para decidir o local de tratamento. O CURB-65 é prático e não exige gasometria, enquanto o PSI é mais detalhado e inclui variáveis laboratoriais. Reconhecer que a acidemia é um marcador de gravidade auxilia na identificação de pacientes que necessitam de internação em UTI e suporte ventilatório. Além disso, a presença de derrame pleural, hiponatremia e hiperglicemia devem alertar para maior gravidade e necessidade de monitorização.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Escore CURB-65 e sua aplicação.</li><li>Pneumonia Severity Index (PSI) e suas variáveis.</li><li>Critérios de internação em UTI na PAC.</li><li>Derrame pleural parapneumônico: critérios de Light e indicação de drenagem.</li><li>Antibioticoterapia empírica na PAC.</li><li>Vacinação contra pneumococo e influenza.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Pneumonia adquirida na comunidade.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Pneumonias.</p><p>3. Rider AC et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30296998/\">Community-Acquired Pneumonia</a>. <em>Emerg Med Clin North Am</em>, 2018. PMID 30296998. DOI: <a href=\"https://doi.org/10.1016/j.emc.2018.07.001\">10.1016/j.emc.2018.07.001</a>.</p><p>4. Avari M et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/32468939/\">Management of community-acquired pneumonia: essential tips for the physician on call</a>. <em>Br J Hosp Med (Lond)</em>, 2020. PMID 32468939. DOI: <a href=\"https://doi.org/10.12968/hmed.2020.0124\">10.12968/hmed.2020.0124</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=community-acquired%20pneumonia%20severity%20CURB-65%20pneumonia%20severity%20index\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20pneumonia%20adquirida%20na%20comunidade%20crit%C3%A9rios%20de%20gravidade%20%28CURB-65%20e%20PSI%29\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=community-acquired%20pneumonia%20severity%20CURB-65%20pneumonia%20severity%20index\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Pneumonia adquirida na comunidade.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Pneumonias.</p><p>3. Rider AC et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30296998/\">Community-Acquired Pneumonia</a>. <em>Emerg Med Clin North Am</em>, 2018. PMID 30296998. DOI: <a href=\"https://doi.org/10.1016/j.emc.2018.07.001\">10.1016/j.emc.2018.07.001</a>.</p><p>4. Patel S <a href=\"https://pubmed.ncbi.nlm.nih.gov/33529515/\">Calculated decisions: CURB-65 score for pneumonia severity</a>. <em>Emerg Med Pract</em>, 2021. PMID 33529515.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=community-acquired%20pneumonia%20severity%20CURB-65%20pneumonia%20severity%20index\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20pneumonia%20adquirida%20na%20comunidade%20crit%C3%A9rios%20de%20gravidade%20%28CURB-65%20e%20PSI%29\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=community-acquired%20pneumonia%20severity%20CURB-65%20pneumonia%20severity%20index\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -12413,15 +12147,14 @@
       "autores": "Rider AC et al."
      },
      {
-      "pmid": "32468939",
-      "titulo": "Management of community-acquired pneumonia: essential tips for the physician on call",
-      "revista": "Br J Hosp Med (Lond)",
-      "ano": "2020",
-      "doi": "10.12968/hmed.2020.0124",
-      "autores": "Avari M et al."
+      "pmid": "33529515",
+      "titulo": "Calculated decisions: CURB-65 score for pneumonia severity",
+      "revista": "Emerg Med Pract",
+      "ano": "2021",
+      "doi": null,
+      "autores": "Patel S"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "No PSI, o pH <7,35 é o critério que mais pontua entre as opções (cerca de 30 pontos).",
@@ -12610,8 +12343,7 @@
       "doi": "10.1038/s41572-024-00503-3",
       "autores": "Lass-Flörl C et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A candidíase invasiva deve ser suspeitada em pacientes com fatores de risco como uso de antibióticos de amplo espectro, nutrição parenteral total, cirurgia abdominal e uso de drogas intravenosas.",
@@ -12800,8 +12532,7 @@
       "doi": null,
       "autores": "Caillot D et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A aspergilose pulmonar invasiva é a infecção fúngica mais provável em pacientes neutropênicos com sinal do halo na TAC.",
@@ -13034,8 +12765,7 @@
       "doi": "10.1128/cmr.00233-21",
       "autores": "Hahn RC et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A paracoccidioidomicose é causada pelo fungo dimórfico Paracoccidioides brasiliensis e é endêmica em áreas rurais do Brasil.",
@@ -13085,7 +12815,7 @@
     "2.12": "<p><strong>Erro do Usuário e Estratégia de Correção:</strong> O erro mais comum é escolher a alternativa A (70 mg/dl), por superestimar o risco do paciente diabético sem doença cardiovascular, confundindo-o com muito alto risco. Isso reflete lacuna de conhecimento sobre estratificação de risco. Outro erro é optar por C (130 mg/dl), subestimando o risco do diabetes. A ação corretiva é revisar a estratificação de risco cardiovascular e as metas de LDL-c conforme as diretrizes, com ênfase na diferença entre diabetes sem e com doença aterosclerótica.</p>",
     "2.13": "<p><strong>Conexão com a Prática:</strong> Na prática clínica, o médico deve estratificar o risco cardiovascular de cada paciente para definir a meta de LDL-c e a intensidade do tratamento. No caso de um diabético sem doença cardiovascular, a meta é &lt;100 mg/dl, e a estatina é indicada. O não atingimento da meta requer intensificação terapêutica e reforço das medidas de estilo de vida. O conhecimento das metas é essencial para prevenir eventos cardiovasculares.</p>",
     "2.14": "<p><strong>Conceitos Relacionados para Revisar:</strong></p><ul><li>Estratificação de risco cardiovascular (escores como Framingham, ERG).</li><li>Metas de LDL-c para diferentes categorias de risco.</li><li>Farmacologia das estatinas e seus efeitos adversos.</li><li>Dislipidemia aterogênica no diabetes.</li><li>Prevenção primária e secundária de doenças cardiovasculares.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Dislipidemias e prevenção cardiovascular.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Distúrbios do metabolismo lipídico.</p><p>3. Grundy SM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30586774/\">2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines</a>. <em>Circulation</em>, 2019. PMID 30586774. DOI: <a href=\"https://doi.org/10.1161/CIR.0000000000000625\">10.1161/CIR.0000000000000625</a>.</p><p>4. Kalra S et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/37956957/\">Dyslipidemia in diabetes</a>. <em>Indian Heart J</em>, 2024. PMID 37956957. DOI: <a href=\"https://doi.org/10.1016/j.ihj.2023.11.002\">10.1016/j.ihj.2023.11.002</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=diabetes%20mellitus%20dyslipidemia%20LDL%20cholesterol%20target%20prevention\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20metas%20de%20LDL-colesterol%20na%20preven%C3%A7%C3%A3o%20cardiovascular\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=diabetes%20mellitus%20dyslipidemia%20LDL%20cholesterol%20target%20prevention\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Dislipidemias e prevenção cardiovascular.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Distúrbios do metabolismo lipídico.</p><p>3. Kalra S et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/37956957/\">Dyslipidemia in diabetes</a>. <em>Indian Heart J</em>, 2024. PMID 37956957. DOI: <a href=\"https://doi.org/10.1016/j.ihj.2023.11.002\">10.1016/j.ihj.2023.11.002</a>.</p><p>4. Pintó X et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/36889989/\">Remnant cholesterol, vascular risk, and prevention of atherosclerosis</a>. <em>Clin Investig Arterioscler</em>, 2023. PMID 36889989. DOI: <a href=\"https://doi.org/10.1016/j.arteri.2023.02.001\">10.1016/j.arteri.2023.02.001</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=diabetes%20mellitus%20dyslipidemia%20LDL%20cholesterol%20target%20prevention\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20metas%20de%20LDL-colesterol%20na%20preven%C3%A7%C3%A3o%20cardiovascular\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=diabetes%20mellitus%20dyslipidemia%20LDL%20cholesterol%20target%20prevention\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -13286,23 +13016,22 @@
     "busca_pubmed": "diabetes mellitus dyslipidemia LDL cholesterol target prevention",
     "artigos": [
      {
-      "pmid": "30586774",
-      "titulo": "2018 AHA/ACC/AACVPR/AAPA/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA Guideline on the Management of Blood Cholesterol: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines",
-      "revista": "Circulation",
-      "ano": "2019",
-      "doi": "10.1161/CIR.0000000000000625",
-      "autores": "Grundy SM et al."
-     },
-     {
       "pmid": "37956957",
       "titulo": "Dyslipidemia in diabetes",
       "revista": "Indian Heart J",
       "ano": "2024",
       "doi": "10.1016/j.ihj.2023.11.002",
       "autores": "Kalra S et al."
+     },
+     {
+      "pmid": "36889989",
+      "titulo": "Remnant cholesterol, vascular risk, and prevention of atherosclerosis",
+      "revista": "Clin Investig Arterioscler",
+      "ano": "2023",
+      "doi": "10.1016/j.arteri.2023.02.001",
+      "autores": "Pintó X et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Pacientes diabéticos sem doença cardiovascular estabelecida são considerados de alto risco cardiovascular, com meta de LDL-colesterol <100 mg/dl.",
@@ -13496,8 +13225,7 @@
      }
     ],
     "busca_pubmed": "hepatitis B vaccination health personnel hepatitis C chronicity natural history occupational exposure hepatitis B prevention hepatitis B vaccine surgeons hepatitis C cirrhosis risk",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A hepatite C cronifica em 50% a 85% dos infectados, enquanto a hepatite B cronifica em cerca de 5% a 10% dos adultos imunocompetentes.",
@@ -13547,7 +13275,7 @@
     "2.12": "<p><strong>Erro do Usuário e Estratégia de Correção:</strong> O erro mais comum seria escolher a alternativa B (taquicardia) por ser um sinal clínico frequentemente associado à hipovolemia e ao choque. Isso reflete uma confusão conceitual entre sinais compensatórios inespecíficos e manifestações endócrino-metabólicas características. A ação corretiva é revisar a fisiopatologia da insuficiência adrenal, enfatizando os achados que resultam diretamente da deficiência hormonal, como hiponatremia, hipercalemia, hipoglicemia e hipotermia. Outro erro seria escolher alternativas opostas (hipertensão, hipernatremia, hipocalemia) por desconhecimento do padrão laboratorial. Para evitar, é fundamental memorizar o perfil clássico e praticar com questões que abordem o tema.</p>",
     "2.13": "<p><strong>Conexão com a Prática:</strong> Na emergência, o reconhecimento da insuficiência suprarrenal aguda é vital, pois o tratamento com hidrocortisona EV pode ser salvador. A hipotermia, embora incomum, deve levantar a suspeita em pacientes com hipotensão e distúrbios eletrolíticos. O atraso no diagnóstico aumenta a mortalidade. Portanto, o conhecimento das manifestações clássicas e atípicas é essencial para o médico generalista.</p>",
     "2.14": "<p><strong>Conceitos Relacionados para Revisar:</strong></p><ul><li>Fisiologia da glândula suprarrenal (glicocorticoides e mineralocorticoides).</li><li>Crise adrenal: diagnóstico e tratamento.</li><li>Distúrbios do sódio e potássio (hiponatremia e hipercalemia).</li><li>Choque e hipotensão.</li><li>Hipotermia: causas endócrinas e não endócrinas.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Insuficiência suprarrenal aguda.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Doenças do córtex adrenal.</p><p>3. <a href=\"https://bvsms.saude.gov.br/bvs/publicacoes/partes/protocolos_unidade1.pdf#5#9#5\">• Obesidade 2 PONTOS • Doença neoplásica 2 PONTOS • Alterações da coagulação 2 PONTOS • Passado de tromboembolismo 3 PONTOS • Ac...</a>. Biblioteca Virtual em Saúde.</p><p>4. <a href=\"https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(06)69866-8/abstract\">A cool case: hypothermia and adrenal failure</a>. The Lancet (2006).</p><p>5. <a href=\"https://repositorio.ufu.br/bitstream/123456789/48188/2/ProtocoloAvalia%C3%A7%C3%A3oConduta.pdf#2#7#2\">A busca foi realizada nas bases de dados PubMed utilizando os seguintes descritores em inglês, de acordo com o Medical Subject H...</a>. Repositório Institucional - Universidade Federal de Uberlândia.</p><p>6. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=adrenal%20crisis%20hypothermia%20adrenal%20insufficiency%20hyponatremia%20hyperkalemia%20acute%20adrenal%20insufficiency%20clinical%20manifestations%20adrenal%20crisis%20diagnosis%20management\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20insufici%C3%AAncia%20suprarrenal%20aguda\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=adrenal%20crisis%20hypothermia%20adrenal%20insufficiency%20hyponatremia%20hyperkalemia%20acute%20adrenal%20insufficiency%20clinical%20manifestations%20adrenal%20crisis%20diagnosis%20management\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Insuficiência suprarrenal aguda.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Doenças do córtex adrenal.</p><p>3. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=adrenal%20crisis%20hypothermia%20adrenal%20insufficiency%20hyponatremia%20hyperkalemia%20acute%20adrenal%20insufficiency%20clinical%20manifestations%20adrenal%20crisis%20diagnosis%20management\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20insufici%C3%AAncia%20suprarrenal%20aguda\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=adrenal%20crisis%20hypothermia%20adrenal%20insufficiency%20hyponatremia%20hyperkalemia%20acute%20adrenal%20insufficiency%20clinical%20manifestations%20adrenal%20crisis%20diagnosis%20management\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -13669,51 +13397,7 @@
      }
     ],
     "busca_pubmed": "adrenal crisis hypothermia adrenal insufficiency hyponatremia hyperkalemia acute adrenal insufficiency clinical manifestations adrenal crisis diagnosis management",
-    "artigos": [],
-    "fontes_web": [
-     {
-      "titulo": "• Obesidade 2 PONTOS • Doença neoplásica 2 PONTOS • Alterações da coagulação 2 PONTOS • Passado de tromboembolismo 3 PONTOS • Ac...",
-      "url": "https://bvsms.saude.gov.br/bvs/publicacoes/partes/protocolos_unidade1.pdf#5#9#5",
-      "site": "Biblioteca Virtual em Saúde",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "A cool case: hypothermia and adrenal failure",
-      "url": "https://www.thelancet.com/journals/lancet/article/PIIS0140-6736(06)69866-8/abstract",
-      "site": "The Lancet",
-      "data": "2006-12-15",
-      "autoridade": 4
-     },
-     {
-      "titulo": "A busca foi realizada nas bases de dados PubMed utilizando os seguintes descritores em inglês, de acordo com o Medical Subject H...",
-      "url": "https://repositorio.ufu.br/bitstream/123456789/48188/2/ProtocoloAvalia%C3%A7%C3%A3oConduta.pdf#2#7#2",
-      "site": "Repositório Institucional - Universidade Federal de Uberlândia",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Rapid overview: adrenal crisis",
-      "url": "https://www.vghtc.gov.tw/UploadFiles/WebFiles/WebPagesFiles/Files/e3d3e581-a0cc-40e3-b0bb-383eb617df39/4-34%20adrenal%20crisis%20%e7%9a%84%e8%99%95%e7%90%86.pdf#1#1#1",
-      "site": "台中榮總",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Arquivos Brasileiros",
-      "url": "https://www.aem-sbem.com/wp-content/uploads/2022/08/VOL-33-N-1-MAR-1989_523447537.pdf#1#10#1",
-      "site": "Archives of Endocrinology and Metabolism",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Endocrine emergencies",
-      "url": "https://acutemedjournal.co.uk/wp-content/plugins/download-attachments/includes/download.php?id=fnS4M-9Hrq7R8f9WFhLJWQ,,#1#2#1",
-      "site": "Acute Medicine Journal",
-      "data": "",
-      "autoridade": 3
-     }
-    ]
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A insuficiência suprarrenal aguda cursa tipicamente com hipotensão, hiponatremia, hipercalemia, hipoglicemia e hipotermia.",
@@ -13893,8 +13577,7 @@
       "doi": "10.1038/s41574-021-00625-8",
       "autores": "Hegedüs L et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "No hipotireoidismo primário, o TSH está elevado e o T4 livre está baixo.",
@@ -14095,8 +13778,7 @@
       "doi": "10.1111/dom.70130",
       "autores": "Xue X et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O diagnóstico de diabetes mellitus pode ser estabelecido por glicemia de jejum ≥126 mg/dL confirmada em duas ocasiões, TOTG 2h ≥200 mg/dL, glicemia aleatória ≥200 mg/dL com sintomas, ou HbA1c ≥6,5%.",
@@ -14146,7 +13828,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><ul><li><strong>Quem escolhe A (biópsia laparoscópica):</strong> erro de interpretação do comando \"teste mais útil\" — o aluno conhece o padrão-ouro de confirmação, mas a banca privilegiou o exame não invasivo e amplamente disponível. Tipo: erro de leitura/interpretação. Ação corretiva: treinar a distinção entre \"suspeição/imagem\" e \"confirmação definitiva\" e atentar para o contexto da prova.</li><li><strong>Quem escolhe B (cultura de fezes):</strong> lacuna de conhecimento sobre a baixa sensibilidade e a não indicação desse método. Ação corretiva: revisar os métodos diagnósticos da tuberculose peritoneal e suas limitações.</li><li><strong>Quem escolhe C (PPD):</strong> confusão conceitual entre triagem de contato e diagnóstico de doença ativa. Ação corretiva: reforçar que o PPD é inespecífico em áreas endêmicas e em vacinados.</li><li><strong>Quem escolhe E (paracentese para BAAR):</strong> erro de estratégia ao superestimar a sensibilidade da baciloscopia no líquido ascítico. Ação corretiva: revisar que a cultura do líquido pode ajudar, mas a baciloscopia direta raramente é positiva.</li></ul>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na prática clínica, diante de um paciente com ascite e quadro crônico, a TC do abdome é frequentemente o primeiro exame de imagem a levantar a suspeita de tuberculose peritoneal, ao demonstrar espessamento peritoneal, omental e linfadenopatia. A confirmação, porém, exige laparoscopia com biópsia ou cultura do líquido ascítico, e o tratamento deve ser iniciado conforme o esquema antituberculose padronizado. Reconhecer os achados de imagem e os limites dos testes não invasivos evita atrasos no diagnóstico e tratamentos empíricos inadequados.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Ascite — diagnóstico diferencial e análise do líquido ascítico.</li><li>Tuberculose extrapulmonar — formas abdominal, peritoneal e ganglionar.</li><li>Laparoscopia diagnóstica — indicações e achados na tuberculose peritoneal.</li><li>PPD e interferon-gama — interpretação em áreas endêmicas e em vacinados com BCG.</li><li>Carcinomatose peritoneal — diagnóstico diferencial e investigação.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Tuberculose extrapulmonar e abdominal.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Tuberculose e doenças infecciosas do peritônio.</p><p>3. Vaid U et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28185616/\">Tuberculous Peritonitis</a>. <em>Microbiol Spectr</em>, 2017. PMID 28185616. DOI: <a href=\"https://doi.org/10.1128/microbiolspec.TNMI7-0006-2016\">10.1128/microbiolspec.TNMI7-0006-2016</a>.</p><p>4. Boukhris S et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/40470756/\">Ovarian carcinoma and peritoneal tuberculosis: A rare coexistence with challenging diagnosis, a case report and literature review</a>. <em>Womens Health (Lond)</em>, 2025. PMID 40470756. DOI: <a href=\"https://doi.org/10.1177/17455057251342358\">10.1177/17455057251342358</a>.</p><p>5. <a href=\"https://epos.myesr.org/poster/esr/ecr2025/C-27302/Findings%20and%20procedure%20details\">When tuberculosis hides in the abdomen: imaging of rare forms</a>. ESR | European Society of Radiology (2025).</p><p>6. <a href=\"https://link.springer.com/article/10.1186/s43055-026-01783-3?fromPaywallRec=true#2\">Multimodality imaging of abdominal tuberculosis: a practical guide for radiologists - Egyptian Journal of Radiology and Nuclear Medicine</a>. Springer (2026).</p><p>7. <a href=\"https://epos.myesr.org/poster/esr/ecr2025/C-27879/Findings%20and%20procedure%20details#poster\">Abdominal Manifestations of Tuberculosis</a>. ESR | European Society of Radiology (2025).</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=tuberculous%20peritonitis%20diagnosis%20laparoscopy%20computed%20tomography%20ascites\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20tuberculose%20peritoneal%20diagn%C3%B3stico\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=tuberculous%20peritonitis%20diagnosis%20laparoscopy%20computed%20tomography%20ascites\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Tuberculose extrapulmonar e abdominal.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Tuberculose e doenças infecciosas do peritônio.</p><p>3. Vaid U et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28185616/\">Tuberculous Peritonitis</a>. <em>Microbiol Spectr</em>, 2017. PMID 28185616. DOI: <a href=\"https://doi.org/10.1128/microbiolspec.TNMI7-0006-2016\">10.1128/microbiolspec.TNMI7-0006-2016</a>.</p><p>4. Boukhris S et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/40470756/\">Ovarian carcinoma and peritoneal tuberculosis: A rare coexistence with challenging diagnosis, a case report and literature review</a>. <em>Womens Health (Lond)</em>, 2025. PMID 40470756. DOI: <a href=\"https://doi.org/10.1177/17455057251342358\">10.1177/17455057251342358</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=tuberculous%20peritonitis%20diagnosis%20laparoscopy%20computed%20tomography%20ascites\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20tuberculose%20peritoneal%20diagn%C3%B3stico\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=tuberculous%20peritonitis%20diagnosis%20laparoscopy%20computed%20tomography%20ascites\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -14263,50 +13945,6 @@
       "doi": "10.1177/17455057251342358",
       "autores": "Boukhris S et al."
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "When tuberculosis hides in the abdomen: imaging of rare forms",
-      "url": "https://epos.myesr.org/poster/esr/ecr2025/C-27302/Findings%20and%20procedure%20details",
-      "site": "ESR | European Society of Radiology",
-      "data": "2025-03-11",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Multimodality imaging of abdominal tuberculosis: a practical guide for radiologists - Egyptian Journal of Radiology and Nuclear Medicine",
-      "url": "https://link.springer.com/article/10.1186/s43055-026-01783-3?fromPaywallRec=true#2",
-      "site": "Springer",
-      "data": "2026-06-10",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Abdominal Manifestations of Tuberculosis",
-      "url": "https://epos.myesr.org/poster/esr/ecr2025/C-27879/Findings%20and%20procedure%20details#poster",
-      "site": "ESR | European Society of Radiology",
-      "data": "2025-03-11",
-      "autoridade": 4
-     },
-     {
-      "titulo": "CT features in abdominal tuberculosis: 20 years experience - As a library, NLM provides access to scientific literature",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC139990/#1",
-      "site": "National Institutes of Health (NIH) | (.gov)",
-      "data": "2002-11-11",
-      "autoridade": 4
-     },
-     {
-      "titulo": "CT features in abdominal tuberculosis: 20 years experience. - Abstract",
-      "url": "https://europepmc.org/article/MED/12427257#free-full-text#1",
-      "site": "Europe PMC",
-      "data": "2002-11-11",
-      "autoridade": 4
-     },
-     {
-      "titulo": "CT features in abdominal tuberculosis: 20 years experience. - BMC Medical Imaging - CT features in abdominal tuberculosis: 20 years experience.",
-      "url": "https://link.springer.com/article/10.1186/1471-2342-2-3#1",
-      "site": "Springer",
-      "data": "2002-11-11",
-      "autoridade": 4
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -14359,7 +13997,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><ul><li><strong>Se marcou A:</strong> erro de conhecimento (condução aumentada não ocorre em neuropatia). Ação: revisar fisiopatologia da lesão nervosa periférica.</li><li><strong>Se marcou B:</strong> confusão conceitual (densidade de fibras diminuída vs. aumentada). Ação: estudar eletromiografia e potenciais de fibra única.</li><li><strong>Se marcou D:</strong> erro de leitura (reflexo normal não é achado de neuropatia). Ação: revisar reflexos mediados pelo pudendo.</li><li><strong>Se marcou E:</strong> erro de interpretação (a denervação é achado possível, mas a banca priorizou a latência). Ação: entender que a questão cobra o parâmetro de condução, ainda que com erro conceitual; para a prova, marcar a alternativa que contém o parâmetro clássico.</li></ul>",
     "2.13": "<p><strong>Conexão com a prática:</strong> na clínica, um paciente com dor perineal crônica e incontinência fecal deve ser investigado com eletroneuromiografia, incluindo a latência motora terminal do nervo pudendo. O achado de latência prolongada confirma a neuropatia e orienta o tratamento, que pode incluir fisioterapia, bloqueios e, em casos selecionados, cirurgia. É fundamental que o médico saiba interpretar corretamente os parâmetros eletrofisiológicos para não inverter o diagnóstico.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Anatomia do nervo pudendo e suas ramificações.</li><li>Fisiopatologia das neuropatias periféricas.</li><li>Eletroneuromiografia: latência, condução, amplitude.</li><li>Critérios de Nantes para neuralgia do pudendo.</li><li>Incontinência fecal e disfunções do assoalho pélvico.</li><li>Técnica de Saint-Mark para avaliação da latência motora terminal do pudendo.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Doenças do nervo periférico e eletrofisiologia.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Neurologia periférica e distúrbios do assoalho pélvico.</p><p>3. Cejas CP et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28643681/\">[Magnetic resonance neurography for the identification of pudendal neuralgia]</a>. <em>Medicina (B Aires)</em>, 2017. PMID 28643681.</p><p>4. Gilliland R et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/9860332/\">Pudendal neuropathy is predictive of failure following anterior overlapping sphincteroplasty</a>. <em>Dis Colon Rectum</em>, 1998. PMID 9860332. DOI: <a href=\"https://doi.org/10.1007/BF02237299\">10.1007/BF02237299</a>.</p><p>5. <a href=\"https://www.sciencedirect.com/science/article/pii/S2467981X26001083#2\">Distal pudendal nerve conduction parameters: Establishing realistic normative values in women - Defining these ULoN cut-offs as absolute mean + 2.0 SD was non-parametrically supported by the maximum empirical asymmetry obser...</a>. ScienceDirect.com (2026).</p><p>6. <a href=\"https://pubmed.ncbi.nlm.nih.gov/17000020/#1\">[Comparison between the terminal motor pudendal nerve terminal motor latency, the localization of the perineal neuralgia and the result of infiltrations. Analysis of 53 patients] - PubMed - Comparative Study</a>. National Institutes of Health (NIH) | (.gov) (2006).</p><p>7. <a href=\"https://link.springer.com/article/10.1007/BF02055686?utm_source=Naver_Academic&amp;utm_medium=referral&amp;utm_content=null&amp;utm_campaign=JRPC_2_SC_NaverAcademic#1\">Variation in pudendal nerve terminal motor latency according to disease - Diseases of the Colon &amp; Rectum - Variation in pudendal nerve terminal motor latency according to disease</a>. Springer (1996).</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=pudendal%20neuropathy%20pudendal%20nerve%20terminal%20motor%20latency%20fecal%20incontinence%20electromyography%20pelvic%20floor%20disorders\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20neuropatia%20do%20pudendo%20eletrofisiologia%20e%20diagn%C3%B3stico\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=pudendal%20neuropathy%20pudendal%20nerve%20terminal%20motor%20latency%20fecal%20incontinence%20electromyography%20pelvic%20floor%20disorders\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Doenças do nervo periférico e eletrofisiologia.</p><p>2. <strong>Goldman-Cecil Medicina</strong> — Neurologia periférica e distúrbios do assoalho pélvico.</p><p>3. Cejas CP et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28643681/\">[Magnetic resonance neurography for the identification of pudendal neuralgia]</a>. <em>Medicina (B Aires)</em>, 2017. PMID 28643681.</p><p>4. Gilliland R et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/9860332/\">Pudendal neuropathy is predictive of failure following anterior overlapping sphincteroplasty</a>. <em>Dis Colon Rectum</em>, 1998. PMID 9860332. DOI: <a href=\"https://doi.org/10.1007/BF02237299\">10.1007/BF02237299</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=pudendal%20neuropathy%20pudendal%20nerve%20terminal%20motor%20latency%20fecal%20incontinence%20electromyography%20pelvic%20floor%20disorders\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20neuropatia%20do%20pudendo%20eletrofisiologia%20e%20diagn%C3%B3stico\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=pudendal%20neuropathy%20pudendal%20nerve%20terminal%20motor%20latency%20fecal%20incontinence%20electromyography%20pelvic%20floor%20disorders\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -14454,50 +14092,6 @@
       "doi": "10.1007/BF02237299",
       "autores": "Gilliland R et al."
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Distal pudendal nerve conduction parameters: Establishing realistic normative values in women - Defining these ULoN cut-offs as absolute mean + 2.0 SD was non-parametrically supported by the maximum empirical asymmetry obser...",
-      "url": "https://www.sciencedirect.com/science/article/pii/S2467981X26001083#2",
-      "site": "ScienceDirect.com",
-      "data": "2026-11-10",
-      "autoridade": 4
-     },
-     {
-      "titulo": "[Comparison between the terminal motor pudendal nerve terminal motor latency, the localization of the perineal neuralgia and the result of infiltrations. Analysis of 53 patients] - PubMed - Comparative Study",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/17000020/#1",
-      "site": "National Institutes of Health (NIH) | (.gov)",
-      "data": "2006-08-29",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Variation in pudendal nerve terminal motor latency according to disease - Diseases of the Colon & Rectum - Variation in pudendal nerve terminal motor latency according to disease",
-      "url": "https://link.springer.com/article/10.1007/BF02055686?utm_source=Naver_Academic&utm_medium=referral&utm_content=null&utm_campaign=JRPC_2_SC_NaverAcademic#1",
-      "site": "Springer",
-      "data": "1996-12-31",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Prospective comparative study of abnormal distal rectoanal excitatory reflex, pudendal nerve terminal motor latency, and single fiber density as markers of pudendal neuropathy - Diseases of the Colon & Rectum - Prospective comparative study of abnormal distal rectoanal excitatory reflex, pudendal nerve terminal motor latency, and single ...",
-      "url": "https://link.springer.com/article/10.1007/BF02054446#1",
-      "site": "Springer",
-      "data": "1996-06-30",
-      "autoridade": 4
-     },
-     {
-      "titulo": "[Comparison between the terminal motor pudendal nerve terminal motor latency, the localization of the perineal neuralgia and the result of infiltrations. Analysis of 53 patients]. - Abstract",
-      "url": "https://europepmc.org/article/med/17000020#1",
-      "site": "Europe PMC",
-      "data": "2006-08-29",
-      "autoridade": 4
-     },
-     {
-      "titulo": "tante explorar el suelo pélvico para descartar la existencia de síndrome miofascial (contractura muscular, puntos gatillo, dolor...",
-      "url": "https://dolor.es/wp-content/uploads/2025/12/dolor_23_38_1_037-042.pdf#2#2#2",
-      "site": "",
-      "data": "",
-      "autoridade": 3
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -14550,7 +14144,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong> O erro mais comum é escolher a alternativa C por lembrar do princípio cirúrgico de evitar ressecção de emergência em Crohn incidental. Esse é um erro de leitura/interpretação, pois a questão pede a afirmação correta sobre a DC ileocólica, e não sobre conduta cirúrgica. A ação corretiva é revisar a história natural da DC e a epidemiologia das localizações. Outro erro é escolher a alternativa B por superestimar a frequência da apresentação como apendicite; a correção é reforçar que a apresentação típica é crônica ou subaguda. A alternativa E pode atrair quem subestima a dificuldade do diagnóstico diferencial intraoperatório; a correção é estudar as características da enterocolite por Yersínia.</p>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na prática clínica, o médico deve suspeitar de DC em pacientes jovens com dor abdominal crônica, diarreia e perda de peso, especialmente se houver massa em fossa ilíaca direita. O diagnóstico diferencial com apendicite é crucial, pois a conduta é completamente diferente. Além disso, o cirurgião deve estar atento à possibilidade de DC durante laparotomia por suspeita de apendicite; nesses casos, a ressecção intestinal de emergência deve ser evitada, a menos que haja complicações. O conhecimento da maior recidiva na localização ileocólica orienta o seguimento pós-operatório e a profilaxia.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Doença de Crohn: fisiopatologia, manifestações clínicas e diagnóstico.</li><li>Retocolite ulcerativa: diferenças com a DC.</li><li>Apendicite aguda: diagnóstico diferencial.</li><li>Enterocolite por Yersínia: apresentação e diagnóstico.</li><li>Recidiva pós-operatória na DC: fatores de risco e profilaxia.</li></ul>",
-    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Doença de Crohn.</p><p>2. <strong>Sabiston — Tratado de Cirurgia</strong> — Doença inflamatória intestinal.</p><p>3. Gajendran M et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28826742/\">A comprehensive review and update on Crohn&#x27;s disease</a>. <em>Dis Mon</em>, 2018. PMID 28826742. DOI: <a href=\"https://doi.org/10.1016/j.disamonth.2017.07.001\">10.1016/j.disamonth.2017.07.001</a>.</p><p>4. Hammoudi N et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/38112601/\">Outcomes and Endpoints of Postoperative Recurrence in Crohn&#x27;s Disease: Systematic Review and Consensus Conference</a>. <em>J Crohns Colitis</em>, 2024. PMID 38112601. DOI: <a href=\"https://doi.org/10.1093/ecco-jcc/jjad205\">10.1093/ecco-jcc/jjad205</a>.</p><p>5. <a href=\"https://www.thieme-connect.de/products/ejournals/abstract/10.1055/s-0043-1764566?id=&amp;lang=en#1\">CORRELAÇÃO ENTRE NÍVEIS SÉRICOS DE INFLIXIMABE E RECORRÊNCIA ENDOSCÓPICA PÓS-OPERATÓRIA EM PACIENTES COM DOENÇA DE CROHN SUBMETIDOS A RESSECÇÕES ILEOCÓLICAS - journal of coloproctology</a>. Thieme Group (2022).</p><p>6. <a href=\"https://www.sciencedirect.com/science/article/pii/S1091255X99801127\">Long-term results of strictureplasty for ileocolonic anastomotic recurrence in Crohn&#x27;s disease</a>. ScienceDirect.com (2001).</p><p>7. <a href=\"https://europepmc.org/article/MED/14571753\">Does stapled functional end-to-end anastomosis affect recurrence of Crohn&#x27;s disease after ileocolonic resection?</a>. Europe PMC (2003).</p><p>8. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=Crohn%20disease%20ileocolonic%20recurrence%20postoperative\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20doen%C3%A7a%20de%20Crohn%20ileoc%C3%B3lica%20localiza%C3%A7%C3%A3o%20recorr%C3%AAncia%20e%20diagn%C3%B3stico%20diferencial\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=Crohn%20disease%20ileocolonic%20recurrence%20postoperative\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Harrison — Medicina Interna</strong> — Doença de Crohn.</p><p>2. <strong>Sabiston — Tratado de Cirurgia</strong> — Doença inflamatória intestinal.</p><p>3. Gajendran M et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/28826742/\">A comprehensive review and update on Crohn&#x27;s disease</a>. <em>Dis Mon</em>, 2018. PMID 28826742. DOI: <a href=\"https://doi.org/10.1016/j.disamonth.2017.07.001\">10.1016/j.disamonth.2017.07.001</a>.</p><p>4. Hammoudi N et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/38112601/\">Outcomes and Endpoints of Postoperative Recurrence in Crohn&#x27;s Disease: Systematic Review and Consensus Conference</a>. <em>J Crohns Colitis</em>, 2024. PMID 38112601. DOI: <a href=\"https://doi.org/10.1093/ecco-jcc/jjad205\">10.1093/ecco-jcc/jjad205</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=Crohn%20disease%20ileocolonic%20recurrence%20postoperative\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20doen%C3%A7a%20de%20Crohn%20ileoc%C3%B3lica%20localiza%C3%A7%C3%A3o%20recorr%C3%AAncia%20e%20diagn%C3%B3stico%20diferencial\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=Crohn%20disease%20ileocolonic%20recurrence%20postoperative\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -14754,50 +14348,6 @@
       "ano": "2024",
       "doi": "10.1093/ecco-jcc/jjad205",
       "autores": "Hammoudi N et al."
-     }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "CORRELAÇÃO ENTRE NÍVEIS SÉRICOS DE INFLIXIMABE E RECORRÊNCIA ENDOSCÓPICA PÓS-OPERATÓRIA EM PACIENTES COM DOENÇA DE CROHN SUBMETIDOS A RESSECÇÕES ILEOCÓLICAS - journal of coloproctology",
-      "url": "https://www.thieme-connect.de/products/ejournals/abstract/10.1055/s-0043-1764566?id=&lang=en#1",
-      "site": "Thieme Group",
-      "data": "2022-12-13",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Long-term results of strictureplasty for ileocolonic anastomotic recurrence in Crohn's disease",
-      "url": "https://www.sciencedirect.com/science/article/pii/S1091255X99801127",
-      "site": "ScienceDirect.com",
-      "data": "2001-10-07",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Does stapled functional end-to-end anastomosis affect recurrence of Crohn's disease after ileocolonic resection?",
-      "url": "https://europepmc.org/article/MED/14571753",
-      "site": "Europe PMC",
-      "data": "2003-08-31",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Cirurgia nas Doenças Inflamatórias Intestinais Pediátricas",
-      "url": "https://www.sbp.com.br/acervo/cirurgia-nas-doencas-inflamatorias-intestinais-pediatricas/#1#4#1",
-      "site": "Sociedade Brasileira de Pediatria",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "DOENÇA DE CROHN",
-      "url": "https://gediib.org.br/wp-content/uploads/2019/07/Doenc%cc%a7a-de-Crohn-%e2%80%93-Tratamento-com-corticosteroides_diretriz-versao-final.pdf#1#2#1",
-      "site": "GEDIIB",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Y-ECCO Literature Review: Gülden Bilican - ECCO - European Crohn’s and Colitis Organisation",
-      "url": "https://ecco-ibd.eu/publications/news/issues/2025/volume-20-issue-1/y-ecco-literature-review-guelden-bilican",
-      "site": "European Crohn's and Colitis Organisation (ECCO)",
-      "data": "2025-04-16",
-      "autoridade": 3
      }
     ]
    },
@@ -15012,8 +14562,7 @@
       "doi": "10.1016/j.cvsm.2023.01.005",
       "autores": "Gal A et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O coma hiperosmolar não cetótico (CHNC) é caracterizado por hiperglicemia grave, hiperosmolaridade (>320 mOsm/L) e ausência de cetose significativa.",
@@ -15213,8 +14762,7 @@
       "doi": "10.1002/14651858.CD002774.pub2",
       "autores": "Shah PS et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A sepse relacionada ao cateter de NPT é mais frequentemente causada por estafilococos coagulase-negativos, não por S. aureus.",
@@ -15403,8 +14951,7 @@
       "doi": "10.1007/s10029-003-0154-9",
       "autores": "Sudrania OP et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O ligamento de Cooper é formado pelo periósteo e fáscia do ramo superior do púbis e forma a borda posterior do canal femoral.",
@@ -15521,8 +15068,7 @@
      }
     ],
     "busca_pubmed": "vagotomy highly selective antral innervation peptic ulcer surgery",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A vagotomia superseletiva preserva a inervação antral e pilórica, mantendo a motilidade gástrica e dispensando drenagem.",
@@ -15711,8 +15257,7 @@
       "doi": "10.3748/wjg.15.1554",
       "autores": "Hookman P et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Megacólon tóxico é definido como dilatação colônica não obstrutiva >6 cm no cólon transverso (ou >9 cm no ceco) associada a sinais de toxemia (febre, taquicardia, leucocitose).",
@@ -15948,8 +15493,7 @@
       "doi": "10.1053/j.sult.2007.01.008",
       "autores": "Valentino M et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "No trauma abdominal fechado, o baço é a víscera mais frequentemente lesada, seguido do fígado.",
@@ -16116,8 +15660,7 @@
       "doi": "10.1097/01.moo.0000193198.40096.be",
       "autores": "Galli J et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O termo 'refluxo alcalino' é inadequado porque a maior parte das exposições patológicas ao conteúdo duodenal ocorre em pH entre 4 e 7.",
@@ -16284,8 +15827,7 @@
       "doi": "10.1159/000016858",
       "autores": "Achkar E"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O triângulo de Killian é a área de fragilidade entre as fibras do constritor inferior da faringe e do cricofaríngeo, onde se forma o divertículo de Zenker.",
@@ -16573,8 +16115,7 @@
       "doi": "10.1097/MPG.0000000000001889",
       "autores": "Rosen R et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O tratamento inicial da DRGE com esofagite leve é clínico, com IBP associado a medidas higienodietéticas.",
@@ -16725,8 +16266,7 @@
      }
     ],
     "busca_pubmed": "anal fistula classification Goodsall rule perianal fistula cryptoglandular fistula-in-ano surgical treatment perianal abscess fistula Goodsall rule predictive value",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A regra de Goodsall é utilizada para classificar fístulas perianais, prevendo o trajeto do trajeto fistuloso a partir da posição do orifício externo em relação à linha transversa anal.",
@@ -16883,8 +16423,7 @@
       "doi": "10.1097/SAP.0000000000004802",
       "autores": "Zhao D et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A qualidade da redução é o fator determinante para a estabilidade e o restabelecimento do suplemento sanguíneo da cabeça femoral na fratura do colo do fêmur.",
@@ -17029,8 +16568,7 @@
       "doi": "10.1097/BPO.0000000000001482",
       "autores": "Swarup I et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A epifisiolise femoral superior é a principal causa de dor no quadril em adolescentes, especialmente obesos.",
@@ -17264,8 +16802,7 @@
       "doi": "10.7759/cureus.40038",
       "autores": "Bajda J et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O filtro de veia cava está indicado quando há contraindicação à anticoagulação ou falha terapêutica (recorrência de TEV apesar de anticoagulação adequada).",
@@ -17453,8 +16990,7 @@
       "doi": "10.1016/j.jvs.2019.01.092",
       "autores": "Gambardella I et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Aneurisma da aorta abdominal é definido como diâmetro ≥3 cm.",
@@ -17660,8 +17196,7 @@
      }
     ],
     "busca_pubmed": "diabetic neuropathy autonomic anhidrosis diabetic foot ulcer pathophysiology peripheral arterial disease diabetes glycemic control macrovascular complications cholesterol embolization syndrome",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A neuropatia autonômica diabética causa anidrose dos pés, com pele seca e fissurada.",
@@ -18015,8 +17550,7 @@
       "doi": null,
       "autores": "Smith BP et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A tríade letal do trauma é composta por hipotermia, acidose metabólica e coagulopatia.",
@@ -18067,7 +17601,7 @@
     "2.12": "<p><strong>Erro típico de quem escolhe a alternativa E:</strong> o aluno reconhece que o ATI é um escore de gravidade abdominal e que foi desenvolvido para trauma penetrante, mas não percebe que a palavra “só” restringe indevidamente seu uso, pois o ATI também é aplicado a lesões contusas. Além disso, pode não identificar que a ECG é o índice fisiológico adequado para triagem pré-hospitalar. <strong>Tipo de erro:</strong> lacuna de conhecimento (desconhecimento da aplicação do ATI a trauma contuso) e erro de leitura/interpretação (não valorizar o termo restritivo “só”). <strong>Ação corretiva:</strong> revisar a classificação dos índices de trauma e seus usos; atentar para termos restritivos nas alternativas; praticar questões que exijam distinguir índices anatômicos, fisiológicos e combinados.</p><p><strong>Erro típico de quem escolhe a alternativa A:</strong> confundir o TRISS com um instrumento de triagem, quando ele é prognóstico. <strong>Tipo de erro:</strong> confusão conceitual. <strong>Ação corretiva:</strong> memorizar que o TRISS combina RTS, ISS e idade e é usado para comparação de resultados.</p><p><strong>Erro típico de quem escolhe a alternativa C:</strong> classificar o RTS como anatômico, quando é fisiológico. <strong>Tipo de erro:</strong> lacuna de conhecimento. <strong>Ação corretiva:</strong> revisar os componentes do RTS (ECG, PAS, FR) e sua natureza fisiológica.</p>",
     "2.13": "<p>Na prática clínica, a ECG é aplicada rotineiramente no atendimento pré-hospitalar e na sala de emergência. Seus valores orientam a decisão de encaminhamento a centros de trauma e a necessidade de intubação orotraqueal (por exemplo, ECG ≤ 8). Além disso, a ECG é componente do RTS e do TRISS, que auxiliam no prognóstico e na comparação de qualidade entre serviços. O conhecimento dos índices de trauma permite uma triagem mais eficiente e a alocação adequada de recursos, impactando diretamente a mortalidade.</p>",
     "2.14": "<ul><li>Escala de Coma de Glasgow: técnica de aplicação e interpretação.</li><li>RTS (Revised Trauma Score): componentes e uso.</li><li>TRISS: fórmula e aplicação prognóstica.</li><li>AIS e ISS: codificação anatômica e cálculo.</li><li>ATI: indicações e limitações.</li><li>Critérios pré-hospitalares de encaminhamento a centros de trauma.</li></ul>",
-    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Trauma: avaliação inicial e triagem.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Trauma: escores e índices de gravidade.</p><p>3. Maslanka AM <a href=\"https://pubmed.ncbi.nlm.nih.gov/8432247/\">Scoring systems and triage from the field</a>. <em>Emerg Med Clin North Am</em>, 1993. PMID 8432247.</p><p>4. <a href=\"https://www.tandfonline.com/doi/full/10.1080/10903127.2023.2187905?af=R&amp;#3\">Prehospital Guidelines for the Management of Traumatic Brain Injury – 3rd Edition - Of the three GCS components, the motor response carries the most similar level of prognostic information compared to the complet...</a>. Taylor &amp; Francis Online: Peer-reviewed Journals (2023).</p><p>5. <a href=\"https://www.saude.df.gov.br/documents/37101/1112275/Plano_de_Acao_da_Rede_de_Urgencia_e_Emergencia_do_Distrito_Federal_parte_3.pdf#1#1#1\">FLUXO I</a>. Secretaria de Saúde do Distrito Federal.</p><p>6. <a href=\"https://europepmc.org/article/MED/2240753\">The trauma triage rule: a new, resource-based approach to the prehospital identification of major trauma victims.</a>. Europe PMC (1990).</p><p>7. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=trauma%20triage%20scores%20physiological%20anatomical%20Glasgow%20Coma%20Scale%20prehospital%20triage%20Revised%20Trauma%20Score%20TRISS%20trauma%20outcome%20Abdominal%20Trauma%20Index\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20%C3%ADndices%20de%20trauma%20e%20triagem%20pr%C3%A9-hospitalar\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=trauma%20triage%20scores%20physiological%20anatomical%20Glasgow%20Coma%20Scale%20prehospital%20triage%20Revised%20Trauma%20Score%20TRISS%20trauma%20outcome%20Abdominal%20Trauma%20Index\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Trauma: avaliação inicial e triagem.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Trauma: escores e índices de gravidade.</p><p>3. Maslanka AM <a href=\"https://pubmed.ncbi.nlm.nih.gov/8432247/\">Scoring systems and triage from the field</a>. <em>Emerg Med Clin North Am</em>, 1993. PMID 8432247.</p><p>4. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=trauma%20triage%20scores%20physiological%20anatomical%20Glasgow%20Coma%20Scale%20prehospital%20triage%20Revised%20Trauma%20Score%20TRISS%20trauma%20outcome%20Abdominal%20Trauma%20Index\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20%C3%ADndices%20de%20trauma%20e%20triagem%20pr%C3%A9-hospitalar\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=trauma%20triage%20scores%20physiological%20anatomical%20Glasgow%20Coma%20Scale%20prehospital%20triage%20Revised%20Trauma%20Score%20TRISS%20trauma%20outcome%20Abdominal%20Trauma%20Index\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -18231,50 +17765,6 @@
       "doi": null,
       "autores": "Maslanka AM"
      }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Prehospital Guidelines for the Management of Traumatic Brain Injury – 3rd Edition - Of the three GCS components, the motor response carries the most similar level of prognostic information compared to the complet...",
-      "url": "https://www.tandfonline.com/doi/full/10.1080/10903127.2023.2187905?af=R&#3",
-      "site": "Taylor & Francis Online: Peer-reviewed Journals",
-      "data": "2023-07-03",
-      "autoridade": 4
-     },
-     {
-      "titulo": "FLUXO I",
-      "url": "https://www.saude.df.gov.br/documents/37101/1112275/Plano_de_Acao_da_Rede_de_Urgencia_e_Emergencia_do_Distrito_Federal_parte_3.pdf#1#1#1",
-      "site": "Secretaria de Saúde do Distrito Federal",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "The trauma triage rule: a new, resource-based approach to the prehospital identification of major trauma victims.",
-      "url": "https://europepmc.org/article/MED/2240753",
-      "site": "Europe PMC",
-      "data": "1990-11-30",
-      "autoridade": 4
-     },
-     {
-      "titulo": "创伤性脑损伤分层管理共识第二版：面向资源有限环境的跨阶段个体化诊疗协议（BOOTStraP 2.0）",
-      "url": "https://news.ebiotrade.com/2026-4/20260413084620164.htm",
-      "site": "综述：妊娠期糖尿病异质性与精准医疗新进展",
-      "data": "2026-04-12",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Glasgow coma scale score before prehospital tracheal intubation in trauma vs. nontrauma patients",
-      "url": "https://www.ovid.com/jnls/ejanaesthesiology/pdf/10.1097/eja.0000000000002263~glasgow-coma-scale-score-before-prehospital-tracheal#1#2#1",
-      "site": "Ovid Technologies",
-      "data": "",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Identify Patients With Major Trauma Who Require Immediate Transfer to",
-      "url": "https://www.iatrox.com/shared/68a18ea701224181e7ac4d84/how-can-i-identify-patients-with-major-trauma-who-require-immediate-transfe-ac4d84",
-      "site": "iatroX",
-      "data": "2025-08-16",
-      "autoridade": 3
-     }
     ]
    },
    "afirmacoes_criticas": [
@@ -18433,8 +17923,7 @@
       "doi": "10.1016/j.anireprosci.2005.05.032",
       "autores": "Millar RP"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O GnRH é um decapeptídeo, composto por dez aminoácidos.",
@@ -18590,8 +18079,7 @@
       "doi": "10.20945/2359-3997000000031",
       "autores": "Batista RL et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A síndrome de Morris é causada por resistência completa aos androgênios em indivíduos 46,XY.",
@@ -18846,8 +18334,7 @@
       "doi": "10.1007/s10815-022-02625-7",
       "autores": "Siddiqui S et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A SOP com insulinorresistência cursa tipicamente com anovulação crônica e infertilidade, não com fertilidade normal.",
@@ -18981,8 +18468,7 @@
       "doi": "10.3390/ijms26062458",
       "autores": "Mariadas H et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A hiperplasia endometrial é doença proliferativa do endométrio eutópico e não teoria de patogênese da endometriose.",
@@ -19293,8 +18779,7 @@
       "doi": "10.3390/ijms23073490",
       "autores": "Załęcka J et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A endometriose não é consequência da DIP; é doença inflamatória crônica estrogênio-dependente com etiopatogenia multifatorial.",
@@ -19538,8 +19023,7 @@
       "doi": "10.1007/s12253-018-00569-x",
       "autores": "Deli T et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O diabetes mellitus não é contraindicação à terapia de reposição estrogênica.",
@@ -19732,8 +19216,7 @@
       "doi": null,
       "autores": "Tay SK"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A transmissão do HPV não é exclusivamente sexual; ocorre também por contato íntimo não penetrativo, via vertical e fômites.",
@@ -19898,8 +19381,7 @@
       "doi": "10.1007/s00192-020-04622-9",
       "autores": "Falah-Hassani K et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A IUE por hipermobilidade uretral decorre da perda de suporte da junção uretrovesical, com transmissão inadequada da pressão intra-abdominal à uretra proximal.",
@@ -19950,7 +19432,7 @@
     "2.12": "<p><strong>Erro típico:</strong> O aluno pode confundir os estádios e achar que o envolvimento parametrial ocorre em estádios iniciais (IB1, IB2) ou que o IIIA é definido por invasão parametrial. Isso reflete lacuna de conhecimento sobre a classificação FIGO.</p><p><strong>Estratégia de correção:</strong> Revisar a classificação FIGO do câncer de colo uterino, com ênfase na progressão anatômica: I restrito ao colo; IIA extensão vaginal sem parametrial; IIB invasão parametrial; IIIA extensão ao terço inferior da vagina; IIIB parede pélvica/hidronefrose; IVA mucosa vesical/retal; IVB metástases à distância. Utilizar mapas mentais e questões comentadas.</p>",
     "2.13": "<p>Na prática clínica, o estadiamento correto é fundamental para definir a conduta. Uma paciente com carcinoma de colo uterino e exame físico mostrando tumor que se estende ao paramétrio (mobilidade reduzida) tem estádio IIB e deve ser encaminhada para quimiorradioterapia, não para cirurgia. O erro no estadiamento pode levar a tratamentos inadequados e pior prognóstico. Além disso, o conhecimento dos critérios permite interpretar laudos de imagem e discutir casos com a equipe multidisciplinar.</p>",
     "2.14": "<ul><li>Classificação FIGO para carcinoma de colo uterino (estádios I a IV).</li><li>Fatores de risco e prevenção do câncer de colo uterino (HPV, vacinação, rastreamento).</li><li>Métodos de imagem no estadiamento (RM, TC, PET-CT).</li><li>Tratamento do câncer de colo uterino por estádio (cirurgia vs. quimiorradioterapia).</li><li>Prognóstico e seguimento.</li></ul>",
-    "2.15": "<p>1. <strong>Berek &amp; Novak — Tratado de Ginecologia</strong> — Câncer de colo uterino: estadiamento.</p><p>2. <strong>Williams Obstetrícia</strong> — Neoplasias do colo uterino.</p><p>3. Shakur A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/37894476/\">An Update on the Role of MRI in Treatment Stratification of Patients with Cervical Cancer</a>. <em>Cancers (Basel)</em>, 2023. PMID 37894476. DOI: <a href=\"https://doi.org/10.3390/cancers15205105\">10.3390/cancers15205105</a>.</p><p>4. Otero-García MM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30758678/\">Role of MRI in staging and follow-up of endometrial and cervical cancer: pitfalls and mimickers</a>. <em>Insights Imaging</em>, 2019. PMID 30758678. DOI: <a href=\"https://doi.org/10.1186/s13244-019-0696-8\">10.1186/s13244-019-0696-8</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=cervical%20cancer%20staging%20FIGO%20parametrial%20invasion\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20estadiamento%20do%20carcinoma%20de%20colo%20uterino%20%28FIGO%29\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=cervical%20cancer%20staging%20FIGO%20parametrial%20invasion\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Berek &amp; Novak — Tratado de Ginecologia</strong> — Câncer de colo uterino: estadiamento.</p><p>2. <strong>Williams Obstetrícia</strong> — Neoplasias do colo uterino.</p><p>3. Otero-García MM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30758678/\">Role of MRI in staging and follow-up of endometrial and cervical cancer: pitfalls and mimickers</a>. <em>Insights Imaging</em>, 2019. PMID 30758678. DOI: <a href=\"https://doi.org/10.1186/s13244-019-0696-8\">10.1186/s13244-019-0696-8</a>.</p><p>4. Han LN et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/35844088/\">Prognostic values of human epididymis protein 4 expression in patients with endometrial cancer: A systematic review and meta-analysis</a>. <em>J Obstet Gynaecol Res</em>, 2022. PMID 35844088. DOI: <a href=\"https://doi.org/10.1111/jog.15356\">10.1111/jog.15356</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=cervical%20cancer%20staging%20FIGO%20parametrial%20invasion\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20estadiamento%20do%20carcinoma%20de%20colo%20uterino%20%28FIGO%29\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=cervical%20cancer%20staging%20FIGO%20parametrial%20invasion\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -20151,23 +19633,22 @@
     "busca_pubmed": "cervical cancer staging FIGO parametrial invasion",
     "artigos": [
      {
-      "pmid": "37894476",
-      "titulo": "An Update on the Role of MRI in Treatment Stratification of Patients with Cervical Cancer",
-      "revista": "Cancers (Basel)",
-      "ano": "2023",
-      "doi": "10.3390/cancers15205105",
-      "autores": "Shakur A et al."
-     },
-     {
       "pmid": "30758678",
       "titulo": "Role of MRI in staging and follow-up of endometrial and cervical cancer: pitfalls and mimickers",
       "revista": "Insights Imaging",
       "ano": "2019",
       "doi": "10.1186/s13244-019-0696-8",
       "autores": "Otero-García MM et al."
+     },
+     {
+      "pmid": "35844088",
+      "titulo": "Prognostic values of human epididymis protein 4 expression in patients with endometrial cancer: A systematic review and meta-analysis",
+      "revista": "J Obstet Gynaecol Res",
+      "ano": "2022",
+      "doi": "10.1111/jog.15356",
+      "autores": "Han LN et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O estádio IIB do carcinoma de colo uterino é definido pela presença de invasão parametrial, mesmo parcial, sem atingir a parede pélvica.",
@@ -20378,8 +19859,7 @@
       "doi": "10.21037/tbcr-22-50",
       "autores": "Xiang H et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Câncer de mama inicial (T1N0M0) pode ser tratado com cirurgia conservadora seguida de radioterapia, com resultados equivalentes à mastectomia.",
@@ -20429,7 +19909,7 @@
     "2.12": "<p><strong>Erro do Usuário e Estratégia de Correção:</strong></p><p>O erro mais provável é escolher a alternativa E (Chlamydia trachomatis) por interpretar literalmente o termo \"testes sorológicos\", uma vez que o diagnóstico de clamídia não é feito por sorologia de rotina. Esse é um erro de leitura/interpretação, pois a banca usou o termo de forma ampla, incluindo o rastreamento de clamídia. A ação corretiva é revisar a diferença entre testes sorológicos e testes moleculares, e entender que a questão prioriza o risco epidemiológico. Outro erro possível é escolher a alternativa B (HBsAg) por desconhecer a transmissão sexual da hepatite B; nesse caso, a lacuna de conhecimento sobre ISTs deve ser suprida com revisão das vias de transmissão. A alternativa C (HIV) e D (VDRL) são menos prováveis de serem escolhidas erroneamente, mas se ocorrerem, indicam desconhecimento da importância do rastreamento universal. A estratégia geral é focar na identificação dos fatores de risco e na correlação com as ISTs.</p>",
     "2.13": "<p><strong>Conexão com a Prática:</strong> Na prática clínica, a gestante adolescente com múltiplos parceiros sexuais e histórico de abortamentos provocados deve ter seu pré-natal iniciado com solicitação de exames de rastreamento para HIV, sífilis, hepatite B e clamídia, além de outras sorologias de rotina. A rubéola, embora importante, não é priorizada nesse contexto, mas a avaliação de imunidade (IgG) pode ser feita para orientar vacinação no puerpério. O médico deve estar atento às recomendações atualizadas, como a não solicitação de IgM para rubéola em gestantes assintomáticas, e individualizar o rastreamento conforme o risco. A identificação precoce de ISTs permite intervenções que reduzem a transmissão vertical e melhoram os desfechos materno-fetais.</p>",
     "2.14": "<p><strong>Conceitos Relacionados para Revisar:</strong></p><ul><li>Rotina de exames no pré-natal de baixo e alto risco.</li><li>Transmissão vertical de ISTs e suas consequências.</li><li>Síndrome da rubéola congênita e vacinação.</li><li>Diagnóstico e tratamento das ISTs na gestação.</li><li>Interpretação de sorologias (IgM e IgG) e teste de avidez.</li><li>Fatores de risco para ISTs e aconselhamento pré-concepcional.</li></ul>",
-    "2.15": "<p>1. <strong>Williams Obstetrícia</strong> — Cuidado pré-natal e rastreamento de infecções.</p><p>2. <strong>Zugaib Obstetrícia</strong> — Assistência pré-natal e exames laboratoriais.</p><p>3. Snow TM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30499824/\">Maternal Prenatal Screening and Serologies</a>. <em>Adv Neonatal Care</em>, 2018. PMID 30499824. DOI: <a href=\"https://doi.org/10.1097/ANC.0000000000000568\">10.1097/ANC.0000000000000568</a>.</p><p>4. <a href=\"https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/rubeola/notas-tecnicas-e-informativas/notas-tecnicas-e-informativas\">Notas Técnicas e informativas</a>. GOV.BR.</p><p>5. <a href=\"https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2023/nota-tecnica-no-34-2023-cgvdi-dpni-svsa-ms/#1#1#1\">Ministério da Saúde</a>. GOV.BR.</p><p>6. <a href=\"https://dive.saude.sc.gov.br/index.php/component/phocadownload/category/21-doencas-e-agravos/109-rubeola?Itemid=101\">Rubéola</a>. DIVE.</p><p>7. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=prenatal%20screening%20sexually%20transmitted%20infections%20pregnancy%20rubella%20serology%20pregnancy%20Chlamydia%20trachomatis%20pregnancy%20screening%20HIV%20screening%20pregnancy%20syphilis%20screening%20pregnancy\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20exames%20sorol%C3%B3gicos%20no%20pr%C3%A9-natal%20e%20rastreamento%20de%20infec%C3%A7%C3%B5es%20sexualmente%20transmiss%C3%ADveis\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=prenatal%20screening%20sexually%20transmitted%20infections%20pregnancy%20rubella%20serology%20pregnancy%20Chlamydia%20trachomatis%20pregnancy%20screening%20HIV%20screening%20pregnancy%20syphilis%20screening%20pregnancy\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Williams Obstetrícia</strong> — Cuidado pré-natal e rastreamento de infecções.</p><p>2. <strong>Zugaib Obstetrícia</strong> — Assistência pré-natal e exames laboratoriais.</p><p>3. Snow TM et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/30499824/\">Maternal Prenatal Screening and Serologies</a>. <em>Adv Neonatal Care</em>, 2018. PMID 30499824. DOI: <a href=\"https://doi.org/10.1097/ANC.0000000000000568\">10.1097/ANC.0000000000000568</a>.</p><p>4. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=prenatal%20screening%20sexually%20transmitted%20infections%20pregnancy%20rubella%20serology%20pregnancy%20Chlamydia%20trachomatis%20pregnancy%20screening%20HIV%20screening%20pregnancy%20syphilis%20screening%20pregnancy\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20exames%20sorol%C3%B3gicos%20no%20pr%C3%A9-natal%20e%20rastreamento%20de%20infec%C3%A7%C3%B5es%20sexualmente%20transmiss%C3%ADveis\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=prenatal%20screening%20sexually%20transmitted%20infections%20pregnancy%20rubella%20serology%20pregnancy%20Chlamydia%20trachomatis%20pregnancy%20screening%20HIV%20screening%20pregnancy%20syphilis%20screening%20pregnancy\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -20625,50 +20105,6 @@
       "ano": "2018",
       "doi": "10.1097/ANC.0000000000000568",
       "autores": "Snow TM et al."
-     }
-    ],
-    "fontes_web": [
-     {
-      "titulo": "Notas Técnicas e informativas",
-      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/r/rubeola/notas-tecnicas-e-informativas/notas-tecnicas-e-informativas",
-      "site": "GOV.BR",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Ministério da Saúde",
-      "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2023/nota-tecnica-no-34-2023-cgvdi-dpni-svsa-ms/#1#1#1",
-      "site": "GOV.BR",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Rubéola",
-      "url": "https://dive.saude.sc.gov.br/index.php/component/phocadownload/category/21-doencas-e-agravos/109-rubeola?Itemid=101",
-      "site": "DIVE",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Nota Técnica nº 34/2023-CGVDI/DPNI/SVSA/MS",
-      "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/notas-tecnicas/2023/nota-tecnica-no-34-2023-cgvdi-dpni-svsa-ms/view",
-      "site": "GOV.BR",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Epi Update for Friday, March 20, 2026 CENTER FOR ACUTE DISEASE EPIDEMIOLOGY (CADE) Iowa Department of Health and Human Services ...",
-      "url": "https://publications.iowa.gov/55803/1/Epi%20Update%20For%20Friday%20March%2020%202026.pdf#1#1#1",
-      "site": "Iowa Publications Online (.gov)",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Rubella Quicksheet",
-      "url": "https://www.cdph.ca.gov/Programs/CID/DCDC/CDPH%20Document%20Library/Immunization/Rubella-Quicksheet.pdf#1#1#1",
-      "site": "CDPH (.gov)",
-      "data": "",
-      "autoridade": 4
      }
     ]
    },
@@ -20883,8 +20319,7 @@
       "doi": "10.1016/S0140-6736(04)16412-X",
       "autores": "Montoya JG et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O esquema para toxoplasmose aguda na gestação com infecção fetal comprovada inclui espiramicina, pirimetamina, sulfadiazina e ácido folínico.",
@@ -21101,8 +20536,7 @@
      }
     ],
     "busca_pubmed": "diabetes gestational prognosis Pedersen signs diabetic pregnancy poor prognosis gestational diabetes complications diabetic ketoacidosis pregnancy gestational diabetes classification White",
-    "artigos": [],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "Os sinais de mau prognóstico de Pedersen na gestante diabética incluem pielonefrite, DHEG, acidose metabólica e negligência da paciente.",
@@ -21247,8 +20681,7 @@
       "doi": "10.1097/aog.0b013e31826d7dc1",
       "autores": "Moise KJ Jr et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A isoimunização Rh requer mãe Rh negativa, pai Rh positivo e concepto Rh positivo.",
@@ -21540,8 +20973,7 @@
       "doi": null,
       "autores": "Hendriks E et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A ameaça de abortamento caracteriza-se por sangramento vaginal no primeiro trimestre com colo uterino fechado e ausência de eliminação de tecido.",
@@ -21708,8 +21140,7 @@
       "doi": "10.1016/j.bpobgyn.2025.102590",
       "autores": "da Fonseca EB et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A incompetência istmocervical é diagnosticada por história de abortamentos tardios recorrentes e/ou encurtamento cervical.",
@@ -21909,8 +21340,7 @@
       "doi": "10.1001/jamanetworkopen.2025.44649",
       "autores": "Moise KJ Jr et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A Dopplerfluxometria de artéria cerebral média é o método não invasivo de escolha para rastrear anemia fetal em gestantes aloimunizadas com Coombs indireto acima do ponto de corte (geralmente ≥1/16 ou 1/32).",
@@ -22155,8 +21585,7 @@
       "doi": "10.1016/j.preghy.2024.101126",
       "autores": "De Oliveira L et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Pré-eclâmpsia grave é definida por PA ≥160/110 mmHg e/ou sintomas de disfunção de órgãos-alvo (cefaleia, epigastralgia, alterações visuais) e/ou alterações laboratoriais.",
@@ -22389,8 +21818,7 @@
       "doi": "10.1002/14651858.CD009298.pub3",
       "autores": "Phipps H et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O fórceps de Kielland é indicado para rotação em variedades occipito transversas ou posteriores com apresentação baixa.",
@@ -22579,8 +22007,7 @@
       "doi": "10.7759/cureus.36615",
       "autores": "Garg A et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "A corioamnionite é diagnosticada clinicamente por febre materna (≥38°C) associada a taquicardia fetal (>160 bpm) e/ou materna (>100 bpm), dor uterina, líquido purulento ou odor fétido.",
