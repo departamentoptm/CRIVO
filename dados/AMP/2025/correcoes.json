@@ -2263,7 +2263,7 @@
     "2.12": "<p><strong>Erro do usuário e estratégia de correção:</strong></p><p>O erro mais comum é confundir as classes C4, C5 e C6. Quem marca a alternativa A pode ter confundido a classe 5 com a 4, associando lipodermatoesclerose à úlcera cicatrizada. A ação corretiva é revisar a definição de cada classe, com ênfase na diferença entre úlcera ativa (C6) e cicatrizada (C5), e que a lipodermatoesclerose é C4.</p><p>Quem marca a alternativa B pode ter pensado que edema é sinal de C2, mas o edema define C3. A correção é memorizar que C2 é apenas varizes, sem edema.</p><p>Quem marca a alternativa C pode ter confundido úlcera ativa com cicatrizada; a correção é fixar que C5 é úlcera cicatrizada e C6 é ativa.</p><p>Quem marca a alternativa E pode ter associado edema e varizes à lipodermatoesclerose, mas esta é C4. A correção é revisar a sequência de gravidade.</p><p>O tipo de erro predominante é lacuna de conhecimento sobre a classificação CEAP. A estratégia é estudar a tabela da CEAP e resolver questões similares.</p>",
     "2.13": "<p><strong>Conexão com a prática:</strong> Na prática clínica, a classificação CEAP orienta a conduta. Pacientes com C2-C3 podem ser manejados com medidas conservadoras (compressão, elevação, esclerosoterapia). Pacientes com C4-C6 necessitam de avaliação especializada e frequentemente de intervenção cirúrgica ou endovascular. A identificação correta da classe permite estratificar o risco e indicar o tratamento adequado, além de padronizar a comunicação entre profissionais e em pesquisas clínicas.</p>",
     "2.14": "<p><strong>Conceitos relacionados para revisar:</strong></p><ul><li>Fisiopatologia da insuficiência venosa crônica (hipertensão venosa ambulatorial).</li><li>Diferença entre úlcera venosa e arterial (características clínicas e ITB).</li><li>Tratamento compressivo e suas contraindicações (ITB &lt; 0,5).</li><li>Indicações de cirurgia vascular na DVC.</li><li>Complicações da DVC: tromboflebite superficial, hemorragia, úlcera.</li></ul>",
-    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Doenças venosas crônicas e classificação CEAP.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Insuficiência venosa crônica.</p><p>3. Thibert A et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/35810994/\">Systematic review of adapted physical activity and therapeutic education of patients with chronic venous disease</a>. <em>J Vasc Surg Venous Lymphat Disord</em>, 2022. PMID 35810994. DOI: <a href=\"https://doi.org/10.1016/j.jvsv.2022.05.004\">10.1016/j.jvsv.2022.05.004</a>.</p><p>4. Clemett VJ et al. <a href=\"https://pubmed.ncbi.nlm.nih.gov/42358464/\">A Systematic Review of the Effectiveness of Assessing Skin Changes for Chronic Venous Insufficiency in People With Dark Skin Tones and the Impact on the Patient Journey and Clinical Care</a>. <em>Int J Vasc Med</em>, 2026. PMID 42358464. DOI: <a href=\"https://doi.org/10.1155/ijvm/8034303\">10.1155/ijvm/8034303</a>.</p><p>5. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=CEAP%20classification%20chronic%20venous%20disease%20clinical%20presentation%20venous%20ulcer\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Classifica%C3%A7%C3%A3o%20CEAP%20da%20doen%C3%A7a%20venosa%20cr%C3%B4nica\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=CEAP%20classification%20chronic%20venous%20disease%20clinical%20presentation%20venous%20ulcer\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Doenças venosas crônicas e classificação CEAP.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Insuficiência venosa crônica.</p><p>3. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=CEAP%20classification%20chronic%20venous%20disease%20clinical%20presentation%20venous%20ulcer\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Classifica%C3%A7%C3%A3o%20CEAP%20da%20doen%C3%A7a%20venosa%20cr%C3%B4nica\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=CEAP%20classification%20chronic%20venous%20disease%20clinical%20presentation%20venous%20ulcer\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -2363,25 +2363,7 @@
      }
     ],
     "busca_pubmed": "CEAP classification chronic venous disease clinical presentation venous ulcer",
-    "artigos": [
-     {
-      "pmid": "35810994",
-      "titulo": "Systematic review of adapted physical activity and therapeutic education of patients with chronic venous disease",
-      "revista": "J Vasc Surg Venous Lymphat Disord",
-      "ano": "2022",
-      "doi": "10.1016/j.jvsv.2022.05.004",
-      "autores": "Thibert A et al."
-     },
-     {
-      "pmid": "42358464",
-      "titulo": "A Systematic Review of the Effectiveness of Assessing Skin Changes for Chronic Venous Insufficiency in People With Dark Skin Tones and the Impact on the Patient Journey and Clinical Care",
-      "revista": "Int J Vasc Med",
-      "ano": "2026",
-      "doi": "10.1155/ijvm/8034303",
-      "autores": "Clemett VJ et al."
-     }
-    ],
-    "fontes_web": []
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "A classe C4 da CEAP inclui eczema venoso, lipodermatoesclerose, pigmentação e atrofia branca.",
@@ -2625,8 +2607,7 @@
       "doi": null,
       "autores": "Adam MP et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Pacientes com trombofilia e TVP devem receber anticoagulação por tempo indeterminado, na ausência de contraindicações.",
@@ -2676,7 +2657,7 @@
     "2.12": "<p><strong>Erro do usuário:</strong> O aluno que escolheu a alternativa D provavelmente focou na importância da investigação completa no paciente estável, mas ignorou que a embolização não é conduta de rotina nesse cenário. Isso configura uma <strong>confusão conceitual</strong> entre a prioridade de investigação e a indicação de procedimentos invasivos. A ação corretiva é revisar as indicações de embolização angiográfica no trauma facial, enfatizando que ela é reservada para sangramento refratário ou instabilidade com falha de outras medidas. Além disso, deve-se reforçar a leitura atenta do enunciado, que destaca a hemorragia potencialmente fatal e a instabilidade como fatores determinantes.</p>",
     "2.13": "<p>Na prática clínica, o atendimento ao trauma facial contuso com hemorragia grave exige rápida avaliação da via aérea e da estabilidade hemodinâmica. A decisão entre redução urgente da fratura, tamponamento ou embolização deve ser baseada na origem do sangramento e nos recursos disponíveis. A redução da fratura pode ser realizada na sala de emergência ou na mesa de angiografia, permitindo controle imediato e complementação endovascular. O atraso no controle do sangramento pode levar a choque irreversível e morte. Portanto, o conhecimento dessa sequência é vital para o médico que atua no pronto-socorro.</p>",
     "2.14": "<ul><li>Sequência do ATLS (via aérea, respiração, circulação).</li><li>Manejo da hemorragia facial: tamponamento, redução de fratura, ligadura arterial, embolização.</li><li>Fraturas da face média e suas complicações vasculares.</li><li>Fraturas de base de crânio: sinais clínicos e conduta.</li><li>Controle de danos no trauma.</li></ul>",
-    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Trauma maxilofacial e controle de hemorragia.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Trauma de face e pescoço.</p><p>3. <a href=\"https://publishing.rcseng.ac.uk/doi/pdf/10.1308/fdj.2010.1.3.86?download=true&amp;__cf_chl_tk=r_YuyYuTkkyOX4lT6Q47sLJbtgAsL481ZCcmngDB.bI-1781453776-1.0.1.1-cEBnN2kfwM0SgxlTNPe_6byZtC.A85OnD8VtyZX3D9w#1#2#1\">Developments and controversies in maxillofacial trauma: initial considerations in getting the patient to theatre by Michael Perr...</a>. Royal College of Surgeons.</p><p>4. <a href=\"https://www.sciencedirect.com/science/article/abs/pii/S1748681506002646?fr=RR-1&amp;ref=cra_js_challenge#1\">The management of life-threatening haemorrhage following blunt facial trauma - Skip to main contentSkip to article</a>. ScienceDirect.com (2006).</p><p>5. <a href=\"https://www.sciencedirect.com/science/article/abs/pii/S0901502707010375#1\">Advanced Trauma Life Support (ATLS) and facial trauma: can one size fit all? Part 3: Hypovolaemia and facial injuries in the multiply injured patient - Skip to main contentSkip to article</a>. ScienceDirect.com (2008).</p><p>6. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=maxillofacial%20trauma%20hemorrhage%20management%20blunt%20facial%20trauma%20life-threatening%20bleeding%20angiographic%20embolization%20facial%20trauma%20airway%20management%20facial%20trauma%20damage%20control%20maxillofacial\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Trauma%20maxilofacial%20manejo%20da%20hemorragia%20potencialmente%20fatal%20no%20trauma%20facial%20contuso\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=maxillofacial%20trauma%20hemorrhage%20management%20blunt%20facial%20trauma%20life-threatening%20bleeding%20angiographic%20embolization%20facial%20trauma%20airway%20management%20facial%20trauma%20damage%20control%20maxillofacial\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
+    "2.15": "<p>1. <strong>Sabiston — Tratado de Cirurgia</strong> — Trauma maxilofacial e controle de hemorragia.</p><p>2. <strong>Schwartz — Princípios de Cirurgia</strong> — Trauma de face e pescoço.</p><p>3. Consulta do tema: <a href=\"https://www.uptodate.com/contents/search?search=maxillofacial%20trauma%20hemorrhage%20management%20blunt%20facial%20trauma%20life-threatening%20bleeding%20angiographic%20embolization%20facial%20trauma%20airway%20management%20facial%20trauma%20damage%20control%20maxillofacial\">UpToDate</a> · <a href=\"https://www.google.com/search?q=site%3Amsdmanuals.com/pt/profissional%20Trauma%20maxilofacial%20manejo%20da%20hemorragia%20potencialmente%20fatal%20no%20trauma%20facial%20contuso\">Manual MSD (busca no site)</a> · <a href=\"https://pubmed.ncbi.nlm.nih.gov/?term=maxillofacial%20trauma%20hemorrhage%20management%20blunt%20facial%20trauma%20life-threatening%20bleeding%20angiographic%20embolization%20facial%20trauma%20airway%20management%20facial%20trauma%20damage%20control%20maxillofacial\">PubMed</a> <em>(UpToDate exige assinatura institucional)</em>.</p>"
    },
    "historico": [
     {
@@ -2952,51 +2933,7 @@
      }
     ],
     "busca_pubmed": "maxillofacial trauma hemorrhage management blunt facial trauma life-threatening bleeding angiographic embolization facial trauma airway management facial trauma damage control maxillofacial",
-    "artigos": [],
-    "fontes_web": [
-     {
-      "titulo": "Developments and controversies in maxillofacial trauma: initial considerations in getting the patient to theatre by Michael Perr...",
-      "url": "https://publishing.rcseng.ac.uk/doi/pdf/10.1308/fdj.2010.1.3.86?download=true&__cf_chl_tk=r_YuyYuTkkyOX4lT6Q47sLJbtgAsL481ZCcmngDB.bI-1781453776-1.0.1.1-cEBnN2kfwM0SgxlTNPe_6byZtC.A85OnD8VtyZX3D9w#1#2#1",
-      "site": "Royal College of Surgeons",
-      "data": "",
-      "autoridade": 4
-     },
-     {
-      "titulo": "The management of life-threatening haemorrhage following blunt facial trauma - Skip to main contentSkip to article",
-      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1748681506002646?fr=RR-1&ref=cra_js_challenge#1",
-      "site": "ScienceDirect.com",
-      "data": "2006-06-14",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Advanced Trauma Life Support (ATLS) and facial trauma: can one size fit all? Part 3: Hypovolaemia and facial injuries in the multiply injured patient - Skip to main contentSkip to article",
-      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0901502707010375#1",
-      "site": "ScienceDirect.com",
-      "data": "2008-02-10",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Reducing Risks for Midface and Mandible Fracture Repair - Skip to main contentSkip to article",
-      "url": "https://www.sciencedirect.com/science/article/abs/pii/S1064740623000147#1",
-      "site": "ScienceDirect.com",
-      "data": "2023-02-25",
-      "autoridade": 4
-     },
-     {
-      "titulo": "Maxillary Fracture - Thin-section axial images with coronal and sagittal multiplanar reformations allow accurate assessment of fracture lines, displa...",
-      "url": "https://www.statpearls.com/articlelibrary/viewarticle/24783/#link_29291388#2",
-      "site": "StatPearls",
-      "data": "2026-11-01",
-      "autoridade": 3
-     },
-     {
-      "titulo": "Facial Trauma: Approach, Pearls, and Pitfalls",
-      "url": "https://www.acepnow.com/article/facial-trauma-approach-pearls-and-pitfalls/?singlepage=1",
-      "site": "ACEP Now",
-      "data": "2026-09-11",
-      "autoridade": 3
-     }
-    ]
+    "artigos": []
    },
    "afirmacoes_criticas": [
     "No trauma facial contuso com hemorragia, a primeira prioridade é a via aérea com proteção da coluna cervical.",
@@ -3165,8 +3102,7 @@
       "doi": "10.1016/j.jhsg.2026.101197",
       "autores": "Chi HM et al."
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "Queloide ultrapassa as bordas da ferida original e não regride espontaneamente; cicatriz hipertrófica fica restrita às bordas e regride.",
@@ -3366,8 +3302,7 @@
       "doi": "10.1016/j.bpa.2009.08.004",
       "autores": "Ljungqvist O"
      }
-    ],
-    "fontes_web": []
+    ]
    },
    "afirmacoes_criticas": [
     "O jejum pré-operatório para líquidos claros é recomendado por 2 horas antes da cirurgia.",
