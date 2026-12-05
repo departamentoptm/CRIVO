@@ -51,7 +51,7 @@ function gravarTags(id, tags) {
 }
 const _cartoesAtivos = () => Object.values(progress.cartoes || {}).filter(c => c && !cartaoApagado(c));
 const _opcoesTag = (sel, rot) => `<option value="">${rot}</option>` + todasAsTags(_cartoesAtivos())
-    .map(t => `<option value="${escapeHtml(t)}" ${t === sel ? 'selected' : ''}>${escapeHtml(t.replace(/::/g, ' › '))}</option>`).join('');
+    .map(t => `<option value="${escapeHtml(t)}" ${t === sel ? 'selected' : ''}>${escapeHtml(t.replace(/::/g, ' › ').replace(/_/g, ' '))}</option>`).join('');
 
 /* filtro de tag da tela dos cartões (revisão do dia e painel) */
 let cartTagFiltro = '';
@@ -73,7 +73,7 @@ renderListaCartoes = function (...a) {
     _renderListaCartoesTag(...a);
     if (cartTagFiltro) {
         const r = document.getElementById('cartResumo');
-        r.textContent = (r.textContent ? r.textContent + ' ' : '') + `Só os cartões com a tag “${cartTagFiltro.replace(/::/g, ' › ')}”.`;
+        r.textContent = (r.textContent ? r.textContent + ' ' : '') + `Só os cartões com a tag “${cartTagFiltro.replace(/::/g, ' › ').replace(/_/g, ' ')}”.`;
     }
 };
 
@@ -174,7 +174,7 @@ renderCartao = function () {
     }
     const t = tagsDoCartao(c);
     const box = document.getElementById('cartTags');
-    box.innerHTML = (t.length ? `<span>🏷️ ${t.map(x => escapeHtml(x.replace(/::/g, ' › '))).join(' · ')}</span>` : '') + (ed ? '<span class="editado">✏️ texto editado</span>' : '');
+    box.innerHTML = (t.length ? `<span>🏷️ ${t.map(x => escapeHtml(x.replace(/::/g, ' › ').replace(/_/g, ' '))).join(' · ')}</span>` : '') + (ed ? '<span class="editado">✏️ texto editado</span>' : '');
     iniciarTempoCartao();
 };
 document.getElementById('cartao').insertAdjacentHTML('beforeend', '<div class="cart-tags" id="cartTags"></div>');

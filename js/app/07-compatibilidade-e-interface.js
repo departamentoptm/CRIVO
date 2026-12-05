@@ -518,6 +518,8 @@ const CRIVO_TXT_CSS =
     'html body .explanation h5,html body .explanation h6,html body .explanation th,html body .explanation td{text-align:left}' +
     'html body table.crivo-tbl-scroll{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}' +
     '@media (max-width:600px){' +
+    /* tela estreita: texto alinhado à esquerda (o justificado abre buracos grandes entre as palavras) */
+    'html body .explanation,html body #correctionContent{text-align:left}' +
     'html body{padding:6px}' +
     'html body .container{width:100%;padding:10px}' +
     'html body .result-container{padding:10px 6px}' +

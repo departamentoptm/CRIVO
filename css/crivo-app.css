@@ -1576,3 +1576,37 @@ body.rodape-oculto #toggleBottomBtn { order: -2; }
 #cartTempoMenu .cart-tempo-num { white-space: nowrap; display: inline-block; }
 #cartTempoMenu hr { border: none; border-top: 1px solid var(--line, #e3e8f2); margin: .15rem 0; }
 #cartTempoMenu b { white-space: nowrap; }
+
+/* ---- atualização 45: revisão antes da apresentação ---- */
+/* barra superior: nada encolhe sozinho até ser cortado; quando falta espaço, js/app/20 compacta a barra em etapas:
+   1) botões de ação só com o ícone (o nome aparece ao parar o mouse); 2) some "Questão:" e as listas estreitam;
+   3) as listas estreitam mais; 4) a barra usa duas linhas. Assim "Bancas", "Edições" e os botões nunca se sobrepõem. */
+#resolvingScreen .top-bar-left > .multiselect { flex-shrink: 0; min-width: 0; }
+#resolvingScreen .top-bar-left > .disciplina-select { flex-shrink: 0; max-width: 14rem; }
+.top-bar.tb-c1 .action-btn .lbl:not(.keep) { display: none; }
+.top-bar.tb-c1 .action-btn { padding-left: .55rem; padding-right: .55rem; }
+.top-bar.tb-c2 .lbl-q { display: none; }
+#resolvingScreen .top-bar.tb-c2 .top-bar-left > .disciplina-select { max-width: 9rem; }
+#resolvingScreen .top-bar.tb-c3 .top-bar-left > .disciplina-select { max-width: 6.5rem; }
+#resolvingScreen .top-bar.tb-c4 .top-bar-left { flex-wrap: wrap !important; row-gap: .35rem; }
+/* menu do tempo (barra inferior) no celular: abre para a esquerda e não sai da tela */
+@media (max-width: 700px) {
+    .tempo-menu { left: auto; right: 0; }
+}
+/* modo escuro: aba escolhida, dias do plano, mapas de calor e contadores do gabarito */
+html.tema-escuro body .aba[aria-selected="true"] { color: #e6e9f5 !important; }
+html.tema-escuro body .plano-ed-dia.on { background-color: #6d8cff !important; color: #0b1020 !important; border-color: transparent !important; }
+html.tema-escuro body .hm-dia { background-color: #2a2f3d !important; }
+html.tema-escuro body .hm-dia.fora { background-color: transparent !important; }
+html.tema-escuro body .hm-dia.futuro { background-color: #1e222c !important; }
+html.tema-escuro body .hm-q .hm-dia.n1 { background-color: #1e3a8a !important; } html.tema-escuro body .hm-q .hm-dia.n2 { background-color: #2563eb !important; }
+html.tema-escuro body .hm-q .hm-dia.n3 { background-color: #60a5fa !important; } html.tema-escuro body .hm-q .hm-dia.n4 { background-color: #bfdbfe !important; }
+html.tema-escuro body .hm-c .hm-dia.n1 { background-color: #14532d !important; } html.tema-escuro body .hm-c .hm-dia.n2 { background-color: #16a34a !important; }
+html.tema-escuro body .hm-c .hm-dia.n3 { background-color: #4ade80 !important; } html.tema-escuro body .hm-c .hm-dia.n4 { background-color: #bbf7d0 !important; }
+html.tema-escuro body .group-header .counts.c-total { background-color: #262c3d !important; color: #c7cee6 !important; }
+html.tema-escuro body .group-header .counts.c-ok { background-color: #133524 !important; color: #86efac !important; }
+html.tema-escuro body .group-header .counts.c-bad { background-color: #3d1a1f !important; color: #fca5a5 !important; }
+/* celular: a setinha das listas de banca e edição não cobre o texto */
+@container topo (max-width: 640px) {
+    .top-bar .multiselect-btn, .top-bar .disciplina-select { background-position: right .4rem center; padding-right: 1.35rem; }
+}

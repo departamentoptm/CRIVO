@@ -281,6 +281,8 @@
         const certa = questaoAnulada ? selectedOption : correctAnswer;
         document.getElementById('correctAnswer').textContent = questaoAnulada ? ${JSON.stringify(rotuloAnulada)} : 'Alternativa ' + correctAnswer;
         document.getElementById('userAnswer').textContent = 'Alternativa ' + selectedOption;
+        /* "Sua resposta" fica verde quando acerta e vermelha quando erra */
+        document.getElementById('userAnswer').parentElement.classList.toggle('acertou', selectedOption === certa);
         const resultContainer = document.getElementById('resultContainer');
         resultContainer.style.display = 'block';
         if (selectedOption === certa) {
@@ -608,6 +610,7 @@
             margin: 15px 0;
             border-radius: 0 5px 5px 0;
         }
+        .user-answer.acertou { background: #d4edda; border-left-color: #28a745; }
         .explanation {
             background: #e9ecef;
             padding: 20px;

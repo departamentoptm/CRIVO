@@ -22,6 +22,7 @@ arquivos, carregados **nesta ordem** pelo `index.html`:
 | `16-drive-seguranca.js` | aviso flutuante do salvamento na nuvem, restaurar uma cópia do Drive e "Carregar arquivo" com comparação e confirmação (somar, substituir ou cancelar) |
 | `17-estatisticas-dos-cartoes.js` | classificação dos cartões como no Anki (novo, aprendendo, reaprendendo, recente, maduro), painel dos cartões (gráficos, True retention e lista), dados de cada cartão e, no Desempenho, mapas de calor, bloco dos cartões e cartões por disciplina e tema |
 | `19-cartoes-tags-edicao-tempo.js` | tags dos cartões (automáticas e do usuário, com hierarquia `::`; filtram a revisão, o painel, a exportação e o Desempenho), edição do texto do cartão (o vínculo com o grifo continua) e cronômetro dos cartões |
+| `20-ajustes-da-apresentacao.js` | revisão antes da apresentação: menus flutuantes (só um aberto, fecham com Esc e ao tocar na questão), botão "Cartões dos grifos" da tela inicial com a versão completa da tela e barra superior da resolução que se compacta em etapas para nada ser cortado nem sobreposto |
 | `18-busca-e-guia.js` | busca por palavras no enunciado, nas alternativas e nas correções (as edições são baixadas uma vez) e ajuda: um ❓ em cada tela com um passeio por todas as funções dela (o da tela inicial aparece sozinho na primeira visita) |
 | `12-aparencia.js` | modo escuro (fundos brancos viram escuros e letras pretas viram claras; as outras cores ficam) e tamanho da letra |
 

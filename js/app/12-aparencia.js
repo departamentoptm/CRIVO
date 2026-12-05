@@ -234,7 +234,14 @@ function _temaNoDocumento(doc, extraCss) {
 }
 /* a alternativa escolhida tem fundo azul-claro (não é "quase branco"): no modo escuro ganha um azul escuro próprio */
 const CSS_QUADRO_ESCURO = `html.tema-escuro { background: ${_FUNDO_PAGINA} !important; color-scheme: dark; }
-html.tema-escuro .option.selected { background-color: #1f2b4d !important; border-color: #6d8cff !important; box-shadow: 0 0 10px rgba(109, 140, 255, 0.25) !important; }`;
+html.tema-escuro .option.selected { background-color: #1f2b4d !important; border-color: #6d8cff !important; box-shadow: 0 0 10px rgba(109, 140, 255, 0.25) !important; }
+html.tema-escuro .correct-answer, html.tema-escuro .user-answer.acertou { background-color: #133524 !important; color: #d1fae5 !important; }
+html.tema-escuro .user-answer { background-color: #3d1a1f !important; color: #fde2e4 !important; }
+html.tema-escuro .correct-answer *, html.tema-escuro .user-answer * { color: inherit !important; }
+html.tema-escuro .crivo-revisao-botoes button[data-nota="2"]:not(.escolhida) { color: #fbbf24 !important; }
+html.tema-escuro .crivo-revisao-botoes button[data-nota="3"]:not(.escolhida) { color: #4ade80 !important; }
+html.tema-escuro .crivo-revisao-botoes button[data-nota="4"]:not(.escolhida) { color: #93c5fd !important; }
+html.tema-escuro .crivo-revisao-botoes button small, html.tema-escuro .crivo-revisao-msg { color: #b6bdd0 !important; }`;
 function aplicarAparenciaNoQuadro() {
     const d = docDaQuestao();
     if (!d || !d.documentElement) return;

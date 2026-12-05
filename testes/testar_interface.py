@@ -1411,6 +1411,62 @@ def t_at42_sessao(page, url):
     page.click("#startBtnHome"); quadro(page)
 
 
+@teste("atualização 45: menus fecham com Esc, ao tocar na questão e ao abrir outro menu")
+def t_at45_menus(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); f = quadro(page)
+    page.click("#filtrosBtn"); assert page.is_visible("#filtrosPainel"), "os filtros não abriram"
+    page.keyboard.press("Escape"); page.wait_for_timeout(150)
+    assert not page.is_visible("#filtrosPainel"), "Esc não fechou os filtros"
+    page.click("#filtrosBtn"); f.locator("body").click(position={"x": 20, "y": 20}); page.wait_for_timeout(200)
+    assert not page.is_visible("#filtrosPainel"), "tocar na questão não fechou os filtros"
+    page.click("#filtrosBtn"); page.click("#bancaMultiBtn"); page.wait_for_timeout(150)
+    assert not page.is_visible("#filtrosPainel") and page.is_visible("#bancaMultiPanel"), "abrir Bancas deveria fechar os filtros"
+    page.keyboard.press("Escape"); page.mouse.click(5, page.viewport_size["height"] // 2)
+    page.click("#tempoModoBtn"); page.wait_for_timeout(150)
+    r = page.evaluate("(() => { const r = document.getElementById('tempoMenu').getBoundingClientRect(); return [r.left, r.right, innerWidth]; })()")
+    assert r[0] >= 0 and r[1] <= r[2], f"o menu do tempo sai da tela: {r}"
+    page.keyboard.press("Escape")
+
+
+@teste("atualização 45: 'Sua resposta' verde no acerto e vermelha no erro")
+def t_at45_sua_resposta(page, url):
+    page.evaluate("abrirQuestaoDoGabarito('AMP', '2019', '1', true)"); f = quadro(page); page.wait_for_timeout(300)
+    if f.locator("#retryBtn, button:has-text('Refazer Questão')").first.is_visible():
+        f.locator("button:has-text('Refazer Questão')").first.click(); page.wait_for_timeout(300)
+    f.locator("#optionB").check(force=True); f.locator("#submitBtn").click(); page.wait_for_timeout(300)
+    assert f.locator(".user-answer").evaluate("e => e.classList.contains('acertou')"), "no acerto, 'Sua resposta' deveria ficar verde"
+    f.locator("button:has-text('Refazer Questão')").first.click(); page.wait_for_timeout(300)
+    f.locator("#optionC").check(force=True); f.locator("#submitBtn").click(); page.wait_for_timeout(300)
+    assert not f.locator(".user-answer").evaluate("e => e.classList.contains('acertou')"), "no erro, 'Sua resposta' deveria ficar vermelha"
+
+
+@teste("atualização 45: barra superior sem textos cortados nem botões sobrepostos")
+def t_at45_barra(page, url):
+    page.evaluate("showScreen(resolvingScreen)"); quadro(page)
+    page.select_option("#disciplinaSelector", "Pediatria"); quadro(page); page.wait_for_timeout(400)
+    r = page.evaluate("""(() => { const out = [];
+        for (const id of ['bancaMultiBtn', 'anoMultiBtn']) { const b = document.getElementById(id); if (b.offsetWidth && b.scrollWidth > b.clientWidth + 1) out.push('cortado ' + id); }
+        const nav = document.querySelector('#resolvingScreen .nav-container').getBoundingClientRect();
+        for (const b of document.querySelectorAll('#resolvingScreen .top-bar-left > *')) { if (!b.offsetWidth) continue; const x = b.getBoundingClientRect();
+            if (x.right > nav.left + 1 && x.top < nav.bottom - 1 && x.bottom > nav.top + 1) out.push('sobreposto ' + (b.id || b.className)); }
+        return out; })()""")
+    assert not r, f"barra superior: {r}"
+    page.select_option("#disciplinaSelector", ""); quadro(page)
+
+
+@teste("atualização 45: o botão 'Cartões dos grifos' da tela inicial preenche o filtro de tag")
+def t_at45_tag_inicio(page, url):
+    cid = _cartao_de_teste(page, 45)
+    page.evaluate(f"gravarTags('{cid}', lerTags('Teste45'))")
+    page.evaluate("showScreen(authScreen)"); page.click("#cartoesBtnHome"); page.wait_for_selector("#cartoesScreen:not(.hidden)")
+    page.wait_for_timeout(300)
+    assert page.locator("#cartTagFiltro option[value='Teste45']").count() == 1, "a tag nova não apareceu no filtro"
+    assert page.is_visible("#cartTagRotulo"), "o filtro de tag deveria aparecer quando há cartões"
+    _limpar_cartao(page, 45)
+    page.click("#backFromCartoesBtn")
+    page.click("#startBtnHome"); quadro(page)
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1429,7 +1485,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

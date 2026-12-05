@@ -71,10 +71,7 @@ function urlQuestao(banca, ano, arquivo, num) {
 }
 async function loadManifest() {
     let antigo = null, novo = null;
-    try {
-        const res = await fetch('exams/manifest.json', { cache: 'no-store' });
-        if (res.ok) antigo = await res.json();
-    } catch (e) { console.warn('exams/manifest.json não carregado:', e); }
+    /* exams/manifest.json (formato antigo, em HTML) não existe mais: todas as provas vêm de dados/indice.json */
     try {
         if (window.CrivoRender) novo = await CrivoRender.carregarIndice();
     } catch (e) { console.warn('dados/indice.json não carregado:', e); }
@@ -93,7 +90,7 @@ async function loadManifest() {
         return true;
     } catch (e) {
         console.error('Manifest:', e);
-        alert('Não foi possível carregar a lista de provas (dados/indice.json ou exams/manifest.json).\n\n' +
+        alert('Não foi possível carregar a lista de provas (dados/indice.json).\n\n' +
               'Verifique se o arquivo existe na raiz do deploy e se o formato está correto.');
         return false;
     }
