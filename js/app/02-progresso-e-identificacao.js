@@ -301,7 +301,9 @@ function exportarProgresso() {
         metaDiaria: progress.metaDiaria || null,
         preferencias: progress.preferencias || null,
         leituras: progress.leituras || {},
-        simulados: progress.simulados || []
+        simulados: progress.simulados || [],
+        recomeco: progress.recomeco || {},
+        recomecoCancelado: progress.recomecoCancelado || {}
     };
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));

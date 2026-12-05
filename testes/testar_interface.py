@@ -1444,12 +1444,15 @@ def t_at45_sua_resposta(page, url):
 def t_at45_barra(page, url):
     page.evaluate("showScreen(resolvingScreen)"); quadro(page)
     page.select_option("#disciplinaSelector", "Pediatria"); quadro(page); page.wait_for_timeout(400)
-    r = page.evaluate("""(() => { const out = [];
-        for (const id of ['bancaMultiBtn', 'anoMultiBtn']) { const b = document.getElementById(id); if (b.offsetWidth && b.scrollWidth > b.clientWidth + 1) out.push('cortado ' + id); }
-        const nav = document.querySelector('#resolvingScreen .nav-container').getBoundingClientRect();
-        for (const b of document.querySelectorAll('#resolvingScreen .top-bar-left > *')) { if (!b.offsetWidth) continue; const x = b.getBoundingClientRect();
-            if (x.right > nav.left + 1 && x.top < nav.bottom - 1 && x.bottom > nav.top + 1) out.push('sobreposto ' + (b.id || b.className)); }
-        return out; })()""")
+    for _ in range(4):                       # a barra se ajusta no quadro seguinte da animação
+        r = page.evaluate("""(() => { const out = [];
+            for (const id of ['bancaMultiBtn', 'anoMultiBtn']) { const b = document.getElementById(id); if (b.offsetWidth && b.scrollWidth > b.clientWidth + 1) out.push('cortado ' + id); }
+            const nav = document.querySelector('#resolvingScreen .nav-container').getBoundingClientRect();
+            for (const b of document.querySelectorAll('#resolvingScreen .top-bar-left > *')) { if (!b.offsetWidth) continue; const x = b.getBoundingClientRect();
+                if (x.right > nav.left + 1 && x.top < nav.bottom - 1 && x.bottom > nav.top + 1) out.push('sobreposto ' + (b.id || b.className)); }
+            return out; })()""")
+        if not r: break
+        page.wait_for_timeout(300)
     assert not r, f"barra superior: {r}"
     page.select_option("#disciplinaSelector", ""); quadro(page)
 
@@ -1465,6 +1468,88 @@ def t_at45_tag_inicio(page, url):
     _limpar_cartao(page, 45)
     page.click("#backFromCartoesBtn")
     page.click("#startBtnHome"); quadro(page)
+
+
+@teste("atualização 46: cópia antiga (ids do formato antigo) não traz de volta cartões apagados")
+def t_at46_legado(page, url):
+    cid = _cartao_de_teste(page, 46)
+    r = page.evaluate(f"""() => {{ const id = '{cid}'; const base = id.replace(/\\|fv$/, '');
+        _irmaosDe(id).forEach(x => {{ progress.cartoes[x].apagado = new Date().toISOString(); }});
+        const velho = JSON.parse(JSON.stringify(progress)); const c2 = {{}};
+        for (const [k, c] of Object.entries(velho.cartoes)) {{ const x = Object.assign({{}}, c); delete x.apagado;
+            c2[/\\|(fv|vf)$/.test(k) ? k + '|' + (c.frente[0] || 'x') : k] = x; }}
+        velho.cartoes = c2;
+        progress = normalizar(mesclarProgresso(progress, migrarProgresso(velho))); sincronizarCartoes();
+        return [base + '|fv', base + '|vf'].map(k => cartaoApagado(progress.cartoes[k])); }}""")
+    assert r == [True, True], f"o cartão apagado voltou: {r}"
+    _limpar_cartao(page, 46)
+
+
+@teste("atualização 46: Painel apaga pelo botão direito (com Desfazer) e pela seleção, com ou sem grifos")
+def t_at46_painel(page, url):
+    page.on("dialog", lambda d: d.accept())
+    cid = _cartao_de_teste(page, 47)
+    page.evaluate("showScreen(authScreen)"); page.click("#cartoesBtnHome"); page.wait_for_selector("#cartoesScreen:not(.hidden)")
+    page.click("#cartPainelBtn"); page.wait_for_selector("#cartListaPainel tr.cart-linha")
+    linha = page.locator(f'#cartListaPainel tr.cart-linha[data-id="{cid}"]')
+    linha.click(button="right"); page.wait_for_selector("#cartMenu")
+    page.click("#cartMenu button.perigo"); page.click(".modal button:has-text('Só o cartão')")
+    assert linha.count() == 0, "o cartão não sumiu do Painel"
+    assert page.is_visible("#crivoDesfazer"), "faltou o Desfazer"
+    page.click("#crivoDesfazer button"); page.wait_for_timeout(200)
+    assert linha.count() == 1 and not page.evaluate(f"cartaoApagado(progress.cartoes['{cid}'])"), "Desfazer não trouxe o cartão de volta"
+    linha.locator(".cp-sel").check(); page.wait_for_timeout(150)
+    assert "1 selecionado" in page.inner_text(".cart-sel-barra"), "a barra de seleção não apareceu"
+    gr = page.evaluate(f"grifosDoCartao(progress.cartoes['{cid}']).map(g => g.id)")
+    page.click("#cpSelApagar"); page.click(".modal button:has-text('e grifos')"); page.wait_for_timeout(200)
+    assert linha.count() == 0, "o cartão selecionado não sumiu do Painel"
+    page.evaluate("_efetivarApagar()")          # um cartão só: fica pendente durante o Desfazer
+    assert page.evaluate(f"cartaoApagado(progress.cartoes['{cid}'])"), "o cartão selecionado não foi apagado"
+    sobra = page.evaluate(f"progress.grifados.filter(g => {gr}.includes(g.id)).length")
+    assert sobra == 0, "os grifos do cartão não foram apagados"
+    page.click("#cartPainelBtn"); page.click("#backFromCartoesBtn")
+    page.click("#startBtnHome"); quadro(page)
+
+
+@teste("atualização 46: lista do dia tem menu do botão direito e 'apagar os cartões deste dia'")
+def t_at46_dia(page, url):
+    cid = _cartao_de_teste(page, 48)
+    page.evaluate("showScreen(authScreen)"); page.click("#cartoesBtnHome"); page.wait_for_selector("#cartoesScreen:not(.hidden)")
+    item = page.locator(f'#cartLista .cartao-item[data-id="{cid}"]')
+    item.click(button="right"); page.wait_for_selector("#cartMenu")
+    txt = page.inner_text("#cartMenu")
+    assert "Revisar este cartão agora" in txt and "Abrir a questão" in txt and "Apagar este cartão" in txt, txt
+    page.keyboard.press("Escape")
+    assert page.is_visible("#cartApagarDiaBtn") and "deste dia" in page.inner_text("#cartApagarDiaBtn")
+    _limpar_cartao(page, 48)
+    page.click("#backFromCartoesBtn"); page.click("#startBtnHome"); quadro(page)
+
+
+@teste("atualização 46: recomeçar do zero vale nas junções e o arquivo de segurança desfaz")
+def t_at46_recomecar(page, url):
+    r = page.evaluate("""() => {
+        const base = { registro: [{ data: '2026-01-01T00:00:00.000Z', prova: 'AMP', ano: '2019', questao: '1', acao: 'confirmou', opcao: 'B', correta: 'B' }],
+            grifados: [{ id: 'gR', prova: 'AMP', ano: '2019', questao: '1', texto: 'x', criadoEm: '2026-01-01T00:00:00.000Z' }],
+            avaliacoes: [{ data: '2026-01-01T00:00:00.000Z', prova: 'AMP', ano: '2019', questao: '1', nota: 3 }],
+            simulados: [{ id: 's1', inicio: '2026-01-01T00:00:00.000Z' }], plano: { atualizado: '2026-01-01T00:00:00.000Z' }, cartoes: {}, resetados: {}, estado: {} };
+        const rec = { questoes: '2026-06-01T00:00:00.000Z', revisoes: '2026-06-01T00:00:00.000Z', cartoes: '2026-06-01T00:00:00.000Z', simulados: '2026-06-01T00:00:00.000Z', plano: '2026-06-01T00:00:00.000Z' };
+        const zerado = normalizar(Object.assign({}, base, { recomeco: rec }));
+        const junto = normalizar(mesclarProgresso(zerado, migrarProgresso(base)));
+        const desfeito = normalizar(mesclarProgresso(junto, migrarProgresso(Object.assign({}, base, { recomecoDesfazer: rec }))));
+        const n = p => [p.registro.length, p.grifados.length, p.avaliacoes.length, p.simulados.length, !!p.plano];
+        return [n(zerado), n(junto), n(desfeito)]; }""")
+    assert r[0] == [0, 0, 0, 0, False] and r[1] == [0, 0, 0, 0, False], f"o recomeço não apagou ou a junção trouxe de volta: {r}"
+    assert r[2] == [1, 1, 1, 1, True], f"o arquivo de segurança não desfez o recomeço: {r}"
+    page.evaluate("showScreen(authScreen)"); page.click("#desempenhoBtnHome"); page.wait_for_timeout(400)
+    if page.locator("#abaDesempenho").count(): page.click("#abaDesempenho")
+    page.wait_for_selector(".recomecar")
+    page.locator("[data-recomecar='simulados']").check()
+    page.click("#recomecarBtn"); page.wait_for_selector(".recomecar-modal")
+    page.click(".recomecar-modal button[data-v='1']")
+    assert page.is_visible("#recErro"), "sem digitar APAGAR deveria aparecer o aviso"
+    page.click(".recomecar-modal button[data-v='0']")
+    assert not page.locator(".recomecar-modal").count(), "Cancelar não fechou"
+    page.click("#backFromDesempenhoBtn"); page.click("#startBtnHome"); quadro(page)
 
 
 def main():
@@ -1485,7 +1570,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()
