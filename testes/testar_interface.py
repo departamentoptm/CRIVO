@@ -1552,6 +1552,53 @@ def t_at46_recomecar(page, url):
     page.click("#backFromDesempenhoBtn"); page.click("#startBtnHome"); quadro(page)
 
 
+@teste("atualização 47: número previsto do cartão em todas as ordens, liga/desliga e tags recolhíveis")
+def t_at47_numero(page, url):
+    page.evaluate("progress.grifados = (progress.grifados || []).filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '5')); uiPrefs.numeroAuto = true;")
+    page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '5')"); f = quadro(page); page.wait_for_timeout(400)
+    if f.locator("#viewCorrectionBtn").count() and not f.locator("#correctionContent").is_visible():
+        f.locator(".option").nth(0).click(); f.locator("#submitBtn").click(); page.wait_for_timeout(300)
+        f.locator("#viewCorrectionBtn").click(); page.wait_for_timeout(300)
+    def novo(lado, esperado, digitar=None, depois=None):
+        gid = grifar_aqui(page)
+        f.locator(f'[data-grifo-id="{gid}"]').first.dblclick(); page.wait_for_timeout(150)
+        f.locator(f'#crivoEditor input[value="{lado}"]').check(); page.wait_for_timeout(120)
+        v = f.locator("#crivoNum").input_value()
+        assert v == str(esperado), f"{lado}: esperado nº {esperado}, veio {v!r} · {f.locator('#crivoSituacao').inner_text()}"
+        if digitar:
+            f.locator("#crivoNum").fill(str(digitar)); page.wait_for_timeout(80)
+        if depois:
+            f.locator(f'#crivoEditor input[value="{depois[0]}"]').check(); page.wait_for_timeout(120)
+            v = f.locator("#crivoNum").input_value()
+            assert v == str(depois[1]), f"ao trocar para {depois[0]}: esperado {depois[1]}, veio {v!r}"
+        f.locator("body").press("Escape"); page.wait_for_timeout(80)
+        return gid
+    novo("frente", 1); novo("verso", 1)                 # frente -> verso
+    novo("verso", 2); novo("frente", 2)                 # verso primeiro
+    novo("frente", 3); novo("frente", 4); novo("verso", 3); novo("verso", 4)   # duas frentes e dois versos: o mais antigo primeiro
+    novo("cloze", 5)
+    novo("frente", 6, depois=("verso", 6))              # troca de lado ajusta o previsto (todos completos -> nº novo)
+    novo("frente", 6, digitar=9, depois=("verso", 9))   # número digitado fica
+    gid = grifar_aqui(page)
+    f.locator(f'[data-grifo-id="{gid}"]').first.dblclick(); page.wait_for_timeout(150)
+    sit = f.locator("#crivoSituacao").inner_text()
+    assert "nº 9" in sit and "6 e 9 estão sem frente" in sit, f"informação errada: {sit}"
+    f.locator("#crivoAuto").uncheck(); page.wait_for_timeout(80)
+    assert page.evaluate("uiPrefs.numeroAuto") is False and page.evaluate("progress.preferencias.numeroAuto") is False
+    f.locator('#crivoEditor input[value="frente"]').check(); page.wait_for_timeout(120)
+    assert f.locator("#crivoNum").input_value() == "", "com o preenchimento desligado o número deveria ficar vazio"
+    assert not f.locator("#crivoTagsChips").is_visible(), "as tags deveriam abrir recolhidas"
+    page.evaluate("sincronizarCartoes(); const c = Object.values(progress.cartoes).find(c => !cartaoApagado(c)); gravarTags(Object.keys(progress.cartoes).find(k => progress.cartoes[k] === c), lerTags('Pediatria::Teste47'))")
+    f.locator("#crivoTagsCab").click(); page.wait_for_timeout(100)
+    assert f.locator("#crivoTags").is_visible(), "as tags não abriram"
+    f.locator("#crivoTags").fill(""); f.locator("#crivoTags").press_sequentially("Test", delay=20); page.wait_for_timeout(120)
+    assert "Teste47" in f.locator("#crivoTagsSug").inner_text(), "faltou a sugestão de tag já usada"
+    f.locator("#crivoTagsSug [data-i]").first.dispatch_event("mousedown"); page.wait_for_timeout(100)
+    assert "Pediatria::Teste47" in f.locator("#crivoTags").input_value()
+    f.locator("body").press("Escape")
+    page.evaluate("uiPrefs.numeroAuto = true; guardarPrefsNoProgresso(); progress.grifados = progress.grifados.filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '5')); sincronizarCartoes();")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1570,7 +1617,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()
