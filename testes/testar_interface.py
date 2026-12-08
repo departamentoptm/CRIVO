@@ -1599,6 +1599,16 @@ def t_at47_numero(page, url):
     page.evaluate("uiPrefs.numeroAuto = true; guardarPrefsNoProgresso(); progress.grifados = progress.grifados.filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '5')); sincronizarCartoes();")
 
 
+@teste("atualização 48: contador de visitas conta cada tela uma vez, como evento, sem dados pessoais")
+def t_at48_contador(page, url):
+    page.evaluate("window.__gc = []; window.goatcounter = Object.assign(window.goatcounter || {}, { count: o => window.__gc.push(o) }); _ultimaTelaContada = null; showHome();")
+    page.evaluate("showScreen(cartoesScreen); showScreen(cartoesScreen); showScreen(desempenhoScreen); showHome();")
+    gc = page.evaluate("window.__gc")
+    assert [g["path"] for g in gc] == ["tela-cartoes", "tela-desempenho"], f"contagem errada: {gc}"
+    assert all(g.get("event") is True and set(g) == {"path", "title", "event"} for g in gc), f"enviou mais do que devia: {gc}"
+    assert page.evaluate("!!document.querySelector('script[data-goatcounter=\"https://departamentoptm.goatcounter.com/count\"]')"), "faltou o count.js no index.html"
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1617,7 +1627,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()
