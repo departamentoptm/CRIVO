@@ -1644,6 +1644,78 @@ def t_at49_guia(page, url):
     page.evaluate("restaurarFiltrosAnteriores(); _mapaPlantao = null; _carregandoMapaPlantao = null;")
 
 
+@teste("atualização 50: ordem das questões do plano (como na prova ou por disciplina) e embaralhar no plano")
+def t_at50_ordem(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    r = page.evaluate("""async () => {
+        await loadManifest(); await loadDisciplinas();
+        window.__plAntes = progress.plano; window.__embAntes = filtros.embaralhar;
+        const disp = {}; for (let d = 0; d < 7; d++) disp[d] = [{ ini: '00:00', fim: '23:59' }];
+        const b = Object.keys(exams).sort()[0];
+        const pl = { provas: [{ banca: b, data: somarDias(isoDoDia(Date.now()), 60) }], prova: b, data: somarDias(isoDoDia(Date.now()), 60), priorizar: true,
+                     ordem: ['novas', 'cartoes', 'revisoes'], disponibilidade: disp, limiteDiario: 12, atualizado: new Date().toISOString() };
+        progress.plano = pl;
+        const prova = calcularPlano(pl).lista;
+        const k = x => { const [bb, a, n] = x.split('|'); return [bb, -(+a), +n]; };
+        const ordenada = prova.slice().sort((x, y) => { const p = k(x), q = k(y); return p[0].localeCompare(q[0]) || p[1] - q[1] || p[2] - q[2]; });
+        pl.ordemQuestoes = 'disciplina';
+        const disc = calcularPlano(pl).lista;
+        delete pl.ordemQuestoes;
+        filtros.embaralhar = true; filtros.semente = 7;
+        await estudarPlanoDeHoje();
+        const emb = filtros.lista.slice();
+        return { prova, ordenada, disc, emb };
+    }""")
+    assert len(r["prova"]) >= 3, f"o plano de teste veio curto: {r['prova']}"
+    assert r["prova"] == r["ordenada"], f"'como na prova' fora de ordem: {r['prova']}"
+    assert sorted(r["disc"]) == sorted(r["prova"]), "a ordem mudou quais questões entram"
+    assert sorted(r["emb"]) == sorted(r["prova"]) and r["emb"] != r["prova"], f"com embaralhar ligado o plano deveria vir embaralhado: {r['emb']}"
+    page.evaluate("planoGuiado = null; restaurarFiltrosAnteriores(); filtros.embaralhar = window.__embAntes; salvarFiltros(); showHome(); showScreen(authScreen)")
+    page.evaluate("abrirEdicaoPlano()"); page.wait_for_selector("#planoEdOverlay")
+    assert page.locator("#planoEdOverlay input[name=planoOrdemQ][value=prova]").is_checked(), "o padrão deveria ser 'como na prova'"
+    page.locator("#planoEdOverlay input[name=planoOrdemQ][value=disciplina]").check()
+    page.click("#planoSalvarBtn"); page.wait_for_selector("#planoEdOverlay", state="detached")
+    assert page.evaluate("progress.plano.ordemQuestoes") == "disciplina", "a ordem escolhida não foi salva"
+    page.evaluate("progress.plano = window.__plAntes; setDirty(true); salvarBackup();")
+
+
+@teste("atualização 50: usar sem internet (baixar uma prova, abrir sem conexão, faixa e Guia guardado)")
+def t_at50_sem_internet(page, url):
+    ctx = page.context.browser.new_context(viewport={"width": 390, "height": 800})
+    g = ctx.new_page()
+    erros = []
+    g.on("pageerror", lambda e: erros.append(str(e)))
+    g.on("dialog", lambda d: d.accept())
+    g.add_init_script("localStorage.setItem('crivo_sw_teste', '1')")
+    try:
+        g.goto(url + "index.html"); g.wait_for_timeout(1500)
+        g.evaluate("navigator.serviceWorker.ready")
+        g.wait_for_function("!!navigator.serviceWorker.controller", timeout=10000)
+        g.evaluate("abrirSemInternet()"); g.wait_for_selector("#semInternetOverlay .si-linha")
+        alvo = g.evaluate("Object.keys(exams).sort().map(b => [b, Object.keys(exams[b]).length]).sort((x, y) => x[1] - y[1])[0][0]")
+        g.evaluate(f"""document.querySelectorAll('#semInternetOverlay input[data-item]').forEach(i => i.checked = i.dataset.item === {alvo!r} || i.dataset.item === 'guia')""")
+        g.click("#semInternetBaixar")
+        g.wait_for_function("document.getElementById('semInternetMsg').textContent.startsWith('Pronto') || document.getElementById('semInternetMsg').textContent.startsWith('Terminou')", timeout=180000)
+        assert g.inner_text("#semInternetMsg").startswith("Pronto"), g.inner_text("#semInternetMsg")
+        g.wait_for_timeout(800)
+        assert "guardad" in g.inner_text(f'#semInternetOverlay [data-est="{alvo}"]') and "guardado" in g.inner_text('#semInternetOverlay [data-est="guia"]')
+        ctx.set_offline(True)
+        g.reload(); g.wait_for_timeout(2500)
+        assert g.locator("#faixaSemInternet").is_visible(), "faltou a faixa 'Sem internet'"
+        n = g.evaluate(f"(async () => {{ const a = Object.keys(exams[{alvo!r}])[0]; const ed = await CrivoRender.carregarEdicao({alvo!r}, a); return ed.questoes.length; }})()")
+        assert n > 0, "a prova baixada não abriu sem internet"
+        g2 = ctx.new_page(); g2.goto(url + "plantao.html#q=AVC"); g2.wait_for_timeout(2500)
+        assert g2.locator("#m h1").first.inner_text().strip() == "AVC", "o Guia guardado não abriu sem internet"
+        ctx.set_offline(False)
+        g.reload(); g.wait_for_timeout(1500)
+        assert not g.locator("#faixaSemInternet").is_visible(), "a faixa deveria sumir com internet"
+        g.evaluate("abrirSemInternet()"); g.wait_for_selector("#semInternetOverlay .si-linha"); g.click("#semInternetApagar"); g.wait_for_timeout(1000)
+        assert "apagados" in g.inner_text("#semInternetMsg")
+        assert not erros, "erros de JavaScript: " + "; ".join(erros)[:300]
+    finally:
+        ctx.close()
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1662,7 +1734,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

@@ -30,5 +30,5 @@
     addEventListener('hashchange', abrirDoEndereco);
     try { botaoQuestoes(); } catch (e) {}
     /* guarda o Guia no aparelho para funcionar sem internet */
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(function () {});
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname)) && (!navigator.webdriver || localStorage.getItem('crivo_sw_teste') === '1')) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();

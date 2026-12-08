@@ -549,6 +549,7 @@ function _novasDaBanca(banca, n, naoFeitas) {
     for (const q of daBanca) { if (out.length >= n) break; if (!usadas.has(q)) { usadas.add(q); out.push(q); } }
     return out;
 }
+function ordemQuestoesDoPlano(pl) { return pl && pl.ordemQuestoes === 'disciplina' ? 'disciplina' : 'prova'; }
 function calcularPlano(pl) {
     const hoje = isoDoDia(Date.now()), dow = new Date().getDay(), disp = disponibilidadeDoPlano(pl);
     const mq = minutosPorQuestaoMedidos(), minQ = mq.min, segC = segundosPorCartao();
@@ -594,6 +595,12 @@ function calcularPlano(pl) {
         const outras = [...faltamPor.keys()].filter(b => !ativas.some(p => p.banca === b));
         const cotas = _cotas(rest - lista.length, outras.map(b => ({ peso: faltamPor.get(b), max: faltamPor.get(b) })));
         outras.forEach((b, i) => lista.push(..._novasDaBanca(b, cotas[i], naoFeitas)));
+    }
+    /* ordem das questões novas: "como na prova" (padrão) = banca do ranking, edição mais recente, nº crescente;
+       "disciplina" = agrupadas pela disciplina, como eram escolhidas */
+    if (ordemQuestoesDoPlano(pl) === 'prova') {
+        const posB = new Map(); lista.forEach(q => { if (!posB.has(q.b)) posB.set(q.b, posB.size); });
+        lista.sort((x, y) => posB.get(x.b) - posB.get(y.b) || y.a.localeCompare(x.a) || (+x.n) - (+y.n));
     }
     lista = lista.map(q => _chaveQ(q.b, q.a, q.n));
     /* situação de cada prova: no ritmo se a parte dela nas questões novas de cada dia de estudo dá conta até a data */
@@ -676,7 +683,7 @@ function abrirEdicaoPlano() {
     ORDEM_DIAS.forEach(d => { if (!Array.isArray(disp[d])) disp[d] = []; });
     if (!pl) [1, 2, 3, 4, 5].forEach(d => { disp[d] = [{ ini: '19:00', fim: '21:00' }]; });
     const r = { provas: pl ? provasDoPlano(pl).map(p => ({ banca: p.banca, data: p.data || '' })) : (bancas[0] ? [{ banca: bancas[0], data: '' }] : []),
-                ordem: ordemDoDia(pl), disponibilidade: disp, limite: pl && +pl.limiteDiario > 0 ? +pl.limiteDiario : 0 };
+                ordem: ordemDoDia(pl), disponibilidade: disp, limite: pl && +pl.limiteDiario > 0 ? +pl.limiteDiario : 0, ordemQ: ordemQuestoesDoPlano(pl) };
     const ov = document.createElement('div');
     ov.className = 'modal-overlay'; ov.id = 'planoEdOverlay';
     ov.innerHTML = '<div class="modal plano-ed" role="dialog" aria-modal="true" aria-labelledby="planoEdTit"><div class="plano-ed-topo"><h3 id="planoEdTit">✏️ ' + (pl ? 'Editar plano' : 'Criar plano') + '</h3>'
@@ -706,7 +713,11 @@ function abrirEdicaoPlano() {
             + r.ordem.map((et, i) => `<div class="plano-ed-ordem" data-i="${i}"><span class="plano-etapa-n">${i + 1}</span><span>${ETAPAS_PLANO[et]}</span>`
                 + `<button type="button" data-acao="osubir" ${i ? '' : 'disabled'} aria-label="Subir ${ETAPAS_PLANO[et]}">↑</button><button type="button" data-acao="odescer" ${i < 2 ? '' : 'disabled'} aria-label="Descer ${ETAPAS_PLANO[et]}">↓</button></div>`).join('') + '</section>'
             + '<section class="plano-ed-bloco"><h4>4. Limite diário (opcional)</h4>'
-            + `<label class="plano-check"><span><input type="checkbox" id="planoLimiteChk" ${r.limite ? 'checked' : ''}> No máximo <input type="number" id="planoLimite" min="1" max="500" value="${r.limite || 30}" aria-label="Máximo de questões novas por dia"> questões novas por dia</span></label></section>`;
+            + `<label class="plano-check"><span><input type="checkbox" id="planoLimiteChk" ${r.limite ? 'checked' : ''}> No máximo <input type="number" id="planoLimite" min="1" max="500" value="${r.limite || 30}" aria-label="Máximo de questões novas por dia"> questões novas por dia</span></label></section>`
+            + '<section class="plano-ed-bloco"><h4>5. Ordem das questões novas</h4><p class="desemp-nota">Quais questões entram continua igual (pelo peso de cada disciplina na prova); aqui você escolhe a ordem em que aparecem. Com o embaralhar ligado na resolução, elas vêm embaralhadas.</p>'
+            + [['prova', 'Como na prova', 'Edição mais recente primeiro, do nº 1 em direção ao 100.'], ['disciplina', 'Agrupadas por disciplina', 'Todas de uma disciplina, depois a próxima.']]
+                .map(([v, t, d]) => `<label class="plano-ordemq ${r.ordemQ === v ? 'on' : ''}"><input type="radio" name="planoOrdemQ" value="${v}" ${r.ordemQ === v ? 'checked' : ''}><span><b>${t}</b><small>${d}</small></span></label>`).join('')
+            + '</section>';
     };
     const lerCampos = () => {
         corpo.querySelectorAll('.plano-ed-prova').forEach(l => { r.provas[+l.dataset.i].data = l.querySelector('input[type=date]').value || ''; });
@@ -716,6 +727,7 @@ function abrirEdicaoPlano() {
         });
         const lim = parseInt(corpo.querySelector('#planoLimite').value);
         r.limite = corpo.querySelector('#planoLimiteChk').checked && lim > 0 ? Math.min(500, lim) : 0;
+        const oq = corpo.querySelector('input[name="planoOrdemQ"]:checked'); if (oq) r.ordemQ = oq.value;
     };
     const fechar = () => { ov.remove(); document.removeEventListener('keydown', esc, true); };
     const esc = ev => { if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); fechar(); } };
@@ -724,6 +736,7 @@ function abrirEdicaoPlano() {
         lerCampos();
         if (ev.target.type === 'time') { const t = ov.querySelector('.plano-total b'); if (t) t.textContent = `${_hm(ORDEM_DIAS.reduce((s, d) => s + minutosDoDia(r.disponibilidade, d), 0))} por semana`; }
         if (ev.target.id === 'planoLimiteChk' && ev.target.checked) ov.querySelector('#planoLimite').focus();
+        if (ev.target.name === 'planoOrdemQ') ov.querySelectorAll('.plano-ordemq').forEach(l => l.classList.toggle('on', l.contains(ev.target)));
     });
     ov.addEventListener('click', ev => {
         if (ev.target === ov) return fechar();
@@ -753,7 +766,7 @@ function abrirEdicaoPlano() {
             if (!ORDEM_DIAS.some(d => r.disponibilidade[d].length)) return msg('Marque pelo menos um dia de estudo.');
             if (corpo.querySelector('#planoLimiteChk').checked && !r.limite) return msg('Informe o número máximo de questões novas por dia.');
             progress.plano = { provas: r.provas.map(p => ({ banca: p.banca, data: p.data || '' })), prova: r.provas[0].banca, data: r.provas[0].data, priorizar: true,
-                               ordem: r.ordem.slice(), disponibilidade: JSON.parse(JSON.stringify(r.disponibilidade)), limiteDiario: r.limite || null,
+                               ordem: r.ordem.slice(), disponibilidade: JSON.parse(JSON.stringify(r.disponibilidade)), limiteDiario: r.limite || null, ordemQuestoes: r.ordemQ,
                                atualizado: new Date().toISOString() };
             setDirty(true); salvarBackup();
             fechar(); renderPlano(); atualizarMetaDoPlano();
@@ -796,7 +809,11 @@ async function _iniciarEtapaPlano(et, c) {
     planoGuiado.etapa = et;
     if (et === 'cartoes') { planoGuiado.ids = c.etapas.cartoes.ids.slice(); await abrirTelaCartoes(); iniciarSessaoCartoes(planoGuiado.ids.slice()); }
     else if (et === 'revisoes') { await abrirTelaRevisao(); document.getElementById('revIniciarBtn').click(); }
-    else { planoGuiado.lista = c.lista.slice(); await estudarGrupo(planoGuiado.lista, 'Plano de hoje'); }
+    else {
+        planoGuiado.lista = c.lista.slice();
+        if (filtros && filtros.embaralhar) planoGuiado.lista = embaralharComSemente(planoGuiado.lista, filtros.semente || 1);   /* o botão embaralhar vale também para o plano */
+        await estudarGrupo(planoGuiado.lista, 'Plano de hoje');
+    }
 }
 function _etapaTerminou() {
     const g = planoGuiado, hoje = isoDoDia(Date.now());

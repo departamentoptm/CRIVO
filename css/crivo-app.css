@@ -1640,3 +1640,23 @@ html.tema-escuro body .group-header .counts.c-bad { background-color: #3d1a1f !i
 a.guia-plantao-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
 .auth-legal.autoria { margin-top: .35rem; opacity: .85; }
 .crivo-guia-link { margin-left: .4rem; font-size: .8rem; color: var(--navy-600); white-space: nowrap; }
+
+/* ---- atualização 50: sem internet ---- */
+.faixa-sem-internet { position: sticky; top: 0; z-index: 900; background: #fff6e0; color: #7a4b00; border-bottom: 1px solid #f1d9a6; font-size: .85rem; padding: .5rem .8rem; text-align: center; line-height: 1.35; }
+.faixa-sem-internet[hidden] { display: none; }
+html.tema-escuro .faixa-sem-internet { background: #3a2c0c; color: #ffd27a; border-color: #5c4614; }
+.modal.sem-internet { max-width: 440px; width: calc(100% - 2rem); }
+.si-linha { display: flex; align-items: center; gap: .7rem; padding: .65rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.si-linha input { width: 18px; height: 18px; flex: none; }
+.si-linha small { display: block; color: var(--muted); font-size: .78rem; }
+.si-est { margin-left: auto; font-size: .78rem; color: var(--muted); text-align: right; white-space: nowrap; }
+.si-ok { color: #17663a; font-weight: 700; }
+html.tema-escuro .si-ok { color: #9fe0b5; }
+.si-barra { display: block; width: 90px; height: 7px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 3px; }
+.si-barra i { display: block; height: 100%; background: linear-gradient(90deg, var(--navy), var(--magenta)); }
+.sem-internet-botoes { display: flex; flex-direction: column; gap: .5rem; margin-top: .6rem; }
+.sem-internet-botoes .auth-btn { margin: 0; }
+.plano-ordemq { display: flex; gap: .55rem; align-items: flex-start; padding: .55rem .7rem; border: 1.5px solid var(--line-strong); border-radius: 10px; margin: .4rem 0; cursor: pointer; }
+.plano-ordemq.on { border-color: var(--navy-600); background: #f2f5fc; }
+html.tema-escuro .plano-ordemq.on { background: rgba(109,140,255,.12); }
+.plano-ordemq small { display: block; color: var(--muted); font-size: .8rem; margin-top: .1rem; font-weight: 400; }
