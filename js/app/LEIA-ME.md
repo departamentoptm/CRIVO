@@ -26,6 +26,7 @@ arquivos, carregados **nesta ordem** pelo `index.html`:
 | `21-apagar-e-recomecar.js` | apagar cartões no Painel (botão direito, seleção, todos os filtrados) e na lista do dia, com "só o cartão" ou "cartão e grifos" e Desfazer; a exclusão mais recente vence ao juntar ids antigos; "Recomeçar do zero" em Desempenho (data do recomeço vale em todas as junções; o arquivo de segurança desfaz) |
 | `22-numero-previsto-e-tags.js` | na caixinha do grifo: número do cartão previsto pelo lado (frente/verso completam o cartão mais antigo incompleto; cloze usa o próximo livre), "Último cartão" e cartões incompletos, liga/desliga "Preencher o número sozinho" (vai para o Drive); tags recolhidas com sugestões das já usadas |
 | `23-contador-de-visitas.js` | conta, como evento anônimo no GoatCounter, cada tela interna aberta (a visita à página é contada pelo count.js no index.html); nunca envia dados pessoais nem progresso |
+| `24-guia-de-plantao.js` | ligações com o Guia de Plantão (plantao.html) pelo mapa `dados/plantao-temas.json`: chip na correção, link nos pontos fracos e `index.html#plantao=…` / `#busca=…` vindos do Guia |
 | `18-busca-e-guia.js` | busca por palavras no enunciado, nas alternativas e nas correções (as edições são baixadas uma vez) e ajuda: um ❓ em cada tela com um passeio por todas as funções dela (o da tela inicial aparece sozinho na primeira visita) |
 | `12-aparencia.js` | modo escuro (fundos brancos viram escuros e letras pretas viram claras; as outras cores ficam) e tamanho da letra |
 

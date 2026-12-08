@@ -1609,6 +1609,41 @@ def t_at48_contador(page, url):
     assert page.evaluate("!!document.querySelector('script[data-goatcounter=\"https://departamentoptm.goatcounter.com/count\"]')"), "faltou o count.js no index.html"
 
 
+@teste("atualização 49: Guia de Plantão (botão, visual, endereço direto, modo escuro) e ligações com as questões")
+def t_at49_guia(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    assert page.locator("#guiaPlantaoBtnHome").is_visible(), "faltou o botão do Guia no início"
+    assert "Filipi da Silva Araujo" in page.locator(".auth-legal.autoria").inner_text()
+    base = url.rsplit("/", 1)[0] + "/"
+    g = page.context.new_page()
+    g.add_init_script("localStorage.setItem('crivo_ui', JSON.stringify({tema: 'escuro'}))")
+    g.goto(base + "plantao.html#q=Anafilaxia"); g.wait_for_timeout(2500)
+    assert g.evaluate("document.documentElement.dataset.d") == "1", "o Guia não seguiu o modo escuro do CRIVO"
+    assert g.locator("#crivoFaixa a").inner_text().startswith("← CRIVO") and "Última revisão" in g.locator("#crivoAviso").inner_text()
+    assert g.locator("#m h1").first.inner_text().strip() == "Anafilaxia", "o endereço direto não abriu a queixa"
+    assert "#plantao=Anafilaxia" in g.locator("#crivoTreinar a").get_attribute("href")
+    g.evaluate("nav('f:Pele')"); g.wait_for_timeout(300)
+    assert "#busca=Pele" in g.locator("#crivoTreinar a").get_attribute("href"), "queixa sem tema deveria abrir a busca"
+    g.close()
+    page.evaluate("Promise.all([loadManifest(), loadDisciplinas()])"); page.wait_for_timeout(800)
+    # nos testes o catálogo de temas é falso (Tema teste 1/2): o mapa do Guia aponta AVC para o Tema teste 1
+    page.evaluate("_mapaPlantao = { queixas: { AVC: ['Neurologia|Tema teste 1'] }, porTema: { 'Tema teste 1': ['AVC'] } }")
+    page.evaluate("temasPadrao.questoes['AMP-2018-Q5'] = { disciplina: 'Neurologia', tema: 'Tema teste 1' }")   # questão com correção
+    b, a, n = "AMP", "2018", "5"
+    page.evaluate(f"abrirQuestaoDoGabarito('{b}', '{a}', '{n}')"); f = quadro(page); page.wait_for_timeout(600)
+    page.wait_for_timeout(1500)
+    info = page.evaluate("(() => { const d = docDaQuestao(); const q = questoes[questaoAtualIndex]; return [q && q.url, temaDe('AMP','2018','5'), !!(d && d.getElementById('correctionContent')), !!(d && d.getElementById('crivoGuiaChip')), JSON.stringify(_mapaPlantao && _mapaPlantao.porTema)]; })()")
+    assert info[3], f"faltou o chip do Guia na correção: {info}"
+    assert "plantao.html#q=AVC" in f.locator("#crivoGuiaChip a").first.get_attribute("href")
+    page.evaluate("""() => { const el = document.getElementById('painelDesempenho'); window.__pd = el.innerHTML;
+        el.innerHTML = '<div class="desemp-linha"><span class="desemp-nome">Tema teste 1 <small>Neurologia</small></span></div>'; return linksDoGuiaNoDesempenho(); }""")
+    assert page.locator("#painelDesempenho .crivo-guia-link").count() == 1, "faltou o link do Guia nos pontos fracos"
+    page.evaluate("document.getElementById('painelDesempenho').innerHTML = window.__pd")
+    page.evaluate("location.hash = '#plantao=AVC'"); page.wait_for_timeout(2500)
+    assert page.evaluate("filtros.listaNome") == "Guia de Plantão: AVC", "o botão do Guia não abriu as questões do tema"
+    page.evaluate("restaurarFiltrosAnteriores(); _mapaPlantao = null; _carregandoMapaPlantao = null;")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1627,7 +1662,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

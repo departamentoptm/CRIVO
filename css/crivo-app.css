@@ -1635,3 +1635,8 @@ html.tema-escuro body .group-header .counts.c-bad { background-color: #3d1a1f !i
 .recomecar-acoes { display: flex; justify-content: flex-end; margin-top: .5rem; }
 .recomecar-modal input[type=text] { width: 100%; box-sizing: border-box; padding: .55rem .7rem; border: 1px solid #c9cfdf; border-radius: 8px; font-size: 1rem; margin: .4rem 0 .2rem; }
 .recomecar-erro { color: #b42318; font-size: .85rem; margin: .2rem 0 0; }
+
+/* ---- atualização 49: Guia de Plantão ---- */
+a.guia-plantao-btn { display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
+.auth-legal.autoria { margin-top: .35rem; opacity: .85; }
+.crivo-guia-link { margin-left: .4rem; font-size: .8rem; color: var(--navy-600); white-space: nowrap; }

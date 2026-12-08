@@ -1,0 +1,214 @@
+{
+ "formato": "crivo-plantao-temas",
+ "versao": 1,
+ "explicacao": "Liga cada queixa do Guia de Plantão aos temas do CRIVO (Disciplina|Tema, como em dados/temas_padrao.json). Usado no chip da correção, no botão 'Questões sobre isso' do Guia e nos pontos fracos do Desempenho. Pode editar à mão.",
+ "queixas": {
+  "Cetoacidose": [
+   "Endocrinologia|Emergências hiperglicêmicas e hipoglicemia"
+  ],
+  "Hipoglicemia e hiperglicemia": [
+   "Endocrinologia|Emergências hiperglicêmicas e hipoglicemia"
+  ],
+  "Parada cardíaca": [],
+  "Anafilaxia": [
+   "Pediatria|Doenças alérgicas e imunodeficiências"
+  ],
+  "Dor no peito e infarto": [
+   "Cardiologia|Síndrome coronariana aguda e angina"
+  ],
+  "AVC": [
+   "Neurologia|Doenças cerebrovasculares e AVC"
+  ],
+  "Convulsão": [
+   "Neurologia|Epilepsias e crises convulsivas",
+   "Pediatria|Convulsões e epilepsia na infância"
+  ],
+  "Choque e sepse": [
+   "Infectologia|Sepse, choque séptico e infecções nosocomiais",
+   "Pediatria|Sepse, choque e disfunção de múltiplos órgãos"
+  ],
+  "Potássio alto": [
+   "Nefrologia|Lesão renal aguda e distúrbios do potássio"
+  ],
+  "Intoxicação": [
+   "Pediatria|Intoxicações exógenas e acidentes na infância"
+  ],
+  "Chiado e falta de ar": [
+   "Pneumologia|Asma e doenças obstrutivas das vias aéreas",
+   "Pediatria|Asma e sibilância recorrente"
+  ],
+  "Edema agudo de pulmão": [
+   "Cardiologia|Insuficiência cardíaca"
+  ],
+  "Taquicardia": [
+   "Cardiologia|Arritmias cardíacas"
+  ],
+  "Bradicardia": [
+   "Cardiologia|Arritmias cardíacas"
+  ],
+  "Pressão muito alta": [
+   "Cardiologia|Hipertensão arterial sistêmica"
+  ],
+  "Hemorragia digestiva": [
+   "Gastroenterologia|Hemorragia digestiva alta e hipertensão portal",
+   "Gastroenterologia|Doenças anorretais e hemorragia digestiva baixa"
+  ],
+  "Trauma de tórax": [
+   "Cirurgia|Trauma torácico"
+  ],
+  "Queimadura": [
+   "Cirurgia|Queimaduras"
+  ],
+  "Cobra e escorpião": [
+   "Infectologia|Zoonoses, animais peçonhentos e acidentes por mordedura"
+  ],
+  "Mordida e picada": [
+   "Infectologia|Zoonoses, animais peçonhentos e acidentes por mordedura"
+  ],
+  "Embolia pulmonar": [
+   "Pneumologia|Tromboembolismo pulmonar e insuficiência respiratória",
+   "Cardiologia|Doenças da aorta e tromboembolismo pulmonar"
+  ],
+  "Febre na criança": [
+   "Pediatria|Urgências e emergências pediátricas"
+  ],
+  "Bronquiolite": [
+   "Pediatria|Infecções respiratórias agudas na infância"
+  ],
+  "Laringite": [
+   "Pediatria|Infecções respiratórias agudas na infância"
+  ],
+  "Desidratação da criança": [
+   "Pediatria|Diarreia aguda e distúrbios hidroeletrolíticos"
+  ],
+  "Eclâmpsia e pré-eclâmpsia": [
+   "Obstetrícia|Distúrbios hipertensivos da gestação"
+  ],
+  "Hemorragia pós-parto": [
+   "Obstetrícia|Hemorragia pós-parto e puerpério"
+  ],
+  "Sangramento na gestação": [
+   "Obstetrícia|Sangramentos da primeira metade da gestação",
+   "Obstetrícia|Descolamento prematuro de placenta e hemorragias anteparto",
+   "Obstetrícia|Placenta prévia e acretismo placentário"
+  ],
+  "Parto na unidade": [
+   "Obstetrícia|Assistência ao trabalho de parto e mecanismo de parto"
+  ],
+  "Pré-natal": [
+   "Obstetrícia|Pré-natal e adaptações fisiológicas da gestação",
+   "Obstetrícia|Infecções na gestação e sorologias pré-natais"
+  ],
+  "Dengue": [
+   "Infectologia|Arboviroses e doenças virais"
+  ],
+  "Cefaleia": [
+   "Neurologia|Cefaleias e síndromes dolorosas craniofaciais"
+  ],
+  "Tontura e vertigem": [
+   "Otorrinolaringologia|Vertigem e distúrbios vestibulares"
+  ],
+  "Desmaio e queda": [
+   "Cardiologia|Síncope e avaliação cardiovascular pré-operatória"
+  ],
+  "Dor abdominal": [
+   "Cirurgia|Abdome agudo inflamatório e peritonite",
+   "Cirurgia|Apendicite aguda"
+  ],
+  "Pancreatite": [
+   "Gastroenterologia|Pancreatite aguda e crônica",
+   "Cirurgia|Pancreatite e vias biliares"
+  ],
+  "Icterícia": [
+   "Gastroenterologia|Litíase biliar e colestase",
+   "Hepatologia|Hepatites virais agudas e crônicas"
+  ],
+  "Infecção urinária": [
+   "Nefrologia|Infecções do trato urinário e nefrite intersticial",
+   "Urologia|Infecções do trato urinário e hiperplasia prostática benigna",
+   "Pediatria|Infecção do trato urinário e nefropatias"
+  ],
+  "Cólica renal": [
+   "Urologia|Litíase urinária e cólica renal",
+   "Nefrologia|Nefrolitíase e distúrbios metabólicos"
+  ],
+  "Corrimento e IST": [
+   "Ginecologia|Infecções vulvovaginais e corrimento vaginal",
+   "Ginecologia|Doenças sexualmente transmissíveis e HPV"
+  ],
+  "Sífilis": [
+   "Infectologia|Infecções sexualmente transmissíveis e sífilis"
+  ],
+  "Pneumonia": [
+   "Pneumologia|Pneumonias e infecções respiratórias",
+   "Pediatria|Pneumonias e complicações pleurais"
+  ],
+  "Tuberculose": [
+   "Pneumologia|Tuberculose e micobacterioses",
+   "Infectologia|Tuberculose e micobactérias"
+  ],
+  "Sinusite": [
+   "Otorrinolaringologia|Rinossinusites agudas e crônicas"
+  ],
+  "Dor de ouvido": [
+   "Otorrinolaringologia|Otites médias e complicações"
+  ],
+  "Dor de garganta": [
+   "Otorrinolaringologia|Faringites e infecções das vias aéreas superiores"
+  ],
+  "Olho vermelho": [
+   "Oftalmologia|Infecções e inflamações oculares e orbitárias"
+  ],
+  "Ferimento e trauma craniano": [
+   "Cirurgia|Trauma cranioencefálico e raquimedular",
+   "Neurologia|Neurotraumatologia e hipertensão intracraniana",
+   "Cirurgia|Cicatrização, feridas e infecção cirúrgica"
+  ],
+  "Ortopedia": [
+   "Ortopedia|Trauma ortopédico e fraturas"
+  ],
+  "Dor nas costas": [
+   "Ortopedia|Lombalgia e patologias da coluna"
+  ],
+  "Dor na perna": [
+   "Cirurgia|Doença venosa e tromboembolismo",
+   "Cirurgia|Doença arterial periférica e aneurismas"
+  ],
+  "Sangramento vaginal": [
+   "Ginecologia|Sangramento uterino anormal e hemorragia disfuncional"
+  ],
+  "Contracepção": [
+   "Ginecologia|Contracepção e métodos anticoncepcionais"
+  ],
+  "Ansiedade e depressão": [
+   "Psiquiatria|Transtornos de ansiedade e transtorno obsessivo-compulsivo",
+   "Psiquiatria|Transtornos do humor: depressão e transtorno bipolar"
+  ],
+  "Álcool e drogas": [
+   "Psiquiatria|Transtornos por uso de substâncias e dependência química"
+  ],
+  "Exposição ao HIV": [
+   "Infectologia|HIV e infecções oportunistas"
+  ],
+  "HIV": [
+   "Infectologia|HIV e infecções oportunistas"
+  ],
+  "Hipertensão": [
+   "Cardiologia|Hipertensão arterial sistêmica"
+  ],
+  "Diabetes": [
+   "Endocrinologia|Tratamento do diabetes mellitus e complicações crônicas",
+   "Endocrinologia|Diabetes mellitus: diagnóstico, rastreamento e classificação"
+  ],
+  "Asma e DPOC de rotina": [
+   "Pneumologia|Asma e doenças obstrutivas das vias aéreas",
+   "Pneumologia|Doença pulmonar obstrutiva crônica e enfisema"
+  ],
+  "Cuidados paliativos": [
+   "Medicina Preventiva|Cuidados paliativos e diretivas antecipadas de vontade"
+  ],
+  "Insuficiência cardíaca de rotina": [
+   "Cardiologia|Insuficiência cardíaca"
+  ]
+ }
+}

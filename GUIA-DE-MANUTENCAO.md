@@ -115,3 +115,15 @@ sincronização a todos, siga `GUIA-GOOGLE-DRIVE.md`).
 Ao sair da gestão, transfira ao próximo responsável: acesso de administrador ao repositório no GitHub, à conta
 do DeepSeek (e ao saldo), aos três formulários e planilhas do Google, e a este guia. Combine uma sessão de 1 hora
 para rodar juntos a rotina semanal.
+
+
+## Guia de Plantão (plantao.html)
+
+O Guia é editado fora do repositório, num arquivo HTML único. Para publicar uma versão nova:
+
+```
+python3 ferramentas/publicar_guia.py ~/Downloads/Guia_de_Plantao.html
+git add -A && git commit -m "Guia de Plantão: nova versão" && git push
+```
+
+O script grava `plantao.html` com o visual do CRIVO, a faixa de volta, a autoria, o aviso (com a data do dia), o contador de visitas e as ligações com as questões; troca a versão do `sw.js` (os aparelhos baixam o Guia novo e o guardam para uso sem internet) e atualiza a lista de fontes no `sobre.html`. As partes acrescentadas ficam em `ferramentas/guia/`. A ligação de cada queixa com os temas das questões fica em `dados/plantao-temas.json` e pode ser editada à mão (o nome da queixa precisa ser igual ao do Guia; o tema, igual ao de `dados/temas_padrao.json`).

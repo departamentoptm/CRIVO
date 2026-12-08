@@ -1,0 +1,22 @@
+/* CRIVO: camada de aparência aplicada sobre o Guia de Plantão */
+:root{--bg:#f3f5fb;--card:#fff;--tx:#1b2445;--mu:#66708f;--ln:#e3e8f4;--ac:#2b3f9a;--rt:#b4232a;--rb:#fdecee;--at:#8a5300;--ab:#fff3d6;--gt:#17663a;--gb:#e3f5ea}
+:root[data-d="1"]{--bg:#0e1330;--card:#161d42;--tx:#e6e9f5;--mu:#a7aecb;--ln:#2a3363;--ac:#8fa6ff;--rt:#ffb3b8;--rb:#3d1a22;--at:#ffd27a;--ab:#3a2c0c;--gt:#9fe0b5;--gb:#15362a}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:linear-gradient(90deg,#1a2a6c,#A63268) top/100% 4px no-repeat,var(--bg)!important;padding-top:calc(.5rem + 4px)!important}
+.c{border-radius:14px;box-shadow:0 1px 2px rgba(17,28,85,.06),0 2px 8px rgba(17,28,85,.05);border-color:var(--ln)}
+:root[data-d="1"] .c{box-shadow:none}
+.ic{border-radius:14px;border-color:var(--ln);box-shadow:0 1px 2px rgba(17,28,85,.06);transition:transform .15s,box-shadow .15s}
+.ic:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(17,28,85,.12)}
+.ic.R{border-color:#e7b3bf;background:linear-gradient(180deg,var(--card),#fff4f6)}
+:root[data-d="1"] .ic.R{background:linear-gradient(180deg,var(--card),#2a1730);border-color:#5a2a44}
+button,input,select{border-radius:10px}
+h1,h2{color:var(--tx)} h1{font-weight:800;letter-spacing:-.01em}
+:root:not([data-d="1"]) h1{color:#1a2a6c}
+.f{color:var(--ac)}
+#crivoFaixa{display:flex;align-items:center;gap:.6rem;max-width:60rem;margin:0 auto;padding:.45rem .75rem 0;font-size:.85rem;color:var(--mu)}
+#crivoFaixa a{color:var(--ac);font-weight:700;text-decoration:none;white-space:nowrap}
+#crivoFaixa .autor{margin-left:auto;text-align:right}
+#crivoAviso{max-width:60rem;margin:.5rem auto 0;padding:0 .75rem}
+#crivoAviso div{font-size:.8rem;color:var(--mu);background:var(--card);border:1px solid var(--ln);border-left:4px solid #A63268;border-radius:10px;padding:.45rem .7rem;line-height:1.4}
+#crivoTreinar{border-left:4px solid #2b3f9a}
+#crivoTreinar .crivo-treinar{display:inline-block;font-weight:700;color:var(--ac);text-decoration:none;padding:.3rem 0}

@@ -129,6 +129,7 @@ const GUIAS = {
         ['#planoHome', 'Plano de hoje', 'Quantos dias faltam para a prova principal e quanto do plano de hoje você já fez (cartões, revisões e questões novas). O botão passa por tudo na ordem do seu plano; tocar na contagem abre o plano.'],
         ['#revisaoBtnHome', 'Revisão espaçada', 'As questões que você errou ou classificou como Difícil voltam no dia certo, calculado pelo FSRS (o algoritmo do Anki).'],
         ['#cartoesBtnHome', 'Cartões dos grifos', 'Os trechos que você grifa viram cartões de memorização (frente e verso ou cloze), revisados aqui no mesmo esquema do Anki.'],
+        ['#guiaPlantaoBtnHome', 'Guia de Plantão', 'Condutas e prescrições para as queixas mais comuns e graves do plantão, com doses pelo peso e as páginas das fontes. Funciona sem internet depois do primeiro acesso. Na correção, o chip 🚑 abre a queixa do tema; no Guia, "Questões sobre isso" traz as questões do tema.'],
         ['#viewProgressBtn', 'Meu gabarito', 'Todas as suas respostas por banca e edição, com acertos e erros. Dá para refazer grupos de questões e ver o que você fez num dia.'],
         ['#simuladoBtnHome', 'Simulado', 'Monte uma prova com a quantidade de questões e o tempo que quiser; a correção aparece só no fim.'],
         ['#desempenhoBtnHome', 'Desempenho e plano', 'Acerto por disciplina e tema, pontos fracos, mapas de calor, estatísticas dos cartões e o plano de estudo até a data da prova.'],
