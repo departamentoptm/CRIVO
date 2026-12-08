@@ -28,6 +28,7 @@ arquivos, carregados **nesta ordem** pelo `index.html`:
 | `23-contador-de-visitas.js` | conta, como evento anônimo no GoatCounter, cada tela interna aberta (a visita à página é contada pelo count.js no index.html); nunca envia dados pessoais nem progresso |
 | `24-guia-de-plantao.js` | ligações com o Guia de Plantão (plantao.html) pelo mapa `dados/plantao-temas.json`: chip na correção, link nos pontos fracos e `index.html#plantao=…` / `#busca=…` vindos do Guia |
 | `25-sem-internet.js` | liga o `sw.js` (guarda o que é aberto e usa a cópia sem internet), guarda a estrutura do site, faixa "Sem internet" e janela "📥 Usar sem internet" (baixa provas, correções, imagens e o Guia; apaga o que foi guardado) |
+| `26-drive-sem-sustos.js` | guarda a autorização do Google no aparelho enquanto vale (1 h), aviso flutuante "Não salvo na nuvem" só depois de 1 dia sem salvar, e o botão do Guia sem janela do Google nem "Sair do site?" |
 | `18-busca-e-guia.js` | busca por palavras no enunciado, nas alternativas e nas correções (as edições são baixadas uma vez) e ajuda: um ❓ em cada tela com um passeio por todas as funções dela (o da tela inicial aparece sozinho na primeira visita) |
 | `12-aparencia.js` | modo escuro (fundos brancos viram escuros e letras pretas viram claras; as outras cores ficam) e tamanho da letra |
 

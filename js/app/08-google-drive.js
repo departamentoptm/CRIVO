@@ -409,7 +409,8 @@ window.addEventListener('pagehide', driveEnvioRapido);
 logoutBtn.addEventListener('click', driveEnvioRapido, true);   /* antes de o progresso ser limpo */
 
 /* durante o uso: renova a autorização num toque do aluno e sincroniza periodicamente */
-function driveRenovarSeNecessario() {
+function driveRenovarSeNecessario(e) {
+    if (e && e.target && e.target.closest && e.target.closest('#guiaPlantaoBtnHome')) return;   /* saindo para o Guia: não abre a janela do Google */
     if (!currentRA || !driveAtivo || !driveConfigurado() || driveSincronizando) return;
     const expirando = !driveTok || Date.now() > driveTokExp - 5 * 60000;
     if (!expirando || Date.now() - driveUltimaTentativa < 3 * 60000) return;

@@ -1,9 +1,8 @@
-/* CRIVO (atualização 49): o Guia abre no modo escuro quando o CRIVO está no modo escuro */
+/* CRIVO (atualização 51): o Guia sempre abre no modo escuro; dá para mudar dentro dele, e na próxima vez abre escuro de novo */
 (function () {
     try {
-        var crivo = JSON.parse(localStorage.getItem('crivo_ui') || '{}');
         var guia = JSON.parse(localStorage.gp2c || '{}');
-        guia.d = crivo.tema === 'escuro' ? 1 : 0;
+        guia.d = 1;
         localStorage.gp2c = JSON.stringify(guia);
     } catch (e) {}
 })();

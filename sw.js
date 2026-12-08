@@ -5,7 +5,7 @@
      resposta; sem internet (ou se a internet demorar mais de 8 s), usa a cópia guardada. Assim tudo o que você abre
      fica disponível offline e se atualiza sozinho quando há conexão.
    - Outros sites (Google Drive, contador de visitas) passam direto, sem cópia. */
-const VERSAO_GUIA = 'guia-479970c157cd';
+const VERSAO_GUIA = 'guia-4fe016d63731';
 const CACHE_SITE = 'crivo-site';
 const ehGuia = url => new URL(url).pathname.endsWith('/plantao.html');
 

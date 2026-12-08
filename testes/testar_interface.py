@@ -733,7 +733,7 @@ def t_indicador(page, url):
     sobrepoe = a["x"] < b["x"] + b["width"] and b["x"] < a["x"] + a["width"] and a["y"] < b["y"] + b["height"] and b["y"] < a["y"] + a["height"]
     assert not sobrepoe, "o indicador cobre o botão Anterior"
     assert not page.is_visible("#nuvemAviso"), "o aviso flutuante não deve aparecer quando está salvo"
-    page.evaluate("mostrarIndicadorDrive('reconectar')")
+    page.evaluate("window.__us = driveUltimoSalvo; driveUltimoSalvo = Date.now() - 2 * 86400000; mostrarIndicadorDrive('reconectar')")   # desde a 51: só depois de 1 dia sem salvar
     assert page.is_visible("#nuvemAviso") and "reconectar" in page.inner_text("#nuvemAviso"), "o aviso de autorização expirada não apareceu"
     caixa = page.locator("#nuvemAviso").bounding_box()
     page.evaluate("window._recon = 0; window._sd = sincronizarDrive; sincronizarDrive = async () => { window._recon++; window._pilha = new Error().stack; }; 0")
@@ -749,7 +749,7 @@ def t_indicador(page, url):
     page.evaluate("document.body.classList.add('rodape-oculto'); mostrarIndicadorDrive('salvo')")
     assert not page.is_visible("#nuvemAviso"), "salvo: o aviso deveria sumir"
     assert page.is_visible("#nuvemBarra") and not page.is_visible("#nuvemBarra .nuvem-txt"), "barra minimizada: só o ícone"
-    page.evaluate("document.body.classList.remove('rodape-oculto'); localStorage.removeItem('crivo_aviso_pos'); driveAtivo = false; mostrarIndicadorDrive()")
+    page.evaluate("document.body.classList.remove('rodape-oculto'); localStorage.removeItem('crivo_aviso_pos'); driveAtivo = false; driveUltimoSalvo = window.__us || 0; mostrarIndicadorDrive()")
 
 
 @teste("página da questão: banca - edição - disciplina abaixo do número; histórico com os três tempos")
@@ -1716,6 +1716,49 @@ def t_at50_sem_internet(page, url):
         ctx.close()
 
 
+@teste("atualização 51: autorização do Google guardada por 1 h, aviso só depois de 1 dia, Guia sem 'Sair do site?' e sempre escuro")
+def t_at51_drive(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    r = page.evaluate("""() => {
+        const antes = [driveTok, driveTokExp];
+        driveTok = null; driveTokExp = 0;
+        localStorage.setItem(CHAVE_TOKEN_DRIVE, JSON.stringify({ tok: 'tok-teste', exp: Date.now() + 30 * 60000 }));
+        const ok = restaurarTokenDrive() && driveTok === 'tok-teste';
+        driveTok = null; driveTokExp = 0;
+        localStorage.setItem(CHAVE_TOKEN_DRIVE, JSON.stringify({ tok: 'velho', exp: Date.now() - 1000 }));
+        const venceu = !restaurarTokenDrive() && !driveTok && !localStorage.getItem(CHAVE_TOKEN_DRIVE);
+        [driveTok, driveTokExp] = antes;
+        return { ok, venceu };
+    }""")
+    assert r["ok"], "a autorização guardada não foi aproveitada"
+    assert r["venceu"], "a autorização vencida deveria ser descartada"
+    vis = page.evaluate("""() => {
+        const antes = [driveAtivo, driveUltimoSalvo];
+        driveAtivo = true;
+        driveUltimoSalvo = Date.now() - 3600000; mostrarIndicadorDrive('reconectar');
+        const recente = !document.getElementById('nuvemAviso').hidden;
+        driveUltimoSalvo = Date.now() - 2 * 86400000; mostrarIndicadorDrive('reconectar');
+        const velho = !document.getElementById('nuvemAviso').hidden;
+        mostrarIndicadorDrive('offline');
+        const off = !document.getElementById('nuvemAviso').hidden;
+        [driveAtivo, driveUltimoSalvo] = antes; mostrarIndicadorDrive('salvo');
+        return { recente, velho, off };
+    }""")
+    assert not vis["recente"], "o aviso não deveria aparecer com menos de 1 dia sem salvar"
+    assert vis["velho"], "o aviso deveria aparecer depois de 1 dia sem salvar"
+    assert not vis["off"], "sem internet basta a faixa do topo"
+    dialogos = []
+    page.on("dialog", lambda d: dialogos.append(d.type))
+    page.evaluate("driveAtivo = true; driveUltimaAssinatura = 'diferente'")
+    page.click("#guiaPlantaoBtnHome"); page.wait_for_load_state(); page.wait_for_timeout(1500)
+    assert "plantao.html" in page.url, "o botão não abriu o Guia"
+    assert "beforeunload" not in dialogos, "apareceu 'Sair do site?' ao abrir o Guia"
+    page.evaluate("localStorage.setItem('crivo_ui', JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('crivo_ui') || '{}'), { tema: 'claro' })))")
+    page.reload(); page.wait_for_timeout(2000)
+    assert page.evaluate("document.documentElement.dataset.d") == "1", "o Guia deveria abrir no modo escuro"
+    page.goto(url + "index.html"); page.wait_for_selector("#startBtnHome", state="visible", timeout=20000)
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1734,7 +1777,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

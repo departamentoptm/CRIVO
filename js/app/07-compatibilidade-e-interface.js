@@ -172,6 +172,8 @@ window.addEventListener('DOMContentLoaded', async () => {
 });
 window.addEventListener('beforeunload', (e) => {
     /* avisa só se a última gravação no navegador falhou ou se há alterações ainda não enviadas ao Drive */
+    /* indo para o Guia de Plantão: o progresso já está salvo no aparelho e o Drive recebe depois (atualização 51) */
+    if (window.__semAvisoDeSaida) { window.__semAvisoDeSaida = false; pausarTimer(); return; }
     let pendenteDrive = false;
     try { pendenteDrive = !!(driveAtivo && driveAssinatura() !== driveUltimaAssinatura); } catch {}
     if (gravacaoFalhou || pendenteDrive) { e.preventDefault(); e.returnValue = ''; return ''; }
