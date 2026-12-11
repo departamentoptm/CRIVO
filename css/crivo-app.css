@@ -1660,3 +1660,9 @@ html.tema-escuro .si-ok { color: #9fe0b5; }
 .plano-ordemq.on { border-color: var(--navy-600); background: #f2f5fc; }
 html.tema-escuro .plano-ordemq.on { background: rgba(109,140,255,.12); }
 .plano-ordemq small { display: block; color: var(--muted); font-size: .8rem; margin-top: .1rem; font-weight: 400; }
+
+/* ---- atualização 52: continuar o plano ---- */
+.plano-home .plano-onde { display: block; font-weight: 500; font-size: .78rem; opacity: .92; margin-top: .1rem; }
+.plano-home .plano-inicio-btn { margin: .1rem 0 0; width: 100%; }
+.plano-home .plano-inicio-btn small { font-weight: 500; }
+.plano-home .plano-inicio-btn[hidden] { display: none; }

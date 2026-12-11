@@ -126,7 +126,7 @@ const GUIA_KEY = 'crivo_guia_visto';
 const GUIAS = {
     inicio: { tela: 'authScreen', passos: [
         ['#startBtnHome', 'Resolver questões', 'Abre as questões. Na barra de cima você escolhe banca, edição e disciplina. Dentro da resolução, o ❓ explica cada botão.'],
-        ['#planoHome', 'Plano de hoje', 'Quantos dias faltam para a prova principal e quanto do plano de hoje você já fez (cartões, revisões e questões novas). O botão passa por tudo na ordem do seu plano; tocar na contagem abre o plano.'],
+        ['#planoHome', 'Plano de hoje', 'Quantos dias faltam para a prova principal e quanto do plano de hoje você já fez (cartões, revisões e questões novas). O botão passa por tudo na ordem do seu plano; depois de começar, ele continua de onde você parou, e "Começar do início" recomeça pela primeira etapa. Tocar na contagem abre o plano.'],
         ['#revisaoBtnHome', 'Revisão espaçada', 'As questões que você errou ou classificou como Difícil voltam no dia certo, calculado pelo FSRS (o algoritmo do Anki).'],
         ['#cartoesBtnHome', 'Cartões dos grifos', 'Os trechos que você grifa viram cartões de memorização (frente e verso ou cloze), revisados aqui no mesmo esquema do Anki.'],
         ['#semInternetBtnHome', 'Usar sem internet', 'Baixa as provas escolhidas (questões, correções e imagens) e o Guia de Plantão para estudar sem internet. O que você abre já fica guardado sozinho; com internet, tudo se atualiza.'],
@@ -143,7 +143,7 @@ const GUIAS = {
         ['#ajudaBtn', 'Ajuda', 'Em cada tela há um ❓ que explica as funções dela. Este botão mostra este passeio de novo.'],
     ] },
     resolucao: { tela: 'resolvingScreen', passos: [
-        ['#questionFrame', 'A questão', 'Toque numa alternativa e em "Confirmar Resposta". Aparecem o resultado e a correção comentada. Depois, classifique como Difícil, Bom ou Fácil: isso define quando a questão volta na revisão espaçada.'],
+        ['#questionFrame', 'A questão', 'Toque numa alternativa e em "Confirmar Resposta". Aparecem o resultado e a correção comentada. Depois, escolha Errei, Difícil, Bom ou Fácil (a escolha é necessária para seguir): isso define quando a questão volta na revisão espaçada.'],
         ['#grupoAviso', 'Grupo de questões', 'Você está num grupo (plano de hoje, busca, pontos fracos, Meu gabarito…). O × volta aos filtros que você usava antes.'],
         ['#homeBtn', 'Início', 'Volta para a tela inicial. O progresso já está salvo.'],
         ['#progressBtnResolving', 'Meu gabarito', 'Abre as suas respostas por banca e edição.'],

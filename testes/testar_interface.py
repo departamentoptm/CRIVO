@@ -1759,6 +1759,90 @@ def t_at51_drive(page, url):
     page.goto(url + "index.html"); page.wait_for_selector("#startBtnHome", state="visible", timeout=20000)
 
 
+@teste("atualização 52: revisão com a mesma resposta em outro dia é gravada, avaliação obrigatória (com Errei) e continuar o plano de onde parou")
+def t_at52_revisao_e_plano(page, url):
+    page.evaluate("showHome(); showScreen(authScreen)")
+    r = page.evaluate("""() => {
+        const conta = q => progress.registro.filter(e => e.prova === 'AMP' && e.ano === '2018' && e.questao === q && e.acao === 'confirmou').length;
+        progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && ['7', '8'].includes(e.questao)));
+        progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && ['7', '8'].includes(e.questao)));
+        const ha = n => new Date(Date.now() - n * 86400000).toISOString();
+        progress.registro.push({ data: ha(3), prova: 'AMP', ano: '2018', questao: '7', acao: 'confirmou', opcao: 'A', correta: 'B' });
+        saveProgressForQuestion('AMP', '2018', '7', { selected: 'A', correct: 'B' });
+        const mesmaResposta = conta('7');
+        saveProgressForQuestion('AMP', '2018', '7', { selected: 'A', correct: 'B' });
+        const toqueDuplo = conta('7');
+        _cartoesCache = null; cartoesRevisao();
+        const hoje = _diaLocal(_respDoDia.get('AMP|2018|7').t) === _diaLocal(Date.now());
+        progress.registro.push({ data: ha(3), prova: 'AMP', ano: '2018', questao: '8', acao: 'confirmou', opcao: 'A', correta: 'B' });
+        _cartoesCache = null; const antes = cartoesRevisao().get('AMP|2018|8').proxima;
+        progress.avaliacoes.push({ data: ha(2), prova: 'AMP', ano: '2018', questao: '8', nota: 4 });
+        _cartoesCache = null; const depois = cartoesRevisao().get('AMP|2018|8').proxima;
+        progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && ['7', '8'].includes(e.questao)));
+        progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && ['7', '8'].includes(e.questao)));
+        progress.estado.AMP && progress.estado.AMP['2018'] && (delete progress.estado.AMP['2018']['7']);
+        _cartoesCache = null;
+        return { mesmaResposta, toqueDuplo, hoje, antes, depois };
+    }""")
+    assert r["mesmaResposta"] == 2, f"a revisão com a mesma resposta em outro dia não foi gravada: {r}"
+    assert r["toqueDuplo"] == 2, "o toque duplo deveria ser ignorado"
+    assert r["hoje"], "a revisão de hoje deveria contar"
+    assert r["antes"] == r["depois"], "uma nota sem resposta no mesmo dia não pode mudar a revisão antiga"
+
+    # avaliação obrigatória
+    page.evaluate("""window.__avaliacaoLivreNosTestes = false;
+        progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
+        progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
+        if (progress.estado.AMP && progress.estado.AMP['2018']) delete progress.estado.AMP['2018']['5']; _cartoesCache = null;""")
+    try:
+        page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '5')"); page.wait_for_timeout(800)
+        f = quadro(page)
+        certa = page.evaluate("(async () => { const ed = await CrivoRender.carregarEdicao('AMP', '2018'); const q = ed.questoes.find(x => String(x.numero) === '5'); return q.gabarito || q.resposta || ''; })()")
+        ops = f.locator(".option")
+        errada = next(i for i in range(ops.count()) if not ops.nth(i).inner_text().strip().upper().startswith(str(certa).upper()))
+        ops.nth(errada).click(); f.locator("#submitBtn").click(); page.wait_for_timeout(700)
+        idx = page.evaluate("questaoAtualIndex")
+        page.evaluate("document.getElementById('nextBtn').disabled = false"); page.click("#nextBtn"); page.wait_for_timeout(400)
+        assert page.evaluate("questaoAtualIndex") == idx, "avançou sem escolher a dificuldade"
+        assert "dificuldade" in page.inner_text("#crivoToast"), "faltou o aviso para escolher a dificuldade"
+        page.evaluate("showScreen(authScreen)")
+        assert not page.evaluate("resolvingScreen.classList.contains('hidden')"), "saiu da questão sem escolher a dificuldade"
+        assert f.locator('#crivoRevisao button[data-nota="1"]').is_visible(), "depois de um erro deveria aparecer 'Errei'"
+        f.locator('#crivoRevisao button[data-nota="1"]').click(); page.wait_for_timeout(400)
+        assert page.evaluate("progress.avaliacoes.some(a => a.prova === 'AMP' && a.ano === '2018' && a.questao === '5' && a.nota === 1)")
+        page.evaluate("showScreen(authScreen)")
+        assert page.evaluate("resolvingScreen.classList.contains('hidden')"), "depois de escolher, deveria poder sair"
+    finally:
+        page.evaluate("""window.__avaliacaoLivreNosTestes = true;
+            progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
+            progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
+            if (progress.estado.AMP && progress.estado.AMP['2018']) delete progress.estado.AMP['2018']['5']; _cartoesCache = null; showHome(); showScreen(authScreen);""")
+
+    # continuar o plano de onde parou
+    r = page.evaluate("""async () => {
+        window.__plAntes = progress.plano; window.__phAntes = progress.planoHoje;
+        const disp = {}; for (let d = 0; d < 7; d++) disp[d] = [{ ini: '00:00', fim: '23:59' }];
+        const b = Object.keys(exams).sort()[0];
+        progress.plano = { provas: [{ banca: b, data: somarDias(isoDoDia(Date.now()), 60) }], prova: b, data: somarDias(isoDoDia(Date.now()), 60), priorizar: true,
+                           ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, limiteDiario: 6, atualizado: new Date().toISOString() };
+        progress.planoHoje = null;
+        showHome(); showScreen(authScreen); atualizarMetaDoPlano();
+        const antes = [document.getElementById('planoHomeBtn').textContent, document.getElementById('planoInicioBtn').hidden];
+        planoGuiado = { i: -1 }; await _iniciarEtapaPlano('novas', calcularPlano(progress.plano));
+        const marcado = progress.planoHoje && progress.planoHoje.dia === isoDoDia(Date.now()) && progress.planoHoje.etapa === 'novas';
+        planoGuiado = null; restaurarFiltrosAnteriores(); showHome(); showScreen(authScreen); atualizarMetaDoPlano();
+        const depois = [document.getElementById('planoHomeBtn').textContent, document.getElementById('planoInicioBtn').hidden];
+        progress.planoHoje.dia = somarDias(isoDoDia(Date.now()), -1); atualizarMetaDoPlano();
+        const amanha = [document.getElementById('planoHomeBtn').textContent, document.getElementById('planoInicioBtn').hidden];
+        return { antes, marcado, depois, amanha };
+    }""")
+    assert r["antes"][0].startswith("▶ Estudar o plano de hoje") and r["antes"][1], f"antes de começar: {r['antes']}"
+    assert r["marcado"], "não guardou onde parou"
+    assert r["depois"][0].startswith("▶ Continuar de onde parei") and "questão" in r["depois"][0] and not r["depois"][1], f"depois de começar: {r['depois']}"
+    assert r["amanha"][0].startswith("▶ Estudar o plano de hoje") and r["amanha"][1], f"no dia seguinte: {r['amanha']}"
+    page.evaluate("progress.plano = window.__plAntes; progress.planoHoje = window.__phAntes; setDirty(true); salvarBackup(); atualizarMetaDoPlano();")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1767,6 +1851,7 @@ def main():
         for largura, nome in ((1280, "computador"), (390, "celular")):
             print(f"--- {nome} ({largura}px)")
             ctx = nav.new_context(viewport={"width": largura, "height": 800})
+            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
             ctx.route("**/*", lambda r: r.abort() if not r.request.url.startswith(url) and not r.request.url.startswith(("blob:", "data:", "about:")) else r.continue_())
             fake = temas_de_teste()
             ctx.route("**/dados/temas_padrao.json", lambda r: r.fulfill(status=200, content_type="application/json", body=fake))
@@ -1777,7 +1862,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

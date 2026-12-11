@@ -330,8 +330,10 @@
             const n = b.getAttribute('data-nota');
             b.querySelector('small').textContent = p.intervalos && p.intervalos[n] ? ' · ' + p.intervalos[n] : '';
             b.classList.toggle('escolhida', String(p.escolhida) === n);
+            if (n === '1') b.hidden = !(p.intervalos && p.intervalos[1]);
         });
         document.getElementById('crivoRevisaoMsg').textContent = p.mensagem || '';
+        if (p.escolhida) rv.classList.remove('pendente');
         rv.hidden = false;
     }
 
@@ -369,6 +371,10 @@
         .crivo-revisao-botoes button { flex: 1 1 120px; padding: 10px 12px; border-radius: 10px; cursor: pointer;
             font-size: 15px; font-weight: 600; border: 2px solid; background: #fff; }
         .crivo-revisao-botoes button small { font-weight: 400; font-size: 12px; }
+        .crivo-revisao-botoes button[hidden] { display: none; }
+        .crivo-revisao-botoes button[data-nota="1"] { color: #b91c1c; border-color: #ef4444; }
+        .crivo-revisao-botoes button.escolhida[data-nota="1"] { background: #ef4444; color: #fff; }
+        .crivo-revisao.pendente { box-shadow: 0 0 0 3px #f5b400; }
         .crivo-revisao-botoes button[data-nota="2"] { color: #b45309; border-color: #f59e0b; }
         .crivo-revisao-botoes button[data-nota="3"] { color: #15803d; border-color: #22c55e; }
         .crivo-revisao-botoes button[data-nota="4"] { color: #1d4ed8; border-color: #3b82f6; }
@@ -698,6 +704,7 @@ ${CSS_EXTRA}
             ${anulada ? '' : `<div class="crivo-revisao" id="crivoRevisao" hidden>
                 <div class="crivo-revisao-titulo">Como foi esta questão para você?</div>
                 <div class="crivo-revisao-botoes">
+                    <button type="button" data-nota="1" onclick="classificar(1)" hidden>Errei<small></small></button>
                     <button type="button" data-nota="2" onclick="classificar(2)">Difícil<small></small></button>
                     <button type="button" data-nota="3" onclick="classificar(3)">Bom<small></small></button>
                     <button type="button" data-nota="4" onclick="classificar(4)">Fácil<small></small></button>

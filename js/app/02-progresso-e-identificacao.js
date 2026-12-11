@@ -19,7 +19,9 @@ function saveProgressForQuestion(exam, year, num, data) {
     for (let i = progress.registro.length - 1; i >= 0; i--) {
         const u = progress.registro[i];
         if (u.prova === ev.prova && u.ano === ev.ano && u.questao === ev.questao) {
-            if (u.acao === ev.acao && u.opcao === ev.opcao && u.correta === ev.correta) return;
+            /* só ignora o toque duplo (a mesma resposta de novo em poucos segundos). Antes da atualização 52, a mesma
+               alternativa num outro dia também era ignorada, e a revisão daquele dia se perdia. */
+            if (u.acao === ev.acao && u.opcao === ev.opcao && u.correta === ev.correta && Math.abs(agora - new Date(u.data)) < 10000) return;
             break;
         }
     }
@@ -166,6 +168,7 @@ function normalizar(d) {
                 grifosApagados: (d.grifosApagados && typeof d.grifosApagados === 'object') ? d.grifosApagados : {},
                 plano: (d.plano && typeof d.plano === 'object') ? d.plano : null,
                 metaDiaria: (d.metaDiaria && typeof d.metaDiaria === 'object') ? d.metaDiaria : null,
+                planoHoje: (d.planoHoje && typeof d.planoHoje === 'object') ? d.planoHoje : null,
                 preferencias: (d.preferencias && typeof d.preferencias === 'object') ? d.preferencias : null,
                 leituras: (d.leituras && typeof d.leituras === 'object') ? d.leituras : {},
                 simulados: Array.isArray(d.simulados) ? d.simulados : [] };
@@ -299,6 +302,7 @@ function exportarProgresso() {
         grifosApagados: progress.grifosApagados || {},
         plano: progress.plano || null,
         metaDiaria: progress.metaDiaria || null,
+        planoHoje: progress.planoHoje || null,
         preferencias: progress.preferencias || null,
         leituras: progress.leituras || {},
         simulados: progress.simulados || [],

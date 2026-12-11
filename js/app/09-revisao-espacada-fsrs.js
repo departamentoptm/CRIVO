@@ -89,6 +89,9 @@ function cartoesRevisao() {
         if (ev.nota) {
             /* a classificação refaz a revisão do dia a partir do estado anterior a ela */
             if (!u) continue;
+            /* a classificação vale para a resposta que ela acompanha: sem resposta nas 18 h anteriores, é ignorada
+               (antes da atualização 52, uma revisão não gravada fazia a nota cair numa resposta antiga) */
+            if (ev.t - u.t > 18 * 3600000) continue;
             u.nota = ev.nota;
             cartoes.set(ev.k, fsrsRevisar(u.antes ? { ...u.antes } : null, notaFsrs(ev.nota, u.certa), u.t));
             continue;
@@ -105,7 +108,7 @@ function cartoesRevisao() {
 /* Sem classificação: acerto = Bom (3) se a questão já está na revisão; erro = Errei (1).
    A classificação do aluno (Difícil/Bom/Fácil = notas 2/3/4 do FSRS) substitui a nota automática, também
    depois de um erro (ex.: erro por desatenção num tema que ele domina). */
-function notaFsrs(nota) { return _lim(nota, 2, 4); }
+function notaFsrs(nota) { return +nota === 1 ? 1 : _lim(nota, 2, 4); }   /* 1 = Errei (só depois de um erro) */
 function fimDeHoje() { const d = new Date(); d.setHours(23, 59, 59, 999); return +d; }
 function vencimentoRevisao(b, a, n) { const c = cartoesRevisao().get(`${b}|${a}|${n}`); return c ? c.proxima : Infinity; }
 /* janela de vencimento: hoje (ou data já passada) = atrasadas + hoje; data futura = só aquele dia */
@@ -204,12 +207,11 @@ function opcoesRevisao(exam, year, num) {
     const u = _respDoDia.get(k);
     if (!u) return null;
     const intervalos = {};
-    [2, 3, 4].forEach(n => { intervalos[n] = textoIntervalo(fsrsRevisar(u.antes ? { ...u.antes } : null, notaFsrs(n, u.certa), u.t)); });
+    (u.certa ? [2, 3, 4] : [1, 2, 3, 4]).forEach(n => { intervalos[n] = textoIntervalo(fsrsRevisar(u.antes ? { ...u.antes } : null, notaFsrs(n), u.t)); });
     let mensagem;
     if (u.nota) mensagem = `${NOTAS[u.nota]}: próxima revisão ${c ? textoIntervalo(c) : '-'}. Você pode mudar a escolha.`;
-    else if (!u.certa) mensagem = `Você errou: sem escolha, a questão volta ${c ? textoIntervalo(c) : 'amanhã'}. Se foi só desatenção, classifique.`;
-    else if (c) mensagem = `Você acertou: sem escolha, conta como Bom (próxima revisão ${textoIntervalo(c)}).`;
-    else mensagem = 'Você acertou. Classifique para incluir esta questão na revisão espaçada.';
+    else if (!u.certa) mensagem = 'Você errou: escolha Errei (a questão volta amanhã) ou, se foi só desatenção, Difícil, Bom ou Fácil. A escolha é necessária para seguir.';
+    else mensagem = 'Você acertou: escolha Difícil, Bom ou Fácil para registrar esta revisão. A escolha é necessária para seguir.';
     if (_diaLocal(u.t) !== _diaLocal(Date.now())) mensagem = `Última revisão em ${new Date(u.t).toLocaleDateString('pt-BR')}. ` + mensagem;
     const ultima = [...(progress.registro || [])].reverse().find(e => e.acao === 'confirmou' && `${e.prova}|${e.ano}|${e.questao}` === k);
     if (ultima && +new Date(ultima.data) > u.t && _diaLocal(+new Date(ultima.data)) === _diaLocal(u.t))
@@ -234,7 +236,8 @@ window.addEventListener('message', (event) => {
         setTimeout(() => { enviarOpcoesRevisao(); atualizarContagemRevisao(); }, 30);
     } else if (data.type === 'REVIEW_RATED') {
         const nota = +(data.payload && data.payload.nota);
-        if (![2, 3, 4].includes(nota)) return;
+        const u = _respDoDia.get(`${currentExam}|${currentYear}|${q.num}`);
+        if (![1, 2, 3, 4].includes(nota) || (nota === 1 && (!u || u.certa))) return;
         progress.avaliacoes.push({ data: new Date().toISOString(), prova: currentExam, ano: currentYear, questao: String(q.num), nota });
         _cartoesCache = null; setDirty(true); salvarBackup();
         enviarOpcoesRevisao(); atualizarContagemRevisao();
