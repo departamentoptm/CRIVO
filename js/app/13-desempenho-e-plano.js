@@ -552,7 +552,10 @@ function _novasDaBanca(banca, n, naoFeitas) {
 function ordemQuestoesDoPlano(pl) { return pl && pl.ordemQuestoes === 'disciplina' ? 'disciplina' : 'prova'; }
 function calcularPlano(pl) {
     const hoje = isoDoDia(Date.now()), dow = new Date().getDay(), disp = disponibilidadeDoPlano(pl);
-    const mq = minutosPorQuestaoMedidos(), minQ = mq.min, segC = segundosPorCartao();
+    const mq = minutosPorQuestaoMedidos();
+    /* pausas programadas (atualização 53): soma o descanso médio por questão e por cartão, arredondando para cima */
+    const descQ = typeof descansoPorQuestaoSeg === 'function' ? descansoPorQuestaoSeg() : 0, descC = typeof descansoPorCartaoSeg === 'function' ? descansoPorCartaoSeg() : 0;
+    const minQ = Math.ceil((mq.min + descQ / 60) * 10 - 1e-9) / 10, segC = Math.ceil(segundosPorCartao() + descC);
     const minDia = minutosDoDia(disp, dow), minSemana = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp, d), 0);
     const ordem = ordemDoDia(pl), limite = +pl.limiteDiario > 0 ? +pl.limiteDiario : 0;
     const naoFeitas = _questoesDoAcervo().filter(q => !isRealizada(q.b, q.a, q.n) && !(typeof ehExcluida === 'function' && ehExcluida(q.b, q.a, q.n)));

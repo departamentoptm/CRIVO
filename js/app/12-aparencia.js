@@ -27,6 +27,7 @@ try {
     if (v && v.cabecalhoOculto && typeof v.cabecalhoOculto === 'object') uiPrefs.cabecalhoOculto = v.cabecalhoOculto;
     if (v && typeof v.cartCtxAberto === 'boolean') uiPrefs.cartCtxAberto = v.cartCtxAberto;
     if (v && typeof v.numeroAuto === 'boolean') uiPrefs.numeroAuto = v.numeroAuto;
+    if (v && v.descanso && typeof v.descanso === 'object') uiPrefs.descanso = v.descanso;
 } catch {}
 
 /* ---------- cores ---------- */
@@ -277,7 +278,7 @@ function guardarPrefsNoProgresso() {
     uiPrefs.prefsEm = new Date().toISOString();
     salvarUi();
     if (!currentRA || !progress) return;
-    progress.preferencias = { escala: uiPrefs.escala, icones: uiPrefs.icones, cabecalhoOculto: Object.assign({}, uiPrefs.cabecalhoOculto || {}), cartCtxAberto: !!uiPrefs.cartCtxAberto, numeroAuto: uiPrefs.numeroAuto !== false, atualizado: uiPrefs.prefsEm };
+    progress.preferencias = { escala: uiPrefs.escala, icones: uiPrefs.icones, cabecalhoOculto: Object.assign({}, uiPrefs.cabecalhoOculto || {}), cartCtxAberto: !!uiPrefs.cartCtxAberto, numeroAuto: uiPrefs.numeroAuto !== false, descanso: uiPrefs.descanso || null, atualizado: uiPrefs.prefsEm };
     setDirty(true); salvarBackup();
 }
 /* aplica as preferências do progresso (vindas do Drive) se forem mais novas que as deste aparelho */
@@ -289,6 +290,7 @@ function aplicarPrefsDoProgresso() {
     if (p.cabecalhoOculto && typeof p.cabecalhoOculto === 'object') uiPrefs.cabecalhoOculto = Object.assign({}, p.cabecalhoOculto);
     if (typeof p.cartCtxAberto === 'boolean') uiPrefs.cartCtxAberto = p.cartCtxAberto;
     if (typeof p.numeroAuto === 'boolean') uiPrefs.numeroAuto = p.numeroAuto;
+    if (p.descanso && typeof p.descanso === 'object') uiPrefs.descanso = Object.assign({}, p.descanso);
     uiPrefs.prefsEm = String(p.atualizado);
     salvarUi(); aplicarAparencia();
 }

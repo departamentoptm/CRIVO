@@ -1807,6 +1807,8 @@ def t_at52_revisao_e_plano(page, url):
         assert "dificuldade" in page.inner_text("#crivoToast"), "faltou o aviso para escolher a dificuldade"
         page.evaluate("showScreen(authScreen)")
         assert not page.evaluate("resolvingScreen.classList.contains('hidden')"), "saiu da questão sem escolher a dificuldade"
+        try: f.locator('#crivoRevisao button[data-nota="1"]').wait_for(state="visible", timeout=6000)
+        except Exception: pass
         assert f.locator('#crivoRevisao button[data-nota="1"]').is_visible(), "depois de um erro deveria aparecer 'Errei'"
         f.locator('#crivoRevisao button[data-nota="1"]').click(); page.wait_for_timeout(400)
         assert page.evaluate("progress.avaliacoes.some(a => a.prova === 'AMP' && a.ano === '2018' && a.questao === '5' && a.nota === 1)")
@@ -1843,6 +1845,69 @@ def t_at52_revisao_e_plano(page, url):
     page.evaluate("progress.plano = window.__plAntes; progress.planoHoje = window.__phAntes; setDirty(true); salvarBackup(); atualizarMetaDoPlano();")
 
 
+@teste("atualização 53: descanso (proporcional, por meta e por tempo, pergunta bloqueante, contagem, excesso, registro e médias)")
+def t_at53_descanso(page, url):
+    page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '5')"); page.wait_for_timeout(900)
+    assert page.locator("#descansoBtn").is_visible(), "faltou o botão 🛌 na barra inferior"
+    page.click("#descansoBtn"); page.wait_for_timeout(200)
+    assert page.locator("#descansoPainel").is_visible() and page.locator("#descansoPainel input[name=descansoModo][value=proporcional]").is_checked(), "o painel não abriu no modo proporcional"
+    page.keyboard.press("Escape")
+    page.evaluate("""window.__descansoLivreNosTestes = false; window.__dAntes = progress.descansos ? progress.descansos.slice() : [];
+        salvarCfgDescanso({ modo: 'proporcional', minimoMin: 0.5, cartoes: 2, questoes: 1, acumular: false, som: false }); zerarSessaoDescanso();""")
+    try:
+        page.evaluate("sessaoDescanso.questoes = 1; carregarQuestao(questaoAtualIndex + 1)"); page.wait_for_timeout(900)
+        assert page.locator("#descansoVeu").is_visible() and "Descansar agora?" in page.inner_text("#descansoVeu"), "a pergunta não apareceu ao avançar"
+        r1 = page.evaluate("relogioAtivo()"); page.wait_for_timeout(1500); r2 = page.evaluate("relogioAtivo()")
+        assert r2 - r1 < 300, "o tempo de estudo continuou contando durante a pergunta"
+        page.keyboard.press("Escape"); page.wait_for_timeout(100)
+        assert page.locator("#descansoVeu").is_visible(), "a pergunta fechou sem escolha"
+        page.click("#descansoVeu [data-d=nao]"); page.wait_for_timeout(200)
+        assert not page.locator("#descansoVeu").is_visible() and page.evaluate("sessaoDescanso.limiar") == 2
+        page.evaluate("sessaoDescanso.questoes = 2; verificarDescanso('questoes')"); page.wait_for_timeout(200)
+        assert "1 min" in page.inner_text("#descansoVeu"), "o proporcional deveria oferecer 2 × 30 s depois do 'Não'"
+        page.click("#descansoVeu [data-d=sim]"); page.wait_for_timeout(400)
+        assert page.locator("#descansoRel").is_visible() and "Descansando" in page.inner_text("#descansoVeu")
+        page.evaluate("_descanso.ativo.inicio -= 61000"); page.wait_for_timeout(700)
+        assert "O descanso acabou" in page.inner_text("#descansoVeu") and page.inner_text("#descansoRel").startswith("+"), "faltou o aviso de fim e o excesso"
+        page.evaluate("document.getElementById('descansoSomChk').click()"); page.wait_for_timeout(200)
+        assert page.locator("#descansoVeu [data-d=som]").is_visible(), "faltou 'Desligar só o som' com o som ligado"
+        page.click("#descansoVeu [data-d=som]"); page.wait_for_timeout(200)
+        assert page.locator("#descansoVeu").is_visible() and page.locator("#descansoRel").is_visible(), "desligar o som não pode encerrar o descanso"
+        page.click("#descansoVeu [data-d=voltar]"); page.wait_for_timeout(300)
+        d = page.evaluate("progress.descansos[progress.descansos.length - 1]")
+        assert not page.locator("#descansoVeu").is_visible() and d["ms"] >= 61000 and d["excessoMs"] > 0 and d["planejadoMs"] == 60000, f"registro errado: {d}"
+        assert page.evaluate("sessaoDescanso.questoes") == 0 and page.evaluate("sessaoDescanso.limiar") == 1
+        # por meta: só zera a meta atingida; acumular soma o recusado
+        page.evaluate("salvarCfgDescanso({ modo: 'meta', cartoes: 2, questoes: 5, acumular: true }); sessaoDescanso.questoes = 3; sessaoDescanso.cartoes = 2; verificarDescanso('cartoes')")
+        page.wait_for_timeout(200)
+        assert page.locator("#descansoVeu").is_visible() and page.evaluate("[sessaoDescanso.cartoes, sessaoDescanso.questoes]") == [0, 3]
+        page.click("#descansoVeu [data-d=nao]")
+        assert page.evaluate("sessaoDescanso.divida") == 30000, "o descanso recusado deveria acumular"
+        # por tempo
+        page.evaluate("salvarCfgDescanso({ modo: 'tempo', tempoMin: 1 }); sessaoDescanso.estudoMs = 60000; verificarDescanso('tempo')"); page.wait_for_timeout(200)
+        assert page.locator("#descansoVeu").is_visible() and "1 min" in page.inner_text("#descansoVeu") and page.evaluate("sessaoDescanso.estudoMs") == 0
+        page.click("#descansoVeu [data-d=sim]"); page.wait_for_timeout(300)
+        page.evaluate("dispatchEvent(new Event('pagehide'))")
+        n = page.evaluate("progress.descansos.length")
+        page.click("#descansoVeu [data-d=voltar]")
+        assert page.evaluate("progress.descansos.length") == n, "o descanso foi gravado duas vezes"
+        # médias e plano
+        page.evaluate("progress.descansos.push({ id: 'teste53', inicio: '2020-01-01T00:00:00.000Z', ms: 600000, planejadoMs: 300000, excessoMs: 300000, msCartoes: 0, msQuestoes: 60000, cartoes: 0, questoes: 5 })")
+        page.evaluate("progress.registro.push({ data: '2021-01-01T00:00:00.000Z', prova: 'ZZ', ano: '2021', questao: '1', acao: 'confirmou', opcao: 'A', correta: 'A' })")
+        seg = page.evaluate("descansoPorQuestaoSeg()")
+        page.evaluate("progress.registro = progress.registro.filter(e => e.prova !== 'ZZ')")
+        assert seg > 0, "a média de descanso por questão não foi calculada"
+        # sessão termina na tela inicial
+        page.evaluate("sessaoDescanso.questoes = 4; showHome(); showScreen(authScreen)")
+        assert page.evaluate("sessaoDescanso.questoes") == 0, "voltar à tela inicial deveria zerar a sessão"
+        page.evaluate("modoSimulado = { teste: 1 }; atualizarBotoesDescanso()")
+        assert page.evaluate("document.getElementById('descansoBtn').hidden"), "no simulado não há descanso"
+        page.evaluate("modoSimulado = null; atualizarBotoesDescanso()")
+    finally:
+        page.evaluate("""window.__descansoLivreNosTestes = true; if (_descanso.ativo) encerrarDescanso(); if (_descanso.pergunta) recusarDescanso();
+            progress.descansos = window.__dAntes; uiPrefs.descanso = null; guardarPrefsNoProgresso(); zerarSessaoDescanso(); showHome(); showScreen(authScreen);""")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1851,7 +1916,7 @@ def main():
         for largura, nome in ((1280, "computador"), (390, "celular")):
             print(f"--- {nome} ({largura}px)")
             ctx = nav.new_context(viewport={"width": largura, "height": 800})
-            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
+            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true; window.__descansoLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
             ctx.route("**/*", lambda r: r.abort() if not r.request.url.startswith(url) and not r.request.url.startswith(("blob:", "data:", "about:")) else r.continue_())
             fake = temas_de_teste()
             ctx.route("**/dados/temas_padrao.json", lambda r: r.fulfill(status=200, content_type="application/json", body=fake))
@@ -1862,7 +1927,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

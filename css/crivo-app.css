@@ -1666,3 +1666,46 @@ html.tema-escuro .plano-ordemq.on { background: rgba(109,140,255,.12); }
 .plano-home .plano-inicio-btn { margin: .1rem 0 0; width: 100%; }
 .plano-home .plano-inicio-btn small { font-weight: 500; }
 .plano-home .plano-inicio-btn[hidden] { display: none; }
+
+/* ---- atualização 53: descanso ---- */
+.descanso-btn { border: 1px solid var(--line-strong); background: var(--surface, #fff); border-radius: 999px; padding: .28rem .6rem; font-weight: 700; font-size: .85rem; color: var(--navy); white-space: nowrap; cursor: pointer; line-height: 1.2; flex: none; }
+.descanso-btn:hover { background: #f2f5fc; }
+.descanso-btn[hidden] { display: none; }
+.bottom-center .descanso-lbl { display: none; }
+@media (min-width: 760px) { .bottom-center .descanso-lbl { display: inline; } }
+.cart-descanso-linha { display: flex; justify-content: center; margin: .35rem 0 .1rem; }
+.cart-descanso-linha .descanso-btn { font-size: .82rem; padding: .25rem .8rem; box-shadow: 0 1px 3px rgba(17,28,85,.08); }
+.descanso-painel { position: fixed; z-index: 4000; background: var(--surface, #fff); color: var(--ink, #1b2445); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: .9rem 1rem; font-size: .9rem; max-height: calc(100vh - 90px); overflow: auto; box-sizing: border-box; }
+.descanso-painel[hidden] { display: none; }
+.descanso-painel h3 { margin: 0 0 .5rem; color: var(--navy); font-size: 1rem; }
+.descanso-painel label { display: flex; align-items: center; gap: .45rem; margin: .35rem 0; flex-wrap: wrap; }
+.descanso-painel input[type=number] { padding: .25rem .3rem; border: 1px solid var(--line-strong); border-radius: 7px; font-size: .9rem; background: var(--surface, #fff); color: inherit; }
+.descanso-painel hr { border: 0; border-top: 1px solid var(--line); margin: .6rem 0; }
+.descanso-sub { font-weight: 700; font-size: .85rem; margin-top: .6rem; }
+.descanso-modo small { color: var(--muted); font-weight: 400; }
+.descanso-explica { font-size: .78rem; color: var(--muted); margin: .05rem 0 .35rem 1.55rem; line-height: 1.4; }
+.descanso-explica input[type=number] { font-size: .78rem; }
+.descanso-status { margin-left: 0; margin-top: .5rem; }
+.descanso-veu { position: fixed; inset: 0; z-index: 6000; display: flex; align-items: center; justify-content: center; padding: 1rem;
+    background: rgba(15,22,60,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.descanso-veu[hidden] { display: none; }
+.descanso-caixa { background: var(--surface, #fff); color: var(--ink, #1b2445); border-radius: 18px; box-shadow: 0 18px 50px rgba(0,0,0,.3); padding: 1.4rem 1.3rem; max-width: 360px; width: 100%; text-align: center; }
+.descanso-caixa h2 { margin: .2rem 0 .4rem; color: var(--navy); font-size: 1.35rem; }
+html.tema-escuro .descanso-caixa h2, html.tema-escuro .descanso-painel h3 { color: #c9d4ff; }
+.descanso-caixa p { margin: .3rem 0; color: var(--muted); font-size: .92rem; }
+.descanso-caixa p b { color: var(--ink, #1b2445); }
+.descanso-emoji { font-size: 2.2rem; line-height: 1; }
+.descanso-nota { font-size: .8rem !important; }
+.descanso-rel { font-size: 3.2rem; font-weight: 800; color: var(--navy); letter-spacing: .02em; margin: .4rem 0; font-variant-numeric: tabular-nums; }
+html.tema-escuro .descanso-rel { color: #c9d4ff; }
+.descanso-rel.excesso { color: #b4232a; }
+html.tema-escuro .descanso-rel.excesso { color: #ffb3b8; }
+.descanso-alerta { background: #fdecee; color: #b4232a; border-radius: 10px; padding: .5rem; font-weight: 700; margin: .5rem 0; }
+html.tema-escuro .descanso-alerta { background: #3d1a22; color: #ffb3b8; }
+.descanso-bt { display: block; width: 100%; border: 0; border-radius: 12px; padding: .75rem; margin: .45rem 0 0; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.descanso-sim { background: linear-gradient(135deg, #16a34a, #1fb969); color: #fff; }
+.descanso-painel .descanso-sim { margin: 0 0 .3rem; padding: .6rem; font-size: .95rem; }
+.descanso-nao { background: #f2f5fc; color: var(--navy); border: 1.5px solid #d3dbee; }
+html.tema-escuro .descanso-nao { background: rgba(109,140,255,.12); color: #c9d4ff; border-color: #3a4580; }
+.descanso-volta { background: linear-gradient(135deg, var(--navy), var(--magenta)); color: #fff; }
+.descanso-tog { display: flex; align-items: center; justify-content: center; gap: .5rem; margin: .7rem 0 .2rem; font-size: .92rem; cursor: pointer; }

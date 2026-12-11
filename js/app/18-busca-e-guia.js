@@ -162,6 +162,7 @@ const GUIAS = {
         ['#nuvemBarra', 'Salvamento no Drive', 'Mostra quando o progresso foi salvo no Drive. Se aparecer ⚠️, toque para reconectar.'],
         ['#toggleBottomBtn', 'Esconder a barra de baixo', 'Deixa só avançar, voltar, o contador e o relógio.'],
         ['#filtrosBtn', 'Filtros', 'Só não realizadas, revisões pendentes, questões do plano de hoje, só com correção, embaralhar e limitar a quantidade. O número ao lado mostra quantos estão ligados.'],
+        ['#descansoBtn', '🛌 Descanso', 'Descanso: escolha o modo (proporcional, por meta ou por tempo), o tempo mínimo e quantos cartões ou questões valem esse tempo. Quando chegar a hora, a tela embaça e pergunta "Descansar agora?"; o estudo para de contar durante o descanso. Também dá para descansar quando quiser.'],
         ['#posIndicator', 'Posição', 'A questão atual e o total da lista com os filtros escolhidos.'],
         ['#resolvingScreen .timer-container', 'Cronômetro', 'Toque em "Tempo máx." para escolher: desativado, limite por questão ou tempo total. Com limite por questão, ao acabar o tempo o site passa para a próxima, mas nunca depois de você confirmar.'],
         ['#nextBtn', 'Próxima', 'Vai para a próxima questão da lista.'],
@@ -172,6 +173,7 @@ const GUIAS = {
         ['#revIniciarBtn', 'Iniciar revisão', 'As questões abrem em branco para você responder de novo. Depois de cada uma, classifique como Difícil, Bom ou Fácil.'],
     ] },
     cartoes: { tela: 'cartoesScreen', passos: [
+        ['#descansoBtnCart', '🛌 Descanso', 'Descanso: escolha o modo (proporcional, por meta ou por tempo), o tempo mínimo e quantos cartões ou questões valem esse tempo. Quando chegar a hora, a tela embaça e pergunta "Descansar agora?"; o estudo para de contar durante o descanso. Também dá para descansar quando quiser.'],
         ['#cartPainelBtn', 'Painel', 'Estatísticas de todos os cartões, como no Anki: classificação (novo, aprendendo, reaprendendo, recente, maduro), previsão, retenção, intervalos e a lista completa. Toque num cartão da lista para ver os dados dele.'],
         ['#cartPainel .cart-rosca-wrap', 'Classificação', 'Quantos cartões estão em cada fase. Recente: intervalo menor que 21 dias; maduro: 21 dias ou mais.'],
         ['#cartTagRotulo', 'Tags', 'Mostra só os cartões com uma tag (vale para a revisão do dia e para o painel). "Pediatria" também pega "Pediatria › Cardio".'],

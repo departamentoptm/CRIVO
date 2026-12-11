@@ -30,6 +30,7 @@ arquivos, carregados **nesta ordem** pelo `index.html`:
 | `25-sem-internet.js` | liga o `sw.js` (guarda o que é aberto e usa a cópia sem internet), guarda a estrutura do site, faixa "Sem internet" e janela "📥 Usar sem internet" (baixa provas, correções, imagens e o Guia; apaga o que foi guardado) |
 | `26-drive-sem-sustos.js` | guarda a autorização do Google no aparelho enquanto vale (1 h), aviso flutuante "Não salvo na nuvem" só depois de 1 dia sem salvar, e o botão do Guia sem janela do Google nem "Sair do site?" |
 | `27-plano-continuar-e-avaliacao.js` | quadro do plano com "Continuar de onde parei" e "Começar do início" depois de começar o plano do dia (`progress.planoHoje`, vai para o Drive); escolha da dificuldade obrigatória depois de responder (fora do simulado) |
+| `28-descanso.js` | botão 🛌 Descanso (resolução e cartões): modos proporcional (padrão), por meta e por tempo, pergunta bloqueante, contagem regressiva com som contínuo e excesso, registro em `progress.descansos` (Drive), médias no Desempenho e pausas programadas no plano; sem descanso no simulado |
 | `18-busca-e-guia.js` | busca por palavras no enunciado, nas alternativas e nas correções (as edições são baixadas uma vez) e ajuda: um ❓ em cada tela com um passeio por todas as funções dela (o da tela inicial aparece sozinho na primeira visita) |
 | `12-aparencia.js` | modo escuro (fundos brancos viram escuros e letras pretas viram claras; as outras cores ficam) e tamanho da letra |
 
