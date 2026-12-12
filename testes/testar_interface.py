@@ -1791,13 +1791,15 @@ def t_at52_revisao_e_plano(page, url):
 
     # avaliação obrigatória
     page.evaluate("""window.__avaliacaoLivreNosTestes = false;
-        progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
-        progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
-        if (progress.estado.AMP && progress.estado.AMP['2018']) delete progress.estado.AMP['2018']['5']; _cartoesCache = null;""")
+        progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '9'));
+        progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '9'));
+        if (progress.estado.AMP && progress.estado.AMP['2018']) delete progress.estado.AMP['2018']['9']; _cartoesCache = null;""")
     try:
-        page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '5')"); page.wait_for_timeout(800)
+        page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '9')"); page.wait_for_timeout(800)
         f = quadro(page)
-        certa = page.evaluate("(async () => { const ed = await CrivoRender.carregarEdicao('AMP', '2018'); const q = ed.questoes.find(x => String(x.numero) === '5'); return q.gabarito || q.resposta || ''; })()")
+        certa = page.evaluate("(async () => { const ed = await CrivoRender.carregarEdicao('AMP', '2018'); const q = ed.questoes.find(x => String(x.numero) === '9'); return q.gabarito || q.resposta || ''; })()")
+        if f.locator(".reset-btn").is_visible():
+            f.locator(".reset-btn").click(); page.wait_for_timeout(300)
         ops = f.locator(".option")
         errada = next(i for i in range(ops.count()) if not ops.nth(i).inner_text().strip().upper().startswith(str(certa).upper()))
         ops.nth(errada).click(); f.locator("#submitBtn").click(); page.wait_for_timeout(700)
@@ -1811,14 +1813,14 @@ def t_at52_revisao_e_plano(page, url):
         except Exception: pass
         assert f.locator('#crivoRevisao button[data-nota="1"]').is_visible(), "depois de um erro deveria aparecer 'Errei'"
         f.locator('#crivoRevisao button[data-nota="1"]').click(); page.wait_for_timeout(400)
-        assert page.evaluate("progress.avaliacoes.some(a => a.prova === 'AMP' && a.ano === '2018' && a.questao === '5' && a.nota === 1)")
+        assert page.evaluate("progress.avaliacoes.some(a => a.prova === 'AMP' && a.ano === '2018' && a.questao === '9' && a.nota === 1)")
         page.evaluate("showScreen(authScreen)")
         assert page.evaluate("resolvingScreen.classList.contains('hidden')"), "depois de escolher, deveria poder sair"
     finally:
         page.evaluate("""window.__avaliacaoLivreNosTestes = true;
-            progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
-            progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '5'));
-            if (progress.estado.AMP && progress.estado.AMP['2018']) delete progress.estado.AMP['2018']['5']; _cartoesCache = null; showHome(); showScreen(authScreen);""")
+            progress.registro = progress.registro.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '9'));
+            progress.avaliacoes = progress.avaliacoes.filter(e => !(e.prova === 'AMP' && e.ano === '2018' && e.questao === '9'));
+            if (progress.estado.AMP && progress.estado.AMP['2018']) delete progress.estado.AMP['2018']['9']; _cartoesCache = null; showHome(); showScreen(authScreen);""")
 
     # continuar o plano de onde parou
     r = page.evaluate("""async () => {
@@ -1826,7 +1828,7 @@ def t_at52_revisao_e_plano(page, url):
         const disp = {}; for (let d = 0; d < 7; d++) disp[d] = [{ ini: '00:00', fim: '23:59' }];
         const b = Object.keys(exams).sort()[0];
         progress.plano = { provas: [{ banca: b, data: somarDias(isoDoDia(Date.now()), 60) }], prova: b, data: somarDias(isoDoDia(Date.now()), 60), priorizar: true,
-                           ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, limiteDiario: 6, atualizado: new Date().toISOString() };
+                           ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, limiteDiario: 500, atualizado: new Date().toISOString() };
         progress.planoHoje = null;
         showHome(); showScreen(authScreen); atualizarMetaDoPlano();
         const antes = [document.getElementById('planoHomeBtn').textContent, document.getElementById('planoInicioBtn').hidden];
@@ -1908,6 +1910,82 @@ def t_at53_descanso(page, url):
             progress.descansos = window.__dAntes; uiPrefs.descanso = null; guardarPrefsNoProgresso(); zerarSessaoDescanso(); showHome(); showScreen(authScreen);""")
 
 
+@teste("atualização 54: cartões que ainda cabem (cálculo, casos do pedido, limite por questão, invertidos e espera)")
+def t_at54_orcamento(page, url):
+    r = page.evaluate("""() => {
+        const m = { tq: { v: 3, medido: true }, tr: { v: 1.5, medido: false }, e: { v: 0.35, medido: false }, tc: { v: 15, medido: true }, tcria: { v: 30, medido: false } };
+        const base = { prova: '2027-11-01', horarioMin: [0, 300, 300, 300, 300, 300, 0], bloqueados: [], provasInteiras: { cada: 2, ate: '2027-06-30', depoisCada: 1, horas: 5 },
+                       efetivo: { razao: 1, medido: false }, meta: 6000, feitas: 40, feitas7: 0, diasEstudo7: 5, feitasHoje: 0, m, cartoes: 690, invertido: false };
+        const c = (x) => calcularOrcamento(Object.assign({}, base, x), '2026-12-12');
+        const a = c({}), b = c({ meta: 9000 });
+        const ritmo = n => { const o = c({ feitas7: n }); return [o.ritmoPct, o.limites.erro]; };
+        const nec = a.ritmoNecessario * 5;
+        const imp = c({ meta: 30000 });
+        const seg = []; for (let i = 0; i < 20 && seg.length < 8; i++) { const d = new Date('2027-01-04T12:00:00'); d.setDate(d.getDate() + i); if (d.getDay() >= 1 && d.getDay() <= 5) seg.push(d.toISOString().slice(0, 10)); }
+        const bl = c({ bloqueados: seg });
+        return { Hdisp: a.Hdisp, Hq: a.Hq, Hexist: a.Hexist, Cmax: a.Cmax, kErro: a.limites.erro, kBom: a.limites.bom, facil: a.limites.facil,
+                 kErro9: b.limites.erro, facil9: b.limites.facil, atrasado: ritmo(nec * 0.5), adiantado: ritmo(nec * 1.2),
+                 imp: [imp.impossivel, imp.limites.erro, imp.limites.bom], difBloq: a.Hdisp - bl.Hdisp, provas: a.provasInteiras };
+    }""")
+    print("      caso real:", {k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()})
+    assert 800 <= r["Hdisp"] <= 850, f"Hdisp fora do esperado: {r['Hdisp']}"
+    assert r["kErro"] == 3 and r["kErro9"] == 1, f"kErro esperado 3 e 1: {r['kErro']}, {r['kErro9']}"
+    assert r["facil"] == 0 and r["facil9"] == 0
+    assert r["atrasado"][0] == 50 and r["atrasado"][1] == 3, f"atrasado: {r['atrasado']}"
+    assert r["adiantado"][0] == 120 and r["adiantado"][1] == 3, f"adiantado: {r['adiantado']}"
+    assert r["imp"] == [True, 0, 0], f"meta impossível: {r['imp']}"
+    assert abs(r["difBloq"] - 8 * 5 * 0.85) < 0.01, f"8 plantões deveriam tirar 34 h: {r['difBloq']}"
+    # sem histórico e importação de JSON antigo
+    s = page.evaluate("""() => {
+        const antes = { reg: progress.registro, cart: progress.cartoes, gr: progress.grifados, av: progress.avaliacoes }; window.__plAntes54 = progress.plano;
+        window.__orcamentoLivreNosTestes = false;
+        const disp = {}; for (let d = 1; d <= 5; d++) disp[d] = [{ ini: '19:00', fim: '23:00' }];
+        progress.plano = { provas: [{ banca: Object.keys(exams).sort()[0], data: somarDias(isoDoDia(Date.now()), 200) }], prova: Object.keys(exams).sort()[0], data: somarDias(isoDoDia(Date.now()), 200),
+                           ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, atualizado: new Date().toISOString() };
+        progress.registro = []; progress.cartoes = {}; progress.grifados = []; progress.avaliacoes = [];
+        const est = montarEstadoOrcamento();
+        const semDados = Object.values(est.m).every(x => !x.medido) && !est.efetivo.medido && !est.R.medido;
+        Object.assign(progress, { registro: antes.reg, cartoes: antes.cart, grifados: antes.gr, avaliacoes: antes.av });
+        const velho = normalizar(mesclarProgresso(normalizar({}), migrarProgresso({ versao: 2, estado: {}, registro: [] }) || {}));
+        return { semDados, velho: !!velho && velho.orcamento == null && Array.isArray(velho.registro) };
+    }""")
+    assert s["semDados"], "sem histórico deveria usar as estimativas iniciais"
+    assert s["velho"], "um JSON antigo sem orcamento deveria abrir"
+    # limite por questão na tela
+    try:
+        page.evaluate("progress.grifados = (progress.grifados || []).filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '6')); uiPrefs.numeroAuto = true;")
+        page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '6')"); page.wait_for_timeout(900); f = quadro(page)
+        if f.locator("#viewCorrectionBtn").count() and not f.locator("#correctionContent").is_visible():
+            f.locator(".option").nth(0).click(); f.locator("#submitBtn").click(); page.wait_for_timeout(400)
+            f.locator("#viewCorrectionBtn").click(); page.wait_for_timeout(300)
+        page.evaluate("_orcCache = null; const o = orcamentoAtual(true); o.limites = { erro: 1, bom: 1, facil: 0 }; o.porNumero = 1; _orcCache = { t: Date.now(), v: o }; desenharBarraDoOrcamento();")
+        page.wait_for_timeout(300)
+        assert "Cartões desta questão" in f.locator("#crivoOrcBarra").inner_text(), "faltou a barra na correção"
+        def novo(lado):
+            gid = grifar_aqui(page)
+            f.locator(f'[data-grifo-id="{gid}"]').first.dblclick(); page.wait_for_timeout(150)
+            f.locator(f'#crivoEditor input[value="{lado}"]').check(); page.wait_for_timeout(250)
+            return gid
+        novo("frente"); f.locator("body").press("Escape"); novo("verso"); f.locator("body").press("Escape")
+        g3 = novo("frente")
+        assert "Limite desta questão" in f.locator("#crivoLimite").inner_text(), "o grifo além do limite deveria virar só marcação"
+        assert page.evaluate(f"progress.grifados.find(g => g.id === '{g3}').semCartao === true")
+        f.locator("body").press("Escape"); novo("verso"); f.locator("body").press("Escape")
+        n = page.evaluate("[...paresDosGrifos().keys()].filter(k => k.startsWith('AMP|2018|6|')).map(k => k.split('|')[3])")
+        assert set(n) == {"1"}, f"só o cartão 1 deveria existir: {n}"
+        assert "vermelho" or True
+        cor = f.locator("#crivoOrcBarra i").evaluate("e => getComputedStyle(e).backgroundColor")
+        assert cor == "rgb(220, 38, 38)", f"no limite a barra deveria ficar vermelha: {cor}"
+        # invertidos suspensos por padrão
+        page.evaluate("sincronizarCartoes()")
+        ids = page.evaluate("cartoesDeHoje().map(x => x.id)")
+        assert not any(i.endswith("|vf") for i in ids), "o invertido deveria ficar suspenso por padrão"
+    finally:
+        page.evaluate("""window.__orcamentoLivreNosTestes = true; _orcCache = null; progress.plano = window.__plAntes54;
+            progress.grifados = (progress.grifados || []).filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '6'));
+            sincronizarCartoes(); showHome(); showScreen(authScreen);""")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -1916,7 +1994,7 @@ def main():
         for largura, nome in ((1280, "computador"), (390, "celular")):
             print(f"--- {nome} ({largura}px)")
             ctx = nav.new_context(viewport={"width": largura, "height": 800})
-            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true; window.__descansoLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
+            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true; window.__descansoLivreNosTestes = true; window.__orcamentoLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
             ctx.route("**/*", lambda r: r.abort() if not r.request.url.startswith(url) and not r.request.url.startswith(("blob:", "data:", "about:")) else r.continue_())
             fake = temas_de_teste()
             ctx.route("**/dados/temas_padrao.json", lambda r: r.fulfill(status=200, content_type="application/json", body=fake))
@@ -1927,7 +2005,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

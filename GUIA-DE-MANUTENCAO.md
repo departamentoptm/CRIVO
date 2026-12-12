@@ -127,3 +127,7 @@ git add -A && git commit -m "Guia de Plantão: nova versão" && git push
 ```
 
 O script grava `plantao.html` com o visual do CRIVO, a faixa de volta, a autoria, o aviso (com a data do dia), o contador de visitas e as ligações com as questões; troca a versão do `sw.js` (os aparelhos baixam o Guia novo e o guardam para uso sem internet) e atualiza a lista de fontes no `sobre.html`. As partes acrescentadas ficam em `ferramentas/guia/`. A ligação de cada queixa com os temas das questões fica em `dados/plantao-temas.json` e pode ser editada à mão (o nome da queixa precisa ser igual ao do Guia; o tema, igual ao de `dados/temas_padrao.json`).
+
+## Cartões que ainda cabem (orçamento de cartões)
+
+O cálculo fica em `js/app/29-orcamento-de-cartoes.js`, na função pura `calcularOrcamento(estado, hoje)`; `montarEstadoOrcamento()` junta os dados do progresso. Os valores iniciais (usados enquanto não há 20 eventos nos últimos 14 dias com dados) ficam em `ORC_PADRAO`, no início do arquivo: tempo por questão 3 min, refazer uma errada 1,5 min, taxa de erro 35%, revisão de cartão 15 s, criar um cartão 30 s, folga de 15% e limite máximo de 6 cartões por questão. As revisões por cartão até a prova começam por `ORC_R_INICIAL(d) = min(12, 4 + 1,5·log2(max(d,7)/7))` e, com dados, passam a ser contadas pelo próprio algoritmo de revisão espaçada. Os ajustes do aluno (meta, dias bloqueados, provas inteiras, cartão invertido) ficam em `progress.orcamento.cfg`; o histórico diário do cálculo, em `progress.orcamento.historico`.

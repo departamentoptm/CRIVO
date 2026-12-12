@@ -170,6 +170,7 @@ function normalizar(d) {
                 metaDiaria: (d.metaDiaria && typeof d.metaDiaria === 'object') ? d.metaDiaria : null,
                 planoHoje: (d.planoHoje && typeof d.planoHoje === 'object') ? d.planoHoje : null,
                 descansos: Array.isArray(d.descansos) ? d.descansos.filter(x => x && x.id && x.inicio) : [],
+                orcamento: (d.orcamento && typeof d.orcamento === 'object') ? d.orcamento : null,
                 preferencias: (d.preferencias && typeof d.preferencias === 'object') ? d.preferencias : null,
                 leituras: (d.leituras && typeof d.leituras === 'object') ? d.leituras : {},
                 simulados: Array.isArray(d.simulados) ? d.simulados : [] };
@@ -305,6 +306,7 @@ function exportarProgresso() {
         metaDiaria: progress.metaDiaria || null,
         planoHoje: progress.planoHoje || null,
         descansos: progress.descansos || [],
+        orcamento: progress.orcamento || null,
         preferencias: progress.preferencias || null,
         leituras: progress.leituras || {},
         simulados: progress.simulados || [],
