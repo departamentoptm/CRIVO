@@ -1785,3 +1785,24 @@ html.tema-escuro .painel-meta-k, html.tema-escuro .aviso-56-k div { background: 
 html.tema-escuro .painel-meta-k b { color: inherit; }
 html.tema-escuro .aviso-56, html.tema-escuro .cart-guard { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); }
 html.tema-escuro .aviso-56.atencao, html.tema-escuro .plano-aviso-horas { background: rgba(245,158,11,.14); color: #ffd98a; }
+
+/* ===== atualização 57: selo de confiança, minimizar, o que mudar, registro da previsão e histórico do plano ===== */
+.orc-selo { display: inline-block; font-size: .72rem; font-weight: 700; padding: .12rem .55rem; border-radius: 999px; background: #fff3d6; color: #7a4a00; vertical-align: middle; margin-left: .35rem; }
+.orc-selo.ok { background: #e9f7ef; color: #14532d; }
+.orc-cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.orc-min { border: 0; background: none; color: #2b3f9a; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; padding: .2rem 0; white-space: nowrap; }
+.orc-muda, .painel-meta-muda { background: #e8f0ff; color: #1a2a6c; border-radius: 10px; padding: .55rem .7rem; margin: .55rem 0; font-size: .88rem; line-height: 1.45; text-align: left; }
+.orc-filtro { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: .3rem 0 .5rem; font-size: .82rem; color: #66708f; }
+.orc-filtro input { font: inherit; font-size: .82rem; padding: .15rem .3rem; }
+.orc-hist { border-top: 1px solid #eef0f6; padding: .45rem 0; font-size: .88rem; }
+.orc-hist summary { cursor: pointer; }
+.orc-hist p { margin: .3rem 0; }
+.orc-neg { color: #8f1d24; } .orc-pos { color: #14532d; }
+.orc-como { margin-top: .8rem; } .orc-como summary { cursor: pointer; font-weight: 600; }
+.painel-meta-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: .4rem; }
+.painel-meta-topo .orc-selo { margin-left: 0; }
+.painel-meta-lin { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-top: 1px solid #eef0f6; font-size: .88rem; }
+.painel-meta-mini { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: .88rem; text-align: left; }
+html.tema-escuro .orc-muda, html.tema-escuro .painel-meta-muda { background: rgba(109,140,255,.14); color: #c9d6ff; }
+html.tema-escuro .orc-min { color: #9fb3ff; }
+html.tema-escuro .orc-selo { background: rgba(245,158,11,.16); color: #ffd98a; } html.tema-escuro .orc-selo.ok { background: rgba(22,163,74,.16); color: #a7f3c0; }

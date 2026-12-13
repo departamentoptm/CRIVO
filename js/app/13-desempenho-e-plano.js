@@ -569,7 +569,8 @@ function calcularPlano(pl) {
     /* 56: com o orçamento (plano com data), o plano usa as mesmas medidas dele (filtro de 30 s, mediana, descanso com teto)
        e a mesma meta de questões novas do dia */
     const _orc = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
-    if (_orc) { minQ = Math.max(0.1, Math.ceil(_orc.estado.m.tq.v * 10 - 1e-9) / 10); segC = Math.max(1, Math.ceil(_orc.estado.m.tc.v)); }
+    if (_orc && _orc.estado.m.tq.v != null) minQ = Math.max(0.1, Math.ceil(_orc.estado.m.tq.v * 10 - 1e-9) / 10);
+    if (_orc && _orc.estado.m.tc.v != null) segC = Math.max(1, Math.ceil(_orc.estado.m.tc.v));
     const minDia = minutosDoDia(disp, dow), minSemana = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp, d), 0);
     const ordem = ordemDoDia(pl), limite = +pl.limiteDiario > 0 ? +pl.limiteDiario : 0;
     const naoFeitas = _questoesDoAcervo().filter(q => !isRealizada(q.b, q.a, q.n) && !(typeof ehExcluida === 'function' && ehExcluida(q.b, q.a, q.n)));
@@ -582,7 +583,8 @@ function calcularPlano(pl) {
     const ritmo = ativas.reduce((s, p) => s + (p.data && p.dias > 0 ? p.faltam / Math.max(1, _diasDeEstudoAte(pl, p.data)) : 0), 0);
     const cartoes = cartoesDoPlanoDeHoje(pl), revQ = contarRevisoesPendentes();
     const feitasHoje = [...primeirasRespostas().values()].filter(r => isoDoDia(+new Date(r.data)) === hoje).length;
-    let livre = minDia;
+    /* 57 (F9): com o orçamento, o dia usa o tempo real esperado (horário de hoje × seu estudo efetivo deste dia da semana) */
+    let livre = _orc && _orc.calculavel && _orc.estado.ef ? _orc.minHoje : minDia;
     const etapas = {};
     ordem.forEach((et, idx) => {
         if (et === 'cartoes') {
@@ -590,7 +592,8 @@ function calcularPlano(pl) {
             etapas.cartoes = { total: cartoes.length, n, ids: cartoes.slice(0, n).map(x => x.id), min: n * segC / 60 };
             livre -= etapas.cartoes.min;
         } else if (et === 'revisoes') {
-            etapas.revisoes = { n: revQ, min: revQ * minQ };
+            const minR = _orc && _orc.estado.m.tr.v != null ? _orc.estado.m.tr.v : minQ;   /* 57: refazer usa o seu tempo de refazer */
+            etapas.revisoes = { n: revQ, min: revQ * minR };
             livre = Math.max(0, livre - etapas.revisoes.min);
         } else {
             let n = Math.max(0, Math.floor(livre / minQ));
@@ -662,7 +665,11 @@ function renderPlano() {
     };
     let h = '<section class="desemp-bloco plano-hoje"><h2>📆 Hoje</h2>';
     if (!c.minDia) h += '<p class="desemp-nota">Hoje não é dia de estudo no seu plano. Se quiser, faça os cartões e as revisões.</p>';
-    else h += `<p class="desemp-nota">Seu tempo hoje: <b>${hojeTxt}</b></p>`;
+    else {
+        const _o = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
+        const real = _o && _o.calculavel && _o.estado.ef ? ` · tempo real esperado: <b>${_hm(Math.round(_o.minHoje))}</b> (o seu estudo efetivo de ${DIAS_SEMANA[c.dow].toLowerCase()})` : '';
+        h += `<p class="desemp-nota">Seus horários hoje: <b>${hojeTxt}</b>${real}</p>`;
+    }
     h += '<div class="plano-etapas">' + c.ordem.map((et, i) => linha(i, et)).join('') + '</div>';
     if (c.etapas.cartoes.total > c.etapas.cartoes.n) h += `<p class="desemp-nota">${_plural(c.etapas.cartoes.total - c.etapas.cartoes.n, 'cartão fica', 'cartões ficam')} para amanhã (não cabem no tempo de hoje).</p>`;
     if (c.limite) h += `<p class="desemp-nota">Limite: no máximo ${c.limite} questões novas por dia.</p>`;
@@ -794,6 +801,12 @@ function abrirEdicaoPlano() {
             progress.plano = { provas: r.provas.map(p => ({ banca: p.banca, data: p.data || '' })), prova: r.provas[0].banca, data: r.provas[0].data, priorizar: true, horariosDesde,
                                ordem: r.ordem.slice(), disponibilidade: JSON.parse(JSON.stringify(r.disponibilidade)), limiteDiario: r.limite || null, ordemQuestoes: r.ordemQ,
                                atualizado: new Date().toISOString() };
+            /* 57: histórico do plano (o plano anterior fica guardado com a data) */
+            if (typeof registrarMudancaNoPlano === 'function') {
+                if (typeof garantirHistoricoDoPlano === 'function' && pl) { const novo = progress.plano; progress.plano = pl; garantirHistoricoDoPlano(); progress.plano = novo; }
+                const so = x => x && JSON.stringify([x.provas, x.disponibilidade, x.ordem, x.limiteDiario || null, x.ordemQuestoes || 'prova']);
+                if (!pl || so(pl) !== so(progress.plano)) registrarMudancaNoPlano(pl ? 'plano' : 'criado', pl || null, progress.plano);
+            }
             setDirty(true); salvarBackup();
             fechar(); renderPlano(); atualizarMetaDoPlano();
             return;

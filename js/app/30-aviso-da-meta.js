@@ -47,7 +47,7 @@ function situacaoDaMetaAgora(agora) {
     const pend = { cartoes: c.etapas.cartoes.n, revisoes: c.revQ != null ? c.revQ : (c.etapas.revisoes ? c.etapas.revisoes.n : 0), novas: c.etapas.novas.rest };
     /* 56: cada item pesa o tempo que leva (um cartão não vale uma questão): minutos do plano */
     const o = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
-    const w = { cartoes: (c.segC || 20) / 60, novas: c.minQ || 3, revisoes: o ? o.estado.m.tr.v : (c.minQ || 3) };
+    const w = { cartoes: (c.segC || 20) / 60, novas: c.minQ || 3, revisoes: o && o.estado.m.tr.v != null ? o.estado.m.tr.v : (c.minQ || 3) };
     const feitos = Math.round(cartoes * w.cartoes + revisoes * w.revisoes + novas * w.novas);
     const total = Math.round(feitos + pend.cartoes * w.cartoes + pend.revisoes * w.revisoes + pend.novas * w.novas);
     const esperado = Math.floor(total * (fr.depoisDoFim ? 1 : fr.fracao) + 1e-9);

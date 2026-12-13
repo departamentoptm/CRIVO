@@ -15,8 +15,8 @@
    ============================================================ */
 
 /* ---------- valores iniciais (usados sem dados suficientes) ---------- */
-const ORC_PADRAO = { tq: 3, tr: 1.5, e: 0.35, tc: 15, tcria: 30, folga: 0.15, minEventos: 20, janelaDias: 7, janelaMaxDias: 30, kMax: 6, pisoCartoes: 0.1, minRespostaSeg: 30, pausaSessaoMin: 10 };
-const ORC_R_INICIAL = d => Math.min(12, 4 + 1.5 * Math.log2(Math.max(d, 7) / 7));
+/* 57: sem valores padrão — só parâmetros de janela: 7 dias, voltando até juntar 20 casos (máx. 30 dias); com menos de 20, "poucos dados" */
+const ORC_PADRAO = { minEventos: 20, janelaDias: 7, janelaMaxDias: 30, minRespostaSeg: 30, pausaSessaoMin: 10, confiavelQuestoes: 100, confiavelDias: 14 };
 
 /* ---------- datas ---------- */
 const _orcDia = iso => new Date(iso + 'T12:00:00');
@@ -33,102 +33,106 @@ function revisoesPeloAlgoritmo(estadoInicial, tIni, tFim, primeiraNota) {
     return n;
 }
 
-/* ---------- 1. o cálculo (puro) ----------
+/* ---------- 1. o cálculo (puro) — revisto na atualização 57: só dados do usuário ----------
+   Tempos em minutos (tc em segundos); horas só na tela (minutos ÷ 60). Uma medida sem nenhum dado = null:
+   a parte que depende dela não é calculada. Sem folga, sem provas inteiras, sem valores padrão.
    estado = {
-     prova: 'AAAA-MM-DD', horarioMin: [min por dia da semana 0..6], bloqueados: ['AAAA-MM-DD'],
-     provasInteiras: { cada, ate, depoisCada, horas }, efetivo: { razao, medido },
-     meta, feitas, feitas7, feitasHoje,
-     m: { tq, tr, e, tc, tcria } (cada um { v, medido }),  R: { erro, bom, medido } (opcional),
-     cartoes: número de cartões ativos OU revisoesExist (soma já calculada), invertido }
+     prova, horarioMin: [min por dia da semana 0..6], bloqueados, ef: [estudo efetivo por dia da semana 0..6] ou null,
+     meta, feitas, feitas7, diasEstudo7, feitasHoje, m: { tq, tr, e, tc, x } (cada um { v, n }), f (taxa de esquecimento),
+     Rbase (revisões de um cartão novo até a prova pela agenda do CRIVO), revisoesExist (revisões dos cartões na revisão),
+     piso (fração do tempo do dia para cartões, ou null), descontoHojeMin, invertido,
+     hist: { semanas, horario, estudo, descQ, descC, ausencia } (horas por semana, desde o primeiro dia) }
 */
 function calcularOrcamento(estado, hoje) {
     const E = estado, out = { hoje, prova: E.prova };
     const d = Math.max(0, _orcDiasEntre(hoje, E.prova));
     out.diasAteAProva = d;
-    /* horas disponíveis: horários × estudo efetivo, sem dias bloqueados, menos a folga e as provas inteiras */
-    const bloq = new Set(E.bloqueados || []);
-    let minutos = 0, diasEstudo = 0, bloqueadosUteis = 0;
+    const bloq = new Set(E.bloqueados || []), H = E.horarioMin || [], ef = w => (E.ef ? E.ef[w] : null);
+    /* T1: tempo disponível = Σ h(d) × ef(dia da semana), dias até a prova, sem os bloqueados */
+    let Td = 0, minHor = 0, diasEstudo = 0;
     for (let i = 0; i < d; i++) {
-        const dia = _orcSomar(hoje, i), m = (E.horarioMin || [])[_orcDow(dia)] || 0;
-        if (!m) continue;
-        if (bloq.has(dia)) { bloqueadosUteis++; continue; }
-        minutos += m; diasEstudo++;
+        const dia = _orcSomar(hoje, i), w = _orcDow(dia), m = H[w] || 0;
+        if (!m || bloq.has(dia)) continue;
+        diasEstudo++; minHor += m; Td += m * (ef(w) || 0);
     }
-    const razao = E.efetivo && E.efetivo.razao > 0 ? E.efetivo.razao : 1;
-    const pi = Object.assign({ cada: 2, ate: null, depoisCada: 1, horas: 5 }, E.provasInteiras || {});
-    let nProvas = 0;
-    if (pi.horas > 0 && d > 0) {
-        const ate = pi.ate && pi.ate > hoje ? (pi.ate < E.prova ? pi.ate : E.prova) : hoje;
-        const d1 = Math.max(0, _orcDiasEntre(hoje, ate)), d2 = Math.max(0, d - d1);
-        if (pi.cada > 0) nProvas += Math.floor(d1 / (7 * pi.cada));
-        if (pi.depoisCada > 0) nProvas += Math.floor(d2 / (7 * pi.depoisCada));
-    }
-    out.horasHorarios = minutos / 60;
-    out.horasEfetivas = out.horasHorarios * razao;
-    out.provasInteiras = nProvas; out.horasProvas = nProvas * pi.horas;
-    out.Hdisp = out.horasEfetivas * (1 - ORC_PADRAO.folga) - out.horasProvas;
-    out.diasEstudo = diasEstudo; out.diasBloqueados = bloqueadosUteis;
-    /* tempos */
-    const v = k => E.m[k].v;
-    const tq = v('tq'), tr = v('tr'), e = _orcLim(v('e'), 0.01, 0.99), tc = v('tc'), tcria = v('tcria');
-    const R = E.R && E.R.erro ? E.R.erro : ORC_R_INICIAL(d), Rbom = E.R && E.R.bom ? E.R.bom : R * 0.7;
-    out.R = R; out.Rbom = Rbom; out.Rmedido = !!(E.R && E.R.medido);
-    const porNumero = E.invertido ? 2 : 1;                       /* com o invertido, cada número vira 2 cartões */
-    out.Hexist = (E.revisoesExist != null ? E.revisoesExist : (E.cartoes || 0) * R) * tc / 3600;
+    out.diasEstudo = diasEstudo; out.horasHorarios = minHor / 60; out.Td = Td; out.Hdisp = Td / 60;
+    const v = k => (E.m[k] && E.m[k].v != null ? E.m[k].v : null);
+    const tq = v('tq'), tr = v('tr') || 0, e = v('e'), tc = v('tc'), x = v('x') || 0;
+    out.faltam = ['tq', 'e', 'tc'].filter(k => v(k) == null).concat(E.ef ? [] : ['ef']);
+    out.calculavel = !out.faltam.length;
     out.Qrest = Math.max(0, (E.meta || 0) - (E.feitas || 0));
-    out.Hq = out.Qrest * (tq + e * tr) / 60;
-    out.Hcartoes = out.Hdisp - out.Hq - out.Hexist;
-    const custoErro = tcria + R * tc, custoBom = tcria + Rbom * tc;
-    out.custoCartaoMin = custoErro / 60;
-    out.Cmax = out.Hcartoes > 0 ? out.Hcartoes * 3600 / custoErro : 0;
-    out.impossivel = out.Hcartoes <= 0;
-    /* limites (em cartões; com o invertido ligado, um número conta 2) */
-    let kErro, kBom;
-    if (out.impossivel) { kErro = 1; kBom = 0; }                   /* 56: meta impossível = 1 cartão (o mais esquecido) por questão errada */
-    else if (!out.Qrest) { kErro = ORC_PADRAO.kMax; kBom = ORC_PADRAO.kMax; }
-    else {
-        kErro = _orcLim(Math.floor(out.Cmax / (out.Qrest * e)), 1, ORC_PADRAO.kMax);
-        /* Bom: só o que sobra depois de reservar os cartões das questões erradas, pelo custo de um cartão de Bom */
-        const sobra = out.Cmax - out.Qrest * e * kErro;
-        kBom = _orcLim(Math.floor(sobra / (out.Qrest * (1 - e) * (custoBom / custoErro))), 0, kErro);
-    }
-    out.porNumero = porNumero;
-    out.limites = { erro: kErro, bom: kBom, facil: 0 };
-    /* ritmo (só acompanhamento: o limite já sai do tempo que sobra) */
-    out.ritmoNecessario = diasEstudo ? out.Qrest / diasEstudo : out.Qrest;
+    const semanas = Math.max(1 / 7, d / 7);
+    /* ritmo e previsão pelo ritmo (questões novas nos últimos 7 dias ÷ dias com horário neles) */
     out.ritmoAtual = (E.feitas7 || 0) / Math.max(1, E.diasEstudo7 || 0);
+    out.ritmoNecessario = diasEstudo ? out.Qrest / diasEstudo : out.Qrest;
     out.ritmoPct = out.ritmoNecessario ? Math.round(out.ritmoAtual / out.ritmoNecessario * 100) : 100;
-    const hojeEstudo = ((E.horarioMin || [])[_orcDow(hoje)] || 0) > 0 && !bloq.has(hoje);
-    out.metaHoje = hojeEstudo ? Math.ceil(out.ritmoNecessario) : 0;
-    out.feitasHoje = E.feitasHoje || 0;
-    /* previsão de quando fecha a meta no ritmo atual */
+    out.previsaoRitmo = Math.round((E.feitas || 0) + out.ritmoAtual * diasEstudo);
     out.previsao = null;
     if (!out.Qrest) out.previsao = hoje;
     else if (out.ritmoAtual > 0) {
         let falta = out.Qrest;
         for (let i = 0; i < 3650 && falta > 0; i++) {
             const dia = _orcSomar(hoje, i);
-            if (((E.horarioMin || [])[_orcDow(dia)] || 0) > 0 && !bloq.has(dia)) falta -= out.ritmoAtual;
+            if ((H[_orcDow(dia)] || 0) > 0 && !bloq.has(dia)) falta -= out.ritmoAtual;
             if (falta <= 0) out.previsao = dia;
         }
     }
-    /* revisões de cartão que cabem hoje: o tempo de hoje menos as questões da meta do dia */
-    if (hojeEstudo) {
-        const minHoje = ((E.horarioMin || [])[_orcDow(hoje)] || 0) * razao * (1 - ORC_PADRAO.folga);
-        out.revisoesHoje = Math.max(0, Math.floor((minHoje - out.metaHoje * (tq + e * tr) - (E.descontoHojeMin || 0)) * 60 / tc));   /* 56: menos os excessos de ontem */
-        /* 56: piso de 10% do tempo do dia para cartões, para os que ficam na revisão (até com a meta impossível) não acumularem */
-        out.revisoesHoje = Math.max(out.revisoesHoje, Math.floor(minHoje * ORC_PADRAO.pisoCartoes * 60 / tc));
-    } else out.revisoesHoje = null;                                /* dia sem estudo no plano: sem limite */
+    out.porNumero = E.invertido ? 2 : 1;
     out.descontoHojeMin = E.descontoHojeMin || 0;
-    /* 56: minutos por questão que cabem até a prova (com a correção e os erros), sem cartões novos */
-    out.minPorQuestaoQueCabe = out.Qrest ? Math.max(0, (out.Hdisp - out.Hexist) * 60 / out.Qrest) : null;
+    out.hist = E.hist || null;
+    const hojeEstudo = (H[_orcDow(hoje)] || 0) > 0 && !bloq.has(hoje);
+    out.minHoje = hojeEstudo ? (H[_orcDow(hoje)] || 0) * (ef(_orcDow(hoje)) || 0) : 0;   /* minutos reais esperados hoje */
+    if (!out.calculavel) {
+        out.limites = { erro: 1, bom: 0, facil: 0 }; out.impossivel = false; out.Cmax = 0; out.custoCartaoMin = 0;
+        out.metaHoje = hojeEstudo ? Math.ceil(out.ritmoNecessario) : 0; out.revisoesHoje = null; out.tetoCartoesMin = null;
+        out.R = null; out.Hexist = 0; out.Hq = 0; out.mudar = null;
+        return out;
+    }
+    const custoQ = tq + e * tr;                                         /* minutos por questão nova, com a refação dos erros */
+    /* C2/F6: revisões por cartão = agenda do CRIVO × (1 + taxa de esquecimento × revisões extras por esquecimento) */
+    const fator = 1 + (E.f || 0) * x;
+    out.R = (E.Rbase || 0) * fator;
+    const Tc = (E.revisoesExist || 0) * fator * tc / 60;               /* T4: minutos dos cartões que estão na revisão */
+    const Tq = out.Qrest * custoQ;                                      /* T3 */
+    const S = Td - Tq - Tc;                                             /* T5 */
+    out.Tq = Tq; out.Tc = Tc; out.S = S; out.Hq = Tq / 60; out.Hexist = Tc / 60; out.Hcartoes = S / 60;
+    out.impossivel = S <= 0;
+    out.custoCartaoMin = out.R * tc / 60;                               /* C3 (o tempo de criar já está em tq) */
+    out.Cmax = S > 0 && out.custoCartaoMin > 0 ? S / out.custoCartaoMin : 0;
+    const kErro = out.impossivel ? 1 : !out.Qrest ? 99 : Math.max(1, Math.floor(out.Cmax / Math.max(1e-9, out.Qrest * e)));
+    out.limites = { erro: kErro, bom: 0, facil: 0 };
+    out.deficitSemanaH = S < 0 ? -S / 60 / semanas : 0;               /* T5 */
+    out.EnSemanaH = (Tq + Tc) / 60 / semanas;                         /* T6/F7 */
+    out.Qc = Math.max(0, Math.floor((Td - Tc) / custoQ));              /* T7 */
+    out.alvoMin = out.Qrest ? (Td - Tc) / out.Qrest - e * tr : null;   /* T8 */
+    out.minPorQuestaoQueCabe = out.alvoMin;
+    out.previsaoTempo = (E.feitas || 0) + Math.min(out.Qrest, out.Qc); /* P2 */
+    /* D1: meta de hoje proporcional ao tempo real esperado de hoje */
+    out.metaHoje = !hojeEstudo ? 0 : Td > 0 ? Math.ceil(out.Qrest * out.minHoje / Td) : Math.ceil(out.ritmoNecessario);
+    out.novasCabemHoje = Math.max(0, Math.floor(out.minHoje / custoQ));
+    out.feitasHoje = E.feitasHoje || 0;
+    /* C7: revisões de cartão hoje (o piso é seu; vazio = sem piso) */
+    if (hojeEstudo) {
+        out.revisoesHoje = Math.max(0, Math.floor((out.minHoje - Math.min(out.metaHoje, out.novasCabemHoje) * custoQ - out.descontoHojeMin) * 60 / tc));
+        if (E.piso > 0) out.revisoesHoje = Math.max(out.revisoesHoje, Math.floor(out.minHoje * E.piso * 60 / tc));
+    } else out.revisoesHoje = null;
     out.tetoCartoesMin = out.revisoesHoje != null ? out.revisoesHoje * tc / 60 : null;
-    /* horas por semana, divididas */
-    const semanas = Math.max(1, d / 7);
-    out.semana = {
-        questoes: out.Qrest * tq / 60 / semanas, erros: out.Qrest * e * tr / 60 / semanas,
-        cartoes: Math.max(0, out.Hexist + Math.max(0, out.Hcartoes)) / semanas, provas: out.horasProvas / semanas,
-    };
+    /* F8: o que mudar — só o primeiro que fecha a meta, na ordem: estudo, descanso, cartões, refações, meta */
+    out.mudar = null;
+    const h = E.hist;
+    if (h && out.Qrest) {
+        const falta = out.EnSemanaH - h.estudo;
+        const cart = Tc / 60 / semanas, refa = out.Qrest * e * tr / 60 / semanas;
+        if (falta <= 0) out.mudar = { tipo: 'ok' };
+        else if (falta <= h.ausencia) out.mudar = { tipo: 'estudo', h: falta };
+        else if (falta <= h.ausencia + h.descQ + h.descC) {
+            const sobra = h.descQ + h.descC - (falta - h.ausencia), p = (h.descQ + h.descC) ? sobra / (h.descQ + h.descC) : 0;
+            out.mudar = { tipo: 'descanso', estudo: h.ausencia, descQ: h.descQ * p, descC: h.descC * p };
+        } else if (falta <= h.ausencia + h.descQ + h.descC + cart) out.mudar = { tipo: 'cartoes', estudo: h.ausencia, cartoesSemana: cart - (falta - h.ausencia - h.descQ - h.descC) };
+        else if (falta <= h.ausencia + h.descQ + h.descC + cart + refa) out.mudar = { tipo: 'refacoes', estudo: h.ausencia };
+        else out.mudar = { tipo: 'meta', meta: (E.feitas || 0) + Math.floor(minHor / tq) };
+        out.mudar.falta = falta;
+    }
     return out;
 }
 
@@ -144,20 +148,85 @@ function _ultimosDias(eventos, dias) {
 }
 function cfgOrcamento() {
     const o = (progress && progress.orcamento && progress.orcamento.cfg) || {};
-    const hoje = isoDoDia(Date.now()), ano = +hoje.slice(0, 4);
-    const junho = `${hoje.slice(5) <= '06-30' ? ano : ano + 1}-06-30`;
     return {
-        meta: +o.meta > 0 ? Math.round(+o.meta) : null, metaAcerto: +o.metaAcerto > 0 ? +o.metaAcerto : null,
+        meta: +o.meta > 0 ? Math.round(+o.meta) : null,
         bloqueados: Array.isArray(o.bloqueados) ? o.bloqueados.filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).sort() : [],
-        provasInteiras: Object.assign({ cada: 2, ate: junho, depoisCada: 1, horas: 5 }, o.provasInteiras || {}),
         invertido: !!o.invertido, atualizado: o.atualizado || null,
         /* 56: "Desfazer" do aviso dos cartões reorganizados, o próprio aviso e o aviso de horários */
         isentosAte: o.isentosAte || null, reorg56: o.reorg56 || null, horariosOk: o.horariosOk || null,
+        /* 57: piso diário para cartões (% do tempo real do dia; vazio = sem piso) e partes minimizadas
+           (as provas inteiras e a meta de acerto delas saíram: um JSON antigo que as tenha só é ignorado) */
+        pisoCartoes: +o.pisoCartoes > 0 ? Math.min(100, +o.pisoCartoes) : null,
+        min: o.min && typeof o.min === 'object' ? o.min : {},
     };
 }
+const _CFG_NO_HISTORICO = { meta: 'Meta de questões', bloqueados: 'Dias bloqueados', invertido: 'Cartão invertido', pisoCartoes: 'Piso diário para cartões' };
 function salvarCfgOrcamento(parcial) {
     progress.orcamento ||= {};
-    progress.orcamento.cfg = Object.assign({}, cfgOrcamento(), parcial, { atualizado: new Date().toISOString() });
+    const antes = cfgOrcamento();
+    progress.orcamento.cfg = Object.assign({}, antes, parcial, { atualizado: new Date().toISOString() });
+    /* 57: mudanças de meta, dias bloqueados, invertido e piso entram no histórico do plano */
+    const mud = Object.keys(parcial).filter(k => _CFG_NO_HISTORICO[k] && JSON.stringify(antes[k]) !== JSON.stringify(progress.orcamento.cfg[k]));
+    if (mud.length) registrarMudancaNoPlano('cfg', Object.fromEntries(mud.map(k => [k, antes[k]])), Object.fromEntries(mud.map(k => [k, progress.orcamento.cfg[k]])));
+    _orcCache = null; setDirty(true); salvarBackup();
+}
+/* ---------- 57: histórico de mudanças do plano ---------- */
+function registrarMudancaNoPlano(tipo, antes, depois) {
+    if (!progress) return;
+    progress.orcamento ||= {};
+    const lista = (progress.orcamento.planoHist ||= []);
+    lista.push({ data: new Date().toISOString(), tipo, antes: antes ? JSON.parse(JSON.stringify(antes)) : null, depois: depois ? JSON.parse(JSON.stringify(depois)) : null });
+    progress.orcamento.planoHist = lista.slice(-300);
+    progress.orcamento.atualizado = new Date().toISOString();
+}
+/* 1A: o plano que já existia entra como primeiro registro */
+function garantirHistoricoDoPlano() {
+    const pl = progress && progress.plano;
+    if (!pl || ((progress.orcamento || {}).planoHist || []).length) return;
+    progress.orcamento ||= {};
+    progress.orcamento.planoHist = [{ data: pl.atualizado || new Date().toISOString(), tipo: 'inicio', antes: null, depois: JSON.parse(JSON.stringify(pl)) }];
+    setDirty(true); salvarBackup();
+}
+const _hSem = disp => Math.round(ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp || {}, d), 0) / 60 * 10) / 10;
+function _textoHorarios(disp) {
+    const grupos = new Map();
+    ORDEM_DIAS.forEach(d => { const t = ((disp || {})[d] || []).map(x => `${x.ini}–${x.fim}`).join(', ') || 'sem estudo'; (grupos.get(t) || grupos.set(t, []).get(t)).push(DIAS_SEMANA[d].slice(0, 3).toLowerCase()); });
+    return [...grupos.entries()].map(([t, ds]) => `${ds.join(', ')}: ${t}`).join(' · ') + ` · ${String(_hSem(disp)).replace('.', ',')} h/semana`;
+}
+const _valorCfg = (k, v) => k === 'meta' ? (v ? Number(v).toLocaleString('pt-BR') + ' questões' : 'sugerida') : k === 'bloqueados' ? (v && v.length ? v.map(_dataCurtaOrc).join(', ') : 'nenhum')
+    : k === 'invertido' ? (v ? 'ligado' : 'desligado') : (v ? v + '%' : 'sem piso');
+/* o que mudou, em uma linha (e o antes/depois em detalhe) */
+function resumoDaMudanca(x) {
+    if (x.tipo === 'inicio') return { titulo: 'Plano atual (início do histórico)', antes: null, depois: _textoPlano(x.depois) };
+    if (x.tipo === 'restaurado') return { titulo: 'Plano antigo restaurado', antes: _textoPlano(x.antes), depois: _textoPlano(x.depois) };
+    if (x.tipo === 'cfg') {
+        const ks = Object.keys(x.depois || {});
+        return { titulo: ks.map(k => `${_CFG_NO_HISTORICO[k]}: ${_valorCfg(k, (x.antes || {})[k])} → ${_valorCfg(k, x.depois[k])}`).join(' · '),
+            antes: ks.map(k => `${_CFG_NO_HISTORICO[k]}: ${_valorCfg(k, (x.antes || {})[k])}`).join(' · '), depois: ks.map(k => `${_CFG_NO_HISTORICO[k]}: ${_valorCfg(k, x.depois[k])}`).join(' · ') };
+    }
+    const a = x.antes || {}, d = x.depois || {}, partes = [];
+    if (JSON.stringify((a.provas || []).map(p => [p.banca, p.data])) !== JSON.stringify((d.provas || []).map(p => [p.banca, p.data]))) partes.push('Provas e datas');
+    if (JSON.stringify(a.disponibilidade || {}) !== JSON.stringify(d.disponibilidade || {})) partes.push('Horários');
+    if (JSON.stringify(a.ordem || []) !== JSON.stringify(d.ordem || [])) partes.push('Ordem do dia');
+    if ((a.limiteDiario || null) !== (d.limiteDiario || null)) partes.push('Limite diário');
+    if ((a.ordemQuestoes || 'prova') !== (d.ordemQuestoes || 'prova')) partes.push('Ordem das questões');
+    return { titulo: partes.join(' · ') || 'Plano salvo sem mudanças', antes: _textoPlano(a), depois: _textoPlano(d),
+        delta: a.disponibilidade && d.disponibilidade ? _hSem(d.disponibilidade) - _hSem(a.disponibilidade) : 0 };
+}
+function _textoPlano(p) {
+    if (!p) return '';
+    const provas = (p.provas || []).map(x => `${x.banca}${x.data ? ' ' + _dataCurtaOrc(x.data) : ''}`).join(', ');
+    return `Provas: ${provas || '—'} · ${_textoHorarios(p.disponibilidade)}${p.limiteDiario ? ` · limite ${p.limiteDiario}/dia` : ''}`;
+}
+function restaurarPlano(i) {
+    const x = ((progress.orcamento || {}).planoHist || [])[i];
+    if (!x) return;
+    if (x.tipo === 'cfg') { salvarCfgOrcamento(JSON.parse(JSON.stringify(x.antes || {}))); return; }
+    const alvo = x.tipo === 'inicio' ? x.depois : x.antes;
+    if (!alvo) return;
+    const atual = progress.plano;
+    progress.plano = Object.assign(JSON.parse(JSON.stringify(alvo)), { atualizado: new Date().toISOString() });
+    registrarMudancaNoPlano('restaurado', atual, progress.plano);
     _orcCache = null; setDirty(true); salvarBackup();
 }
 function _primeirasRespostas() {
@@ -171,7 +240,7 @@ function _primeirasRespostas() {
     return { primeiras, repeticoes };
 }
 function _tempoDaResposta(ev) {
-    const leit = Math.min(600000, +((progress.leituras || {})[ev.data]) || 0);
+    const leit = +((progress.leituras || {})[ev.data]) || 0;                 /* 57: sem teto */
     return ev.tempoMs != null ? (+ev.tempoMs + leit) : null;
 }
 /* atualização 55: respostas com menos de 30 s (confirmar + ler a correção) são cliques rápidos ou testes: ficam fora das medidas */
@@ -218,66 +287,66 @@ function montarEstadoOrcamento() {
     const disp = disponibilidadeDoPlano(pl);
     const horarioMin = [0, 1, 2, 3, 4, 5, 6].map(d => minutosDoDia(disp, d));
     const { primeiras, repeticoes } = _primeirasRespostas();
-    const med = (lista, f, padrao, conv) => {
+    /* 57: mediana do que houver na janela (1 caso já vale; com menos de 20, "poucos dados"; sem nenhum, null) */
+    const med = (lista, f, conv) => {
         const ult = _ultimosDias(lista.map(x => ({ t: +new Date(x.data || x.t), x })).filter(x => x.t), P.janelaDias);
         const vals = ult.map(o => f(o.x)).filter(x => x != null && Number.isFinite(x));
-        return vals.length >= P.minEventos ? { v: conv(_mediana(vals)), medido: true, n: vals.length } : { v: padrao, medido: false, n: vals.length };
+        return vals.length ? { v: conv(_mediana(vals)), medido: vals.length >= P.minEventos, n: vals.length } : { v: null, medido: false, n: 0 };
     };
     const m = {};
-    const primV = primeiras.filter(_respostaValida), repV = repeticoes.filter(_respostaValida);
-    m.tq = med(primV, _tempoDaResposta, P.tq, ms => ms / 60000);
-    m.tr = med(repV, _tempoDaResposta, P.tr, ms => ms / 60000);
-    const ultP = _ultimosDias(primV.map(x => ({ t: +new Date(x.data), x })), P.janelaDias);
-    m.e = ultP.length >= P.minEventos ? { v: ultP.filter(o => o.x.opcao !== o.x.correta).length / ultP.length, medido: true, n: ultP.length } : { v: P.e, medido: false, n: ultP.length };
+    m.tq = med(primeiras, _tempoDaResposta, ms => ms / 60000);                 /* M1: todas as primeiras respostas, sem descanso */
+    m.tr = med(repeticoes, _tempoDaResposta, ms => ms / 60000);                /* M2: todas as refações */
+    const ultP = _ultimosDias(primeiras.map(x => ({ t: +new Date(x.data), x })), P.janelaDias);
+    m.e = ultP.length ? { v: ultP.filter(o => o.x.opcao !== o.x.correta).length / ultP.length, medido: ultP.length >= P.minEventos, n: ultP.length } : { v: null, medido: false, n: 0 };
     const revs = [];
     for (const c of Object.values(progress.cartoes || {})) for (const r of (c && c.revisoes) || []) if (r && r.data) revs.push(r);
-    m.tc = med(revs, r => (r.tempoMs != null ? Math.min(60000, +r.tempoMs) : null), P.tc, ms => ms / 1000);
-    const gs = (progress.grifados || []).filter(g => g && g.criadoEm).map(g => ({ k: `${g.prova}|${g.ano}|${g.questao}`, t: +new Date(g.criadoEm) })).sort((a, b) => a.t - b.t);
-    const gaps = [];
-    for (let i = 1; i < gs.length; i++) if (gs[i].k === gs[i - 1].k && gs[i].t - gs[i - 1].t < 300000) gaps.push({ t: gs[i].t, g: (gs[i].t - gs[i - 1].t) * 2 });
-    m.tcria = med(gaps, x => x.g, P.tcria, ms => Math.max(5, ms / 1000));
-    /* o descanso médio (atualização 53) entra no tempo de cada questão e de cada cartão */
-    if (typeof descansoPorQuestaoSeg === 'function') { m.tq.v += descansoPorQuestaoSeg() / 60; m.tc.v += descansoPorCartaoSeg(); }
-    /* estudo efetivo (55, revisto na 56): horas de estudo reais ÷ horas dos horários atuais, nos últimos 7 dias
-       com horário (dias sem estudo contam 0), desde o primeiro dia com atividade no CRIVO. Tempo de estudo do dia = o maior
-       entre o relógio gravado (progress.orcamento.estudo) e a estimativa pelas sessões. Mudar os horários não zera a medida:
-       as horas reais passam a ser comparadas com os horários novos. Com menos de 7 dias de histórico, vale 100% (estimativa). */
+    m.tc = med(revs, r => (r.tempoMs != null && +r.tempoMs > 0 ? +r.tempoMs : null), ms => ms / 1000);   /* M4: tempo total, sem teto */
+    /* M6: revisões até voltar a acertar, em cada esquecimento (todo o histórico) */
+    const extras = [];
+    for (const c of Object.values(progress.cartoes || {})) {
+        const rv = ((c && c.revisoes) || []).filter(r => r && r.data).slice().sort((a, b) => String(a.data).localeCompare(String(b.data)));
+        rv.forEach((r, i) => {
+            if (+r.nota !== 1 || (i && +rv[i - 1].nota === 1)) return;
+            let j = i + 1; while (j < rv.length && +rv[j].nota < 3) j++;
+            if (j < rv.length) extras.push(j - i);
+        });
+    }
+    m.x = extras.length ? { v: extras.reduce((a, b) => a + b, 0) / extras.length, medido: extras.length >= P.minEventos, n: extras.length } : { v: null, medido: false, n: 0 };
+    const revsJ = _ultimosDias(revs.map(r => ({ t: +new Date(r.data), r })), P.janelaDias);
+    const f = revsJ.length ? revsJ.filter(o => +o.r.nota === 1).length / revsJ.length : 0;
+    /* M7/F4: estudo efetivo por dia da semana, desde o primeiro dia com atividade; F1: horários = estudo + descanso + ausência */
     const estudoPorDia = estudoPorDiaOrc(revs);
-    const primeiroDia = [...estudoPorDia.keys()].sort()[0];
-    const diasJanela = [];
-    for (let i = 1; i <= 90 && diasJanela.length < P.janelaDias; i++) {
-        const dd = _orcSomar(hoje, -i);
-        if (!primeiroDia || dd < primeiroDia) break;
-        if (horarioMin[_orcDow(dd)] > 0 && !cfg.bloqueados.includes(dd)) diasJanela.push(dd);
+    const descPorDia = _descansoPorDia();
+    const dias0 = [...estudoPorDia.keys(), ...descPorDia.keys()].sort();
+    const primeiroDia = dias0[0] || null;
+    let ef = null, hist = null;
+    if (primeiroDia && primeiroDia < hoje) {
+        const somaE = Array(7).fill(0), somaH = Array(7).fill(0);
+        let nDias = 0, hor = 0, est = 0, dq = 0, dc = 0, aus = 0;
+        for (let dd = primeiroDia; dd < hoje; dd = _orcSomar(dd, 1)) {
+            nDias++;
+            const w = _orcDow(dd), hm = cfg.bloqueados.includes(dd) ? 0 : horarioMin[w];
+            const eMin = (estudoPorDia.get(dd) || 0) / 60000, ds = descPorDia.get(dd) || { q: 0, c: 0 };
+            est += eMin; dq += ds.q; dc += ds.c;
+            if (hm > 0) { somaE[w] += eMin; somaH[w] += hm; hor += hm; aus += Math.max(0, hm - eMin - ds.q - ds.c); }
+        }
+        const totH = somaH.reduce((a, b) => a + b, 0), totE = somaE.reduce((a, b) => a + b, 0);
+        if (totH > 0) ef = somaH.map((hm, w) => (hm > 0 ? somaE[w] / hm : totE / totH));
+        const k = 7 / nDias / 60;                                               /* minutos no período → horas por semana */
+        hist = { dias: nDias, desde: primeiroDia, horario: hor * k, estudo: est * k, descQ: dq * k, descC: dc * k, ausencia: aus * k };
     }
-    const efetivo = diasJanela.length >= P.janelaDias
-        ? { razao: _orcLim(diasJanela.reduce((t, k) => t + (estudoPorDia.get(k) || 0), 0) / 60000 / diasJanela.reduce((t, k) => t + horarioMin[_orcDow(k)], 0), 0.05, 1.5), medido: true, n: diasJanela.length,
-            horasSemana: diasJanela.reduce((t, k) => t + (estudoPorDia.get(k) || 0), 0) / 3600000 }
-        : { razao: 1, medido: false, n: diasJanela.length };
-    /* revisões por cartão até a prova: pelo algoritmo, com as falhas medidas nas suas revisões */
-    const tHoje = Date.now(), tProva = +_orcDia(pl.data), revs14 = _ultimosDias(revs.map(r => ({ t: +new Date(r.data), r })), P.janelaDias);
-    let R = null;
-    if (revs14.length >= P.minEventos) {
-        const falhas = revs14.filter(o => +o.r.nota === 1).length / revs14.length;
-        const extra = 1 + 2 * falhas;                                   /* cada falha custa cerca de 2 revisões a mais */
-        R = { erro: revisoesPeloAlgoritmo(null, tHoje, tProva, 3) * extra, bom: revisoesPeloAlgoritmo(null, tHoje, tProva, 4) * extra, medido: true, falhas };
-    } else {
-        const d = Math.max(0, _orcDiasEntre(hoje, pl.data)), base = ORC_R_INICIAL(d);
-        const razaoBom = revisoesPeloAlgoritmo(null, tHoje, tProva, 4) / Math.max(1, revisoesPeloAlgoritmo(null, tHoje, tProva, 3));
-        R = { erro: base, bom: base * razaoBom, medido: false };
-    }
-    /* revisões que os cartões que já existem ainda vão pedir até a prova */
+    /* revisões: um cartão novo (agenda do CRIVO até a prova) e os cartões que estão na revisão */
+    const tHoje = Date.now(), tProva = +_orcDia(pl.data);
+    const Rbase = revisoesPeloAlgoritmo(null, tHoje, tProva, 3);
     let revisoesExist = 0, nCart = 0;
     for (const x of listarCartoes()) {
         if (cartaoForaDaRevisao(x)) continue;
         nCart++;
-        revisoesExist += x.estado ? revisoesPeloAlgoritmo(x.estado, Math.max(tHoje, x.estado.proxima), tProva) : R.erro;   /* 55: sem o −1 (dava −1 com a próxima revisão depois da prova) */
+        revisoesExist += x.estado ? revisoesPeloAlgoritmo(x.estado, Math.max(tHoje, x.estado.proxima), tProva) : Rbase;
     }
-    if (R.medido) revisoesExist *= 1 + 2 * R.falhas;
-    /* 56: o que passou do limite ontem ("Criar mesmo assim", "Reativar") sai do tempo de cartões de hoje */
+    /* o que passou do limite ontem ("Criar mesmo assim", "Reativar") sai do tempo de cartões de hoje */
     const ontem = _orcSomar(hoje, -1);
     const descontoHojeMin = ((progress.orcamento || {}).excessos || []).filter(x => x && x.data && isoDoDia(+new Date(x.data)) === ontem).reduce((t, x) => t + (+x.min || 0), 0);
-    /* questões feitas (novas) */
     const diaPrimeira = primeiras.map(ev => isoDoDia(+new Date(ev.data)));
     const ini7 = _orcSomar(hoje, -7);
     const feitas7 = diaPrimeira.filter(dd => dd >= ini7 && dd < hoje).length;
@@ -292,13 +361,30 @@ function montarEstadoOrcamento() {
         faltam = Math.max(0, faltam - primeiras.filter(ev => bancas.has(ev.prova)).length);
         metaSugerida = primeiras.length + Math.max(faltam, Math.ceil(200 * Math.max(0, _orcDiasEntre(hoje, pl.data)) / 7));
     }
+    const diasAtividade = [...estudoPorDia.values()].filter(x => x > 0).length;
     return {
-        prova: pl.data, banca: provasDoPlano(pl)[0].banca, horarioMin, bloqueados: cfg.bloqueados, provasInteiras: cfg.provasInteiras,
-        efetivo, meta: cfg.meta || metaSugerida, metaSugerida: !cfg.meta, feitas: primeiras.length, feitas7, diasEstudo7,
-        feitasHoje: diaPrimeira.filter(dd => dd === hoje).length, m, R, revisoesExist, cartoes: nCart, invertido: cfg.invertido,
-        acervoFalta: _questoesQueFaltamNoCrivo(pl), descontoHojeMin, estudoPorDia,
-        diaPrimeira,
+        prova: pl.data, banca: provasDoPlano(pl)[0].banca, horarioMin, bloqueados: cfg.bloqueados, ef, hist,
+        meta: cfg.meta || metaSugerida, metaSugerida: !cfg.meta, feitas: primeiras.length, feitas7, diasEstudo7,
+        feitasHoje: diaPrimeira.filter(dd => dd === hoje).length, m, f, Rbase, revisoesExist, cartoes: nCart, invertido: cfg.invertido,
+        piso: cfg.pisoCartoes > 0 ? cfg.pisoCartoes / 100 : null, acervoFalta: _questoesQueFaltamNoCrivo(pl), descontoHojeMin, estudoPorDia,
+        diaPrimeira, confiavel: primeiras.length >= P.confiavelQuestoes && diasAtividade >= P.confiavelDias, diasAtividade,
+        /* compatibilidade com quem lia o estudo efetivo único */
+        efetivo: { razao: ef ? ef.reduce((a, b) => a + b, 0) / 7 : null, medido: !!ef },
     };
+}
+/* F3: descanso por dia, dividido entre questões e cartões (cada descanso com teto de 15 min além do planejado) */
+function _descansoPorDia() {
+    const out = new Map();
+    for (const d of Array.isArray(progress && progress.descansos) ? progress.descansos : []) {
+        if (!d || !d.inicio) continue;
+        const ms = Math.min(+d.ms || 0, (+d.planejadoMs || 0) + 15 * 60000), a = +d.msCartoes || 0, b = +d.msQuestoes || 0;
+        let q, c;
+        if (a + b > 0) { c = ms * a / (a + b); q = ms * b / (a + b); }
+        else if (+d.cartoes && !+d.questoes) { c = ms; q = 0; } else if (+d.questoes && !+d.cartoes) { q = ms; c = 0; } else { q = ms / 2; c = ms / 2; }
+        const k = isoDoDia(+new Date(d.inicio)), x = out.get(k) || { q: 0, c: 0 };
+        x.q += q / 60000; x.c += c / 60000; out.set(k, x);
+    }
+    return out;
 }
 function _questoesQueFaltamNoCrivo(pl) {
     const bancas = new Set(provasDoPlano(pl).map(p => p.banca));
@@ -325,19 +411,34 @@ function orcamentoAtual(forcar) {
     _orcCache = { t: Date.now(), v };
     return v;
 }
-/* guarda o resumo do dia (só quando muda) */
+/* guarda o resumo do dia (só quando muda) e, desde a 57, o registro diário da previsão */
 function _guardarOrcamento(o) {
+    const r2 = (x, n) => (x == null || !Number.isFinite(x) ? null : +x.toFixed(n));
+    const med = Object.fromEntries(Object.entries(o.estado.m).map(([k, x]) => [k, { v: r2(x.v, 3), n: x.n }]));
     const resumo = {
-        data: o.hoje, Cmax: Math.round(o.Cmax), limites: o.limites, impossivel: o.impossivel,
-        ritmoNecessario: +o.ritmoNecessario.toFixed(2), ritmoAtual: +o.ritmoAtual.toFixed(2), Hdisp: Math.round(o.Hdisp), Qrest: o.Qrest,
-        medidas: Object.fromEntries(Object.entries(o.estado.m).map(([k, x]) => [k, { v: +x.v.toFixed(3), medido: x.medido }])), efetivo: o.estado.efetivo.razao,
+        data: o.hoje, Cmax: Math.round(o.Cmax || 0), limites: o.limites, impossivel: o.impossivel,
+        ritmoNecessario: r2(o.ritmoNecessario, 2), ritmoAtual: r2(o.ritmoAtual, 2), Hdisp: Math.round(o.Hdisp || 0), Qrest: o.Qrest,
+        medidas: med, efetivo: o.estado.ef ? o.estado.ef.map(x => r2(x, 3)) : null,
     };
     progress.orcamento ||= {};
     const ant = progress.orcamento.ultimo;
-    if (ant && JSON.stringify(ant) === JSON.stringify(resumo)) return;
-    progress.orcamento.ultimo = resumo;
-    const h = (progress.orcamento.historico ||= []).filter(x => x && x.data !== o.hoje);
-    h.push(resumo); progress.orcamento.historico = h.slice(-400);
+    let mudou = false;
+    if (!ant || JSON.stringify(ant) !== JSON.stringify(resumo)) {
+        progress.orcamento.ultimo = resumo;
+        const h = (progress.orcamento.historico ||= []).filter(x => x && x.data !== o.hoje);
+        h.push(resumo); progress.orcamento.historico = h.slice(-400);
+        mudou = true;
+    }
+    /* F11: uma linha por dia (a de hoje vai sendo atualizada) */
+    if (o.calculavel) {
+        const lin = { dia: o.hoje, pt: o.previsaoTempo, pr: o.previsaoRitmo, tq: med.tq.v, tr: med.tr.v, e: med.e.v, tc: med.tc.v,
+            ef: resumo.efetivo ? r2(resumo.efetivo.reduce((a, b) => a + b, 0) / 7, 3) : null, em: new Date().toISOString() };
+        const reg = (progress.orcamento.registroPrev ||= []);
+        const i = reg.findIndex(x => x && x.dia === o.hoje), velho = i >= 0 ? reg[i] : null;
+        const igual = velho && ['pt', 'pr', 'tq', 'tr', 'e', 'tc', 'ef'].every(k => velho[k] === lin[k]);
+        if (!igual) { if (i >= 0) reg[i] = lin; else reg.push(lin); progress.orcamento.registroPrev = reg.sort((a, b) => a.dia.localeCompare(b.dia)).slice(-400); mudou = true; }
+    }
+    if (!mudou) return;
     progress.orcamento.atualizado = new Date().toISOString();
     setDirty(true); salvarBackup();
 }
@@ -355,6 +456,16 @@ function _mesclarDatas(a, b, diasMax) {
     for (const x of [a || {}, b || {}]) for (const [id, d] of Object.entries(x)) if (d && String(d) > lim && String(d) > String(out[id] || '')) out[id] = d;
     return out;
 }
+/* listas de dois aparelhos: uma entrada por chave (fica a mais recente pelo campo "em" ou "data"), em ordem */
+function _mesclarLista(a, b, chave, max) {
+    const m = new Map();
+    for (const x of [...(a || []), ...(b || [])]) {
+        if (!x) continue;
+        const k = chave(x), y = m.get(k);
+        if (!y || String(x.em || x.data || '') >= String(y.em || y.data || '')) m.set(k, x);
+    }
+    return [...m.values()].sort((p, q) => String(chave(p)).localeCompare(String(chave(q)))).slice(-max);
+}
 /* junta dois blocos "orcamento" (dois aparelhos) */
 function mesclarOrcamento(a, b) {
     if (!a) return b || null; if (!b) return a;
@@ -367,6 +478,8 @@ function mesclarOrcamento(a, b) {
         excessos: [...exc.values()].sort((x, y) => x.data.localeCompare(y.data)),
         estudo: _mesclarEstudo(a.estudo, b.estudo),
         reativados: _mesclarDatas(a.reativados, b.reativados), revisarHoje: _mesclarDatas(a.revisarHoje, b.revisarHoje, 3),
+        registroPrev: _mesclarLista(a.registroPrev, b.registroPrev, x => x.dia, 400),
+        planoHist: _mesclarLista(a.planoHist, b.planoHist, x => x.data + '|' + (x.tipo || ''), 300),
         atualizado: [a.atualizado, b.atualizado].filter(Boolean).sort().pop() || null,
     };
 }
@@ -430,7 +543,7 @@ function selecaoDosCartoes() {
     if (!progress) return { porId: new Map(), porQ: new Map() };
     const cfg = cfgOrcamento();
     let k;
-    if (_montandoOrc) { const u = (progress.orcamento || {}).ultimo; k = u && u.limites ? Math.max(1, Math.floor((u.limites.erro || 1) / (cfg.invertido ? 2 : 1))) : ORC_PADRAO.kMax; }
+    if (_montandoOrc) { const u = (progress.orcamento || {}).ultimo; k = u && u.limites ? Math.max(1, Math.floor((u.limites.erro || 1) / (cfg.invertido ? 2 : 1))) : 99; }
     else k = numerosPorQuestao(orcamentoAtual());
     const orc = progress.orcamento || {};
     let nrev = 0; for (const c of Object.values(progress.cartoes || {})) nrev += (c && c.revisoes ? c.revisoes.length : 0);
@@ -731,39 +844,30 @@ abrirEdicaoPlano = function () {
         const desenhar = () => {
             const c = cfgOrcamento(), o = orcamentoAtual(true), est = o && o.estado;
             const falta = est && est.acervoFalta;
-            const pi = c.provasInteiras;
+            const ef = est && est.ef, pct = x => `${Math.round(x * 100)}%`;
             sec.innerHTML = '<section class="plano-ed-bloco"><h4>6. Meta de questões</h4>'
                 + `<label class="orc-lin">Até a prova principal${o ? ` (${_dataCurtaOrc(o.prova)})` : ''}: <input type="number" id="orcMeta" min="1" step="50" value="${c.meta || ''}" placeholder="${est ? est.meta : ''}" aria-label="Meta de questões"> questões</label>`
-                + (c.meta ? '' : `<p class="desemp-nota">Sem meta, vale a sugerida: ${est ? est.meta.toLocaleString('pt-BR') : '—'} (as que faltam nas bancas do plano, com no mínimo 200 por semana).</p>`)
+                + (c.meta ? '' : `<p class="desemp-nota">Sem meta, vale a sugerida: ${est ? est.meta.toLocaleString('pt-BR') : '—'} (as que faltam nas bancas do plano, com no mínimo 200 por semana). É o único número que não vem dos seus dados.</p>`)
                 + (falta != null && est && est.meta - est.feitas > falta ? `<p class="desemp-nota">⚠️ No CRIVO faltam ${falta.toLocaleString('pt-BR')} questões das bancas escolhidas. A meta fica valendo e vai fechando conforme novas provas entram no CRIVO.</p>` : '')
-                + `<label class="orc-lin">Meta de acerto nas provas inteiras (opcional): <input type="number" id="orcAcerto" min="1" max="100" value="${c.metaAcerto || ''}" style="width:4.5em"> %</label></section>`
+                + '</section>'
                 + '<section class="plano-ed-bloco"><h4>7. Dias bloqueados</h4><p class="desemp-nota">Plantões, viagens: não contam como dia de estudo.</p>'
-                + `<div class="orc-chips">${c.bloqueados.filter(x => x >= isoDoDia(Date.now())).map(x => `<button type="button" class="orc-chip" data-desbloq="${x}" aria-label="Desbloquear ${_dataCurtaOrc(x)}">${_dataCurtaOrc(x)} ✕</button>`).join('') || '<span class="desemp-nota">nenhum</span>'}</div>`
+                + `<div class="orc-chips">${c.bloqueados.filter(x => x >= isoDoDia(Date.now())).map(x => `<button type="button" class="orc-chip" data-desbloq="${x}" aria-label="Desbloquear ${_dataCurtaOrc(x)}">${_dataCurtaOrc(x)} ✕</button>`).join('') || '<span class="desemp-nota">Nenhum.</span>'}</div>`
                 + '<div class="orc-lin"><input type="date" id="orcBloqData" aria-label="Dia para bloquear"><button type="button" class="aparencia-btn" id="orcBloqBtn">+ Bloquear</button></div></section>'
-                + '<section class="plano-ed-bloco"><h4>8. Provas inteiras</h4>'
-                + `<div class="orc-lin">Uma a cada <input type="number" id="orcPiCada" min="0" max="12" value="${pi.cada}" style="width:3.6em"> semanas até <input type="date" id="orcPiAte" value="${pi.ate || ''}"></div>`
-                + `<div class="orc-lin">depois, uma a cada <input type="number" id="orcPiDepois" min="0" max="12" value="${pi.depoisCada}" style="width:3.6em"> semana(s) · <input type="number" id="orcPiHoras" min="0" max="12" step="0.5" value="${pi.horas}" style="width:3.6em"> h cada</div>`
-                + '<p class="desemp-nota">O tempo delas é reservado antes de tudo. Faça pelo Simulado. Use 0 para não reservar.</p></section>'
-                + '<section class="plano-ed-bloco"><h4>9. Tempo de estudo efetivo</h4>'
-                + (est ? `<p>Dos seus horários, você estudou de fato <b>${Math.round(est.efetivo.razao * 100)}%</b> <span class="orc-tag ${est.efetivo.medido ? 'med' : 'est'}">${est.efetivo.medido ? 'medido · 14 dias' : `estimativa inicial (${est.efetivo.n} de 14 dias com estudo)`}</span></p>` : '')
-                + '<p class="desemp-nota">Razão entre o tempo estudando no CRIVO e o tempo dos seus horários, nos dias em que você estudou. As estimativas usam essa parte dos horários, menos 15% de folga para imprevistos.</p></section>'
-                + '<section class="plano-ed-bloco"><h4>10. Cartão invertido</h4>'
+                + '<section class="plano-ed-bloco"><h4>8. Cartões</h4>'
                 + `<label class="orc-lin"><input type="checkbox" id="orcInvertido" ${c.invertido ? 'checked' : ''}> Criar também verso → frente <span class="desemp-nota">(ligado, cada número conta 2 cartões)</span></label>`
-                + `<p class="desemp-nota">${c.invertido ? 'Os cartões invertidos estão na revisão.' : 'Os cartões invertidos ficam suspensos (não são apagados): ligue para trazê-los de volta.'}</p></section>`;
+                + `<p class="desemp-nota">${c.invertido ? 'Os cartões invertidos estão na revisão.' : 'Os cartões invertidos ficam suspensos (não são apagados): ligue para trazê-los de volta.'}</p>`
+                + `<label class="orc-lin">Piso diário para cartões: <input type="number" id="orcPiso" min="0" max="100" value="${c.pisoCartoes || ''}" placeholder="sem piso" style="width:5.5em"> % do seu tempo real do dia</label>`
+                + '<p class="desemp-nota">Vazio = sem piso: os cartões ficam só com o tempo que sobra depois das questões do dia.</p></section>'
+                + '<section class="plano-ed-bloco"><h4>9. Estudo efetivo</h4>'
+                + (ef ? `<p>Dos seus horários, você estudou de fato: ${ORDEM_DIAS.map(d => `${DIAS_SEMANA[d].slice(0, 3)} <b>${pct(ef[d])}</b>`).join(' · ')}</p>` : '<p>Ainda sem dias de estudo para medir.</p>')
+                + '<p class="desemp-nota">Tempo estudando no CRIVO (sem descanso) ÷ tempo dos seus horários, por dia da semana, desde o seu primeiro dia. As previsões usam essa parte dos horários.</p></section>';
         };
         sec.addEventListener('change', e => {
-            const t = e.target, c = cfgOrcamento();
+            const t = e.target;
             if (t.id === 'orcMeta') salvarCfgOrcamento({ meta: +t.value > 0 ? Math.round(+t.value) : null });
-            else if (t.id === 'orcAcerto') salvarCfgOrcamento({ metaAcerto: +t.value > 0 ? Math.min(100, +t.value) : null });
             else if (t.id === 'orcInvertido') salvarCfgOrcamento({ invertido: t.checked });
-            else if (/^orcPi/.test(t.id)) {
-                const pi = Object.assign({}, c.provasInteiras);
-                if (t.id === 'orcPiCada') pi.cada = _orcLim(+t.value || 0, 0, 12);
-                if (t.id === 'orcPiAte') pi.ate = t.value || null;
-                if (t.id === 'orcPiDepois') pi.depoisCada = _orcLim(+t.value || 0, 0, 12);
-                if (t.id === 'orcPiHoras') pi.horas = _orcLim(+t.value || 0, 0, 12);
-                salvarCfgOrcamento({ provasInteiras: pi });
-            } else return;
+            else if (t.id === 'orcPiso') salvarCfgOrcamento({ pisoCartoes: +t.value > 0 ? Math.min(100, +t.value) : null });
+            else return;
             desenhar();
         });
         sec.addEventListener('click', e => {
@@ -790,7 +894,7 @@ function svgQuestoesAcumuladas(o) {
     let acc = 0; const pts = [`${X(ini)},${Y(0)}`];
     [...porDia.keys()].sort().forEach(dd => { acc += porDia.get(dd); pts.push(`${X(dd).toFixed(1)},${Y(acc).toFixed(1)}`); });
     const prevX = o.previsao ? X(o.previsao > o.prova ? o.prova : o.previsao) : X(o.prova);
-    const prevY = o.previsao && o.previsao > o.prova ? Y(est.feitas + o.ritmoAtual * o.diasEstudo) : Y(est.meta);
+    const prevY = o.previsao && o.previsao > o.prova ? Y(o.previsaoRitmo) : Y(est.meta);
     return '<svg class="orc-graf" viewBox="0 0 340 150" role="img" aria-label="Questões acumuladas: real, necessário e previsão">'
         + '<line x1="30" y1="130" x2="335" y2="130" stroke="currentColor" opacity=".25"/><line x1="30" y1="8" x2="30" y2="130" stroke="currentColor" opacity=".25"/>'
         + `<text x="0" y="14" font-size="9" fill="currentColor" opacity=".7">${tot.toLocaleString('pt-BR')}</text><text x="20" y="133" font-size="9" fill="currentColor" opacity=".7">0</text>`
@@ -800,7 +904,81 @@ function svgQuestoesAcumuladas(o) {
         + (o.ritmoAtual > 0 ? `<polyline points="${X(o.hoje)},${Y(est.feitas)} ${prevX},${prevY}" fill="none" stroke="#A63268" stroke-dasharray="2 3" stroke-width="1.8"/>` : '')
         + '</svg>';
 }
-/* ---------- 7. painel na aba Plano ---------- */
+/* ---------- 7. painel na aba Plano (refeito na 57) ---------- */
+const _numOrc = (x, d) => (x == null || !Number.isFinite(x) ? '—' : (Math.round(x * 10 ** d) / 10 ** d).toLocaleString('pt-BR'));
+const _hOrc = x => `${_numOrc(x, 1)} h`;
+const _ROT_MEDIDA = { tq: ['tempo por questão', 'min', 1], tr: ['tempo para refazer', 'min', 1], e: ['taxa de erro', '%', 0], tc: ['tempo por cartão', 's', 0], ef: ['estudo efetivo', '%', 0], x: ['revisões extras por esquecimento', '', 1] };
+function _valMedida(k, v) { const r = _ROT_MEDIDA[k]; return r[1] === '%' ? `${_numOrc(v * 100, 0)}%` : `${_numOrc(v, r[2])}${r[1] ? ' ' + r[1] : ''}`; }
+/* selo de confiança (F10) */
+function seloDeConfianca(o) {
+    const e = o.estado;
+    return e.confiavel ? '<span class="orc-selo ok">confiável</span>'
+        : `<span class="orc-selo">em calibração · ${e.feitas} de ${ORC_PADRAO.confiavelQuestoes} questões, ${e.diasAtividade} de ${ORC_PADRAO.confiavelDias} dias</span>`;
+}
+/* F8 em uma frase */
+function textoDoQueMudar(o) {
+    const x = o.mudar, h = o.hist;
+    if (!x) return '';
+    if (x.tipo === 'ok') return 'No ritmo da meta: o seu estudo real já cobre o necessário.';
+    if (x.tipo === 'estudo') return `estudar <b>+${_hOrc(x.h)} por semana</b>. Cabe nos horários em que hoje você não estuda (cerca de ${_hOrc(h.ausencia)}).`;
+    if (x.tipo === 'descanso') return `estudar <b>+${_hOrc(x.estudo)} por semana</b> (todo o tempo livre dos horários) e descansar no máximo <b>${_hOrc(x.descQ + x.descC)} por semana</b> (questões ${_hOrc(x.descQ)}, cartões ${_hOrc(x.descC)}).`;
+    if (x.tipo === 'cartoes') return `estudar <b>+${_hOrc(x.estudo)} por semana</b>, sem descanso além do necessário, e no máximo <b>${_hOrc(Math.max(0, x.cartoesSemana))} de cartões por semana</b>.`;
+    if (x.tipo === 'refacoes') return `estudar <b>+${_hOrc(x.estudo)} por semana</b>, sem descanso extra, sem cartões novos e <b>refazendo só o essencial</b>.`;
+    return `nem com todo o horário estudando cabe a meta: a meta que cabe é <b>${x.meta.toLocaleString('pt-BR')} questões</b>.`;
+}
+let _filtroReg = { de: '', ate: '' }, _filtroHist = { de: '', ate: '' };
+function _cabecalhoMin(chave, titulo, rotulo) {
+    const min = !!cfgOrcamento().min[chave];
+    return `<h3 class="orc-h3 orc-cab">${titulo}<button type="button" class="orc-min" data-min="${chave}" aria-expanded="${!min}">${min ? '▸ Mostrar' : `▾ ${rotulo || 'Esconder'}`}</button></h3>`;
+}
+function _filtroDatas(qual, f) {
+    return `<div class="orc-filtro" data-filtro="${qual}"><label>de <input type="date" data-f="de" value="${f.de}"></label><label>até <input type="date" data-f="ate" value="${f.ate}"></label>${f.de || f.ate ? '<button type="button" class="aparencia-btn" data-f="limpar">Limpar</button>' : ''}</div>`;
+}
+function _linhasRegistro() {
+    const reg = ((progress.orcamento || {}).registroPrev || []).slice().sort((a, b) => a.dia.localeCompare(b.dia));
+    const out = [];
+    reg.forEach((x, i) => {
+        const ant = reg[i - 1];
+        let causa = 'primeiro registro';
+        if (ant) {
+            let melhor = null;
+            for (const k of ['tq', 'tr', 'e', 'tc', 'ef']) {
+                if (x[k] == null || ant[k] == null || x[k] === ant[k]) continue;
+                const rel = Math.abs(x[k] - ant[k]) / Math.max(1e-9, Math.abs(ant[k]));
+                if (!melhor || rel > melhor.rel) melhor = { k, rel };
+            }
+            causa = melhor ? `${_ROT_MEDIDA[melhor.k][0]} ${x[melhor.k] > ant[melhor.k] ? 'subiu' : 'caiu'} de ${_valMedida(melhor.k, ant[melhor.k])} para ${_valMedida(melhor.k, x[melhor.k])}` : 'sem mudança nas medidas';
+        }
+        out.push({ dia: x.dia, de: ant ? ant.pt : null, para: x.pt, causa });
+    });
+    return out.reverse();
+}
+function _blocoComoCalculado(o) {
+    const e = o.estado, m = e.m, n = k => (m[k] && m[k].n ? ` (${m[k].n}${m[k].medido ? '' : ', poucos dados'})` : ' (sem dados)');
+    const lin = (f, val) => `<tr><td>${f}</td><td>${val}</td></tr>`;
+    return '<details class="orc-como"><summary>ℹ️ Como é calculado</summary><table class="orc-tab">'
+        + lin('tq = mediana(tempo até confirmar + leitura da correção) das primeiras respostas, últimos 7 dias (até 30 para juntar 20)', _valMedida('tq', m.tq.v) + n('tq'))
+        + lin('tr = mediana do tempo das refações', _valMedida('tr', m.tr.v) + n('tr'))
+        + lin('e = primeiras respostas erradas ÷ primeiras respostas', _valMedida('e', m.e.v) + n('e'))
+        + lin('tc = mediana do tempo de cada revisão de cartão', _valMedida('tc', m.tc.v) + n('tc'))
+        + lin('x = revisões até voltar a acertar, em cada esquecimento', _valMedida('x', m.x.v) + n('x'))
+        + lin('ef(dia da semana) = estudo real ÷ horários, desde o primeiro dia', e.ef ? ORDEM_DIAS.map(d => `${DIAS_SEMANA[d].slice(0, 3)} ${Math.round(e.ef[d] * 100)}%`).join(' · ') : 'sem dados')
+        + lin('Tempo disponível = Σ horário do dia × ef, dias até a prova (sem bloqueados)', _hOrc(o.Hdisp))
+        + lin('Questões que faltam = meta − feitas', o.Qrest.toLocaleString('pt-BR'))
+        + (o.calculavel ? lin('Tempo das questões = faltam × (tq + e × tr) ÷ 60', _hOrc(o.Hq))
+            + lin('R = agenda do CRIVO até a prova × (1 + taxa de esquecimento × x)', _numOrc(o.R, 1))
+            + lin('Tempo dos cartões na revisão = revisões da agenda × (1 + esquec. × x) × tc', _hOrc(o.Hexist))
+            + lin('Saldo = disponível − questões − cartões', _hOrc(o.Hcartoes))
+            + lin('Estudo necessário por semana = (questões + cartões) ÷ semanas até a prova', _hOrc(o.EnSemanaH))
+            + lin('Questões que cabem = (disponível − cartões) ÷ (tq + e × tr)', o.Qc.toLocaleString('pt-BR'))
+            + lin('Tempo por questão alvo = (disponível − cartões) ÷ faltam − e × tr', `${_numOrc(o.alvoMin, 1)} min`)
+            + lin('Limite por questão errada = máx(1, ⌊cartões que cabem ÷ (faltam × e)⌋); sem saldo, 1', String(o.limites.erro))
+            + lin('Meta de hoje = ⌈faltam × tempo real de hoje ÷ tempo disponível⌉', String(o.metaHoje))
+            + lin('Cartões hoje = (tempo real de hoje − questões de hoje − excesso de ontem) ÷ tc, no mínimo o seu piso', o.revisoesHoje == null ? 'dia sem estudo' : String(o.revisoesHoje))
+            + lin('Previsão pelo tempo = feitas + questões que cabem', o.previsaoTempo.toLocaleString('pt-BR')) : '')
+        + lin('Previsão pelo ritmo = feitas + (novas nos últimos 7 dias ÷ dias com horário) × dias até a prova', o.previsaoRitmo.toLocaleString('pt-BR'))
+        + '</table></details>';
+}
 const _renderPlanoOrc = renderPlano;
 renderPlano = function () {
     const r = _renderPlanoOrc.apply(this, arguments);
@@ -808,45 +986,76 @@ renderPlano = function () {
         const el = document.getElementById('painelPlano');
         const o = orcamentoAtual(true);
         if (!el || !o) return r;
-        const est = o.estado, h = x => `${(Math.round(x * 10) / 10).toLocaleString('pt-BR')} h`;
-        const tag = x => `<span class="orc-tag ${x ? 'med' : 'est'}">${x ? 'medido' : 'estimativa inicial'}</span>`;
-        let s = '<section class="desemp-bloco orc-painel"><h2>🃏 Cartões que ainda cabem</h2>';
-        if (o.impossivel) {
-            s += `<div class="orc-alerta"><b>A meta não cabe no tempo que você tem.</b> Faltam ${h(-o.Hcartoes)} para as questões e as revisões. Até isso mudar, cada questão errada fica com 1 cartão na revisão (o mais esquecido).`
-                + '<div class="orc-alerta-botoes"><button type="button" class="aparencia-btn" data-orc="horas">Aumentar as horas</button><button type="button" class="aparencia-btn" data-orc="meta">Reduzir a meta</button><button type="button" class="aparencia-btn" data-orc="invertido">Suspender os invertidos</button></div></div>';
-        } else s += `<p>Até a prova cabem cerca de <b>${Math.round(o.Cmax).toLocaleString('pt-BR')} cartões novos</b>, contando o tempo de revisá-los. Limite por questão: <b>${o.limites.erro}</b> na revisão se errar (ou Errei/Difícil), os mais esquecidos primeiro. Nas questões que você acerta, os cartões ficam guardados até você errar.</p>`;
-        s += '<h3 class="orc-h3">Questões acumuladas</h3>' + svgQuestoesAcumuladas(o)
-            + '<div class="orc-leg"><span style="--c:#2b3f9a">Real</span><span style="--c:#66708f">Necessário</span><span style="--c:#A63268">Previsão no ritmo atual</span></div>'
-            + `<p class="desemp-nota">Ritmo necessário: ${String(Math.ceil(o.ritmoNecessario))} por dia de estudo · últimos 7 dias: ${String(Math.round(o.ritmoAtual * 10) / 10).replace('.', ',')} por dia (${o.ritmoPct}%). ${o.previsao ? `No ritmo atual, a meta fecha em ${_dataCurtaOrc(o.previsao)}.` : 'Sem questões nos últimos 7 dias, não dá para prever.'}</p>`;
-        const sem = o.semana, totSem = sem.questoes + sem.erros + sem.cartoes + sem.provas || 1;
-        const w = x => `${(x / totSem * 100).toFixed(1)}%`;
-        s += `<h3 class="orc-h3">Horas por semana até a prova: ${h(totSem)}</h3><div class="orc-hb"><i style="width:${w(sem.questoes)};background:#2b3f9a"></i><i style="width:${w(sem.erros)};background:#6d8cff"></i><i style="width:${w(sem.cartoes)};background:#A63268"></i><i style="width:${w(sem.provas)};background:#f59e0b"></i></div>`
-            + `<div class="orc-leg"><span style="--c:#2b3f9a">Questões ${h(sem.questoes)}</span><span style="--c:#6d8cff">Revisão de erros ${h(sem.erros)}</span><span style="--c:#A63268">Cartões ${h(sem.cartoes)}</span><span style="--c:#f59e0b">Provas inteiras ${h(sem.provas)}</span></div>`;
-        const m = est.m, num = (x, d) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',');
-        s += '<h3 class="orc-h3">De onde vêm os números</h3><table class="orc-tab">'
-            + `<tr><td>Meta de questões</td><td>${est.meta.toLocaleString('pt-BR')} ${est.metaSugerida ? '<span class="orc-tag est">sugerida</span>' : ''}</td></tr>`
-            + `<tr><td>Questões feitas / faltam</td><td>${est.feitas.toLocaleString('pt-BR')} / ${o.Qrest.toLocaleString('pt-BR')}</td></tr>`
-            + `<tr><td>Horas até a prova (com estudo efetivo e folga, sem as provas inteiras)</td><td>${h(o.Hdisp)}</td></tr>`
-            + `<tr><td>Tempo por questão (com a correção)</td><td>${num(m.tq.v, 1)} min ${tag(m.tq.medido)}</td></tr>`
-            + `<tr><td>Refazer uma questão errada</td><td>${num(m.tr.v, 1)} min ${tag(m.tr.medido)}</td></tr>`
-            + `<tr><td>Taxa de erro na 1ª vez</td><td>${Math.round(m.e.v * 100)}% ${tag(m.e.medido)}</td></tr>`
-            + `<tr><td>Tempo por revisão de cartão</td><td>${num(m.tc.v, 0)} s ${tag(m.tc.medido)}</td></tr>`
-            + `<tr><td>Criar um cartão</td><td>${num(m.tcria.v, 0)} s ${tag(m.tcria.medido)}</td></tr>`
-            + `<tr><td>Revisões por cartão até a prova</td><td>${num(o.R, 1)} ${o.Rmedido ? '<span class="orc-tag med">pelo algoritmo</span>' : '<span class="orc-tag est">estimativa inicial</span>'}</td></tr>`
-            + `<tr><td>Cartões que já existem (revisão até a prova)</td><td>${est.cartoes.toLocaleString('pt-BR')} · ${h(o.Hexist)}</td></tr>`
-            + `<tr><td>Estudo efetivo</td><td>${Math.round(est.efetivo.razao * 100)}% ${tag(est.efetivo.medido)}</td></tr></table>`;
+        garantirHistoricoDoPlano();
+        const est = o.estado, cfg = cfgOrcamento(), hi = o.hist;
+        let s = `<section class="desemp-bloco orc-painel"><h2>🎯 Meta e tempo ${seloDeConfianca(o)}</h2>`;
+        if (!o.calculavel) s += `<div class="orc-alerta">Ainda faltam dados para calcular: ${o.faltam.map(k => k === 'ef' ? 'dias de estudo' : _ROT_MEDIDA[k][0]).join(', ')}. Resolva questões e revise cartões pelo CRIVO.</div>`;
+        else if (o.impossivel) s += `<div class="orc-alerta"><b>A meta não cabe no seu tempo real.</b> Faltam ${_hOrc(o.deficitSemanaH)} de estudo por semana (necessário ${_hOrc(o.EnSemanaH)}). Até isso mudar, cada questão errada fica com 1 cartão na revisão (o mais esquecido).</div>`;
+        else s += `<p>A meta cabe no seu tempo real. Até a prova cabem cerca de <b>${Math.round(o.Cmax).toLocaleString('pt-BR')} cartões novos</b>; limite de <b>${o.limites.erro}</b> por questão errada (os mais esquecidos primeiro). Nas questões que você acerta, os cartões ficam guardados até você errar.</p>`;
+        /* F1: para onde vão as horas */
+        if (hi) {
+            s += _cabecalhoMin('horas', `Seus horários: ${_hOrc(hi.horario)} por semana`, 'Minimizar');
+            if (!cfg.min.horas) {
+                const tot = Math.max(hi.horario, hi.estudo + hi.descQ + hi.descC + hi.ausencia) || 1, w = x => `${(x / tot * 100).toFixed(1)}%`;
+                s += `<div class="orc-hb"><i style="width:${w(hi.estudo)};background:#2b3f9a"></i><i style="width:${w(hi.descQ)};background:#6d8cff"></i><i style="width:${w(hi.descC)};background:#A63268"></i><i style="width:${w(hi.ausencia)};background:#d3d8e6"></i></div>`
+                    + `<div class="orc-leg"><span style="--c:#2b3f9a">Estudo ${_hOrc(hi.estudo)}</span><span style="--c:#6d8cff">Descanso questões ${_hOrc(hi.descQ)}</span><span style="--c:#A63268">Descanso cartões ${_hOrc(hi.descC)}</span><span style="--c:#d3d8e6">Ausência ${_hOrc(hi.ausencia)}</span></div>`
+                    + (o.calculavel ? `<table class="orc-tab"><tr><td>Estudo necessário</td><td>${_hOrc(o.EnSemanaH)}/semana</td></tr><tr><td>Falta</td><td>${_hOrc(Math.max(0, o.EnSemanaH - hi.estudo))}/semana</td></tr></table>` : '')
+                    + `<p class="desemp-nota">Média por semana desde ${_dataCurtaOrc(hi.desde)} (${hi.dias} ${hi.dias === 1 ? 'dia' : 'dias'}).</p>`;
+            }
+        }
+        if (o.mudar) s += `<div class="orc-muda"><b>O que mudar:</b> ${textoDoQueMudar(o)}</div>`;
+        /* previsões e gráfico */
+        s += '<h3 class="orc-h3">Previsões</h3><table class="orc-tab">'
+            + (o.calculavel ? `<tr><td>Pelo tempo (estudo real e tempo por questão)</td><td><b>${o.previsaoTempo.toLocaleString('pt-BR')}</b> de ${est.meta.toLocaleString('pt-BR')}</td></tr>` : '')
+            + `<tr><td>Pelo ritmo (questões dos últimos 7 dias)</td><td><b>${o.previsaoRitmo.toLocaleString('pt-BR')}</b> de ${est.meta.toLocaleString('pt-BR')}</td></tr></table>`
+            + svgQuestoesAcumuladas(o)
+            + '<div class="orc-leg"><span style="--c:#2b3f9a">Real</span><span style="--c:#66708f">Necessário</span><span style="--c:#A63268">No ritmo atual</span></div>';
+        /* F11: registro da previsão */
+        s += _cabecalhoMin('registro', 'Registro da previsão');
+        if (!cfg.min.registro) {
+            const linhas = _linhasRegistro().filter(x => (!_filtroReg.de || x.dia >= _filtroReg.de) && (!_filtroReg.ate || x.dia <= _filtroReg.ate));
+            s += _filtroDatas('reg', _filtroReg) + (linhas.length ? '<table class="orc-tab">' + linhas.map(x => `<tr><td>${_dataCurtaOrc(x.dia)}</td><td>${x.de != null ? `${x.de.toLocaleString('pt-BR')} → ` : ''}${x.para.toLocaleString('pt-BR')}</td><td>${escapeHtml(x.causa)}</td></tr>`).join('') + '</table>' : '<p class="desemp-nota">Nenhum registro neste período.</p>');
+        }
+        /* histórico do plano */
+        s += _cabecalhoMin('historico', 'Mudanças no plano');
+        if (!cfg.min.historico) {
+            const hist = ((progress.orcamento || {}).planoHist || []).map((x, i) => ({ x, i })).filter(({ x }) => { const d = isoDoDia(+new Date(x.data)); return (!_filtroHist.de || d >= _filtroHist.de) && (!_filtroHist.ate || d <= _filtroHist.ate); }).reverse();
+            s += _filtroDatas('hist', _filtroHist) + (hist.length ? hist.map(({ x, i }) => {
+                const rs = resumoDaMudanca(x), quando = new Date(x.data).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                const pode = x.tipo === 'cfg' || x.tipo === 'inicio' || ((x.tipo === 'plano' || x.tipo === 'restaurado') && x.antes);
+                return `<details class="orc-hist"><summary><b>${quando}</b><br><span class="desemp-nota">${escapeHtml(rs.titulo)}</span></summary>`
+                    + (rs.antes ? `<p><b>Antes:</b> ${escapeHtml(rs.antes)}</p>` : '') + (rs.depois ? `<p><b>${x.tipo === 'inicio' ? 'Plano' : 'Depois'}:</b> ${escapeHtml(rs.depois)}</p>` : '')
+                    + (rs.delta ? `<p class="${rs.delta < 0 ? 'orc-neg' : 'orc-pos'}">${rs.delta > 0 ? '+' : '−'} ${_numOrc(Math.abs(rs.delta), 1)} h por semana</p>` : '')
+                    + (pode ? `<button type="button" class="aparencia-btn" data-restaurar="${i}">${x.tipo === 'cfg' ? 'Voltar a esta configuração' : x.tipo === 'inicio' ? 'Voltar a este plano' : 'Voltar ao plano de antes'}</button>` : '') + '</details>';
+            }).join('') : '<p class="desemp-nota">Nenhuma mudança neste período.</p>');
+        }
+        s += _blocoComoCalculado(o);
         if (o.revisoesHoje != null) s += `<p class="desemp-nota"><b>Revisão de cartões hoje:</b> cabem ${o.revisoesHoje}${_adiadosHoje ? ` · <b>${_plural(_adiadosHoje, 'fica', 'ficam')} para amanhã</b> (cartões de erro primeiro)` : ''}.</p>`;
-        s += '<p class="desemp-nota">O cálculo garante que a meta de volume caiba no seu tempo; não é previsão de resultado na prova.</p></section>';
+        s += '<p class="desemp-nota">Tudo sai dos seus dados no CRIVO e muda conforme você estuda. É uma projeção do seu ritmo atual, não uma garantia de resultado na prova.</p></section>';
         el.insertAdjacentHTML('beforeend', s);
     } catch (e) { console.warn('painel do orçamento:', e); }
     return r;
 };
 document.getElementById('painelPlano').addEventListener('click', e => {
-    const a = e.target.dataset && e.target.dataset.orc;
-    if (!a) return;
+    const t = e.target.closest('[data-orc],[data-min],[data-restaurar],[data-f="limpar"]');
+    if (!t) return;
+    if (t.dataset.min) { const c = cfgOrcamento(); salvarCfgOrcamento({ min: Object.assign({}, c.min, { [t.dataset.min]: !c.min[t.dataset.min] }) }); renderPlano(); return; }
+    if (t.dataset.restaurar != null) {
+        if (!confirm('Voltar a este plano? O plano atual fica guardado no histórico.')) return;
+        restaurarPlano(+t.dataset.restaurar); renderPlano(); try { atualizarMetaDoPlano(); } catch {} return;
+    }
+    if (t.dataset.f === 'limpar') { const q = t.closest('[data-filtro]').dataset.filtro; if (q === 'reg') _filtroReg = { de: '', ate: '' }; else _filtroHist = { de: '', ate: '' }; renderPlano(); return; }
+    const a = t.dataset.orc;
     if (a === 'invertido') { salvarCfgOrcamento({ invertido: false }); renderPlano(); return; }
     abrirEdicaoPlano();
     setTimeout(() => { const f = document.getElementById(a === 'meta' ? 'orcMeta' : 'planoEdOverlay'); if (f && f.focus) { f.scrollIntoView({ block: 'center' }); if (a === 'meta') f.focus(); } }, 100);
+});
+document.getElementById('painelPlano').addEventListener('change', e => {
+    const box = e.target.closest('[data-filtro]');
+    if (!box) return;
+    const f = box.dataset.filtro === 'reg' ? _filtroReg : _filtroHist;
+    f[e.target.dataset.f] = e.target.value || '';
+    renderPlano();
 });
 /* recalcula ao abrir o app */
 const _showHomeOrc = showHome;

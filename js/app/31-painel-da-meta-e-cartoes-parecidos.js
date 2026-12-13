@@ -220,24 +220,36 @@ function desenharPainelDaMeta() {
     let el = document.getElementById('painelMetaHome');
     const o = !box.hidden && typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
     if (!o) { if (el) el.remove(); return; }
-    if (!el) { el = document.createElement('div'); el.id = 'painelMetaHome'; el.className = 'painel-meta'; }
+    if (!el) {
+        el = document.createElement('div'); el.id = 'painelMetaHome'; el.className = 'painel-meta';
+        el.addEventListener('click', ev => {
+            if (!ev.target.closest('[data-min="painel"]')) return;
+            const c = cfgOrcamento(); salvarCfgOrcamento({ min: Object.assign({}, c.min, { painel: !c.min.painel }) }); desenharPainelDaMeta();
+        });
+    }
     if (el.nextElementSibling !== btn) btn.before(el);
-    const est = o.estado, pl = planoAtivo(), c = calcularPlano(pl);
-    const num = (x, d) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',');
-    const metaNovas = c.etapas.novas.n, feitas = o.feitasHoje;
-    const tq = est.m.tq.v, cabe = o.minPorQuestaoQueCabe;
-    const minCart = _minutosDeCartoesHoje(), teto = o.tetoCartoesMin;
-    const hoje = o.hoje; let estudoMs = 0, planMin = 0;
-    for (let i = 1; i <= 7; i++) { const d = _orcSomar(hoje, -i); estudoMs += (est.estudoPorDia && est.estudoPorDia.get(d)) || 0; planMin += est.horarioMin[_orcDow(d)] || 0; }
-    const prev = Math.round(est.feitas + o.ritmoAtual * o.diasEstudo);
+    const est = o.estado, pl = planoAtivo(), c = calcularPlano(pl), cfg = cfgOrcamento();
+    const num = (x, d) => (x == null || !Number.isFinite(x) ? '—' : String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ','));
+    const n = c.etapas.novas.n, feitas = o.feitasHoje || est.feitasHoje || 0, nec = o.metaHoje;
+    const minimizar = `<button type="button" class="orc-min" data-min="painel" aria-expanded="${!cfg.min.painel}">${cfg.min.painel ? '▸ Mostrar painel' : '▾ Minimizar'}</button>`;
+    if (cfg.min.painel) {
+        el.innerHTML = `<div class="painel-meta-mini"><span>Hoje <b>${feitas} de ${n}</b> questões${o.calculavel ? ` · previsão <b>${o.previsaoTempo.toLocaleString('pt-BR')}</b> de ${est.meta.toLocaleString('pt-BR')}` : ''}</span>${minimizar}</div>`;
+        return;
+    }
+    let estudoMs = 0;
+    for (let i = 1; i <= 7; i++) estudoMs += (est.estudoPorDia && est.estudoPorDia.get(_orcSomar(o.hoje, -i))) || 0;
+    const tq = est.m.tq.v, minCart = _minutosDeCartoesHoje(), teto = o.tetoCartoesMin;
     const k = (rot, val, sub, ruim) => `<div class="painel-meta-k${ruim ? ' ruim' : ''}"><span>${rot}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
-    el.innerHTML = '<div class="painel-meta-grade">'
-        + k('Questões novas hoje', `${feitas} de ${metaNovas}`, metaNovas ? '' : 'dia livre', metaNovas && feitas < metaNovas)
-        + k('Tempo por questão', `${num(tq, 1)} min`, cabe != null ? `cabe ${num(cabe, 1)}` : '', cabe != null && tq > cabe)
+    el.innerHTML = `<div class="painel-meta-topo">${seloDeConfianca(o)}${minimizar}</div>`
+        + '<div class="painel-meta-grade">'
+        + k('Questões novas hoje', `${feitas} de ${n}`, nec && nec !== n ? `necessário: ${nec}` : n ? '' : 'dia livre', n && feitas < n)
+        + k('Tempo por questão', tq != null ? `${num(tq, 1)} min` : 'sem dados', o.alvoMin != null ? `alvo ${num(Math.max(0, o.alvoMin), 1)} min` : '', o.alvoMin != null && tq > o.alvoMin)
         + k('Cartões hoje', `${Math.round(minCart)} min`, teto != null ? `teto ${Math.round(teto)} min` : 'dia livre', teto != null && minCart > teto)
-        + k('Estudo nos 7 dias', `${num(estudoMs / 3600000, 1)} h`, `de ${num(planMin / 60, 0)} h planejadas`, planMin && estudoMs / 60000 < planMin * 0.8)
+        + k('Estudo nos 7 dias', `${num(estudoMs / 3600000, 1)} h`, o.EnSemanaH != null ? `necessário ${num(o.EnSemanaH, 1)} h` : '', o.EnSemanaH != null && estudoMs / 3600000 < o.EnSemanaH)
         + '</div>'
-        + `<div class="painel-meta-graf-cab"><span>Questões acumuladas</span><small>${o.Qrest ? `previsão: ${prev.toLocaleString('pt-BR')} de ${est.meta.toLocaleString('pt-BR')}` : 'meta fechada'}</small></div>`
+        + (o.mudar ? `<div class="painel-meta-muda"><b>O que mudar:</b> ${textoDoQueMudar(o)}</div>` : '')
+        + (o.calculavel ? `<div class="painel-meta-lin"><span>Previsão pelo tempo</span><b>${o.previsaoTempo.toLocaleString('pt-BR')} de ${est.meta.toLocaleString('pt-BR')}</b></div>` : '')
+        + `<div class="painel-meta-lin"><span>Previsão pelo ritmo</span><b>${o.previsaoRitmo.toLocaleString('pt-BR')} de ${est.meta.toLocaleString('pt-BR')}</b></div>`
         + svgQuestoesAcumuladas(o)
         + '<div class="orc-leg"><span style="--c:#2b3f9a">Real</span><span style="--c:#66708f">Necessário</span><span style="--c:#A63268">No seu ritmo</span></div>';
 }

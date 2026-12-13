@@ -1913,9 +1913,9 @@ def t_at53_descanso(page, url):
 @teste("atualização 54: cartões que ainda cabem (cálculo, casos do pedido, limite por questão, invertidos e espera)")
 def t_at54_orcamento(page, url):
     r = page.evaluate("""() => {
-        const m = { tq: { v: 3, medido: true }, tr: { v: 1.5, medido: false }, e: { v: 0.35, medido: false }, tc: { v: 15, medido: true }, tcria: { v: 30, medido: false } };
-        const base = { prova: '2027-11-01', horarioMin: [0, 300, 300, 300, 300, 300, 0], bloqueados: [], provasInteiras: { cada: 2, ate: '2027-06-30', depoisCada: 1, horas: 5 },
-                       efetivo: { razao: 1, medido: false }, meta: 6000, feitas: 40, feitas7: 0, diasEstudo7: 5, feitasHoje: 0, m, cartoes: 690, invertido: false };
+        const m = { tq: { v: 3, n: 30 }, tr: { v: 1.5, n: 30 }, e: { v: 0.35, n: 30 }, tc: { v: 15, n: 30 }, x: { v: 0, n: 0 } };
+        const base = { prova: '2027-11-01', horarioMin: [0, 300, 300, 300, 300, 300, 0], bloqueados: [], ef: [1, 1, 1, 1, 1, 1, 1],
+                       meta: 6000, feitas: 40, feitas7: 0, diasEstudo7: 5, feitasHoje: 0, m, f: 0, Rbase: 12, revisoesExist: 690 * 12, invertido: false };
         const c = (x) => calcularOrcamento(Object.assign({}, base, x), '2026-12-12');
         const a = c({}), b = c({ meta: 9000 });
         const ritmo = n => { const o = c({ feitas7: n }); return [o.ritmoPct, o.limites.erro]; };
@@ -1923,18 +1923,16 @@ def t_at54_orcamento(page, url):
         const imp = c({ meta: 30000 });
         const seg = []; for (let i = 0; i < 20 && seg.length < 8; i++) { const d = new Date('2027-01-04T12:00:00'); d.setDate(d.getDate() + i); if (d.getDay() >= 1 && d.getDay() <= 5) seg.push(d.toISOString().slice(0, 10)); }
         const bl = c({ bloqueados: seg });
-        return { Hdisp: a.Hdisp, Hq: a.Hq, Hexist: a.Hexist, Cmax: a.Cmax, kErro: a.limites.erro, kBom: a.limites.bom, facil: a.limites.facil,
-                 kErro9: b.limites.erro, facil9: b.limites.facil, atrasado: ritmo(nec * 0.5), adiantado: ritmo(nec * 1.2),
-                 imp: [imp.impossivel, imp.limites.erro, imp.limites.bom], difBloq: a.Hdisp - bl.Hdisp, provas: a.provasInteiras };
+        return { Hdisp: a.Hdisp, kErro: a.limites.erro, kErro9: b.limites.erro, atrasado: ritmo(nec * 0.5), adiantado: ritmo(nec * 1.2),
+                 imp: [imp.impossivel, imp.limites.erro, imp.limites.bom], difBloq: a.Hdisp - bl.Hdisp, custo: a.custoCartaoMin };
     }""")
-    print("      caso real:", {k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()})
-    assert 800 <= r["Hdisp"] <= 850, f"Hdisp fora do esperado: {r['Hdisp']}"
-    assert r["kErro"] == 3 and r["kErro9"] == 1, f"kErro esperado 3 e 1: {r['kErro']}, {r['kErro9']}"
-    assert r["facil"] == 0 and r["facil9"] == 0
-    assert r["atrasado"][0] == 50 and r["atrasado"][1] == 3, f"atrasado: {r['atrasado']}"
-    assert r["adiantado"][0] == 120 and r["adiantado"][1] == 3, f"adiantado: {r['adiantado']}"
-    assert r["imp"] == [True, 1, 0], f"meta impossível (56: 1 cartão por questão errada): {r['imp']}"
-    assert abs(r["difBloq"] - 8 * 5 * 0.85) < 0.01, f"8 plantões deveriam tirar 34 h: {r['difBloq']}"
+    print("      caso do pedido (57: sem folga e sem provas inteiras):", {k: (round(v, 1) if isinstance(v, float) else v) for k, v in r.items()})
+    assert 1140 <= r["Hdisp"] <= 1160, f"Hdisp = horas dos horários × estudo efetivo: {r['Hdisp']}"
+    assert r["kErro"] > r["kErro9"] >= 1, f"limite com 6.000 maior que com 9.000: {r['kErro']}, {r['kErro9']}"
+    assert abs(r["custo"] - 3) < 1e-9, f"custo do cartão = R × tc: {r['custo']}"
+    assert r["atrasado"][0] == 50 and r["adiantado"][0] == 120 and r["atrasado"][1] == r["adiantado"][1] == r["kErro"], f"ritmo não muda o limite: {r['atrasado']} {r['adiantado']}"
+    assert r["imp"] == [True, 1, 0], f"meta impossível: 1 cartão por questão errada: {r['imp']}"
+    assert abs(r["difBloq"] - 8 * 5) < 0.01, f"8 plantões deveriam tirar 40 h: {r['difBloq']}"
     # sem histórico e importação de JSON antigo
     s = page.evaluate("""() => {
         const antes = { reg: progress.registro, cart: progress.cartoes, gr: progress.grifados, av: progress.avaliacoes }; window.__plAntes54 = progress.plano;
@@ -1944,12 +1942,12 @@ def t_at54_orcamento(page, url):
                            ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, atualizado: new Date().toISOString() };
         progress.registro = []; progress.cartoes = {}; progress.grifados = []; progress.avaliacoes = [];
         const est = montarEstadoOrcamento();
-        const semDados = Object.values(est.m).every(x => !x.medido) && !est.efetivo.medido && !est.R.medido;
+        const semDados = Object.values(est.m).every(x => x.v == null) && est.ef == null && calcularOrcamento(est, isoDoDia(Date.now())).calculavel === false;
         Object.assign(progress, { registro: antes.reg, cartoes: antes.cart, grifados: antes.gr, avaliacoes: antes.av });
         const velho = normalizar(mesclarProgresso(normalizar({}), migrarProgresso({ versao: 2, estado: {}, registro: [] }) || {}));
         return { semDados, velho: !!velho && velho.orcamento == null && Array.isArray(velho.registro) };
     }""")
-    assert s["semDados"], "sem histórico deveria usar as estimativas iniciais"
+    assert s["semDados"], "sem histórico não há valores padrão: a conta não é feita"
     assert s["velho"], "um JSON antigo sem orcamento deveria abrir"
     # limite por questão na tela
     try:
@@ -2082,8 +2080,9 @@ def t_at56_cartoes_e_painel(page, url):
             const n = reativarCartoes(['AMP|2018|1|2|fv']);
             out.reat = [n, s('AMP|2018|1|2|fv'), (progress.orcamento.excessos || []).length];
             const hoje = isoDoDia(t);
-            out.desconto = [calcularOrcamento(Object.assign({}, o.estado, { descontoHojeMin: 0 }), hoje).revisoesHoje, calcularOrcamento(Object.assign({}, o.estado, { descontoHojeMin: 30 }), hoje).revisoesHoje];
-            const imp = calcularOrcamento(Object.assign({}, o.estado, { meta: 999999 }), hoje);
+            const fixo = Object.assign({}, o.estado, { ef: [1, 1, 1, 1, 1, 1, 1], m: { tq: { v: 3, n: 30 }, tr: { v: 1, n: 30 }, e: { v: 0.3, n: 30 }, tc: { v: 10, n: 30 }, x: { v: 0, n: 0 } } });
+            out.desconto = [calcularOrcamento(Object.assign({}, fixo, { descontoHojeMin: 0 }), hoje).revisoesHoje, calcularOrcamento(Object.assign({}, fixo, { descontoHojeMin: 30 }), hoje).revisoesHoje];
+            const imp = calcularOrcamento(Object.assign({}, fixo, { meta: 999999, piso: 0.1 }), hoje);
             out.piso = [imp.impossivel, imp.limites.erro, imp.revisoesHoje];
             revisarHoje(['AMP|2018|2|2|fv']);
             out.revisarHoje = cartoesDeHoje().some(x => x.id === 'AMP|2018|2|2|fv');
@@ -2132,6 +2131,71 @@ def t_at56_cartoes_e_painel(page, url):
             document.getElementById('painelMetaHome')?.remove(); showHome(); showScreen(authScreen); }""")
 
 
+@teste("atualização 57: só dados do usuário (sem padrões, folga e provas inteiras), o que mudar, meta do dia proporcional, histórico do plano e registro da previsão")
+def t_at57_dados_e_historico(page, url):
+    page.evaluate("""() => { window.__salvo57 = { pl: progress.plano, orc: progress.orcamento }; }""")
+    try:
+        r = page.evaluate("""() => {
+            const out = {};
+            const m = { tq: { v: 6, n: 40 }, tr: { v: 1, n: 10 }, e: { v: 0.4, n: 40 }, tc: { v: 10, n: 300 }, x: { v: 1.7, n: 50 } };
+            const base = { prova: '2027-11-01', horarioMin: [400, 100, 100, 100, 100, 100, 400], bloqueados: [], ef: [1, 1, 1, 1, 1, 1, 1],
+                           meta: 12000, feitas: 40, feitas7: 20, diasEstudo7: 7, m, f: 0.2, Rbase: 5, revisoesExist: 100, invertido: false };
+            const c = (x, dia) => calcularOrcamento(Object.assign({}, base, x), dia || '2026-12-13');
+            const a = c({});
+            out.formulas = [a.R, 5 * (1 + 0.2 * 1.7), a.custoCartaoMin, a.R * 10 / 60, a.Hq, 11960 * (6 + 0.4 * 1) / 60];
+            out.metaDia = [c({}, '2026-12-13').metaHoje, c({}, '2026-12-14').metaHoje];
+            const En = a.EnSemanaH;
+            out.mudar = [c({ hist: { estudo: En - 5, ausencia: 10, descQ: 1, descC: 1 } }).mudar.tipo,
+                         c({ hist: { estudo: En - 5, ausencia: 2, descQ: 3, descC: 2 } }).mudar.tipo,
+                         c({ hist: { estudo: 0, ausencia: 0, descQ: 0, descC: 0 } }).mudar.tipo,
+                         c({ hist: { estudo: En + 1, ausencia: 0, descQ: 0, descC: 0 } }).mudar.tipo];
+            out.semDados = [c({ m: Object.assign({}, m, { tq: { v: null, n: 0 } }) }).calculavel, c({ ef: null }).faltam];
+            out.cfgSemProvas = Object.keys(cfgOrcamento()).filter(k => /provasInteiras|metaAcerto/.test(k));
+            /* histórico do plano */
+            const dA = {}, dB = {}; for (let d = 0; d <= 6; d++) { dA[d] = [{ ini: '19:00', fim: '23:00' }]; dB[d] = d ? [{ ini: '19:00', fim: '21:00' }] : []; }
+            const pA = { provas: [{ banca: 'AMP', data: '2027-11-01' }], prova: 'AMP', data: '2027-11-01', ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: dA, atualizado: new Date().toISOString() };
+            const pB = Object.assign({}, pA, { disponibilidade: dB });
+            progress.orcamento = { cfg: {} }; progress.plano = pB;
+            registrarMudancaNoPlano('plano', pA, pB);
+            const h = progress.orcamento.planoHist, rs = resumoDaMudanca(h[h.length - 1]);
+            out.resumo = [rs.titulo, Math.round(rs.delta)];
+            restaurarPlano(h.length - 1);
+            out.restaurado = [JSON.stringify(progress.plano.disponibilidade) === JSON.stringify(dA), progress.orcamento.planoHist[progress.orcamento.planoHist.length - 1].tipo];
+            salvarCfgOrcamento({ meta: 4321 });
+            const ult = progress.orcamento.planoHist[progress.orcamento.planoHist.length - 1];
+            out.cfgHist = [ult.tipo, resumoDaMudanca(ult).titulo];
+            out.lista = _mesclarLista([{ dia: '2026-12-01', pt: 1, em: '1' }], [{ dia: '2026-12-01', pt: 2, em: '2' }, { dia: '2026-12-02', pt: 3, em: '1' }], x => x.dia, 400).map(x => x.pt);
+            return out;
+        }""")
+        print("      57:", r)
+        f = r["formulas"]
+        assert abs(f[0] - f[1]) < 1e-9 and abs(f[2] - f[3]) < 1e-9 and abs(f[4] - f[5]) < 1e-6, f"fórmulas: {f}"
+        assert r["metaDia"][0] > r["metaDia"][1], f"a meta do domingo (400 min) deveria ser maior que a de segunda (100 min): {r['metaDia']}"
+        assert r["mudar"] == ["estudo", "descanso", "meta", "ok"], f"ordem do que mudar: {r['mudar']}"
+        assert r["semDados"][0] is False and "ef" in r["semDados"][1], f"sem dados não calcula: {r['semDados']}"
+        assert not r["cfgSemProvas"], f"provas inteiras e meta de acerto deveriam sair: {r['cfgSemProvas']}"
+        assert "Horários" in r["resumo"][0] and r["resumo"][1] < 0, f"resumo da mudança: {r['resumo']}"
+        assert r["restaurado"] == [True, "restaurado"], f"voltar ao plano: {r['restaurado']}"
+        assert r["cfgHist"][0] == "cfg" and "Meta de questões" in r["cfgHist"][1], f"mudança de meta no histórico: {r['cfgHist']}"
+        assert r["lista"] == [2, 3], f"junção das listas: {r['lista']}"
+        # tela: aba Plano com registro, histórico, minimizar e editor sem provas inteiras
+        page.evaluate("""() => { window.__orcamentoLivreNosTestes = false; _orcCache = null; _selCache = null; progress.plano.data = somarDias(isoDoDia(Date.now()), 200); progress.plano.provas[0].data = progress.plano.data; abrirTelaDesempenho('plano'); }""")
+        page.wait_for_timeout(600)
+        txt = page.inner_text("#painelPlano")
+        assert "Mudanças no plano" in txt and "Registro da previsão" in txt and "Como é calculado" in txt, "faltou parte do painel da 57"
+        page.click("#painelPlano [data-min=historico]"); page.wait_for_timeout(300)
+        assert page.locator("#painelPlano .orc-hist").count() == 0, "Esconder deveria recolher o histórico"
+        page.click("#painelPlano [data-min=historico]"); page.wait_for_timeout(300)
+        assert page.locator("#painelPlano .orc-hist").count() >= 2
+        page.evaluate("abrirEdicaoPlano()"); page.wait_for_timeout(300)
+        ed = page.inner_text("#planoEdOverlay")
+        assert "Provas inteiras" not in ed and "Meta de acerto" not in ed and page.locator("#orcPiso").count() == 1, "editor do plano: provas inteiras deveriam sair e o piso entrar"
+        page.evaluate("document.getElementById('planoEdOverlay')?.remove()")
+    finally:
+        page.evaluate("""() => { const x = window.__salvo57; progress.plano = x.pl; progress.orcamento = x.orc; window.__orcamentoLivreNosTestes = true; _orcCache = null; _selCache = null;
+            document.getElementById('planoEdOverlay')?.remove(); showHome(); showScreen(authScreen); }""")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -2151,7 +2215,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()
