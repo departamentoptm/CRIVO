@@ -207,7 +207,7 @@ function mesclarCartoes(a, b) {
 
 function driveAssinatura() {
     return JSON.stringify([progress.registro, progress.grifados || [], progress.resetados || {}, progress.ultimaPosicao, progress.avaliacoes || [],
-                           progress.cartoes || {}, progress.grifosApagados || {}, progress.plano || null, progress.metaDiaria || null, progress.planoHoje || null, progress.descansos || [], progress.orcamento ? [progress.orcamento.cfg || null, progress.orcamento.reativados || null, progress.orcamento.revisarHoje || null] : null, progress.preferencias || null,
+                           progress.cartoes || {}, progress.grifosApagados || {}, progress.plano || null, progress.metaDiaria || null, progress.planoHoje || null, progress.descansos || [], progress.orcamento ? [progress.orcamento.cfg || null, progress.orcamento.reativados || null, progress.orcamento.revisarHoje || null, progress.orcamento.dever || null] : null, progress.preferencias || null,
                            progress.simulados || [], progress.leituras || {}]);
 }
 function driveDadosParaNuvem() {

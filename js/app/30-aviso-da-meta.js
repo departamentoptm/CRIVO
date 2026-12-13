@@ -25,7 +25,42 @@ function fracaoDoDiaNoPlano(pl, agora) {
 }
 
 /* feito hoje × esperado até agora, pelo plano de hoje */
+/* 58: minutos de horário de hoje até um certo minuto do dia */
+function _horarioAte(pl, d, ateMin) {
+    let t = 0;
+    for (const x of (disponibilidadeDoPlano(pl) || {})[d.getDay()] || []) {
+        const a = _minutosHoraAviso(x.ini), b = _minutosHoraAviso(x.fim);
+        if (a == null || b == null || b <= a) continue;
+        t += Math.max(0, Math.min(b, ateMin) - a);
+    }
+    return t;
+}
+/* 58: com o dever do dia — estudo real de hoje (relógio) contra o dever × parte do horário até o fim desta hora */
+function situacaoDoDeverAgora(agora) {
+    const o = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
+    if (!o || !o.calculavel || !o.dever || !o.dever.horario || !o.dever.min) return null;
+    const pl = planoAtivo(), d = agora || new Date(), hoje = isoDoDia(+d);
+    if ((cfgOrcamento().bloqueados || []).includes(hoje)) return null;
+    const total = _horarioAte(pl, d, 24 * 60);
+    if (!total) return null;
+    const agoraMin = d.getHours() * 60 + d.getMinutes();
+    const fimHora = Math.min(24 * 60, (d.getHours() + 1) * 60);
+    const feito = Math.round((typeof estudoGravado === 'function' ? estudoGravado(hoje) : 0) / 60000);
+    const devMin = o.dever.min;
+    const ateFimHora = Math.round(devMin * _horarioAte(pl, d, fimHora) / total);
+    const ateAgora = devMin * _horarioAte(pl, d, agoraMin) / total;
+    const dentro = _horarioAte(pl, d, agoraMin + 1) > _horarioAte(pl, d, agoraMin);
+    const depoisDoFim = _horarioAte(pl, d, agoraMin) >= total;
+    const s = { dever: true, hoje, feito, devMin, ateFimHora, hora: d.getHours(), depoisDoFim, cumprido: feito >= devMin };
+    s.atras = !s.cumprido && (dentro || depoisDoFim) && feito < (depoisDoFim ? devMin : ateFimHora);
+    s.adiantado = !s.cumprido && dentro && feito - ateAgora >= 5 ? Math.round(feito - ateAgora) : 0;
+    /* compatibilidade (minutos) */
+    s.feitos = feito; s.esperado = depoisDoFim ? devMin : ateFimHora; s.total = devMin; s.fracao = ateAgora / Math.max(1, devMin);
+    s.partes = { cartoes: [0, o.dever.cartoes], revisoes: [0, o.dever.refazer], novas: [o.feitasHoje || 0, o.dever.novas] };
+    return s;
+}
 function situacaoDaMetaAgora(agora) {
+    if (!window.__avisoMetaLivreNosTestes && progress) { const sd = situacaoDoDeverAgora(agora); if (sd) return sd; }
     if (window.__avisoMetaLivreNosTestes || !progress) return null;
     const pl = typeof planoAtivo === 'function' ? planoAtivo() : null;
     if (!pl) return null;
@@ -67,6 +102,11 @@ function _situacaoAvisoCache() {
 }
 const _hmAviso = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(Math.round(m % 60)).padStart(2, '0') : ''}` : `${Math.round(m)} min`);
 function _textoAviso(s) {
+    if (s.dever) {
+        if (s.adiantado) { const ate = new Date(Date.now() + s.adiantado * 60000).toTimeString().slice(0, 5); return `<b>Você está ${_hmAviso(s.adiantado)} adiantado:</b> pode descansar até as ${ate}.`; }
+        if (s.depoisDoFim) return `<b>Abaixo do dever de hoje:</b> ${_hmAviso(s.feito)} de ${_hmAviso(s.devMin)} de estudo. O que faltou vai para os próximos dias.`;
+        return `<b>Entre ${s.hora}h e ${s.hora + 1}h</b> você já deveria ter <b>${_hmAviso(s.ateFimHora)}</b> de estudo hoje; você tem ${_hmAviso(s.feito)}.`;
+    }
     const hora = new Date().toTimeString().slice(0, 5);
     if (s.depoisDoFim) return `<b>Abaixo da meta de hoje:</b> ${_hmAviso(s.feitos)} de ${_hmAviso(s.total)} do plano feitos`;
     return `<b>Abaixo da meta agora:</b> ${_hmAviso(s.feitos)} de ${_hmAviso(s.esperado)} do plano esperadas até as ${hora} (plano de hoje: ${_hmAviso(s.total)})`;
@@ -75,7 +115,8 @@ function _dicaAviso(s) {
     const p = s.partes;
     return `Cartões ${p.cartoes[0]}/${p.cartoes[1]} · Revisões ${p.revisoes[0]}/${p.revisoes[1]} · Questões novas ${p.novas[0]}/${p.novas[1]}`;
 }
-function _chaveDoAviso(onde) {
+function _chaveDoAviso(onde) { return _chaveDoAvisoBase(onde) + '|' + new Date().getHours(); }
+function _chaveDoAvisoBase(onde) {
     if (onde === 'res') return `q|${currentExam}|${currentYear}|${questaoAtualIndex}`;
     if (onde === 'cart') return `c|${(typeof cartFila !== 'undefined' && cartFila[0]) || ''}`;
     return `h|${_visitaHome}`;
@@ -108,9 +149,11 @@ function atualizarAvisoDaMeta() {
     for (const onde of visivel) {
         if (onde === 'home') { const box = document.getElementById('planoHome'); if (!box || box.hidden) continue; }
         if (onde === 'cart' && !(typeof cartEmSessao !== 'undefined' && cartEmSessao)) { const e0 = document.getElementById('avisoMeta-cart'); if (e0) e0.hidden = true; continue; }
-        const el = s && s.atras ? _caixaDoAviso(onde) : document.getElementById('avisoMeta-' + onde);
+        const mostra = s && (s.atras || s.adiantado);
+        const el = mostra ? _caixaDoAviso(onde) : document.getElementById('avisoMeta-' + onde);
         if (!el) continue;
-        if (!s || !s.atras || _avisoOculto === _chaveDoAviso(onde)) { el.hidden = true; continue; }
+        if (!mostra || _avisoOculto === _chaveDoAviso(onde)) { el.hidden = true; continue; }
+        el.classList.toggle('aviso-meta-ok', !s.atras);
         el.querySelector('.aviso-meta-txt').innerHTML = _textoAviso(s);
         el.title = _dicaAviso(s);
         el.hidden = false;

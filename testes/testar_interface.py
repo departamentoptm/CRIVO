@@ -1958,7 +1958,8 @@ def t_at54_orcamento(page, url):
         if f.locator("#viewCorrectionBtn").count() and not f.locator("#correctionContent").is_visible():
             f.locator(".option").nth(0).click(); f.locator("#submitBtn").click(); page.wait_for_timeout(400)
             f.locator("#viewCorrectionBtn").click(); page.wait_for_timeout(300)
-        page.evaluate("_orcCache = null; const o = orcamentoAtual(true); o.limites = { erro: 1, bom: 1, facil: 0 }; o.porNumero = 1; _orcCache = { t: Date.now(), v: o }; desenharBarraDoOrcamento();")
+        # 58: a faixa "Rumo à meta" recalcula o orçamento a cada cartão novo; com a meta enorme, o limite é 1 de verdade
+        page.evaluate("window.__metaAntes54 = cfgOrcamento().meta; salvarCfgOrcamento({ meta: 99999999, invertido: false }); _orcCache = null; const o = orcamentoAtual(true); o.limites = { erro: 1, real: 1, bom: 1, facil: 0 }; o.porNumero = 1; _orcCache = { t: Date.now(), v: o }; desenharBarraDoOrcamento();")
         page.wait_for_timeout(300)
         assert "Cartões desta questão" in f.locator("#crivoOrcBarra").inner_text(), "faltou a barra na correção"
         def novo(lado):
@@ -1974,14 +1975,14 @@ def t_at54_orcamento(page, url):
         n = page.evaluate("[...paresDosGrifos().keys()].filter(k => k.startsWith('AMP|2018|6|')).map(k => k.split('|')[3])")
         assert set(n) == {"1"}, f"só o cartão 1 deveria existir: {n}"
         assert "vermelho" or True
-        cor = f.locator("#crivoOrcBarra i").evaluate("e => getComputedStyle(e).backgroundColor")
+        cor = f.locator("#crivoOrcBarra i").nth(1).evaluate("e => getComputedStyle(e).backgroundColor")   # 58: a 2ª faixa (amarela/vermelha)
         assert cor == "rgb(220, 38, 38)", f"no limite a barra deveria ficar vermelha: {cor}"
         # invertidos suspensos por padrão
         page.evaluate("sincronizarCartoes()")
         ids = page.evaluate("cartoesDeHoje().map(x => x.id)")
         assert not any(i.endswith("|vf") for i in ids), "o invertido deveria ficar suspenso por padrão"
     finally:
-        page.evaluate("""window.__orcamentoLivreNosTestes = true; _orcCache = null; progress.plano = window.__plAntes54;
+        page.evaluate("""if ('__metaAntes54' in window) salvarCfgOrcamento({ meta: window.__metaAntes54 }); window.__orcamentoLivreNosTestes = true; _orcCache = null; progress.plano = window.__plAntes54;
             progress.grifados = (progress.grifados || []).filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '6'));
             sincronizarCartoes(); showHome(); showScreen(authScreen);""")
 
@@ -2080,7 +2081,7 @@ def t_at56_cartoes_e_painel(page, url):
             const n = reativarCartoes(['AMP|2018|1|2|fv']);
             out.reat = [n, s('AMP|2018|1|2|fv'), (progress.orcamento.excessos || []).length];
             const hoje = isoDoDia(t);
-            const fixo = Object.assign({}, o.estado, { ef: [1, 1, 1, 1, 1, 1, 1], m: { tq: { v: 3, n: 30 }, tr: { v: 1, n: 30 }, e: { v: 0.3, n: 30 }, tc: { v: 10, n: 30 }, x: { v: 0, n: 0 } } });
+            const fixo = Object.assign({}, o.estado, { cartoesVencidos: 100000, ef: [1, 1, 1, 1, 1, 1, 1], m: { tq: { v: 3, n: 30 }, tr: { v: 1, n: 30 }, e: { v: 0.3, n: 30 }, tc: { v: 10, n: 30 }, x: { v: 0, n: 0 } } });
             out.desconto = [calcularOrcamento(Object.assign({}, fixo, { descontoHojeMin: 0 }), hoje).revisoesHoje, calcularOrcamento(Object.assign({}, fixo, { descontoHojeMin: 30 }), hoje).revisoesHoje];
             const imp = calcularOrcamento(Object.assign({}, fixo, { meta: 999999, piso: 0.1 }), hoje);
             out.piso = [imp.impossivel, imp.limites.erro, imp.revisoesHoje];
@@ -2114,7 +2115,7 @@ def t_at56_cartoes_e_painel(page, url):
         # Início: painel da meta e avisos; Cartões: aba Guardados
         page.evaluate("showHome(); showScreen(authScreen); atualizarMetaDoPlano();"); page.wait_for_timeout(300)
         assert page.is_visible("#painelMetaHome"), "faltou o painel da meta no Início"
-        assert "Tempo por questão" in page.inner_text("#painelMetaHome") and page.locator("#painelMetaHome svg").count() == 1
+        assert "Meta" in page.inner_text("#painelMetaHome") and page.locator("#painelMetaHome svg").count() == 1
         assert page.is_visible("#avisoHorarios56"), "faltou o aviso de horários (sem dia livre)"
         page.click("#avisoHorarios56 button[data-h=manter]"); page.wait_for_timeout(100)
         page.evaluate("atualizarMetaDoPlano()"); page.wait_for_timeout(100)
@@ -2196,6 +2197,45 @@ def t_at57_dados_e_historico(page, url):
             document.getElementById('planoEdOverlay')?.remove(); showHome(); showScreen(authScreen); }""")
 
 
+@teste("atualização 58: dever do dia (pelo horário, máximo quando a meta não cabe, cartões até caber), dois limites de cartões, aviso por hora e selo das provas")
+def t_at58_dever(page, url):
+    r = page.evaluate("""() => {
+        const out = {};
+        const m = { tq: { v: 6, n: 40 }, tr: { v: 1, n: 10 }, e: { v: 0.4, n: 40 }, tc: { v: 10, n: 300 }, x: { v: 0, n: 0 } };
+        const base = { prova: '2027-11-01', horarioMin: [600, 300, 300, 300, 300, 300, 600], bloqueados: [], ef: [0.2, 0.2, 0.2, 0.2, 0.2, 0.2, 0.2], efMedio: 0.2,
+                       meta: 6000, feitas: 40, feitas7: 20, diasEstudo7: 7, m, f: 0, Rbase: 5, revisoesExist: 100, invertido: false,
+                       revQ: 30, revQHoje: 10, refAtrasadas: 20, cartoesVencidos: 50 };
+        const c = (x, dia) => calcularOrcamento(Object.assign({}, base, x), dia || '2026-12-13');
+        const a = c({});
+        const d = a.dever;
+        out.novas = [d.novas, Math.ceil(a.Qrest * 600 / a.Cap)];
+        out.refazer = [d.refazer, 10 + Math.ceil(20 * 600 / (600 * 2 + 300 * 5))];
+        out.tempo = [d.min, Math.round(d.novas * 6 + d.refazer * 1 + d.cartoes * 10 / 60), d.descanso, 600 - d.min];
+        out.seg = c({}, '2026-12-14').dever.novas;
+        const imp = c({ meta: 999999 });
+        out.imp = [imp.impossivel, imp.dever.novas, imp.dever.maximo, imp.dever.min <= 600];
+        const cheio = c({ cartoesVencidos: 100000 });
+        out.cartCorte = cheio.dever.min <= 600 && cheio.dever.cartoes < 100000;
+        out.limites = [a.limites.real, a.limites.erro, c({ efMedio: 1 }).limites.real];
+        out.esperado = [a.esperadoAbaixo, a.previsaoTempo < 6000];
+        out.livre = c({}, '2026-12-13').dever.horario;
+        const s1 = { dever: true, hora: 16, ateFimHora: 130, feito: 100, devMin: 300 }, s2 = { dever: true, adiantado: 25, feito: 100, devMin: 300 };
+        out.txt = [_textoAviso(s1), _textoAviso(s2)];
+        return out;
+    }""")
+    print("      58:", r)
+    assert r["novas"][0] == r["novas"][1], f"questões do dever = ⌈faltam × horário de hoje ÷ capacidade⌉: {r['novas']}"
+    assert r["refazer"][0] == min(30, r["refazer"][1]), f"refazer = hoje + parte das atrasadas: {r['refazer']}"
+    assert abs(r["tempo"][0] - r["tempo"][1]) <= 1 and abs(r["tempo"][2] - r["tempo"][3]) <= 1, f"tempo do dever e descanso: {r['tempo']}"
+    assert r["seg"] < r["novas"][0], f"segunda (300 min) deveria ter menos que domingo (600 min): {r['seg']}"
+    assert r["imp"][0] is True and r["imp"][1] == r["imp"][2] - 0 or r["imp"][1] <= r["imp"][2], f"meta impossível: o máximo: {r['imp']}"
+    assert r["imp"][3], f"o dever nunca passa do horário: {r['imp']}"
+    assert r["cartCorte"], "cartões que não cabem deveriam ir para amanhã"
+    assert r["limites"][0] <= r["limites"][1] and r["limites"][2] == r["limites"][1], f"ritmo real ≤ capacidade; cumprindo tudo, iguais: {r['limites']}"
+    assert r["esperado"] == [True, True], f"esperado abaixo da meta: {r['esperado']}"
+    assert "Entre 16h e 17h" in r["txt"][0] and "2 h 10" in r["txt"][0] and "adiantado" in r["txt"][1], f"textos do aviso por hora: {r['txt']}"
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -2215,7 +2255,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico, t_at58_dever,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

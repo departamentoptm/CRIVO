@@ -583,21 +583,25 @@ function calcularPlano(pl) {
     const ritmo = ativas.reduce((s, p) => s + (p.data && p.dias > 0 ? p.faltam / Math.max(1, _diasDeEstudoAte(pl, p.data)) : 0), 0);
     const cartoes = cartoesDoPlanoDeHoje(pl), revQ = contarRevisoesPendentes();
     const feitasHoje = [...primeirasRespostas().values()].filter(r => isoDoDia(+new Date(r.data)) === hoje).length;
-    /* 57 (F9): com o orçamento, o dia usa o tempo real esperado (horário de hoje × seu estudo efetivo deste dia da semana) */
-    let livre = _orc && _orc.calculavel && _orc.estado.ef ? _orc.minHoje : minDia;
+    /* 58: com o orçamento, o dia segue o DEVER de hoje (a parte de hoje do que falta até a meta, pelo seu horário) */
+    const dev = _orc && _orc.calculavel && _orc.dever && minDia ? _orc.dever : null;
+    let livre = minDia;
+    const refeitasHoje = dev ? (progress.registro || []).filter(ev => ev && ev.acao === 'confirmou' && isoDoDia(+new Date(ev.data)) === hoje).length - feitasHoje : 0;
     const etapas = {};
     ordem.forEach((et, idx) => {
         if (et === 'cartoes') {
-            const n = Math.min(cartoes.length, Math.max(0, Math.floor(livre * 60 / segC)));
+            const n = dev ? cartoes.length : Math.min(cartoes.length, Math.max(0, Math.floor(livre * 60 / segC)));
             etapas.cartoes = { total: cartoes.length, n, ids: cartoes.slice(0, n).map(x => x.id), min: n * segC / 60 };
             livre -= etapas.cartoes.min;
         } else if (et === 'revisoes') {
             const minR = _orc && _orc.estado.m.tr.v != null ? _orc.estado.m.tr.v : minQ;   /* 57: refazer usa o seu tempo de refazer */
-            etapas.revisoes = { n: revQ, min: revQ * minR };
+            const nR = dev ? Math.max(0, Math.min(revQ, dev.refazer - Math.max(0, refeitasHoje))) : revQ;
+            etapas.revisoes = { n: nR, min: nR * minR, deHoje: dev ? dev.refazer : null };
             livre = Math.max(0, livre - etapas.revisoes.min);
         } else {
             let n = Math.max(0, Math.floor(livre / minQ));
-            if (_orc) n = Math.min(n, Math.max(_orc.metaHoje, 0));               /* 56: a meta do dia é uma só (a do orçamento), limitada ao tempo do dia */
+            if (dev) n = dev.novas;                                               /* 58: o dever de hoje */
+            else if (_orc) n = Math.min(n, Math.max(_orc.metaHoje, 0));
             else if (idx < ordem.length - 1) n = Math.min(n, Math.ceil(ritmo));
             if (limite) n = Math.min(n, limite);
             const rest = Math.max(0, n - feitasHoje);
@@ -605,8 +609,15 @@ function calcularPlano(pl) {
             livre -= etapas.novas.min;
         }
     });
+    /* 58: dever cumprido e ainda há horário: o extra (o que cabe até o fim do horário de hoje) */
+    let extra = 0, deverCumprido = false;
+    if (dev && !etapas.novas.rest && !(etapas.revisoes && etapas.revisoes.n) && !(etapas.cartoes && etapas.cartoes.n)) {
+        deverCumprido = true;
+        const fr = typeof fracaoDoDiaNoPlano === 'function' ? fracaoDoDiaNoPlano(pl) : null;
+        if (fr && !fr.depoisDoFim) extra = Math.max(0, Math.floor(minDia * (1 - fr.fracao) / minQ));
+    }
     /* as questões novas que faltam hoje, divididas pelo ranking (depois as outras bancas) */
-    const rest = minDia ? etapas.novas.rest : 0;
+    const rest = minDia ? (deverCumprido ? extra : etapas.novas.rest) : 0;
     let lista = [];
     if (ativas.length) {
         const cotas = _cotas(rest, ativas.map(p => ({ peso: p.peso, max: p.faltam })));
@@ -628,22 +639,31 @@ function calcularPlano(pl) {
     const diasSem = ORDEM_DIAS.filter(d => minutosDoDia(disp, d) > 0).length;
     let porDia = Math.floor(Math.max(0, minSemana / Math.max(1, diasSem) - (etapas.revisoes.min + etapas.cartoes.min)) / minQ);
     if (limite) porDia = Math.min(porDia, limite);
+    /* 58: o selo compara a sua velocidade real (novas da banca nos últimos 7 dias ÷ dias com horário neles)
+       com a necessária (a parte da prova na meta ÷ dias de estudo até a data dela) */
+    const ini7 = _orcSomar(hoje, -7);
+    let dias7 = 0; for (let i = 1; i <= 7; i++) if (minutosDoDia(disp, new Date(_orcSomar(hoje, -i) + 'T12:00:00').getDay()) > 0) dias7++;
+    const novas7 = new Map();
+    for (const [k, r] of primeirasRespostas()) { const d = isoDoDia(+new Date(r.data)); if (d >= ini7 && d < hoje) { const b = k.split('|')[0]; novas7.set(b, (novas7.get(b) || 0) + 1); } }
     provas.forEach(p => {
+        const de = p.data ? Math.max(1, _diasDeEstudoAte(pl, p.data)) : null;
+        p.ritmoReal = (novas7.get(p.banca) || 0) / Math.max(1, dias7);
+        p.ritmoNec = de ? ((_orc && _orc.Qrest ? _orc.Qrest * (p.peso || 0) : p.faltam) / de) : null;
         if (!p.faltam) p.situacao = 'concluida';
         else if (p.dias != null && p.dias < 0) p.situacao = 'passou';
         else if (!p.data) p.situacao = 'sem-data';
-        else p.situacao = porDia * (p.peso || 0) * _diasDeEstudoAte(pl, p.data) >= p.faltam ? 'ritmo' : 'atrasada';
+        else p.situacao = p.ritmoReal >= p.ritmoNec ? 'ritmo' : 'atrasada';
     });
     const principal = provas[0];
     const metaHoje = etapas.cartoes.n + revQ + etapas.novas.n;
     return { dias: principal && principal.dias != null ? principal.dias : -1, principal, provas, ativas, ordem, etapas, lista, minDia, minSemana, dow,
-             minQ, mq, segC, limite, revQ, metaHoje, dist: [], cabem: Math.floor(minDia / minQ) };
+             minQ, mq, segC, limite, revQ: etapas.revisoes ? etapas.revisoes.n : revQ, revQTotal: revQ, metaHoje, dist: [], cabem: Math.floor(minDia / minQ), dever: dev, deverCumprido, extra };
 }
 function questoesDoPlanoDeHoje(pl) { return calcularPlano(pl).lista; }
 const _hm = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + Math.round(m % 60) + ' min' : ''}` : `${Math.round(m)} min`;
 const _dataBr = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR');
 const _dataCurtaPlano = iso => new Date(iso + 'T12:00:00').toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
-const SITUACAO = { ritmo: ['no ritmo', 'ok'], atrasada: ['atrasada', 'alerta'], concluida: ['concluída', 'ok'], passou: ['data passou', 'nota'], 'sem-data': ['sem data', 'nota'] };
+const SITUACAO = { ritmo: ['no ritmo', 'ok'], atrasada: ['abaixo', 'alerta'], concluida: ['concluída', 'ok'], passou: ['data passou', 'nota'], 'sem-data': ['sem data', 'nota'] };
 
 /* ---------- aba "Plano de estudo": resumo ---------- */
 function renderPlano() {
@@ -667,21 +687,22 @@ function renderPlano() {
     if (!c.minDia) h += '<p class="desemp-nota">Hoje não é dia de estudo no seu plano. Se quiser, faça os cartões e as revisões.</p>';
     else {
         const _o = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
-        const real = _o && _o.calculavel && _o.estado.ef ? ` · tempo real esperado: <b>${_hm(Math.round(_o.minHoje))}</b> (o seu estudo efetivo de ${DIAS_SEMANA[c.dow].toLowerCase()})` : '';
+        const real = c.dever ? ` · dever de hoje: <b>${_hm(Math.round(c.dever.min))}</b> de estudo (descanso disponível: ${_hm(Math.round(c.dever.descanso))})` : '';
         h += `<p class="desemp-nota">Seus horários hoje: <b>${hojeTxt}</b>${real}</p>`;
     }
     h += '<div class="plano-etapas">' + c.ordem.map((et, i) => linha(i, et)).join('') + '</div>';
     if (c.etapas.cartoes.total > c.etapas.cartoes.n) h += `<p class="desemp-nota">${_plural(c.etapas.cartoes.total - c.etapas.cartoes.n, 'cartão fica', 'cartões ficam')} para amanhã (não cabem no tempo de hoje).</p>`;
     if (c.limite) h += `<p class="desemp-nota">Limite: no máximo ${c.limite} questões novas por dia.</p>`;
-    h += '<button type="button" class="auth-btn home-btn-start revisao-iniciar" id="planoComecarBtn">▶ Estudar o plano de hoje</button></section>';
+    h += `<button type="button" class="auth-btn home-btn-start revisao-iniciar" id="planoComecarBtn">${c.dever && c.deverCumprido ? (c.extra ? '▶ Continuar (extra)' : '✅ Dever de hoje feito') : c.dever ? '▶ Estudar o dever de hoje' : '▶ Estudar o plano de hoje'}</button></section>`;
     h += '<section class="desemp-bloco"><h2>🏁 Provas</h2><div class="plano-provas">' + c.provas.map((p, i) => {
         const [st, cls] = SITUACAO[p.situacao];
         const pct = p.peso ? ` · ${Math.round(p.peso * 100)}% das novas` : '';
         return `<div class="plano-prova"><span class="plano-etapa-n">${i + 1}</span><span class="plano-prova-nome">${escapeHtml(p.banca)}${i === 0 ? ' <span class="plano-principal">principal</span>' : ''}</span>`
-            + `<span class="plano-prova-info">${p.data ? `${_dataCurtaPlano(p.data)} · ${p.dias >= 0 ? _plural(p.dias, 'dia', 'dias') : 'passou'}` : 'sem data'}${pct} · ${p.faltam} por fazer</span>`
+            + `<span class="plano-prova-info">${p.data ? `${_dataCurtaPlano(p.data)} · ${p.dias >= 0 ? _plural(p.dias, 'dia', 'dias') : 'passou'}` : 'sem data'}${pct} · ${p.faltam} por fazer`
+            + (p.ritmoNec != null && p.faltam ? `<br>seu ritmo: ${String(Math.round(p.ritmoReal * 10) / 10).replace('.', ',')} novas/dia · necessário: ${String(Math.round(p.ritmoNec * 10) / 10).replace('.', ',')}/dia` : '') + '</span>'
             + `<span class="plano-sit ${cls}">${st}</span></div>`;
     }).join('') + '</div>'
-        + `<p class="desemp-nota">Tempo por questão: ${String(c.minQ).replace('.', ',')} min${c.mq.medido ? ' (medido)' : ' (valor inicial)'}; por cartão: ${c.segC} s.</p></section>`;
+        + `<p class="desemp-nota">Tempo por questão: ${String(c.minQ).replace('.', ',')} min; por cartão: ${c.segC} s (medianas dos seus dados).</p></section>`;
     const dias = ORDEM_DIAS.filter(d => (disponibilidadeDoPlano(pl)[d] || []).length).map(d => DIAS_SEMANA[d].slice(0, 3).toLowerCase());
     h += '<section class="desemp-bloco"><h2>⚙️ Seu plano</h2><div class="plano-resumo">'
         + `<div><span>Estudo</span><b>${dias.join(', ') || 'nenhum dia'} · ${_hm(c.minSemana)} por semana</b></div>`
@@ -806,6 +827,7 @@ function abrirEdicaoPlano() {
                 if (typeof garantirHistoricoDoPlano === 'function' && pl) { const novo = progress.plano; progress.plano = pl; garantirHistoricoDoPlano(); progress.plano = novo; }
                 const so = x => x && JSON.stringify([x.provas, x.disponibilidade, x.ordem, x.limiteDiario || null, x.ordemQuestoes || 'prova']);
                 if (!pl || so(pl) !== so(progress.plano)) registrarMudancaNoPlano(pl ? 'plano' : 'criado', pl || null, progress.plano);
+                if (typeof recalcularDeverDeHoje === 'function') recalcularDeverDeHoje();   /* 58: salvar o plano recalcula o dever de hoje */
             }
             setDirty(true); salvarBackup();
             fechar(); renderPlano(); atualizarMetaDoPlano();
@@ -824,7 +846,7 @@ function abrirEdicaoPlano() {
 let planoGuiado = null;
 function _itensDaEtapa(et, c) {
     if (et === 'cartoes') return c.etapas.cartoes.ids.length;
-    if (et === 'revisoes') return contarRevisoesPendentes();
+    if (et === 'revisoes') return c.dever ? c.etapas.revisoes.n : contarRevisoesPendentes();
     return c.lista.length;
 }
 async function estudarPlanoDeHoje() {
@@ -841,8 +863,13 @@ async function _proximaEtapaPlano() {
         const et = c.ordem[planoGuiado.i];
         if (_itensDaEtapa(et, c) > 0) return _iniciarEtapaPlano(et, c);
     }
+    if (c.dever && c.deverCumprido && c.extra > 0 && !planoGuiado.extra) {
+        planoGuiado = { i: Math.max(-1, c.ordem.indexOf('novas') - 1), extra: true };
+        _telaPlano('🎉 Dever de hoje cumprido', `Ainda cabem cerca de ${_plural(c.extra, 'questão', 'questões')} no seu horário de hoje. O extra deixa os próximos dias mais leves.`, true);
+        return;
+    }
     planoGuiado = null;
-    _telaPlano('🎉 Plano de hoje concluído', 'Você fez tudo o que o plano pedia para hoje.', null);
+    _telaPlano(c.dever ? '🎉 Dever de hoje cumprido' : '🎉 Plano de hoje concluído', c.dever ? 'Você fez o dever de hoje. Bom descanso!' : 'Você fez tudo o que o plano pedia para hoje.', null);
 }
 async function _iniciarEtapaPlano(et, c) {
     planoGuiado.etapa = et;
@@ -907,7 +934,8 @@ function atualizarMetaDoPlano() {
         const feitos = _feitosHoje(), restam = c.etapas.cartoes.n + c.revQ + c.etapas.novas.rest, total = feitos + restam;
         document.getElementById('planoHomeTexto').textContent = total ? `Hoje: ${Math.min(feitos, total)} de ${total} itens do plano${!restam ? ' ✅' : ''}` : 'Hoje: nada programado';
         document.getElementById('planoHomeBarra').style.width = `${total ? Math.round(100 * Math.min(feitos, total) / total) : 0}%`;
-        document.getElementById('planoHomeBtn').textContent = restam ? (feitos ? '▶ Continuar o plano de hoje' : '▶ Estudar o plano de hoje') : '✅ Plano de hoje feito';
+        const nomeP = c.dever ? 'o dever de hoje' : 'o plano de hoje';
+        document.getElementById('planoHomeBtn').textContent = restam ? (feitos ? `▶ Continuar ${nomeP}` : `▶ Estudar ${nomeP}`) : c.extra > 0 ? '▶ Continuar (extra)' : `✅ ${c.dever ? 'Dever' : 'Plano'} de hoje feito`;
         box.hidden = false;
     } catch (e) { box.hidden = true; console.warn('plano:', e); }
 }

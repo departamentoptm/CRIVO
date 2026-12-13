@@ -1806,3 +1806,15 @@ html.tema-escuro .aviso-56.atencao, html.tema-escuro .plano-aviso-horas { backgr
 html.tema-escuro .orc-muda, html.tema-escuro .painel-meta-muda { background: rgba(109,140,255,.14); color: #c9d6ff; }
 html.tema-escuro .orc-min { color: #9fb3ff; }
 html.tema-escuro .orc-selo { background: rgba(245,158,11,.16); color: #ffd98a; } html.tema-escuro .orc-selo.ok { background: rgba(22,163,74,.16); color: #a7f3c0; }
+
+/* ===== atualização 58: dever do dia (aviso adiantado em verde, sem piscar; quadro do dever no Início; faixas de cartões) ===== */
+.aviso-meta.aviso-meta-ok { animation: none; background: #e9f7ef; color: #14532d; border-color: #86d5a5; }
+.aviso-meta.aviso-meta-ok .aviso-meta-x { background: #fff; color: #14532d; border: 1px solid #b7e4c7; }
+.painel-meta-tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+.painel-dever { background: #e8f0ff; border-radius: 12px; padding: .6rem .7rem; margin-top: .5rem; text-align: left; font-size: .88rem; }
+.painel-dever .painel-meta-lin:first-of-type { border-top: 0; }
+.painel-dever-ok { background: #e9f7ef; color: #14532d; }
+.painel-aviso-cart { background: #fff3d6; color: #7a4a00; border-radius: 10px; padding: .5rem .65rem; margin-top: .5rem; font-size: .85rem; text-align: left; }
+html.tema-escuro .painel-dever { background: rgba(109,140,255,.14); }
+html.tema-escuro .painel-dever-ok, html.tema-escuro .aviso-meta.aviso-meta-ok { background: rgba(22,163,74,.16); color: #a7f3c0; }
+html.tema-escuro .painel-aviso-cart { background: rgba(245,158,11,.14); color: #ffd98a; }

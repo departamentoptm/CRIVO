@@ -236,22 +236,38 @@ function desenharPainelDaMeta() {
         el.innerHTML = `<div class="painel-meta-mini"><span>Hoje <b>${feitas} de ${n}</b> questões${o.calculavel ? ` · previsão <b>${o.previsaoTempo.toLocaleString('pt-BR')}</b> de ${est.meta.toLocaleString('pt-BR')}` : ''}</span>${minimizar}</div>`;
         return;
     }
-    let estudoMs = 0;
-    for (let i = 1; i <= 7; i++) estudoMs += (est.estudoPorDia && est.estudoPorDia.get(_orcSomar(o.hoje, -i))) || 0;
-    const tq = est.m.tq.v, minCart = _minutosDeCartoesHoje(), teto = o.tetoCartoesMin;
-    const k = (rot, val, sub, ruim) => `<div class="painel-meta-k${ruim ? ' ruim' : ''}"><span>${rot}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+    /* 58: meta, esperado e dever */
+    const d = o.dever, hm = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(Math.round(m % 60)).padStart(2, '0') + ' min' : ''}` : `${Math.round(m)} min`);
+    const refeitas = Math.max(0, (progress.registro || []).filter(ev => ev && ev.acao === 'confirmou' && isoDoDia(+new Date(ev.data)) === o.hoje).length - feitas);
+    const ini = +new Date(new Date().setHours(0, 0, 0, 0));
+    const cartHoje = Object.values(progress.cartoes || {}).reduce((t, x) => t + ((x && x.revisoes) || []).filter(r => +new Date(r.data) >= ini).length, 0);
+    const lin = (rot, val) => `<div class="painel-meta-lin"><span>${rot}</span><b>${val}</b></div>`;
+    let dev = '';
+    if (d && d.horario) {
+        if (c.deverCumprido) dev = `<div class="painel-dever painel-dever-ok">✅ <b>Dever de hoje cumprido.</b>${c.extra ? ` Ainda cabem cerca de ${_plural(c.extra, 'questão', 'questões')} no seu horário de hoje.` : ''}</div>`;
+        else dev = `<div class="painel-dever"><b>Dever de hoje</b>`
+            + lin('📝 Questões novas', `${feitas} de ${d.novas}`) + lin('🔁 Refazer', `${Math.min(refeitas, d.refazer)} de ${d.refazer}`) + lin('🃏 Cartões', `${Math.min(cartHoje, d.cartoes)} de ${d.cartoes}`)
+            + lin('Tempo de estudo', hm(d.min)) + lin('Descanso disponível', hm(d.descanso))
+            + `<small class="desemp-nota">Máximo de hoje, se todo o horário virar estudo: ${_plural(d.maximo, 'questão', 'questões')}.${o.impossivel ? ' A meta não cabe nem com todo o horário: o dever é o máximo.' : ''}</small></div>`;
+    } else if (d) dev = '<div class="painel-dever">Hoje não há horário de estudo no seu plano.</div>';
+    /* avisos de cartões: mais do que o ritmo real comporta, ou mais do que deveria */
+    let avCart = '';
+    {
+        const ini7 = Date.now() - 7 * 86400000, nums = new Set(), qErr = new Set();
+        for (const x of Object.values(progress.cartoes || {})) if (x && x.dir !== 'vf' && +new Date(x.criado || 0) >= ini7) nums.add(`${x.prova}|${x.ano}|${x.questao}|${x.numero}`);
+        for (const ev of progress.registro || []) if (ev && ev.acao === 'confirmou' && +new Date(ev.data) >= ini7 && ev.opcao !== ev.correta) qErr.add(`${ev.prova}|${ev.ano}|${ev.questao}`);
+        const real = o.limites.real * qErr.size * o.porNumero, cap = o.limites.erro * qErr.size * o.porNumero;
+        if (nums.size > cap) avCart = `🃏 Nos últimos 7 dias você criou ${nums.size} cartões: <b>mais do que deveria</b> (cabem ${cap} se você cumprir o dever). Eles tiram tempo das questões da meta.`;
+        else if (nums.size > real) avCart = `🃏 Nos últimos 7 dias você criou ${nums.size} cartões; <b>no seu ritmo real cabem ${real}</b>. Os outros só cabem se você cumprir o dever todos os dias.`;
+    }
     el.innerHTML = `<div class="painel-meta-topo">${seloDeConfianca(o)}${minimizar}</div>`
-        + '<div class="painel-meta-grade">'
-        + k('Questões novas hoje', `${feitas} de ${n}`, nec && nec !== n ? `necessário: ${nec}` : n ? '' : 'dia livre', n && feitas < n)
-        + k('Tempo por questão', tq != null ? `${num(tq, 1)} min` : 'sem dados', o.alvoMin != null ? `alvo ${num(Math.max(0, o.alvoMin), 1)} min` : '', o.alvoMin != null && tq > o.alvoMin)
-        + k('Cartões hoje', `${Math.round(minCart)} min`, teto != null ? `teto ${Math.round(teto)} min` : 'dia livre', teto != null && minCart > teto)
-        + k('Estudo nos 7 dias', `${num(estudoMs / 3600000, 1)} h`, o.EnSemanaH != null ? `necessário ${num(o.EnSemanaH, 1)} h` : '', o.EnSemanaH != null && estudoMs / 3600000 < o.EnSemanaH)
-        + '</div>'
-        + (o.mudar ? `<div class="painel-meta-muda"><b>O que mudar:</b> ${textoDoQueMudar(o)}</div>` : '')
-        + (o.calculavel ? `<div class="painel-meta-lin"><span>Previsão pelo tempo</span><b>${o.previsaoTempo.toLocaleString('pt-BR')} de ${est.meta.toLocaleString('pt-BR')}</b></div>` : '')
-        + `<div class="painel-meta-lin"><span>Previsão pelo ritmo</span><b>${o.previsaoRitmo.toLocaleString('pt-BR')} de ${est.meta.toLocaleString('pt-BR')}</b></div>`
+        + `<div class="painel-meta-tres"><div class="painel-meta-k"><span>Meta</span><b>${est.meta.toLocaleString('pt-BR')}</b></div>`
+        + `<div class="painel-meta-k${o.calculavel && o.previsaoTempo < est.meta ? ' ruim' : ''}"><span>Esperado</span><b>${o.calculavel ? o.previsaoTempo.toLocaleString('pt-BR') : '—'}</b><small>no seu ritmo</small></div>`
+        + `<div class="painel-meta-k"><span>Feitas</span><b>${est.feitas.toLocaleString('pt-BR')}</b></div></div>`
+        + dev + (avCart ? `<div class="painel-aviso-cart">${avCart}</div>` : '')
+        + (o.mudar && o.mudar.tipo !== 'ok' ? `<div class="painel-meta-muda"><b>Para sair do esperado e chegar à meta:</b> ${textoDoQueMudar(o)}</div>` : '')
         + svgQuestoesAcumuladas(o)
-        + '<div class="orc-leg"><span style="--c:#2b3f9a">Real</span><span style="--c:#66708f">Necessário</span><span style="--c:#A63268">No seu ritmo</span></div>';
+        + '<div class="orc-leg"><span style="--c:#2b3f9a">Real</span><span style="--c:#66708f">Meta</span><span style="--c:#A63268">Esperado</span></div>';
 }
 
 /* ---------- Início: avisos da atualização 56 (cartões reorganizados e horários) ---------- */
