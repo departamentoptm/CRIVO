@@ -1,0 +1,130 @@
+/* ============================================================
+   CRIVO · atualização 55 · aviso "Abaixo da meta agora"
+   ------------------------------------------------------------
+   Compara o que você já fez hoje (cartões revisados, revisões de questões e questões novas) com o que o
+   plano de hoje esperava até este horário: itens do plano de hoje × parte dos seus horários de hoje que
+   já passou. Depois do último horário, espera o plano inteiro (o aviso continua até a meia-noite).
+   Qualquer atraso faz o aviso piscar: no topo da resolução, no topo dos cartões e no quadro do plano do Início.
+   "Ocultar" esconde só naquela questão (ou naquele cartão, ou até voltar ao Início).
+   ============================================================ */
+
+function _minutosHoraAviso(hhmm) { const m = /^(\d{1,2}):(\d{2})/.exec(hhmm || ''); return m ? +m[1] * 60 + +m[2] : null; }
+
+/* parte dos horários de hoje que já passou (0 a 1); null se hoje não tem horário */
+function fracaoDoDiaNoPlano(pl, agora) {
+    const d = agora || new Date(), lista = (disponibilidadeDoPlano(pl) || {})[d.getDay()] || [];
+    const agoraMin = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+    let total = 0, passou = 0, fim = 0;
+    for (const x of lista) {
+        const a = _minutosHoraAviso(x.ini), b = _minutosHoraAviso(x.fim);
+        if (a == null || b == null || b <= a) continue;
+        total += b - a; passou += Math.max(0, Math.min(b, agoraMin) - a); fim = Math.max(fim, b);
+    }
+    if (!total) return null;
+    return { fracao: passou / total, depoisDoFim: agoraMin >= fim };
+}
+
+/* feito hoje × esperado até agora, pelo plano de hoje */
+function situacaoDaMetaAgora(agora) {
+    if (window.__avisoMetaLivreNosTestes || !progress) return null;
+    const pl = typeof planoAtivo === 'function' ? planoAtivo() : null;
+    if (!pl) return null;
+    const d = agora || new Date(), hoje = isoDoDia(+d);
+    if (typeof cfgOrcamento === 'function' && (cfgOrcamento().bloqueados || []).includes(hoje)) return null;
+    const fr = fracaoDoDiaNoPlano(pl, d);
+    if (!fr) return null;
+    const c = calcularPlano(pl);
+    /* feitos hoje */
+    let cartoes = 0;
+    for (const x of Object.values(progress.cartoes || {})) for (const r of (x && x.revisoes) || []) if (r && r.data && isoDoDia(+new Date(r.data)) === hoje) cartoes++;
+    const vistas = new Set(); let revisoes = 0, novas = 0;
+    const confs = (progress.registro || []).filter(e => e && e.acao === 'confirmou' && e.data).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    for (const ev of confs) {
+        const k = `${ev.prova}|${ev.ano}|${ev.questao}`, deHoje = isoDoDia(+new Date(ev.data)) === hoje;
+        if (deHoje) { if (vistas.has(k)) revisoes++; else novas++; }
+        vistas.add(k);
+    }
+    const pend = { cartoes: c.etapas.cartoes.n, revisoes: c.revQ != null ? c.revQ : (c.etapas.revisoes ? c.etapas.revisoes.n : 0), novas: c.etapas.novas.rest };
+    const feitos = cartoes + revisoes + novas;
+    const total = feitos + pend.cartoes + pend.revisoes + pend.novas;
+    const esperado = Math.floor(total * (fr.depoisDoFim ? 1 : fr.fracao) + 1e-9);
+    return {
+        hoje, feitos, total, esperado, atras: feitos < esperado, depoisDoFim: fr.depoisDoFim, fracao: fr.fracao,
+        partes: { cartoes: [cartoes, cartoes + pend.cartoes], revisoes: [revisoes, revisoes + pend.revisoes], novas: [novas, novas + pend.novas] },
+    };
+}
+
+let _avisoCache = null, _avisoOculto = '', _visitaHome = 0;
+function _situacaoAvisoCache() {
+    if (_avisoCache && Date.now() - _avisoCache.t < 3000) return _avisoCache.v;
+    let v = null;
+    try { v = situacaoDaMetaAgora(); } catch (e) { console.warn('aviso da meta:', e); }
+    _avisoCache = { t: Date.now(), v };
+    return v;
+}
+function _textoAviso(s) {
+    const hora = new Date().toTimeString().slice(0, 5);
+    const it = n => (n === 1 ? 'item' : 'itens');
+    if (s.depoisDoFim) return `<b>Abaixo da meta de hoje:</b> ${s.feitos} de ${s.total} ${it(s.total)} do plano feitos`;
+    return `<b>Abaixo da meta agora:</b> ${s.feitos} de ${s.esperado} ${it(s.esperado)} esperados até as ${hora} (plano de hoje: ${s.total})`;
+}
+function _dicaAviso(s) {
+    const p = s.partes;
+    return `Cartões ${p.cartoes[0]}/${p.cartoes[1]} · Revisões ${p.revisoes[0]}/${p.revisoes[1]} · Questões novas ${p.novas[0]}/${p.novas[1]}`;
+}
+function _chaveDoAviso(onde) {
+    if (onde === 'res') return `q|${currentExam}|${currentYear}|${questaoAtualIndex}`;
+    if (onde === 'cart') return `c|${(typeof cartFila !== 'undefined' && cartFila[0]) || ''}`;
+    return `h|${_visitaHome}`;
+}
+function _caixaDoAviso(onde) {
+    const id = 'avisoMeta-' + onde;
+    let el = document.getElementById(id);
+    if (el && el.isConnected) return el;
+    let ancora = null, antes = false;
+    if (onde === 'res') ancora = document.querySelector('#resolvingScreen .top-bar');
+    else if (onde === 'cart') ancora = document.querySelector('#cartoesScreen .progress-header');
+    else { ancora = document.getElementById('planoHomeBtn'); antes = true; }
+    if (!ancora) return null;
+    el = document.createElement('div');
+    el.id = id; el.className = 'aviso-meta aviso-meta-' + onde; el.hidden = true; el.setAttribute('role', 'alert');
+    el.innerHTML = '<span class="aviso-meta-ic" aria-hidden="true">⚠️</span><span class="aviso-meta-txt"></span><button type="button" class="aviso-meta-x">Ocultar</button>';
+    el.querySelector('.aviso-meta-x').addEventListener('click', () => { _avisoOculto = _chaveDoAviso(onde); el.hidden = true; });
+    if (antes) ancora.before(el); else ancora.after(el);
+    return el;
+}
+function atualizarAvisoDaMeta() {
+    const telas = { res: 'resolvingScreen', cart: 'cartoesScreen', home: 'authScreen' };
+    const visivel = Object.keys(telas).filter(k => { const t = document.getElementById(telas[k]); return t && !t.classList.contains('hidden'); });
+    for (const onde of Object.keys(telas)) {
+        const el = document.getElementById('avisoMeta-' + onde);
+        if (el && !visivel.includes(onde)) el.hidden = true;
+    }
+    if (!visivel.length) return;
+    const s = _situacaoAvisoCache();
+    for (const onde of visivel) {
+        if (onde === 'home') { const box = document.getElementById('planoHome'); if (!box || box.hidden) continue; }
+        if (onde === 'cart' && !(typeof cartEmSessao !== 'undefined' && cartEmSessao)) { const e0 = document.getElementById('avisoMeta-cart'); if (e0) e0.hidden = true; continue; }
+        const el = s && s.atras ? _caixaDoAviso(onde) : document.getElementById('avisoMeta-' + onde);
+        if (!el) continue;
+        if (!s || !s.atras || _avisoOculto === _chaveDoAviso(onde)) { el.hidden = true; continue; }
+        el.querySelector('.aviso-meta-txt').innerHTML = _textoAviso(s);
+        el.title = _dicaAviso(s);
+        el.hidden = false;
+    }
+}
+
+/* quando atualizar: nova questão, novo cartão, Início, troca de tela e a cada 30 s (o esperado cresce com o horário) */
+const _carregarQuestaoAviso = carregarQuestao;
+carregarQuestao = async function () { const r = await _carregarQuestaoAviso.apply(this, arguments); _avisoCache = null; atualizarAvisoDaMeta(); return r; };
+const _renderCartaoAviso = renderCartao;
+renderCartao = function () { const r = _renderCartaoAviso.apply(this, arguments); _avisoCache = null; atualizarAvisoDaMeta(); return r; };
+const _atualizarMetaDoPlanoAviso = atualizarMetaDoPlano;
+atualizarMetaDoPlano = function () { const r = _atualizarMetaDoPlanoAviso.apply(this, arguments); _avisoCache = null; atualizarAvisoDaMeta(); return r; };
+const _showHomeAviso = showHome;
+showHome = function () { _visitaHome++; const r = _showHomeAviso.apply(this, arguments); _avisoCache = null; setTimeout(atualizarAvisoDaMeta, 0); return r; };
+const _showScreenAviso = showScreen;
+showScreen = function () { const r = _showScreenAviso.apply(this, arguments); setTimeout(atualizarAvisoDaMeta, 0); return r; };
+const _saveProgressAviso = saveProgressForQuestion;
+saveProgressForQuestion = function () { const r = _saveProgressAviso.apply(this, arguments); _avisoCache = null; setTimeout(atualizarAvisoDaMeta, 50); return r; };
+setInterval(() => { if (document.visibilityState === 'visible') { _avisoCache = null; atualizarAvisoDaMeta(); } }, 30000);

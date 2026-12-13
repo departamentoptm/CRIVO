@@ -768,7 +768,10 @@ function abrirEdicaoPlano() {
             }
             if (!ORDEM_DIAS.some(d => r.disponibilidade[d].length)) return msg('Marque pelo menos um dia de estudo.');
             if (corpo.querySelector('#planoLimiteChk').checked && !r.limite) return msg('Informe o número máximo de questões novas por dia.');
-            progress.plano = { provas: r.provas.map(p => ({ banca: p.banca, data: p.data || '' })), prova: r.provas[0].banca, data: r.provas[0].data, priorizar: true,
+            /* atualização 55: desde quando valem estes horários (o estudo efetivo só mede os dias depois disso) */
+            const _mesmos = pl && JSON.stringify(disponibilidadeDoPlano(pl)) === JSON.stringify(r.disponibilidade);
+            const horariosDesde = (_mesmos && (pl.horariosDesde || pl.atualizado)) || new Date().toISOString();
+            progress.plano = { provas: r.provas.map(p => ({ banca: p.banca, data: p.data || '' })), prova: r.provas[0].banca, data: r.provas[0].data, priorizar: true, horariosDesde,
                                ordem: r.ordem.slice(), disponibilidade: JSON.parse(JSON.stringify(r.disponibilidade)), limiteDiario: r.limite || null, ordemQuestoes: r.ordemQ,
                                atualizado: new Date().toISOString() };
             setDirty(true); salvarBackup();

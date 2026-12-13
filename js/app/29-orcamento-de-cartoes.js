@@ -16,7 +16,7 @@
    ============================================================ */
 
 /* ---------- valores iniciais (usados sem dados suficientes) ---------- */
-const ORC_PADRAO = { tq: 3, tr: 1.5, e: 0.35, tc: 15, tcria: 30, folga: 0.15, minEventos: 20, janelaDias: 14, kMax: 6 };
+const ORC_PADRAO = { tq: 3, tr: 1.5, e: 0.35, tc: 15, tcria: 30, folga: 0.15, minEventos: 20, janelaDias: 14, kMax: 6, minRespostaSeg: 30, pausaSessaoMin: 10 };
 const ORC_R_INICIAL = d => Math.min(12, 4 + 1.5 * Math.log2(Math.max(d, 7) / 7));
 
 /* ---------- datas ---------- */
@@ -165,6 +165,43 @@ function _tempoDaResposta(ev) {
     const leit = Math.min(600000, +((progress.leituras || {})[ev.data]) || 0);
     return ev.tempoMs != null ? (+ev.tempoMs + leit) : null;
 }
+/* atualização 55: respostas com menos de 30 s (confirmar + ler a correção) são cliques rápidos ou testes: ficam fora das medidas */
+function _respostaValida(ev) { const t = _tempoDaResposta(ev); return t != null && t >= ORC_PADRAO.minRespostaSeg * 1000; }
+/* relógio de estudo por dia e por aparelho (o mesmo relógio que pausa com a aba escondida e com a inatividade) */
+function _idAparelhoOrc() {
+    try { let id = localStorage.getItem('crivoAparelho'); if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem('crivoAparelho', id); } return id; } catch { return 'x'; }
+}
+function somarEstudoDoDia(ms) {
+    if (!progress || !ms) return;
+    const o = (progress.orcamento ||= {}), e = (o.estudo ||= {}), dia = isoDoDia(Date.now()), ap = _idAparelhoOrc();
+    (e[dia] ||= {})[ap] = Math.max(0, Math.round((e[dia][ap] || 0) + ms));
+}
+function estudoGravado(dia) { const x = ((progress.orcamento || {}).estudo || {})[dia]; return x ? Object.values(x).reduce((t, v) => t + (+v || 0), 0) : 0; }
+function estudoPorDiaOrc(revs) {
+    const pausa = ORC_PADRAO.pausaSessaoMin * 60000, porDia = new Map();
+    const add = (t, ms) => { if (!t) return; const k = isoDoDia(t); (porDia.get(k) || porDia.set(k, []).get(k)).push({ t, ms }); };
+    for (const ev of progress.registro || []) if (ev && ev.data) add(+new Date(ev.data), ev.acao === 'confirmou' ? _tempoDaResposta(ev) : null);
+    for (const r of revs) add(+new Date(r.data), r.tempoMs != null ? Math.min(60000, +r.tempoMs) : null);
+    for (const g of progress.grifados || []) if (g && g.criadoEm) add(+new Date(g.criadoEm), null);
+    const out = new Map();
+    for (const [k, evs] of porDia) {
+        evs.sort((a, b) => a.t - b.t);
+        let ms = 0;
+        evs.forEach((ev, i) => {
+            const gap = i ? ev.t - evs[i - 1].t : Infinity;
+            ms += gap < pausa ? gap : Math.min(pausa, ev.ms != null ? ev.ms : 60000);   /* início de sessão: o tempo da própria atividade */
+        });
+        out.set(k, Math.max(ms, estudoGravado(k)));
+    }
+    for (const k of Object.keys((progress.orcamento || {}).estudo || {})) if (!out.has(k)) out.set(k, estudoGravado(k));
+    return out;
+}
+const _tickRelogioOrc = _tickRelogio;
+_tickRelogio = function () { const antes = _relogioMs; _tickRelogioOrc.apply(this, arguments); if (_relogioMs > antes) somarEstudoDoDia(_relogioMs - antes); };
+/* os 20 minutos parados que o relógio desconta na inatividade saem também do dia */
+const _pausarPorInatividadeOrc = pausarPorInatividade;
+pausarPorInatividade = function () { _tickRelogio(); const antes = _relogioMs; const r = _pausarPorInatividadeOrc.apply(this, arguments); if (_relogioMs < antes) somarEstudoDoDia(_relogioMs - antes); return r; };
+
 function montarEstadoOrcamento() {
     const pl = planoAtivo();
     if (!pl || !pl.data) return null;
@@ -178,9 +215,10 @@ function montarEstadoOrcamento() {
         return vals.length >= P.minEventos ? { v: conv(_mediana(vals)), medido: true, n: vals.length } : { v: padrao, medido: false, n: vals.length };
     };
     const m = {};
-    m.tq = med(primeiras, _tempoDaResposta, P.tq, ms => ms / 60000);
-    m.tr = med(repeticoes, _tempoDaResposta, P.tr, ms => ms / 60000);
-    const ultP = _ultimosDias(primeiras.map(x => ({ t: +new Date(x.data), x })), P.janelaDias);
+    const primV = primeiras.filter(_respostaValida), repV = repeticoes.filter(_respostaValida);
+    m.tq = med(primV, _tempoDaResposta, P.tq, ms => ms / 60000);
+    m.tr = med(repV, _tempoDaResposta, P.tr, ms => ms / 60000);
+    const ultP = _ultimosDias(primV.map(x => ({ t: +new Date(x.data), x })), P.janelaDias);
     m.e = ultP.length >= P.minEventos ? { v: ultP.filter(o => o.x.opcao !== o.x.correta).length / ultP.length, medido: true, n: ultP.length } : { v: P.e, medido: false, n: ultP.length };
     const revs = [];
     for (const c of Object.values(progress.cartoes || {})) for (const r of (c && c.revisoes) || []) if (r && r.data) revs.push(r);
@@ -191,11 +229,13 @@ function montarEstadoOrcamento() {
     m.tcria = med(gaps, x => x.g, P.tcria, ms => Math.max(5, ms / 1000));
     /* o descanso médio (atualização 53) entra no tempo de cada questão e de cada cartão */
     if (typeof descansoPorQuestaoSeg === 'function') { m.tq.v += descansoPorQuestaoSeg() / 60; m.tc.v += descansoPorCartaoSeg(); }
-    /* estudo efetivo: tempo estudando no CRIVO ÷ tempo dos horários, nos dias com algum estudo (14 últimos) */
-    const estudoPorDia = new Map(), soma = (t, ms) => { if (!t || !(ms > 0)) return; const k = isoDoDia(t); estudoPorDia.set(k, (estudoPorDia.get(k) || 0) + ms); };
-    for (const ev of progress.registro || []) if (ev && ev.acao === 'confirmou') soma(+new Date(ev.data), _tempoDaResposta(ev));
-    for (const r of revs) soma(+new Date(r.data), r.tempoMs != null ? Math.min(60000, +r.tempoMs) : 0);
-    const diasComEstudo = [...estudoPorDia.keys()].filter(k => k < hoje && horarioMin[_orcDow(k)] > 0).sort().slice(-P.janelaDias);
+    /* estudo efetivo (atualização 55): tempo de estudo no CRIVO ÷ tempo dos horários, nos 14 últimos dias com estudo.
+       Tempo de estudo do dia = o maior entre o relógio de estudo gravado (progress.orcamento.estudo) e a estimativa
+       pelas sessões (atividades com menos de 10 min entre si contam como estudo contínuo) — os dias antes da 55 só têm a estimativa.
+       Só contam os dias depois de definidos os horários atuais (plano.horariosDesde); antes de 14 dias assim, vale 100% (estimativa). */
+    const estudoPorDia = estudoPorDiaOrc(revs);
+    const desde = isoDoDia(+new Date(pl.horariosDesde || pl.atualizado || 0) || 0);           /* só os dias com estes horários */
+    const diasComEstudo = [...estudoPorDia.keys()].filter(k => k < hoje && k > desde && horarioMin[_orcDow(k)] > 0).sort().slice(-P.janelaDias);
     const efetivo = diasComEstudo.length >= P.janelaDias
         ? { razao: _orcLim(diasComEstudo.reduce((t, k) => t + estudoPorDia.get(k), 0) / 60000 / diasComEstudo.reduce((t, k) => t + horarioMin[_orcDow(k)], 0), 0.05, 1.5), medido: true, n: diasComEstudo.length }
         : { razao: 1, medido: false, n: diasComEstudo.length };
@@ -216,7 +256,7 @@ function montarEstadoOrcamento() {
     for (const x of listarCartoes()) {
         if (cartaoForaDaRevisao(x)) continue;
         nCart++;
-        revisoesExist += x.estado ? revisoesPeloAlgoritmo(x.estado, Math.max(tHoje, x.estado.proxima), tProva) - (x.estado.proxima > tProva ? 1 : 0) : R.erro;
+        revisoesExist += x.estado ? revisoesPeloAlgoritmo(x.estado, Math.max(tHoje, x.estado.proxima), tProva) : R.erro;   /* 55: sem o −1 (dava −1 com a próxima revisão depois da prova) */
     }
     if (R.medido) revisoesExist *= 1 + 2 * R.falhas;
     /* questões feitas (novas) */
@@ -282,6 +322,14 @@ function _guardarOrcamento(o) {
     progress.orcamento.atualizado = new Date().toISOString();
     setDirty(true); salvarBackup();
 }
+/* relógio por dia e aparelho: fica o maior de cada aparelho; guarda os 120 últimos dias */
+function _mesclarEstudo(a, b) {
+    const out = {};
+    for (const x of [a || {}, b || {}]) for (const [dia, aps] of Object.entries(x)) for (const [ap, ms] of Object.entries(aps || {})) {
+        out[dia] ||= {}; out[dia][ap] = Math.max(out[dia][ap] || 0, +ms || 0);
+    }
+    return Object.fromEntries(Object.keys(out).sort().slice(-120).map(k => [k, out[k]]));
+}
 /* junta dois blocos "orcamento" (dois aparelhos) */
 function mesclarOrcamento(a, b) {
     if (!a) return b || null; if (!b) return a;
@@ -292,6 +340,7 @@ function mesclarOrcamento(a, b) {
         cfg: novo(a.cfg, b.cfg), ultimo: novo(a, b).ultimo || a.ultimo || b.ultimo,
         historico: [...hist.values()].sort((x, y) => x.data.localeCompare(y.data)).slice(-400),
         excessos: [...exc.values()].sort((x, y) => x.data.localeCompare(y.data)),
+        estudo: _mesclarEstudo(a.estudo, b.estudo),
         atualizado: [a.atualizado, b.atualizado].filter(Boolean).sort().pop() || null,
     };
 }

@@ -1985,6 +1985,71 @@ def t_at54_orcamento(page, url):
             progress.grifados = (progress.grifados || []).filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '6'));
             sincronizarCartoes(); showHome(); showScreen(authScreen);""")
 
+@teste("atualização 55: medidas do orçamento (30 s, relógio por dia, sem −1) e aviso de meta piscando")
+def t_at55_meta_e_medidas(page, url):
+    """55: filtro de 30 s, estudo efetivo desde os horários, Hexist sem −1, relógio por dia e aviso de meta."""
+    r = page.evaluate("""() => {
+        const out = {};
+        /* fração do dia: 03–07 e 20–22 (6 h); às 21:00 já passaram 5 h */
+        const disp = {}; for (let d = 0; d <= 6; d++) disp[d] = [{ ini: '03:00', fim: '07:00' }, { ini: '20:00', fim: '22:00' }];
+        const pl = { disponibilidade: disp };
+        const f = h => fracaoDoDiaNoPlano(pl, new Date(`2026-12-12T${h}:00`));
+        out.fr = [f('02:00').fracao, f('05:00').fracao, f('21:00').fracao, f('23:00').fracao, f('23:00').depoisDoFim, f('21:00').depoisDoFim];
+        out.semHorario = fracaoDoDiaNoPlano({ disponibilidade: {} }, new Date());
+        /* filtro de 30 s */
+        if (!progress.leituras || typeof progress.leituras !== 'object') progress.leituras = {};
+        const k1 = '1999-01-01T00:00:01.000Z', k2 = '1999-01-01T00:00:02.000Z', k3 = '1999-01-01T00:00:03.000Z';
+        [k1, k2, k3].forEach(k => { delete progress.leituras[k]; });
+        out.leit = [typeof progress.leituras, Object.keys(progress.leituras).length];
+        out.valida = [_respostaValida({ tempoMs: 5000, data: k1 }), _respostaValida({ tempoMs: 31000, data: k2 }), _respostaValida({ tempoMs: null, data: k3 })];
+        /* relógio por dia e aparelho: soma, desconta e junta pelo maior de cada aparelho */
+        const antes = JSON.stringify((progress.orcamento || {}).estudo || {});
+        const dia = isoDoDia(Date.now()), g0 = estudoGravado(dia);
+        somarEstudoDoDia(60000); somarEstudoDoDia(-20000);
+        out.relogio = estudoGravado(dia) - g0;
+        const m = _mesclarEstudo({ '2026-12-01': { a: 100, b: 50 } }, { '2026-12-01': { a: 80, c: 10 }, '2026-12-02': { a: 5 } });
+        out.mescla = [m['2026-12-01'].a, m['2026-12-01'].b, m['2026-12-01'].c, m['2026-12-02'].a];
+        progress.orcamento.estudo = JSON.parse(antes);
+        /* revisões dos cartões que existem: nunca negativas (próxima depois da prova) */
+        const st = { proxima: Date.now() + 400 * 86400000, s: 10, d: 5, ultima: Date.now() };
+        out.revDepois = revisoesPeloAlgoritmo(st, Math.max(Date.now(), st.proxima), Date.now() + 200 * 86400000);
+        return out;
+    }""")
+    print("      55:", r)
+    assert r["fr"][0] == 0 and abs(r["fr"][1] - 2 / 6) < 1e-9 and abs(r["fr"][2] - 5 / 6) < 1e-9 and r["fr"][3] == 1, f"fração do dia: {r['fr']}"
+    assert r["fr"][4] is True and r["fr"][5] is False
+    assert r["semHorario"] is None
+    assert r["valida"] == [False, True, False], f"filtro de 30 s: {r['valida']}"
+    assert r["relogio"] == 40000, f"relógio do dia: {r['relogio']}"
+    assert r["mescla"] == [100, 50, 10, 5], f"junção do relógio: {r['mescla']}"
+    assert r["revDepois"] >= 0, f"revisões negativas: {r['revDepois']}"
+    # aviso: plano com horário o dia todo, nada feito hoje → aparece na resolução, "Ocultar" vale só para a questão
+    try:
+        page.evaluate("""() => { window.__plAntes55 = progress.plano; window.__avisoMetaLivreNosTestes = false;
+            const disp = {}; for (let d = 0; d <= 6; d++) disp[d] = [{ ini: '00:00', fim: '23:59' }];
+            const b = Object.keys(exams).sort()[0];
+            progress.plano = { provas: [{ banca: b, data: somarDias(isoDoDia(Date.now()), 200) }], prova: b, data: somarDias(isoDoDia(Date.now()), 200),
+                               ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, limiteDiario: 400, atualizado: new Date().toISOString() }; }""")
+        s = page.evaluate("situacaoDaMetaAgora()")
+        assert s and s["total"] > 0, f"sem itens no plano de hoje: {s}"
+        assert s["atras"] == (s["feitos"] < s["esperado"])
+        page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '9')"); page.wait_for_timeout(900)
+        page.evaluate("_avisoCache = null; atualizarAvisoDaMeta()")
+        if s["atras"]:
+            assert page.is_visible("#avisoMeta-res"), "o aviso deveria aparecer na resolução"
+            assert "Abaixo da meta" in page.inner_text("#avisoMeta-res")
+            page.click("#avisoMeta-res .aviso-meta-x"); page.wait_for_timeout(100)
+            page.evaluate("_avisoCache = null; atualizarAvisoDaMeta()")
+            assert not page.is_visible("#avisoMeta-res"), "Ocultar deveria esconder nesta questão"
+            page.evaluate("questaoAtualIndex = questaoAtualIndex + 1; _avisoCache = null; atualizarAvisoDaMeta(); questaoAtualIndex = questaoAtualIndex - 1")
+            assert page.evaluate("!document.getElementById('avisoMeta-res').hidden"), "na próxima questão o aviso deveria voltar"
+        # meta cumprida: some
+        page.evaluate("const _s = situacaoDaMetaAgora; window.__s55 = _s; situacaoDaMetaAgora = () => Object.assign(_s(), { atras: false }); _avisoCache = null; atualizarAvisoDaMeta()")
+        assert not page.is_visible("#avisoMeta-res"), "sem atraso o aviso deveria sumir"
+    finally:
+        page.evaluate("""if (window.__s55) situacaoDaMetaAgora = window.__s55; window.__avisoMetaLivreNosTestes = true; progress.plano = window.__plAntes55;
+            _avisoCache = null; atualizarAvisoDaMeta(); showHome(); showScreen(authScreen);""")
+
 
 def main():
     s, url = servidor()
@@ -1994,7 +2059,7 @@ def main():
         for largura, nome in ((1280, "computador"), (390, "celular")):
             print(f"--- {nome} ({largura}px)")
             ctx = nav.new_context(viewport={"width": largura, "height": 800})
-            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true; window.__descansoLivreNosTestes = true; window.__orcamentoLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
+            ctx.add_init_script("window.__avaliacaoLivreNosTestes = true; window.__descansoLivreNosTestes = true; window.__orcamentoLivreNosTestes = true; window.__avisoMetaLivreNosTestes = true")   # desde a 52: a escolha da dificuldade é obrigatória; os testes antigos navegam sem escolher
             ctx.route("**/*", lambda r: r.abort() if not r.request.url.startswith(url) and not r.request.url.startswith(("blob:", "data:", "about:")) else r.continue_())
             fake = temas_de_teste()
             ctx.route("**/dados/temas_padrao.json", lambda r: r.fulfill(status=200, content_type="application/json", body=fake))
@@ -2005,7 +2070,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()
