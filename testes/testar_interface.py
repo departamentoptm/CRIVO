@@ -40,7 +40,7 @@ def teste(nome):
                 print(f"ok    {nome}")
             except Exception as e:  # noqa: BLE001
                 falhas.append(nome)
-                print(f"FALHA {nome}: {str(e).splitlines()[0][:300]}")
+                print(f"FALHA {nome}: {(str(e).splitlines() or [repr(e)])[0][:300]}")
         return rodar
     return deco
 
@@ -1933,7 +1933,7 @@ def t_at54_orcamento(page, url):
     assert r["facil"] == 0 and r["facil9"] == 0
     assert r["atrasado"][0] == 50 and r["atrasado"][1] == 3, f"atrasado: {r['atrasado']}"
     assert r["adiantado"][0] == 120 and r["adiantado"][1] == 3, f"adiantado: {r['adiantado']}"
-    assert r["imp"] == [True, 0, 0], f"meta impossível: {r['imp']}"
+    assert r["imp"] == [True, 1, 0], f"meta impossível (56: 1 cartão por questão errada): {r['imp']}"
     assert abs(r["difBloq"] - 8 * 5 * 0.85) < 0.01, f"8 plantões deveriam tirar 34 h: {r['difBloq']}"
     # sem histórico e importação de JSON antigo
     s = page.evaluate("""() => {
@@ -1954,6 +1954,8 @@ def t_at54_orcamento(page, url):
     # limite por questão na tela
     try:
         page.evaluate("progress.grifados = (progress.grifados || []).filter(g => !(g.prova === 'AMP' && String(g.ano) === '2018' && String(g.questao) === '6')); uiPrefs.numeroAuto = true;")
+        # 56: o limite vale para questão errada (acertada = cartões guardados); garante um erro nesta questão
+        page.evaluate("(progress.registro ||= []).push({ acao: 'confirmou', prova: 'AMP', ano: '2018', questao: '6', opcao: 'Z', correta: 'Y', data: new Date().toISOString() }); _idxQ = null; _selCache = null;")
         page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '6')"); page.wait_for_timeout(900); f = quadro(page)
         if f.locator("#viewCorrectionBtn").count() and not f.locator("#correctionContent").is_visible():
             f.locator(".option").nth(0).click(); f.locator("#submitBtn").click(); page.wait_for_timeout(400)
@@ -2051,6 +2053,85 @@ def t_at55_meta_e_medidas(page, url):
             _avisoCache = null; atualizarAvisoDaMeta(); showHome(); showScreen(authScreen);""")
 
 
+@teste("atualização 56: cartões guardados por questão, limite diário, excessos, descanso com teto, janela de 7 dias e painel da meta")
+def t_at56_cartoes_e_painel(page, url):
+    page.evaluate("""() => { window.__salvo56 = { reg: progress.registro, av: progress.avaliacoes, cart: progress.cartoes, gr: progress.grifados, orc: progress.orcamento, pl: progress.plano, desc: progress.descansos }; }""")
+    try:
+        r = page.evaluate("""() => {
+            const out = {}; window.__orcamentoLivreNosTestes = false;
+            const t = Date.now(), H = 3600000;
+            const ev = (q, certa, dt) => ({ acao: 'confirmou', prova: 'AMP', ano: '2018', questao: String(q), opcao: 'A', correta: certa ? 'A' : 'B', data: new Date(t - dt).toISOString() });
+            progress.registro = [ev(1, true, 50 * H), ev(2, false, 50 * H), ev(3, false, 50 * H), ev(3, true, 30 * H), ev(4, false, 50 * H), ev(4, true, 30 * H), ev(4, true, 20 * H), ev(5, true, 50 * H)];
+            progress.avaliacoes = [{ prova: 'AMP', ano: '2018', questao: '5', nota: 2, data: new Date(t - 50 * H + 1000).toISOString() }];
+            _idxQ = null;
+            const e = q => estadoDaQuestao('AMP', '2018', String(q)).estado;
+            out.estados = [1, 2, 3, 4, 5, 6].map(e);
+            const rv = n => Array.from({ length: n }, (_, i) => ({ data: new Date(t - (40 - i) * H).toISOString(), nota: 1, tempoMs: 8000 }));
+            const card = (q, n, lap) => [`AMP|2018|${q}|${n}|fv`, { prova: 'AMP', ano: '2018', questao: String(q), numero: String(n), dir: 'fv', frente: ['frente ' + n], verso: ['verso ' + n], criado: new Date(t - 45 * H).toISOString(), revisoes: rv(lap) }];
+            progress.cartoes = Object.fromEntries([card(2, 1, 0), card(2, 2, 2), card(2, 3, 1), card(1, 1, 0), card(1, 2, 3)]);
+            progress.grifados = [];
+            const disp = {}; for (let d = 0; d <= 6; d++) disp[d] = [{ ini: '08:00', fim: '12:00' }];
+            progress.plano = { provas: [{ banca: 'AMP', data: somarDias(isoDoDia(t), 200) }], prova: 'AMP', data: somarDias(isoDoDia(t), 200),
+                               ordem: ['cartoes', 'revisoes', 'novas'], disponibilidade: disp, atualizado: new Date().toISOString() };
+            progress.orcamento = { cfg: {} };
+            _orcCache = null; _selCache = null;
+            const o = orcamentoAtual(true);
+            o.limites = { erro: 1, bom: 0, facil: 0 }; o.porNumero = 1; _orcCache = { t: Date.now(), v: o }; _selCache = null;
+            const s = id => situacaoNoOrcamento(id, progress.cartoes[id]);
+            out.sit = ['AMP|2018|2|1|fv', 'AMP|2018|2|2|fv', 'AMP|2018|2|3|fv', 'AMP|2018|1|1|fv', 'AMP|2018|1|2|fv'].map(s);
+            const n = reativarCartoes(['AMP|2018|1|2|fv']);
+            out.reat = [n, s('AMP|2018|1|2|fv'), (progress.orcamento.excessos || []).length];
+            const hoje = isoDoDia(t);
+            out.desconto = [calcularOrcamento(Object.assign({}, o.estado, { descontoHojeMin: 0 }), hoje).revisoesHoje, calcularOrcamento(Object.assign({}, o.estado, { descontoHojeMin: 30 }), hoje).revisoesHoje];
+            const imp = calcularOrcamento(Object.assign({}, o.estado, { meta: 999999 }), hoje);
+            out.piso = [imp.impossivel, imp.limites.erro, imp.revisoesHoje];
+            revisarHoje(['AMP|2018|2|2|fv']);
+            out.revisarHoje = cartoesDeHoje().some(x => x.id === 'AMP|2018|2|2|fv');
+            salvarCfgOrcamento({ isentosAte: new Date().toISOString() }); _selCache = null;
+            out.desfeito = s('AMP|2018|2|1|fv');
+            salvarCfgOrcamento({ isentosAte: null }); _selCache = null;
+            progress.descansos = [{ inicio: new Date(t - 2 * H).toISOString(), ms: 90 * 60000, planejadoMs: 5 * 60000, msQuestoes: 1, msCartoes: 0 }];
+            progress.registro.push(ev(7, true, H)); _idxQ = null;
+            out.descanso = Math.round(mediasDeDescanso().totalMs / 60000);
+            const evs = Array.from({ length: 25 }, (_, i) => ({ t: t - (i < 5 ? i : 5 + i) * 86400000 - 1000 }));
+            out.janela = [_ultimosDias(evs.slice(0, 5)).length, _ultimosDias(evs).length];
+            const d15 = {}, d2 = {}; for (let d = 0; d <= 6; d++) { d15[d] = [{ ini: '08:00', fim: '23:00' }]; d2[d] = d ? [{ ini: '19:00', fim: '21:00' }] : []; }
+            out.horarios = [avisoDeHorarios(d15), avisoDeHorarios(d2)];
+            out.palavras = [...palavrasDe('Na meningite bacteriana, a dexametasona deve ser dada antes')];
+            return out;
+        }""")
+        print("      56:", r)
+        assert r["estados"] == ["guardada", "erro", "erro", "guardada", "erro", "sem"], f"situação das questões: {r['estados']}"
+        assert r["sit"] == ["excesso", None, "excesso", "guardado", "guardado"], f"cartões por questão (limite 1, mais esquecido fica): {r['sit']}"
+        assert r["reat"] == [1, None, 1], f"reativar: {r['reat']}"
+        assert r["desconto"][1] < r["desconto"][0], f"o excesso de ontem deveria diminuir os cartões de hoje: {r['desconto']}"
+        assert r["piso"][0] is True and r["piso"][1] == 1 and r["piso"][2] > 0, f"meta impossível: 1 cartão e piso de 10%: {r['piso']}"
+        assert r["revisarHoje"], "Revisar hoje deveria pôr o cartão na lista de hoje"
+        assert r["desfeito"] is None, "Desfazer deveria devolver os cartões antigos à revisão"
+        assert r["descanso"] == 20, f"descanso com teto de 15 min além do planejado: {r['descanso']}"
+        assert r["janela"] == [5, 20], f"janela de 7 dias, voltando até 20 eventos: {r['janela']}"
+        assert "40 h" in r["horarios"][0] and "dia livre" in r["horarios"][0] and r["horarios"][1] == "", f"aviso de horários: {r['horarios']}"
+        assert "meningite" in r["palavras"] and "dexametasona" in r["palavras"] and "antes" not in r["palavras"], f"palavras: {r['palavras']}"
+        # Início: painel da meta e avisos; Cartões: aba Guardados
+        page.evaluate("showHome(); showScreen(authScreen); atualizarMetaDoPlano();"); page.wait_for_timeout(300)
+        assert page.is_visible("#painelMetaHome"), "faltou o painel da meta no Início"
+        assert "Tempo por questão" in page.inner_text("#painelMetaHome") and page.locator("#painelMetaHome svg").count() == 1
+        assert page.is_visible("#avisoHorarios56"), "faltou o aviso de horários (sem dia livre)"
+        page.click("#avisoHorarios56 button[data-h=manter]"); page.wait_for_timeout(100)
+        page.evaluate("atualizarMetaDoPlano()"); page.wait_for_timeout(100)
+        assert page.locator("#avisoHorarios56").count() == 0, "Manter deveria esconder o aviso de horários"
+        assert page.is_visible("#avisoReorg56"), "faltou o aviso dos cartões reorganizados"
+        page.click("#avisoReorg56 button[data-r=ok]"); page.wait_for_timeout(100)
+        page.evaluate("atualizarMetaDoPlano()")
+        assert page.locator("#avisoReorg56").count() == 0, "Entendi deveria esconder o aviso"
+        page.evaluate("abrirCartoesGuardados()"); page.wait_for_timeout(500)
+        assert page.is_visible(".cart-abas") and page.locator("#cartLista .cart-guard").count() >= 1, "faltou a lista de guardados"
+    finally:
+        page.evaluate("""() => { const x = window.__salvo56; Object.assign(progress, { registro: x.reg, avaliacoes: x.av, cartoes: x.cart, grifados: x.gr, orcamento: x.orc, plano: x.pl, descansos: x.desc });
+            window.__orcamentoLivreNosTestes = true; _idxQ = null; _selCache = null; _orcCache = null; _verGuardados = false;
+            document.getElementById('painelMetaHome')?.remove(); showHome(); showScreen(authScreen); }""")
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -2070,7 +2151,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

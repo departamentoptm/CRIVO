@@ -1,0 +1,296 @@
+/* ============================================================
+   CRIVO · atualização 56 · painel da meta, cartões parecidos e cartões guardados
+   ------------------------------------------------------------
+   - Início: "painel da meta" no quadro do plano (questões novas de hoje, tempo por questão contra o que cabe,
+     tempo em cartões hoje contra o teto, estudo real nos 7 dias contra o planejado e o gráfico de questões
+     acumuladas com a previsão no seu ritmo).
+   - Correção: "Você já tem cartões sobre <tema>": os seus cartões do mesmo tema da questão, os 5 mais parecidos
+     (palavras em comum com a questão), para pôr na revisão de hoje em vez de criar outros.
+   - Caixinha do grifo: aviso quando o trecho grifado parece um cartão que você já tem ("Revisar hoje" deixa o
+     grifo só como marcação e põe o cartão parecido na revisão de hoje).
+   - Cartões: botão "Guardados" com os cartões fora da revisão (questões acertadas e o que passou do limite),
+     com "Reativar" (além do limite, desconta do tempo de cartões de amanhã).
+   - Início: aviso único "Cartões reorganizados" (com "Desfazer") e aviso de horários irreais (mais de 40 h por
+     semana ou sem dia livre), com "Revisar horários".
+   As regras dos cartões guardados ficam no js/app/29 (seção 3).
+   ============================================================ */
+
+/* ---------- palavras e semelhança ---------- */
+const _PALAVRAS_VAZIAS = new Set(('para pela pelo pelas pelos como mais menos entre sobre apos antes ate sera sao pode deve devem quando qual quais '
+    + 'temos esta este esse essa isso aquele aquela seus suas nossa nosso cada todo toda todos todas muito pouco outro outra outros outras '
+    + 'paciente pacientes caso casos anos dias meses horas sendo seja onde porque tambem ainda apenas mesmo mesma assim entao alem desde '
+    + 'questao alternativa alternativas correta incorreta resposta afirmativa letra item itens acima abaixo seguinte seguintes').split(' '));
+function palavrasDe(txt) {
+    return new Set(String(txt || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !_PALAVRAS_VAZIAS.has(w)));
+}
+const textoDoCartao = c => [...((c && c.frente) || []), ...((c && c.verso) || [])].join(' ').replace(/\[\.\.\.\]/g, ' ');
+const _rotuloCurto = c => {
+    const t = (c.tipo === 'cloze' ? (c.frente || [])[0] : (c.frente || []).join(' / ')) || '';
+    return t.length > 90 ? t.slice(0, 88) + '…' : t;
+};
+function _situacaoTexto(id, c) {
+    const s = situacaoNoOrcamento(id, c);
+    return s === 'guardado' ? 'guardado' : s === 'excesso' ? 'guardado (além do limite)' : 'na revisão';
+}
+
+/* os seus cartões do mesmo tema da questão (sem os desta questão), os mais parecidos primeiro */
+function cartoesParecidosDaQuestao(prova, ano, questao, texto, max) {
+    const info = typeof temaInfo === 'function' ? temaInfo(prova, ano, questao) : null;
+    if (!info || !info.tema) return null;
+    const alvo = palavrasDe(texto), lista = [];
+    for (const x of listarCartoes()) {
+        if (x.c.dir === 'vf') continue;
+        if (String(x.c.prova) === String(prova) && String(x.c.ano) === String(ano) && String(x.c.questao) === String(questao)) continue;
+        const t = temaInfo(x.c.prova, x.c.ano, x.c.questao);
+        if (!t || t.tema !== info.tema) continue;
+        let comum = 0; for (const w of palavrasDe(textoDoCartao(x.c))) if (alvo.has(w)) comum++;
+        lista.push({ x, comum, esq: _esquecimentos(x.c) });
+    }
+    lista.sort((a, b) => b.comum - a.comum || b.esq - a.esq || String(a.x.id).localeCompare(String(b.x.id)));
+    return { tema: info.tema, total: lista.length, lista: lista.slice(0, max || 5) };
+}
+/* o cartão mais parecido com um trecho grifado (de outra questão): pelo menos 2 palavras e 60% das palavras do trecho */
+function cartaoParecidoComTrecho(texto, prova, ano, questao) {
+    const a = palavrasDe(texto);
+    if (a.size < 2) return null;
+    const tema = (temaInfo(prova, ano, questao) || {}).tema;
+    let melhor = null;
+    for (const x of listarCartoes()) {
+        if (x.c.dir === 'vf') continue;
+        if (String(x.c.prova) === String(prova) && String(x.c.ano) === String(ano) && String(x.c.questao) === String(questao)) continue;
+        let comum = 0; for (const w of palavrasDe(textoDoCartao(x.c))) if (a.has(w)) comum++;
+        const r = comum / a.size + (tema && (temaInfo(x.c.prova, x.c.ano, x.c.questao) || {}).tema === tema ? 0.05 : 0);
+        if (comum >= 2 && comum / a.size >= 0.6 && (!melhor || r > melhor.r)) melhor = { x, r };
+    }
+    return melhor && melhor.x;
+}
+
+/* ---------- correção: "Você já tem cartões sobre <tema>" ---------- */
+const _desenharBarraParecidos = desenharBarraDoOrcamento;
+desenharBarraDoOrcamento = function () {
+    const r = _desenharBarraParecidos.apply(this, arguments);
+    try { desenharCartoesParecidos(); } catch (e) { console.warn('cartões parecidos:', e); }
+    return r;
+};
+function desenharCartoesParecidos() {
+    const doc = docDaQuestao(), barra = doc && doc.getElementById('crivoOrcBarra');
+    let el = doc && doc.getElementById('crivoParecidos');
+    if (!barra) { if (el) el.remove(); return; }
+    const q = questoes[questaoAtualIndex];
+    if (!q) return;
+    const texto = (doc.body.innerText || '').slice(0, 20000);
+    const p = cartoesParecidosDaQuestao(currentExam, currentYear, q.num, texto, 5);
+    const chaveQ = `${currentExam}|${currentYear}|${q.num}`;
+    if (!p || !p.lista.length) { if (el) el.remove(); return; }
+    if (el && el.dataset.q === chaveQ && el.dataset.n === String(p.total)) return;      /* já desenhado: não desmarca as escolhas */
+    if (!el) { el = doc.createElement('div'); el.id = 'crivoParecidos'; barra.insertAdjacentElement('afterend', el); }
+    el.dataset.q = chaveQ; el.dataset.n = String(p.total);
+    el.style.cssText = 'border:1.5px solid #d3dbee;border-radius:10px;padding:8px 10px;margin:0 0 12px;font-size:14px;line-height:1.4;background:#fff;';
+    const cinza = s => `<span style="color:#66708f;font-size:12.5px">${s}</span>`;
+    el.innerHTML = `<b>📚 Você já tem cartões sobre ${escapeHtml(p.tema)}</b><br>`
+        + cinza(`${p.total} ${p.total === 1 ? 'cartão' : 'cartões'} neste tema · ${p.lista.length === p.total ? 'todos' : `os ${p.lista.length} mais parecidos com esta questão`}. Revise-os em vez de criar outros.`)
+        + p.lista.map((o, i) => `<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #eef0f6;cursor:pointer">`
+            + `<input type="checkbox" data-id="${escapeHtml(o.x.id)}" ${i < 2 && o.comum > 0 ? 'checked' : ''} style="width:18px;height:18px;margin:1px 0 0;flex-shrink:0">`
+            + `<span>${escapeHtml(_rotuloCurto(o.x.c))}<br>${cinza(`${escapeHtml(o.x.c.prova)} ${escapeHtml(o.x.c.ano)} · Q${escapeHtml(o.x.c.questao)} · ${_situacaoTexto(o.x.id, o.x.c)}`)}</span></label>`).join('')
+        + '<button type="button" id="crivoRevisarParecidos" style="margin-top:6px;border:0;background:#16a34a;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer">Revisar hoje</button>'
+        + ' <span id="crivoParecidosMsg" style="color:#14532d;font-size:12.5px"></span>';
+    const btn = el.querySelector('#crivoRevisarParecidos');
+    const contar = () => { const n = el.querySelectorAll('input[type=checkbox]:checked').length; btn.textContent = n ? `Revisar hoje (${n})` : 'Revisar hoje'; };
+    el.addEventListener('change', contar); contar();
+    btn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        const ids = [...el.querySelectorAll('input[type=checkbox]:checked')].map(i => i.dataset.id);
+        if (!ids.length) { el.querySelector('#crivoParecidosMsg').textContent = 'Marque pelo menos um cartão.'; return; }
+        revisarHoje(ids);
+        el.querySelector('#crivoParecidosMsg').textContent = `✓ ${ids.length === 1 ? 'Entrou' : 'Entraram'} na revisão de hoje.`;
+        try { atualizarContagemCartoes(); } catch {}
+    });
+}
+
+/* ---------- caixinha do grifo: trecho parecido com um cartão que você já tem ---------- */
+const _abrirEditorGrifoParecido = abrirEditorGrifo;
+abrirEditorGrifo = function (spanEl) {
+    const r = _abrirEditorGrifoParecido.apply(this, arguments);
+    try {
+        const doc = docDaQuestao(), box = doc && doc.getElementById('crivoEditor');
+        const h = (progress.grifados || []).find(g => g.id === spanEl.dataset.grifoId);
+        if (!box || !h || h.parecidoOk || window.__orcamentoLivreNosTestes) return r;
+        const x = h.parecido ? { id: h.parecido, c: (progress.cartoes || {})[h.parecido] } : cartaoParecidoComTrecho(h.texto, h.prova, h.ano, h.questao);
+        if (!x || !x.c) return r;
+        const div = doc.createElement('div');
+        div.id = 'crivoParecido';
+        div.style.cssText = 'border-radius:8px;padding:7px 9px;margin-top:6px;font-size:12px;line-height:1.45;background:#fff3d6;color:#7a4a00;';
+        const gravar = () => { h.atualizado = new Date().toISOString(); setDirty(true); salvarBackup(); try { atualizarCorGrifos(); } catch {} };
+        const relado = () => box.querySelector('input[name="crivoLado"]:checked')?.dispatchEvent(new Event('change'));
+        const desenhar = () => {
+            const b = 'border:1.5px solid #e9c46a;background:#fff;color:#7a4a00;border-radius:8px;padding:4px 9px;font-weight:700;cursor:pointer;margin:5px 6px 0 0;';
+            div.innerHTML = h.parecido
+                ? '<b>Fica só como marcação.</b> O cartão parecido entrou na sua revisão de hoje.<br>'
+                    + `<button type="button" data-p="criar" style="${b}">Criar mesmo assim</button>`
+                : `<b>Parecido com um cartão seu:</b><br>"${escapeHtml(_rotuloCurto(x.c))}"<br><span style="opacity:.8">${escapeHtml(x.c.prova)} ${escapeHtml(x.c.ano)} · Q${escapeHtml(x.c.questao)} · ${_situacaoTexto(x.id, x.c)}</span><br>`
+                    + `<button type="button" data-p="revisar" style="${b}">Revisar hoje</button><button type="button" data-p="criar" style="${b}">Criar mesmo assim</button>`;
+        };
+        div.addEventListener('click', ev => {
+            const a = ev.target.closest('button[data-p]'); if (!a) return;
+            ev.stopPropagation();
+            if (a.dataset.p === 'revisar') { revisarHoje([x.id]); h.parecido = x.id; h.semCartao = true; gravar(); desenhar(); try { desenharBarraDoOrcamento(); } catch {} }
+            else { h.parecidoOk = true; delete h.parecido; delete h.semCartao; gravar(); div.remove(); relado(); }
+        });
+        desenhar();
+        (box.querySelector('#crivoLimite') || box.querySelector('input[name="crivoLado"]').closest('div')).insertAdjacentElement('afterend', div);
+    } catch (e) { console.warn('cartão parecido:', e); }
+    return r;
+};
+
+/* ---------- Cartões: lista dos guardados ---------- */
+let _verGuardados = false;
+function listaDeGuardados() {
+    const sel = selecaoDosCartoes(), grupos = new Map();
+    for (const x of listarCartoes()) {
+        const s = sel.porId.get(x.id);
+        if (!s || x.c.dir === 'vf') continue;
+        const kq = `${x.c.prova}|${x.c.ano}|${x.c.questao}`;
+        (grupos.get(kq) || grupos.set(kq, []).get(kq)).push(x);
+    }
+    return grupos;
+}
+const _renderListaCartoesGuardados = renderListaCartoes;
+renderListaCartoes = function () {
+    const r = _renderListaCartoesGuardados.apply(this, arguments);
+    try {
+        const area = document.getElementById('cartListaArea');
+        area.querySelector('.cart-abas')?.remove();
+        if (window.__orcamentoLivreNosTestes) return r;
+        const grupos = listaDeGuardados(), total = [...grupos.values()].reduce((t, l) => t + l.length, 0);
+        if (!total && !_verGuardados) return r;
+        const abas = document.createElement('div');
+        abas.className = 'cart-abas'; abas.setAttribute('role', 'tablist');
+        abas.innerHTML = `<button type="button" role="tab" data-aba="prog" aria-selected="${!_verGuardados}" class="${_verGuardados ? '' : 'on'}">Programados</button>`
+            + `<button type="button" role="tab" data-aba="guard" aria-selected="${_verGuardados}" class="${_verGuardados ? 'on' : ''}">🗄️ Guardados (${total})</button>`;
+        area.prepend(abas);
+        abas.addEventListener('click', ev => { const b = ev.target.closest('button[data-aba]'); if (!b) return; _verGuardados = b.dataset.aba === 'guard'; renderListaCartoes(); });
+        area.querySelector('.revisao-data').hidden = _verGuardados;
+        if (!_verGuardados) return r;
+        area.querySelector('.orc-adiados')?.remove();
+        document.getElementById('cartResumo').textContent = `${_plural(total, 'cartão guardado', 'cartões guardados')}: ficam fora da revisão até você errar a questão. Reativar coloca de volta na revisão; além do limite, o tempo sai dos cartões de amanhã.`;
+        document.getElementById('cartIniciarBtn').hidden = true;
+        const sel = selecaoDosCartoes();
+        const blocos = [...grupos.entries()].sort((a, b) => a[0].localeCompare(b[0], undefined, { numeric: true })).map(([kq, lista]) => {
+            const [prova, ano, questao] = kq.split('|'), info = sel.porQ.get(kq);
+            const est = info ? info.est : estadoDaQuestao(prova, ano, questao);
+            const pill = est.estado === 'guardada' ? `<span class="cart-pill ok">${est.motivo === 'acertou' ? 'acertou' : '2 acertos seguidos'}</span>` : '<span class="cart-pill">além do limite</span>';
+            const naRev = info ? info.ativos.size + info.fixos.size : 0, nums = new Map();
+            lista.forEach(x => { const n = _numeroDoCartao(x.id, x.c); if (!nums.has(n)) nums.set(n, []); nums.get(n).push(x); });
+            const linhas = [...nums.entries()].sort((a, b) => Math.max(...b[1].map(x => _esquecimentos(x.c))) - Math.max(...a[1].map(x => _esquecimentos(x.c))) || (+a[0]) - (+b[0]))
+                .map(([n, xs]) => { const e = Math.max(...xs.map(x => _esquecimentos(x.c)));
+                    return `<div class="cart-guard-linha"><span>nº ${escapeHtml(n)} · ${escapeHtml(_rotuloCurto(xs[0].c))}<br><small>${e ? _plural(e, 'esquecimento', 'esquecimentos') : 'sem esquecimentos'}</small></span>`
+                        + `<button type="button" class="aparencia-btn" data-reativar="${escapeHtml(xs.map(x => x.id).join(','))}">Reativar</button></div>`; }).join('');
+            return `<div class="cart-guard"><div class="cart-guard-cab"><b>${escapeHtml(prova)} ${escapeHtml(ano)} · Q${escapeHtml(questao)}</b>${pill}<small>${naRev} na revisão · ${lista.length} ${lista.length === 1 ? 'guardado' : 'guardados'}</small></div>`
+                + linhas + (nums.size > 1 ? `<button type="button" class="aparencia-btn cart-guard-todos" data-reativar="${escapeHtml(lista.map(x => x.id).join(','))}">Reativar todos</button>` : '') + '</div>';
+        });
+        document.getElementById('cartLista').innerHTML = blocos.join('') || '<div class="revisao-vazia">Nenhum cartão guardado.</div>';
+    } catch (e) { console.warn('guardados:', e); }
+    return r;
+};
+document.getElementById('cartLista')?.addEventListener('click', ev => {
+    const b = ev.target.closest('button[data-reativar]');
+    if (!b) return;
+    ev.stopPropagation();
+    const ids = b.dataset.reativar.split(',').filter(Boolean);
+    const o = orcamentoAtual(), min = o ? Math.max(1, Math.round(o.custoCartaoMin * ids.length)) : 0;
+    if (o && !confirm(`${ids.length === 1 ? 'Este cartão volta' : `Estes ${ids.length} cartões voltam`} para a revisão. Isso custa cerca de ${min} min até a prova; o tempo sai dos cartões de amanhã. Reativar?`)) return;
+    reativarCartoes(ids);
+    renderListaCartoes();
+    try { atualizarContagemCartoes(); } catch {}
+}, true);
+function abrirCartoesGuardados() { _verGuardados = true; abrirTelaCartoes(); }
+document.getElementById('cartoesBtnHome')?.addEventListener('click', () => { _verGuardados = false; }, true);
+
+/* ---------- Início: painel da meta ---------- */
+function _minutosDeCartoesHoje() {
+    const ini = +new Date(new Date().setHours(0, 0, 0, 0));
+    let ms = 0;
+    for (const c of Object.values(progress.cartoes || {})) for (const r of (c && c.revisoes) || []) if (+new Date(r.data) >= ini) ms += Math.min(60000, +r.tempoMs || 0);
+    return ms / 60000;
+}
+function desenharPainelDaMeta() {
+    const box = document.getElementById('planoHome'), btn = document.getElementById('planoHomeBtn');
+    if (!box || !btn) return;
+    let el = document.getElementById('painelMetaHome');
+    const o = !box.hidden && typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
+    if (!o) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement('div'); el.id = 'painelMetaHome'; el.className = 'painel-meta'; }
+    if (el.nextElementSibling !== btn) btn.before(el);
+    const est = o.estado, pl = planoAtivo(), c = calcularPlano(pl);
+    const num = (x, d) => String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ',');
+    const metaNovas = c.etapas.novas.n, feitas = o.feitasHoje;
+    const tq = est.m.tq.v, cabe = o.minPorQuestaoQueCabe;
+    const minCart = _minutosDeCartoesHoje(), teto = o.tetoCartoesMin;
+    const hoje = o.hoje; let estudoMs = 0, planMin = 0;
+    for (let i = 1; i <= 7; i++) { const d = _orcSomar(hoje, -i); estudoMs += (est.estudoPorDia && est.estudoPorDia.get(d)) || 0; planMin += est.horarioMin[_orcDow(d)] || 0; }
+    const prev = Math.round(est.feitas + o.ritmoAtual * o.diasEstudo);
+    const k = (rot, val, sub, ruim) => `<div class="painel-meta-k${ruim ? ' ruim' : ''}"><span>${rot}</span><b>${val}</b>${sub ? `<small>${sub}</small>` : ''}</div>`;
+    el.innerHTML = '<div class="painel-meta-grade">'
+        + k('Questões novas hoje', `${feitas} de ${metaNovas}`, metaNovas ? '' : 'dia livre', metaNovas && feitas < metaNovas)
+        + k('Tempo por questão', `${num(tq, 1)} min`, cabe != null ? `cabe ${num(cabe, 1)}` : '', cabe != null && tq > cabe)
+        + k('Cartões hoje', `${Math.round(minCart)} min`, teto != null ? `teto ${Math.round(teto)} min` : 'dia livre', teto != null && minCart > teto)
+        + k('Estudo nos 7 dias', `${num(estudoMs / 3600000, 1)} h`, `de ${num(planMin / 60, 0)} h planejadas`, planMin && estudoMs / 60000 < planMin * 0.8)
+        + '</div>'
+        + `<div class="painel-meta-graf-cab"><span>Questões acumuladas</span><small>${o.Qrest ? `previsão: ${prev.toLocaleString('pt-BR')} de ${est.meta.toLocaleString('pt-BR')}` : 'meta fechada'}</small></div>`
+        + svgQuestoesAcumuladas(o)
+        + '<div class="orc-leg"><span style="--c:#2b3f9a">Real</span><span style="--c:#66708f">Necessário</span><span style="--c:#A63268">No seu ritmo</span></div>';
+}
+
+/* ---------- Início: avisos da atualização 56 (cartões reorganizados e horários) ---------- */
+function _contagemReorganizacao() {
+    const sel = selecaoDosCartoes();
+    let naRevisao = 0, guardados = 0, qErradas = 0, qAcertadas = 0;
+    for (const x of listarCartoes()) { if (x.c.dir === 'vf') continue; if (sel.porId.get(x.id)) guardados++; else naRevisao++; }
+    for (const info of sel.porQ.values()) { if (info.est.estado === 'guardada') qAcertadas++; else if (info.ativos.size + info.fixos.size) qErradas++; }
+    return { naRevisao, guardados, qErradas, qAcertadas };
+}
+function desenharAvisosDoInicio() {
+    const home = document.getElementById('homeArea'), plano = document.getElementById('planoHome');
+    if (!home || !plano || !progress || !currentRA || window.__orcamentoLivreNosTestes) return;
+    const cfg = cfgOrcamento();
+    /* cartões reorganizados (uma vez) */
+    let a = document.getElementById('avisoReorg56');
+    const n = cfg.reorg56 ? null : _contagemReorganizacao();
+    if (!n || !n.guardados) { if (a) a.remove(); }
+    else {
+        if (!a) { a = document.createElement('div'); a.id = 'avisoReorg56'; a.className = 'aviso-56'; plano.after(a); }
+        a.innerHTML = '<b>🃏 Cartões reorganizados</b><p>Questões que você acertou: cartões guardados até você errar. Questões erradas: ficam na revisão até o limite, os mais esquecidos primeiro. Nada foi apagado.</p>'
+            + `<div class="aviso-56-k"><div><span>Na revisão</span><b>${n.naRevisao}</b><small>${_plural(n.qErradas, 'questão errada', 'questões erradas')}</small></div><div><span>Guardados</span><b>${n.guardados}</b><small>${_plural(n.qAcertadas, 'acertada', 'acertadas')} + excesso</small></div></div>`
+            + '<div class="aviso-56-b"><button type="button" class="aparencia-btn" data-r="ver">Ver guardados</button><button type="button" class="aparencia-btn" data-r="desfazer">Desfazer</button><button type="button" class="aparencia-btn on" data-r="ok">Entendi</button></div>';
+        a.onclick = ev => {
+            const b = ev.target.closest('button[data-r]'); if (!b) return;
+            if (b.dataset.r === 'ver') { abrirCartoesGuardados(); return; }
+            if (b.dataset.r === 'desfazer') {
+                if (!confirm('Os cartões que já existiam voltam todos para a revisão, como antes. Os novos continuam seguindo o limite. Desfazer?')) return;
+                salvarCfgOrcamento({ isentosAte: new Date().toISOString(), reorg56: 'desfeito' });
+            } else salvarCfgOrcamento({ reorg56: 'ok' });
+            _selCache = null; a.remove();
+            try { atualizarContagemCartoes(); atualizarMetaDoPlano(); } catch {}
+        };
+    }
+    /* horários irreais */
+    let hz = document.getElementById('avisoHorarios56');
+    const pl = planoAtivo(), disp = pl ? disponibilidadeDoPlano(pl) : null, txt = pl ? avisoDeHorarios(disp) : '';
+    if (!txt || cfg.horariosOk === JSON.stringify(disp)) { if (hz) hz.remove(); return; }
+    if (!hz) { hz = document.createElement('div'); hz.id = 'avisoHorarios56'; hz.className = 'aviso-56 atencao'; plano.before(hz); }
+    hz.innerHTML = `<b>⏰ Revise os seus horários</b><p>${escapeHtml(txt)} O CRIVO calcula as metas e o limite de cartões por esses horários: horas a mais deixam tudo folgado demais.</p>`
+        + '<div class="aviso-56-b"><button type="button" class="aparencia-btn on" data-h="rev">Revisar horários</button><button type="button" class="aparencia-btn" data-h="manter">Manter</button></div>';
+    hz.onclick = ev => {
+        const b = ev.target.closest('button[data-h]'); if (!b) return;
+        if (b.dataset.h === 'rev') abrirEdicaoPlano();
+        else { salvarCfgOrcamento({ horariosOk: JSON.stringify(disp) }); hz.remove(); }
+    };
+}
+const _atualizarMetaDoPlanoPainel = atualizarMetaDoPlano;
+atualizarMetaDoPlano = function () {
+    const r = _atualizarMetaDoPlanoPainel.apply(this, arguments);
+    try { desenharPainelDaMeta(); } catch (e) { console.warn('painel da meta:', e); }
+    try { desenharAvisosDoInicio(); } catch (e) { console.warn('avisos da 56:', e); }
+    return r;
+};

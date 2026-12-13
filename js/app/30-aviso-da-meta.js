@@ -2,8 +2,8 @@
    CRIVO · atualização 55 · aviso "Abaixo da meta agora"
    ------------------------------------------------------------
    Compara o que você já fez hoje (cartões revisados, revisões de questões e questões novas) com o que o
-   plano de hoje esperava até este horário: itens do plano de hoje × parte dos seus horários de hoje que
-   já passou. Depois do último horário, espera o plano inteiro (o aviso continua até a meia-noite).
+   plano de hoje esperava até este horário: minutos do plano de hoje (desde a 56, cada item pesa o tempo
+   que leva: cartão pelo tempo por cartão, questão pelo tempo por questão) × parte dos horários que já passou. Depois do último horário, espera o plano inteiro (o aviso continua até a meia-noite).
    Qualquer atraso faz o aviso piscar: no topo da resolução, no topo dos cartões e no quadro do plano do Início.
    "Ocultar" esconde só naquela questão (ou naquele cartão, ou até voltar ao Início).
    ============================================================ */
@@ -45,8 +45,11 @@ function situacaoDaMetaAgora(agora) {
         vistas.add(k);
     }
     const pend = { cartoes: c.etapas.cartoes.n, revisoes: c.revQ != null ? c.revQ : (c.etapas.revisoes ? c.etapas.revisoes.n : 0), novas: c.etapas.novas.rest };
-    const feitos = cartoes + revisoes + novas;
-    const total = feitos + pend.cartoes + pend.revisoes + pend.novas;
+    /* 56: cada item pesa o tempo que leva (um cartão não vale uma questão): minutos do plano */
+    const o = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
+    const w = { cartoes: (c.segC || 20) / 60, novas: c.minQ || 3, revisoes: o ? o.estado.m.tr.v : (c.minQ || 3) };
+    const feitos = Math.round(cartoes * w.cartoes + revisoes * w.revisoes + novas * w.novas);
+    const total = Math.round(feitos + pend.cartoes * w.cartoes + pend.revisoes * w.revisoes + pend.novas * w.novas);
     const esperado = Math.floor(total * (fr.depoisDoFim ? 1 : fr.fracao) + 1e-9);
     return {
         hoje, feitos, total, esperado, atras: feitos < esperado, depoisDoFim: fr.depoisDoFim, fracao: fr.fracao,
@@ -62,11 +65,11 @@ function _situacaoAvisoCache() {
     _avisoCache = { t: Date.now(), v };
     return v;
 }
+const _hmAviso = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(Math.round(m % 60)).padStart(2, '0') : ''}` : `${Math.round(m)} min`);
 function _textoAviso(s) {
     const hora = new Date().toTimeString().slice(0, 5);
-    const it = n => (n === 1 ? 'item' : 'itens');
-    if (s.depoisDoFim) return `<b>Abaixo da meta de hoje:</b> ${s.feitos} de ${s.total} ${it(s.total)} do plano feitos`;
-    return `<b>Abaixo da meta agora:</b> ${s.feitos} de ${s.esperado} ${it(s.esperado)} esperados até as ${hora} (plano de hoje: ${s.total})`;
+    if (s.depoisDoFim) return `<b>Abaixo da meta de hoje:</b> ${_hmAviso(s.feitos)} de ${_hmAviso(s.total)} do plano feitos`;
+    return `<b>Abaixo da meta agora:</b> ${_hmAviso(s.feitos)} de ${_hmAviso(s.esperado)} do plano esperadas até as ${hora} (plano de hoje: ${_hmAviso(s.total)})`;
 }
 function _dicaAviso(s) {
     const p = s.partes;
@@ -84,7 +87,7 @@ function _caixaDoAviso(onde) {
     let ancora = null, antes = false;
     if (onde === 'res') ancora = document.querySelector('#resolvingScreen .top-bar');
     else if (onde === 'cart') ancora = document.querySelector('#cartoesScreen .progress-header');
-    else { ancora = document.getElementById('planoHomeBtn'); antes = true; }
+    else { ancora = document.querySelector('#planoHome .plano-home-hoje'); }                 /* 56: logo abaixo do "Hoje", antes do painel */
     if (!ancora) return null;
     el = document.createElement('div');
     el.id = id; el.className = 'aviso-meta aviso-meta-' + onde; el.hidden = true; el.setAttribute('role', 'alert');

@@ -404,7 +404,8 @@ function mediasDeDescanso() {
     if (!ds.length) return null;
     let msC = 0, msQ = 0, total = 0;
     for (const d of ds) {
-        const a = +d.msCartoes || 0, b = +d.msQuestoes || 0, ms = +d.ms || 0;
+        /* 56: teto de 15 min além do planejado (um descanso esquecido aberto não vira tempo de estudo de cada questão) */
+        const a = +d.msCartoes || 0, b = +d.msQuestoes || 0, ms = Math.min(+d.ms || 0, (+d.planejadoMs || 0) + 15 * 60000);
         total += ms;
         if (a + b > 0) { msC += ms * a / (a + b); msQ += ms * b / (a + b); }
         else if (+d.cartoes && !+d.questoes) msC += ms; else if (+d.questoes && !+d.cartoes) msQ += ms; else { msC += ms / 2; msQ += ms / 2; }

@@ -1749,3 +1749,39 @@ html.tema-escuro .descanso-nao { background: rgba(109,140,255,.12); color: #c9d4
 html.tema-escuro .aviso-meta-home { background: rgba(220,38,38,.16); color: #ffc9ce; border-color: #ef4444; }
 html.tema-escuro .aviso-meta-home .aviso-meta-x { background: rgba(255,255,255,.08); color: #ffc9ce; border-color: #7f2a31; }
 @keyframes avisoMetaPisca { 50% { opacity: .35; } }
+
+/* ===== atualização 56: painel da meta, cartões guardados, avisos do Início e aviso de horários no plano ===== */
+.painel-meta { margin: .6rem 0; text-align: left; }
+.painel-meta-grade { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.painel-meta-k { background: #f1f3f8; border-radius: 10px; padding: .5rem .6rem; display: flex; flex-direction: column; min-width: 0; }
+.painel-meta-k span { font-size: .78rem; color: #66708f; }
+.painel-meta-k b { font-size: 1.05rem; color: #1b2445; }
+.painel-meta-k small { font-size: .75rem; color: #66708f; }
+.painel-meta-k.ruim b { color: #b4232a; }
+.painel-meta-graf-cab { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: .6rem 0 .1rem; font-size: .88rem; font-weight: 600; }
+.painel-meta-graf-cab small { font-weight: 400; color: #66708f; font-size: .78rem; }
+.painel-meta .orc-graf { width: 100%; height: auto; color: #66708f; }
+.aviso-56 { text-align: left; background: #fff; border: 1.5px solid #d3dbee; border-radius: 14px; padding: .75rem .85rem; margin: .6rem 0; font-size: .9rem; line-height: 1.45; }
+.aviso-56 p { margin: .3rem 0 .5rem; color: #4b5263; }
+.aviso-56.atencao { background: #fff8e6; border-color: #f0c36a; }
+.aviso-56-k { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.aviso-56-k div { background: #f1f3f8; border-radius: 10px; padding: .45rem .6rem; display: flex; flex-direction: column; }
+.aviso-56-k span, .aviso-56-k small { font-size: .78rem; color: #66708f; }
+.aviso-56-k b { font-size: 1.1rem; }
+.aviso-56-b { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .55rem; }
+.cart-abas { display: flex; gap: .4rem; margin: 0 0 .6rem; }
+.cart-abas button { border: 1.5px solid #c9d0e6; background: #fff; color: #1b2445; border-radius: 999px; padding: .35rem .8rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.cart-abas button.on { background: #dfe6ff; border-color: #9fb0ea; color: #1a2a6c; }
+.cart-guard { background: #fff; border-radius: 12px; padding: .6rem .75rem; margin-bottom: .55rem; border: 1px solid #e3e8f4; }
+.cart-guard-cab { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-bottom: .3rem; }
+.cart-guard-cab small { color: #66708f; font-size: .78rem; width: 100%; }
+.cart-pill { font-size: .72rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px; background: #fdecee; color: #8f1d24; }
+.cart-pill.ok { background: #e9f7ef; color: #14532d; }
+.cart-guard-linha { display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding: .4rem 0; border-top: 1px solid #eef0f6; font-size: .88rem; }
+.cart-guard-linha small { color: #66708f; }
+.cart-guard-todos { margin-top: .4rem; }
+.plano-aviso-horas { background: #fff3d6; color: #7a4a00; border-radius: 10px; padding: .5rem .65rem; font-size: .85rem; margin: .4rem 0 0; }
+html.tema-escuro .painel-meta-k, html.tema-escuro .aviso-56-k div { background: rgba(255,255,255,.06); }
+html.tema-escuro .painel-meta-k b { color: inherit; }
+html.tema-escuro .aviso-56, html.tema-escuro .cart-guard { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.14); }
+html.tema-escuro .aviso-56.atencao, html.tema-escuro .plano-aviso-horas { background: rgba(245,158,11,.14); color: #ffd98a; }

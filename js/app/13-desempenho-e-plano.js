@@ -378,6 +378,16 @@ function minutosDoDia(disp, dow) {
     return ((disp && disp[dow]) || []).reduce((t, x) => { const a = _min(x.ini), b = _min(x.fim); return t + (a != null && b != null && b > a ? b - a : 0); }, 0);
 }
 /* plano antigo (horas e dias por semana) vira horários: os dias a partir de segunda, a partir das 19h */
+/* 56: horários irreais fazem o CRIVO achar que cabe mais do que cabe: acima de 40 h por semana ou sem dia livre */
+function avisoDeHorarios(disp) {
+    if (!disp) return '';
+    const min = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp, d), 0), semFolga = ORDEM_DIAS.every(d => minutosDoDia(disp, d) > 0);
+    const muito = min > 40 * 60;
+    if (!muito && !semFolga) return '';
+    const h = Math.round(min / 60);
+    return muito && semFolga ? `Seus horários somam ${h} h por semana, acima de 40 h, e não há dia livre.`
+        : muito ? `Seus horários somam ${h} h por semana, acima de 40 h.` : 'Não há nenhum dia livre na semana.';
+}
 function disponibilidadeDoPlano(pl) {
     if (pl && pl.disponibilidade) return pl.disponibilidade;
     const d = {}; ORDEM_DIAS.forEach(x => { d[x] = []; });
@@ -555,7 +565,11 @@ function calcularPlano(pl) {
     const mq = minutosPorQuestaoMedidos();
     /* pausas programadas (atualização 53): soma o descanso médio por questão e por cartão, arredondando para cima */
     const descQ = typeof descansoPorQuestaoSeg === 'function' ? descansoPorQuestaoSeg() : 0, descC = typeof descansoPorCartaoSeg === 'function' ? descansoPorCartaoSeg() : 0;
-    const minQ = Math.ceil((mq.min + descQ / 60) * 10 - 1e-9) / 10, segC = Math.ceil(segundosPorCartao() + descC);
+    let minQ = Math.ceil((mq.min + descQ / 60) * 10 - 1e-9) / 10, segC = Math.ceil(segundosPorCartao() + descC);
+    /* 56: com o orçamento (plano com data), o plano usa as mesmas medidas dele (filtro de 30 s, mediana, descanso com teto)
+       e a mesma meta de questões novas do dia */
+    const _orc = typeof orcamentoAtual === 'function' ? orcamentoAtual() : null;
+    if (_orc) { minQ = Math.max(0.1, Math.ceil(_orc.estado.m.tq.v * 10 - 1e-9) / 10); segC = Math.max(1, Math.ceil(_orc.estado.m.tc.v)); }
     const minDia = minutosDoDia(disp, dow), minSemana = ORDEM_DIAS.reduce((t, d) => t + minutosDoDia(disp, d), 0);
     const ordem = ordemDoDia(pl), limite = +pl.limiteDiario > 0 ? +pl.limiteDiario : 0;
     const naoFeitas = _questoesDoAcervo().filter(q => !isRealizada(q.b, q.a, q.n) && !(typeof ehExcluida === 'function' && ehExcluida(q.b, q.a, q.n)));
@@ -580,7 +594,8 @@ function calcularPlano(pl) {
             livre = Math.max(0, livre - etapas.revisoes.min);
         } else {
             let n = Math.max(0, Math.floor(livre / minQ));
-            if (idx < ordem.length - 1) n = Math.min(n, Math.ceil(ritmo));
+            if (_orc) n = Math.min(n, Math.max(_orc.metaHoje, 0));               /* 56: a meta do dia é uma só (a do orçamento), limitada ao tempo do dia */
+            else if (idx < ordem.length - 1) n = Math.min(n, Math.ceil(ritmo));
             if (limite) n = Math.min(n, limite);
             const rest = Math.max(0, n - feitasHoje);
             etapas.novas = { n, feitas: Math.min(feitasHoje, n), rest, min: rest * minQ };
@@ -711,7 +726,8 @@ function abrirEdicaoPlano() {
                 + r.disponibilidade[d].map((x, i) => `<span class="plano-horario"><input type="time" data-campo="ini" data-i="${i}" value="${escapeHtml(x.ini)}" aria-label="${DIAS_SEMANA[d]}: início"> às `
                     + `<input type="time" data-campo="fim" data-i="${i}" value="${escapeHtml(x.fim)}" aria-label="${DIAS_SEMANA[d]}: fim"><button type="button" data-acao="del" data-i="${i}" aria-label="Remover horário">×</button></span>`).join('')
                 + `<button type="button" class="plano-ed-mais" data-acao="add" aria-label="Mais um horário na ${DIAS_SEMANA[d]}">+ horário</button></span></div>`).join('')
-            + `<p class="desemp-nota plano-total">Total: <b>${_hm(minSem)} por semana</b></p></section>`
+            + `<p class="desemp-nota plano-total">Total: <b>${_hm(minSem)} por semana</b></p>`
+            + `<p class="plano-aviso-horas" ${avisoDeHorarios(r.disponibilidade) ? '' : 'hidden'}>${escapeHtml(avisoDeHorarios(r.disponibilidade))} Coloque só as horas em que você realmente estuda: com horários a mais, as metas e o limite de cartões ficam folgados demais.</p></section>`
             + '<section class="plano-ed-bloco"><h4>3. Ordem do dia</h4><p class="desemp-nota">Cada etapa usa o tempo de que precisa; a seguinte fica com o que sobra.</p>'
             + r.ordem.map((et, i) => `<div class="plano-ed-ordem" data-i="${i}"><span class="plano-etapa-n">${i + 1}</span><span>${ETAPAS_PLANO[et]}</span>`
                 + `<button type="button" data-acao="osubir" ${i ? '' : 'disabled'} aria-label="Subir ${ETAPAS_PLANO[et]}">↑</button><button type="button" data-acao="odescer" ${i < 2 ? '' : 'disabled'} aria-label="Descer ${ETAPAS_PLANO[et]}">↓</button></div>`).join('') + '</section>'
@@ -737,7 +753,11 @@ function abrirEdicaoPlano() {
     const msg = t => { ov.querySelector('#planoMsg').textContent = t; };
     ov.addEventListener('change', ev => {
         lerCampos();
-        if (ev.target.type === 'time') { const t = ov.querySelector('.plano-total b'); if (t) t.textContent = `${_hm(ORDEM_DIAS.reduce((s, d) => s + minutosDoDia(r.disponibilidade, d), 0))} por semana`; }
+        if (ev.target.type === 'time') {
+            const t = ov.querySelector('.plano-total b'); if (t) t.textContent = `${_hm(ORDEM_DIAS.reduce((s, d) => s + minutosDoDia(r.disponibilidade, d), 0))} por semana`;
+            const av = ov.querySelector('.plano-aviso-horas'), txt = avisoDeHorarios(r.disponibilidade);
+            if (av) { av.hidden = !txt; av.textContent = txt + (txt ? ' Coloque só as horas em que você realmente estuda: com horários a mais, as metas e o limite de cartões ficam folgados demais.' : ''); }
+        }
         if (ev.target.id === 'planoLimiteChk' && ev.target.checked) ov.querySelector('#planoLimite').focus();
         if (ev.target.name === 'planoOrdemQ') ov.querySelectorAll('.plano-ordemq').forEach(l => l.classList.toggle('on', l.contains(ev.target)));
     });
