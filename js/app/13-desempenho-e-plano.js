@@ -295,6 +295,7 @@ function _tempoCurto(ms) {
     const s = Math.round(ms / 1000);
     if (s < 60) return `${s} s`;
     const m = Math.floor(s / 60), r = s % 60;
+    if (m >= 60) { const h = Math.floor(m / 60), mm = m % 60; return mm ? `${h} h ${mm} min` : `${h} h`; }   /* 60: acima de 1 hora, em horas */
     return r ? `${m} min ${r} s` : `${m} min`;
 }
 function renderDesempenho() {
@@ -309,14 +310,14 @@ function renderDesempenho() {
         + `<div title="O resultado da primeira vez que você respondeu cada questão"><b>${_pct(est1.certas, est1.n)}%</b><span>de acerto na 1ª resposta</span></div>`
         + `<div title="O resultado da última vez que você respondeu cada questão"><b>${_pct(est.certas, est.n)}%</b><span>de acerto na última resposta</span></div>`
         + `<div><b>${sequenciaDeDias()}</b><span>dias seguidos</span></div>`
-        + (() => { const t = temposMedios(); const f = ms => t.nConf ? _tempoCurto(ms) : '-';
-            return `<div title="Média de ${t.nConf} respostas"><b>${f(t.conf)}</b><span>até confirmar (média)</span></div>`
-                + `<div title="Média de ${t.nLeit} leituras"><b>${t.nLeit ? _tempoCurto(t.leit) : '-'}</b><span>na correção (média)</span></div>`
-                + `<div><b>${t.nConf ? _tempoCurto(t.conf + t.leit) : '-'}</b><span>total por questão</span></div>`; })()
+        + (() => {   /* 60: os mesmos tempos do dever e das previsões (medianas, sem teto, sem descanso) */
+            const m = typeof medidasDeTempo === 'function' ? medidasDeTempo() : null;
+            const t = (x, mult, rot) => `<div title="${x && x.n ? `Mediana de ${x.n} ${x.n === 1 ? 'caso' : 'casos'}` : 'Sem dados ainda'}"><b>${x && x.v != null ? _tempoCurto(x.v * mult) : '-'}</b><span>${rot}</span></div>`;
+            return m ? t(m.tq, 60000, 'por questão nova (resolver e ler a correção)') + t(m.tr, 60000, 'por refação') + t(m.tc, 1000, 'por cartão') : ''; })()
         + '</div>'
         + '<p class="desemp-nota">Acerto na 1ª resposta: como você foi da primeira vez (não muda ao refazer). Acerto na última: o que você sabe agora. '
         + 'Anuladas, excluídas e questões sem imagem ficam de fora. '
-        + 'Tempos: média de todas as respostas (refeitas e revisões incluídas), até 20 min por questão; o total soma as duas médias.</p>';
+        + 'Tempos: medianas dos últimos 7 dias (até 30 dias, se houver poucos casos), sem teto e sem descanso. São os mesmos tempos usados no dever e nas previsões do plano.</p>';
     h += '<section class="desemp-bloco"><h2>🎯 Pontos fracos</h2><p class="desemp-nota">Pela 1ª resposta de cada questão: refazer depois de ler a correção não esconde o tema.</p>';
     if (!temasPadrao) h += '<p class="desemp-nota">Os temas das questões ainda não foram classificados. Rode Actions → Gerar correções → ação <b>temas-padrao</b>.</p>';
     else if (!fracos.length) h += `<p class="desemp-nota">Nenhum tema com menos de ${LIMITE_PONTO_FRACO * 100}% de acerto entre os que têm pelo menos ${MINIMO_PONTO_FRACO} questões respondidas.</p>`;
@@ -484,7 +485,7 @@ function simularPlano(pl, faltam, minQ, fator) {
      principal antes). As questões novas, quando não são a última etapa, ficam no ritmo para terminar a tempo.
    - Tempo de um cartão: a média medida dos seus cartões (20 s até haver 10 medidas).
    ============================================================ */
-const ETAPAS_PLANO = { cartoes: '🃏 Cartões', revisoes: '🔁 Revisões', novas: '📝 Questões novas' };
+const ETAPAS_PLANO = { cartoes: '🃏 Cartões', revisoes: '🔁 Refações', novas: '📝 Questões novas' };
 const ORDEM_PADRAO = ['cartoes', 'revisoes', 'novas'];
 const PESOS_RANK = { 1: [1], 2: [0.6, 0.4], 3: [0.5, 0.3, 0.2], 4: [0.4, 0.3, 0.2, 0.1] };
 function pesosDoRanking(n) {
@@ -560,6 +561,7 @@ function _novasDaBanca(banca, n, naoFeitas) {
     return out;
 }
 function ordemQuestoesDoPlano(pl) { return pl && pl.ordemQuestoes === 'disciplina' ? 'disciplina' : 'prova'; }
+const _numPlano = x => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
 function calcularPlano(pl) {
     const hoje = isoDoDia(Date.now()), dow = new Date().getDay(), disp = disponibilidadeDoPlano(pl);
     const mq = minutosPorQuestaoMedidos();
@@ -648,7 +650,8 @@ function calcularPlano(pl) {
     provas.forEach(p => {
         const de = p.data ? Math.max(1, _diasDeEstudoAte(pl, p.data)) : null;
         p.ritmoReal = (novas7.get(p.banca) || 0) / Math.max(1, dias7);
-        p.ritmoNec = de ? ((_orc && _orc.Qrest ? _orc.Qrest * (p.peso || 0) : p.faltam) / de) : null;
+        /* 60: a parte da prova na meta, sem passar das questões dela que existem no CRIVO */
+        p.ritmoNec = de ? (Math.min(_orc && _orc.Qrest ? _orc.Qrest * (p.peso || 0) : p.faltam, p.faltam) / de) : null;
         if (!p.faltam) p.situacao = 'concluida';
         else if (p.dias != null && p.dias < 0) p.situacao = 'passou';
         else if (!p.data) p.situacao = 'sem-data';
@@ -656,8 +659,10 @@ function calcularPlano(pl) {
     });
     const principal = provas[0];
     const metaHoje = etapas.cartoes.n + revQ + etapas.novas.n;
+    /* 60: o dever pede mais questões novas do que o CRIVO tem agora (aviso; o dever continua pedindo o número cheio) */
+    const faltamNoCrivo = dev ? Math.max(0, etapas.novas.rest - lista.length) : 0;
     return { dias: principal && principal.dias != null ? principal.dias : -1, principal, provas, ativas, ordem, etapas, lista, minDia, minSemana, dow,
-             minQ, mq, segC, limite, revQ: etapas.revisoes ? etapas.revisoes.n : revQ, revQTotal: revQ, metaHoje, dist: [], cabem: Math.floor(minDia / minQ), dever: dev, deverCumprido, extra };
+             minQ, mq, segC, limite, revQ: etapas.revisoes ? etapas.revisoes.n : revQ, revQTotal: revQ, metaHoje, dist: [], cabem: Math.floor(minDia / minQ), dever: dev, deverCumprido, extra, faltamNoCrivo };
 }
 function questoesDoPlanoDeHoje(pl) { return calcularPlano(pl).lista; }
 const _hm = m => m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + Math.round(m % 60) + ' min' : ''}` : `${Math.round(m)} min`;
@@ -702,7 +707,8 @@ function renderPlano() {
             + (p.ritmoNec != null && p.faltam ? `<br>seu ritmo: ${String(Math.round(p.ritmoReal * 10) / 10).replace('.', ',')} novas/dia · necessário: ${String(Math.round(p.ritmoNec * 10) / 10).replace('.', ',')}/dia` : '') + '</span>'
             + `<span class="plano-sit ${cls}">${st}</span></div>`;
     }).join('') + '</div>'
-        + `<p class="desemp-nota">Tempo por questão: ${String(c.minQ).replace('.', ',')} min; por cartão: ${c.segC} s (medianas dos seus dados).</p></section>`;
+        + (c.faltamNoCrivo ? `<p class="desemp-nota aviso-falta-crivo">📚 <b>Faltam questões novas no CRIVO:</b> o dever de hoje pede ${c.etapas.novas.rest} e só há ${c.etapas.novas.rest - c.faltamNoCrivo}. As que faltam ficam pendentes até entrarem provas novas.</p>` : '')
+        + `<p class="desemp-nota">${c.dever && c.dever.custoQ ? `Tempo por questão nova: ${_numPlano(c.dever.custoQ)} min (resolver, ler a correção e refazer as erradas); por refação: ${_numPlano(c.dever.custoR)} min; por cartão: ${Math.round(c.dever.custoC * 60)} s` : `Tempo por questão: ${String(c.minQ).replace('.', ',')} min; por cartão: ${c.segC} s`} (medianas dos seus dados).</p></section>`;
     const dias = ORDEM_DIAS.filter(d => (disponibilidadeDoPlano(pl)[d] || []).length).map(d => DIAS_SEMANA[d].slice(0, 3).toLowerCase());
     h += '<section class="desemp-bloco"><h2>⚙️ Seu plano</h2><div class="plano-resumo">'
         + `<div><span>Estudo</span><b>${dias.join(', ') || 'nenhum dia'} · ${_hm(c.minSemana)} por semana</b></div>`
@@ -912,7 +918,13 @@ setInterval(() => {
     if (!pl) { planoGuiado = null; return; }
     const c = calcularPlano(pl);
     const prox = c.ordem.slice(planoGuiado.i + 1).find(et => _itensDaEtapa(et, c) > 0);
-    if (!prox) { planoGuiado = null; _telaPlano('🎉 Plano de hoje concluído', `${ETAPAS_PLANO[feita]}: feito ✓. Era a última etapa de hoje.`, null); return; }
+    if (!prox) {
+        planoGuiado = null;
+        if (c.dever && c.deverCumprido && c.extra > 0) { planoGuiado = { i: -1 }; _proximaEtapaPlano(); return; }   /* 60: oferece o extra, como no fim do dever */
+        _telaPlano(c.dever ? (c.deverCumprido ? '🎉 Dever de hoje cumprido' : `${ETAPAS_PLANO[feita]}: feito ✓`) : '🎉 Plano de hoje concluído',
+            c.dever && !c.deverCumprido ? (c.faltamNoCrivo ? 'Faltam questões novas no CRIVO para completar o dever de hoje: as que faltam ficam pendentes até entrarem provas novas.' : 'Era a última etapa de hoje.') : `${ETAPAS_PLANO[feita]}: feito ✓. Era a última etapa de hoje.`, null);
+        return;
+    }
     _telaPlano(`${ETAPAS_PLANO[feita]}: feito ✓`, `Próximo: ${ETAPAS_PLANO[prox]} (${_itensDaEtapa(prox, c)}).`, prox);
 }, 1000);
 

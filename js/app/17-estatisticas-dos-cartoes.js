@@ -303,6 +303,11 @@ function _contagemPorDia(tipo) {
     else Object.values(progress.cartoes || {}).forEach(c => ((c && c.revisoes) || []).forEach(v => soma(v.data)));
     return m;
 }
+function _revisoesDeApagados(ano) {
+    let n = 0;
+    for (const c of Object.values(progress.cartoes || {})) if (c && typeof cartaoApagado === 'function' && cartaoApagado(c)) n += ((c.revisoes || []).filter(v => String(isoDoDia(+new Date(v.data))).startsWith(ano + '-'))).length;
+    return n;
+}
 const _MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 /* mapa de calor de um ano (1º de janeiro a 31 de dezembro), uma coluna por semana, como no Anki */
 function mapaDeCalor(tipo) {
@@ -310,7 +315,8 @@ function mapaDeCalor(tipo) {
     const anos = [...m.keys()].map(d => +d.slice(0, 4)), primeiro = Math.min(anoAtual, ...anos);
     const vals = []; for (const [d, n] of m) if (d.startsWith(ano + '-')) vals.push(n);
     const max = Math.max(1, ...vals), nivel = n => !n ? 0 : Math.min(4, Math.ceil(4 * n / max));
-    const nome = tipo === 'q' ? ['questão', 'questões'] : ['revisão de cartão', 'revisões de cartões'];
+    /* 60: no mapa das questões conta cada resposta (refações incluídas); no dos cartões, cada revisão (também as de cartões já apagados) */
+    const nome = tipo === 'q' ? ['resposta de questão', 'respostas de questões'] : ['revisão de cartão', 'revisões de cartões'];
     const ini = new Date(ano, 0, 1, 12), recuo = ini.getDay();          /* a 1ª coluna começa no domingo */
     const cel = Array.from({ length: recuo }, () => '<span class="hm-dia fora"></span>'), meses = [];
     for (const d = new Date(ini); d.getFullYear() === ano; d.setDate(d.getDate() + 1)) {
@@ -329,7 +335,7 @@ function mapaDeCalor(tipo) {
         + `<div class="hm-rolar"><div class="hm-meses" style="grid-template-columns: repeat(${colunas}, 11px)">${meses.join('')}</div>`
         + `<div class="hm-grade">${cel.join('')}</div></div></div>`
         + `<p class="desemp-nota">${total} ${total === 1 ? nome[0] : nome[1]} em ${_plural(diasCom, 'dia', 'dias')} de estudo em ${ano}`
-        + `${diasCom ? ` (média de ${Math.round(total / diasCom)} por dia de estudo)` : ''}. Toque num dia para ver o que foi feito nele.</p></section>`;
+        + `${diasCom ? ` (média de ${Math.round(total / diasCom)} por dia de estudo)` : ''}${tipo === 'q' ? '; refações incluídas' : _revisoesDeApagados(ano) ? `; ${_revisoesDeApagados(ano)} de cartões já apagados` : ''}. Toque num dia para ver o que foi feito nele.</p></section>`;
 }
 async function abrirGabaritoNoDia(dia) {
     progressFrom = 'home';
@@ -353,10 +359,10 @@ function blocoCartoesDesempenho() {
     let tot = 0, n = 0;
     itens.forEach(x => x.log.forEach(l => { if (l.tempoMs) { tot += l.tempoMs; n++; } }));
     return _secao('🃏 Cartões', rosca(cont) + '<div class="desemp-resumo cart-resumo">'
-        + `<div><b>${_fmtSeg(n ? tot / n : 0)}</b><span>tempo médio por cartão</span></div>`
+        + (() => { const m = typeof medidasDeTempo === 'function' ? medidasDeTempo().tc : null; return `<div title="${m && m.n ? `Mediana de ${m.n} revisões` : ''}"><b>${m && m.v != null ? _fmtSeg(m.v * 1000) : _fmtSeg(n ? tot / n : 0)}</b><span>por cartão (mediana)</span></div>`; })()
         + `<div><b>${_fmtSeg(tot)}</b><span>tempo total nos cartões</span></div>`
         + `<div><b>${_pctTxt(ret.total)}</b><span>Retenção</span></div></div>`,
-        'Tempo de cada cartão: da frente aparecer até a nota, no máximo 60 s (medido desde a atualização 30). Retenção: revisões de cartões recentes e maduros respondidas com Difícil, Bom ou Fácil.');
+        'Por cartão: a mesma mediana usada no dever (últimos 7 dias, sem teto). Tempo total: a soma de todas as revisões, cada uma até 60 s. Retenção: revisões de cartões recentes e maduros respondidas com Difícil, Bom ou Fácil.');
 }
 /* cartões por grupo (os mesmos grupos e filtros do gráfico "Por disciplina e tema") */
 function cartoesPorGrupo() {

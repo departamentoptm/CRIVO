@@ -683,12 +683,12 @@ def t_cartao_texto(page, url):
     assert r == [0, 2, True, True, True], f"cartões com texto mudado ou ids antigos: {r}"
 
 
-@teste("Desempenho: tempo médio até confirmar, na correção e total")
+@teste("Desempenho: tempos por questão nova, por refação e por cartão (os do plano)")
 def t_tempos(page, url):
     r = page.evaluate("""() => { progress.leituras = Object.assign({}, progress.leituras, { 'x1': 30000 });
         renderDesempenho(); return [document.getElementById('painelDesempenho').innerText, temposMedios()]; }""")
     txt, t = r
-    for rot in ("até confirmar (média)", "na correção (média)", "total por questão"):
+    for rot in ("por questão nova", "por refação", "por cartão"):   # 60: os mesmos tempos do dever
         assert rot in txt, f"faltou '{rot}' no Desempenho"
     assert t["nConf"] > 0 and t["leit"] > 0, f"tempos não calculados: {t}"
 
@@ -810,7 +810,7 @@ def t_desempenho_cartoes(page, url):
     page.evaluate("abrirTelaDesempenho()"); page.click("#abaDesempenho"); page.wait_for_selector("#painelDesempenho", state="visible")
     assert page.locator("#painelDesempenho .hm-bloco").count() == 2, "faltam os dois mapas de calor"
     txt = page.inner_text("#desempCartoes")
-    assert "Cartões" in txt and "tempo médio por cartão" in txt and "Maduros" in txt, "o bloco dos cartões está incompleto: " + txt[:200]
+    assert "Cartões" in txt and "por cartão (mediana)" in txt and "Maduros" in txt, "o bloco dos cartões está incompleto: " + txt[:200]
     assert page.locator("#desempEvolucao .desemp-semana").count() == 7, "semanal: 7 dias"
     page.click("#desempEvolucao [data-evo='mensal']")
     assert page.locator("#desempEvolucao .desemp-semana").count() == 30, "mensal: 30 dias"
@@ -2145,11 +2145,11 @@ def t_at57_dados_e_historico(page, url):
             const a = c({});
             out.formulas = [a.R, 5 * (1 + 0.2 * 1.7), a.custoCartaoMin, a.R * 10 / 60, a.Hq, 11960 * (6 + 0.4 * 1) / 60];
             out.metaDia = [c({}, '2026-12-13').metaHoje, c({}, '2026-12-14').metaHoje];
-            const En = a.EnSemanaH;
-            out.mudar = [c({ hist: { estudo: En - 5, ausencia: 10, descQ: 1, descC: 1 } }).mudar.tipo,
-                         c({ hist: { estudo: En - 5, ausencia: 2, descQ: 3, descC: 2 } }).mudar.tipo,
-                         c({ hist: { estudo: 0, ausencia: 0, descQ: 0, descC: 0 } }).mudar.tipo,
-                         c({ hist: { estudo: En + 1, ausencia: 0, descQ: 0, descC: 0 } }).mudar.tipo];
+            const En = a.EnSemanaH, P1 = a.previstoSemanaH, efDe = h => Array(7).fill(Math.max(1e-6, h / P1));   /* 60: a falta vem do estudo previsto (ef) */
+            out.mudar = [c({ ef: efDe(En - 5), hist: { estudo: En - 5, ausencia: 10, descQ: 1, descC: 1 } }).mudar.tipo,
+                         c({ ef: efDe(En - 5), hist: { estudo: En - 5, ausencia: 2, descQ: 3, descC: 2 } }).mudar.tipo,
+                         c({ ef: efDe(0), hist: { estudo: 0, ausencia: 0, descQ: 0, descC: 0 } }).mudar.tipo,
+                         c({ ef: efDe(En + 1), hist: { estudo: En + 1, ausencia: 0, descQ: 0, descC: 0 } }).mudar.tipo];
             out.semDados = [c({ m: Object.assign({}, m, { tq: { v: null, n: 0 } }) }).calculavel, c({ ef: null }).faltam];
             out.cfgSemProvas = Object.keys(cfgOrcamento()).filter(k => /provasInteiras|metaAcerto/.test(k));
             /* histórico do plano */
@@ -2211,7 +2211,7 @@ def t_at58_dever(page, url):
         /* 59: a parte de hoje do tempo das questões (horário − cartões − refações), cada questão com o tempo de refazer os erros */
         const cq = 6 + 0.4 * 1, livreH = 600 - 50 * 10 / 60 - d.refazer * 1, livreT = a.Cap - a.Tc - 30 * 1;
         out.novas = [d.novas, Math.ceil(a.Qrest * livreH / livreT)];
-        out.refazer = [d.refazer, 10 + Math.ceil(20 * 600 / (600 * 2 + 300 * 5))];
+        out.refazer = [d.refazer, 30];   /* 60: todas as pendentes (cabem no horário) */
         out.tempo = [d.min, Math.round(d.novas * cq + d.refazer * 1 + d.cartoes * 10 / 60), d.descanso, 600 - d.min];
         out.seg = c({}, '2026-12-14').dever.novas;
         const imp = c({ meta: 999999 });
@@ -2227,7 +2227,7 @@ def t_at58_dever(page, url):
     }""")
     print("      58:", r)
     assert r["novas"][0] == r["novas"][1], f"questões do dever = ⌈faltam × horário de hoje ÷ capacidade⌉: {r['novas']}"
-    assert r["refazer"][0] == min(30, r["refazer"][1]), f"refazer = hoje + parte das atrasadas: {r['refazer']}"
+    assert r["refazer"][0] == r["refazer"][1], f"refazer = todas as pendentes: {r['refazer']}"
     assert abs(r["tempo"][0] - r["tempo"][1]) <= 1 and abs(r["tempo"][2] - r["tempo"][3]) <= 1, f"tempo do dever e descanso: {r['tempo']}"
     assert r["seg"] < r["novas"][0], f"segunda (300 min) deveria ter menos que domingo (600 min): {r['seg']}"
     assert r["imp"][0] is True and r["imp"][1] == r["imp"][2] - 0 or r["imp"][1] <= r["imp"][2], f"meta impossível: o máximo: {r['imp']}"
@@ -2281,6 +2281,51 @@ def t_at59_dever_corrigido(page, url):
     assert r["descanso"] == [14, True], f"descanso por item: {r['descanso']}"
     assert "passo a passo" in r["passo"] and "Questões novas" in r["passo"] and "Limite de cartões" in r["passo"], "faltou o passo a passo"
     assert "Frente:" in r["ver"] and "Verso:" in r["ver"] and "bradicardia" in r["ver"], f"texto do cartão: {r['ver']}"
+
+
+@teste("atualização 60: refações pendentes no horário, falta única por semana, sincronização do dever, selo pelo acervo e aba Desempenho")
+def t_at60_conferencia(page, url):
+    r = page.evaluate("""() => {
+        const out = {};
+        const m = { tq: { v: 6, n: 40 }, tr: { v: 1, n: 10 }, e: { v: 0.4, n: 40 }, tc: { v: 10, n: 300 }, x: { v: 0, n: 0 } };
+        const base = { prova: '2027-06-01', horarioMin: [600, 300, 300, 300, 300, 300, 600], bloqueados: [], ef: Array(7).fill(0.3), efMedio: 0.3,
+                       meta: 8000, feitas: 0, feitas7: 0, diasEstudo7: 7, m, f: 0, Rbase: 5, revisoesExist: 0, invertido: false,
+                       revQ: 0, revQHoje: 0, refAtrasadas: 0, cartoesVencidos: 0,
+                       hist: { dias: 7, horario: 40, estudo: 10, descQ: 1, descC: 1, ausencia: 28 } };
+        const c = (x, dia) => calcularOrcamento(Object.assign({}, base, x), dia || '2026-12-13');
+        /* refações: todas as pendentes, mas só o que cabe no horário de hoje (600 min, 1 min cada) */
+        out.ref = [c({ revQ: 40, refAtrasadas: 30, revQHoje: 10 }).dever.refazer, c({ revQ: 900, refAtrasadas: 900 }).dever.refazer];
+        /* uma só "falta" por semana */
+        const o = c({});
+        out.falta = [Math.round(o.mudar.falta * 100), Math.round((o.EnSemanaH - o.previstoSemanaH) * 100), Math.round(o.deficitSemanaH * 100)];
+        /* sincronização: vale o dever refeito ao salvar o plano; depois o feito com a conta da 59; depois o primeiro */
+        const velho = { dia: '2026-12-14', novas: 30, criado: '2026-12-14T03:00:00Z' }, novo = { dia: '2026-12-14', novas: 25, custoQ: 7, criado: '2026-12-14T05:00:00Z' };
+        const rec = { dia: '2026-12-14', novas: 20, custoQ: 7, criado: '2026-12-14T09:00:00Z', recalc: '2026-12-14T09:00:00Z' };
+        out.sync = [mesclarOrcamento({ dever: velho }, { dever: novo }).dever.novas, mesclarOrcamento({ dever: rec }, { dever: novo }).dever.novas,
+                    mesclarOrcamento({ dever: novo }, { dever: Object.assign({}, novo, { novas: 26, criado: '2026-12-14T06:00:00Z' }) }).dever.novas];
+        return out;
+    }""")
+    print("      60:", r)
+    assert r["ref"] == [40, 600], f"refações no horário: {r['ref']}"
+    assert r["falta"][0] == r["falta"][1] == r["falta"][2], f"a falta por semana é uma só: {r['falta']}"
+    assert r["sync"] == [25, 20, 25], f"dever na sincronização: {r['sync']}"
+    # aba Desempenho: tempos do plano, dever × estudo e descanso antes de "Recomeçar"
+    page.evaluate("""() => { progress.orcamento = progress.orcamento || {}; const h = isoDoDia(Date.now()), on = _orcSomar(h, -1);
+        progress.orcamento.deveres = [{ dia: on, min: 120, novas: 10, refazer: 2, cartoes: 5 }, { dia: h, min: 100 }];
+        progress.orcamento.estudo = Object.assign({}, progress.orcamento.estudo, { [on]: { teste: 90 * 60000 } }); }""")
+    page.evaluate("abrirTelaDesempenho('desempenho')"); page.wait_for_timeout(800)
+    txt = page.inner_text("#painelDesempenho")
+    if "questões respondidas" in txt:
+        assert "por refação" in txt and "por questão nova" in txt, "os tempos do Desempenho deveriam ser os do plano"
+    assert page.locator("#desempDever").count() == 1, "faltou o bloco dever × estudo real"
+    assert "Dever cumprido: 0 de 1 dia · 75% do tempo" in page.inner_text("#desempDever"), page.inner_text("#desempDever")
+    page.locator("#desempDever [data-dxe]").first.click(); page.wait_for_timeout(200)
+    assert "10 novas, 2 refações, 5 cartões" in page.inner_text("#desempDever"), "o detalhe do dia não abriu"
+    ordem = page.evaluate("() => { const b = [...document.querySelectorAll('#painelDesempenho > *')]; const i = b.findIndex(x => x.id === 'desempDescanso'), j = b.findIndex(x => x.classList.contains('recomecar')); return [i, j]; }")
+    assert ordem[1] < 0 or ordem[0] < ordem[1], f"o descanso deveria vir antes de Recomeçar: {ordem}"
+    page.evaluate("""() => { const h = isoDoDia(Date.now()); progress.orcamento.deveres = (progress.orcamento.deveres || []).filter(x => x.min !== 120 && x.min !== 100);
+        if (progress.orcamento.estudo) delete progress.orcamento.estudo[_orcSomar(h, -1)]; }""")
+    page.evaluate("showHome()")
 
 
 def main():

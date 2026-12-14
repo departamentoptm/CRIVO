@@ -268,18 +268,18 @@ function desenharPainelDaMeta() {
     if (d && d.horario) {
         if (c.deverCumprido) dev = `<div class="painel-dever painel-dever-ok">✅ <b>Dever de hoje cumprido.</b>${c.extra ? ` Ainda cabem cerca de ${_plural(c.extra, 'questão', 'questões')} no seu horário de hoje.` : ''}</div>`;
         else dev = `<div class="painel-dever"><b>Dever de hoje</b>`
-            + lin('📝 Questões novas', `${feitas} de ${d.novas}`) + lin('🔁 Refazer', `${Math.min(refeitas, d.refazer)} de ${d.refazer}`) + lin('🃏 Cartões', `${Math.min(cartHoje, d.cartoes)} de ${d.cartoes}`)
+            + lin('📝 Questões novas', `${feitas} de ${d.novas}`) + lin('🔁 Refações', `${Math.min(refeitas, d.refazer)} de ${d.refazer}`) + lin('🃏 Cartões', `${Math.min(cartHoje, d.cartoes)} de ${d.cartoes}`)
             + lin('Tempo de estudo', hm(d.min)) + lin('Descanso disponível', hm(d.descanso))
-            + `<small class="desemp-nota">Máximo de hoje, se todo o horário virar estudo: ${_plural(d.maximo, 'questão', 'questões')}.${o.impossivel ? ' A meta não cabe nem com todo o horário: o dever é o máximo.' : ''}</small></div>`;
+            + `<small class="desemp-nota">Máximo de hoje, se todo o horário virar estudo: ${_plural(d.maximo, 'questão', 'questões')}.${o.impossivel ? ' A meta não cabe nem com todo o horário: o dever é o máximo.' : ''}</small>`
+            + (c.faltamNoCrivo ? `<div class="painel-aviso-cart">📚 <b>Faltam questões novas no CRIVO:</b> hoje só há ${_plural(Math.max(0, c.etapas.novas.rest - c.faltamNoCrivo), 'questão nova', 'questões novas')} para ${c.etapas.novas.rest} do dever. O dever continua pedindo o número cheio; as que faltam ficam pendentes até entrarem provas novas.</div>` : '')
+            + '</div>';
     } else if (d) dev = '<div class="painel-dever">Hoje não há horário de estudo no seu plano.</div>';
-    /* aviso de cartões: mais do que o dever (59: sem o aviso do ritmo real) */
+    /* 60: aviso de cartões: só os que estão na revisão acima do limite por escolha sua ("Criar mesmo assim" e reativados) */
     let avCart = '';
     {
-        const ini7 = Date.now() - 7 * 86400000, nums = new Set(), qErr = new Set();
-        for (const x of Object.values(progress.cartoes || {})) if (x && x.dir !== 'vf' && +new Date(x.criado || 0) >= ini7) nums.add(`${x.prova}|${x.ano}|${x.questao}|${x.numero}`);
-        for (const ev of progress.registro || []) if (ev && ev.acao === 'confirmou' && +new Date(ev.data) >= ini7 && ev.opcao !== ev.correta) qErr.add(`${ev.prova}|${ev.ano}|${ev.questao}`);
-        const cap = o.limites.erro * qErr.size * o.porNumero;
-        if (nums.size > cap) avCart = `🃏 Nos últimos 7 dias você criou ${nums.size} cartões: <b>mais do que o dever</b> (até ${cap} nas suas questões erradas). Eles tiram tempo das questões da meta.`;
+        let acima = 0, qs = 0;
+        for (const info of selecaoDosCartoes().porQ.values()) if (info.est.estado !== 'guardada' && info.escolhas) { acima += info.escolhas; qs++; }
+        if (acima) avCart = `🃏 ${_plural(acima * o.porNumero, 'cartão está', 'cartões estão')} na revisão <b>acima do dever</b> (criados com "Criar mesmo assim" ou reativados, em ${_plural(qs, 'questão', 'questões')}). Eles tiram tempo das questões da meta.`;
     }
     el.innerHTML = `<div class="painel-meta-topo">${seloDeConfianca(o)}${minimizar}</div>`
         + `<div class="painel-meta-tres"><div class="painel-meta-k"><span>Meta</span><b>${est.meta.toLocaleString('pt-BR')}</b></div>`
@@ -343,3 +343,59 @@ atualizarMetaDoPlano = function () {
     try { desenharAvisosDoInicio(); } catch (e) { console.warn('avisos da 56:', e); }
     return r;
 };
+
+/* ---------- 60: Desempenho · dever × estudo real por dia (últimos 7 ou 30 dias) ----------
+   Cinza: o dever do dia (tempo). Verde: o estudo real do dia, quando chega ao dever; amarelo, quando fica abaixo.
+   Só os dias desde que o dever existe (progress.orcamento.deveres); hoje aparece, mas não entra na conta. */
+let _deverDiasPeriodo = 7, _deverDiaSel = null;
+function blocoDeverXEstudo() {
+    const regs = (((progress && progress.orcamento) || {}).deveres || []).filter(x => x && x.dia && x.min > 0);
+    if (!regs.length) return '';
+    const hoje = isoDoDia(Date.now()), ini = _orcSomar(hoje, -(_deverDiasPeriodo - 1));
+    const dias = regs.filter(x => x.dia >= ini && x.dia <= hoje);
+    const hm = m => (typeof _hmAviso === 'function' ? _hmAviso(Math.round(m)) : `${Math.round(m)} min`);
+    const passados = dias.filter(x => x.dia < hoje).map(x => ({ x, est: estudoGravado(x.dia) / 60000 }));
+    const cumpridos = passados.filter(p => p.est >= p.x.min).length;
+    const somaD = passados.reduce((t, p) => t + p.x.min, 0), somaE = passados.reduce((t, p) => t + Math.min(p.est, p.x.min), 0);
+    const max = Math.max(1, ...dias.map(x => Math.max(x.min, estudoGravado(x.dia) / 60000)));
+    const barras = dias.map(x => {
+        const est = estudoGravado(x.dia) / 60000, ok = est >= x.min, h = v => Math.max(2, Math.round(100 * v / max));
+        const rot = x.dia === hoje ? 'hoje' : `${Math.round(100 * est / x.min)}%`;
+        return `<button type="button" class="dxe-col${_deverDiaSel === x.dia ? ' sel' : ''}" data-dxe="${x.dia}" title="${_dataCurtaOrc(x.dia)}: dever ${hm(x.min)} · estudo ${hm(est)}">`
+            + `<span class="dxe-par"><i class="dxe-d" style="height:${h(x.min)}px"></i><i class="dxe-e${ok ? ' ok' : ''}" style="height:${h(est)}px"></i></span>`
+            + `<small>${x.dia.slice(8, 10)}/${x.dia.slice(5, 7)}</small><small>${rot}</small></button>`;
+    }).join('');
+    let det = '';
+    const sel = dias.find(x => x.dia === _deverDiaSel);
+    if (sel) {
+        const f = feitosDoDiaNoDever(sel.dia);
+        det = `<p class="dxe-det"><b>${_dataCurtaOrc(sel.dia)}</b> · dever: ${hm(sel.min)}${sel.novas != null ? ` (${sel.novas} novas, ${sel.refazer} refações, ${sel.cartoes} cartões)` : ''}`
+            + ` · feito: ${hm(f.min)} (${f.novas} novas, ${f.refeitas} refações, ${f.cartoes} cartões)</p>`;
+    }
+    const per = n => `<button type="button" class="aparencia-btn${_deverDiasPeriodo === n ? ' on' : ''}" data-dxe-p="${n}">${n} dias</button>`;
+    return `<section class="desemp-bloco" id="desempDever"><h2>📋 Dever × estudo real</h2>`
+        + `<div class="dxe-topo"><b>${passados.length ? `Dever cumprido: ${cumpridos} de ${_plural(passados.length, 'dia', 'dias')} · ${Math.round(100 * somaE / Math.max(1, somaD))}% do tempo` : 'O primeiro dia do dever é hoje'}</b><span>${per(7)}${per(30)}</span></div>`
+        + `<div class="dxe-barras">${barras}</div>${det}`
+        + '<p class="desemp-nota">Cinza: o dever do dia (tempo de estudo). Verde: o seu estudo real, quando chegou ao dever; amarelo, quando ficou abaixo. Toque num dia para ver questões novas, refações e cartões. Só aparecem os dias desde que o dever existe; hoje não entra na conta.</p></section>';
+}
+const _renderDesempenhoDever = renderDesempenho;
+renderDesempenho = function () {
+    const r = _renderDesempenhoDever.apply(this, arguments);
+    try {
+        const painel = document.getElementById('painelDesempenho');
+        if (!painel || painel.querySelector('#desempDever')) return r;
+        const html = blocoDeverXEstudo();
+        if (!html) return r;
+        const ref = painel.querySelector('#desempCartoes');
+        if (ref) ref.insertAdjacentHTML('afterend', html); else painel.insertAdjacentHTML('afterbegin', html);
+    } catch (e) { console.warn('dever × estudo:', e); }
+    return r;
+};
+document.getElementById('painelDesempenho').addEventListener('click', e => {
+    const p = e.target.closest('[data-dxe-p]'), d = e.target.closest('[data-dxe]');
+    if (!p && !d) return;
+    if (p) _deverDiasPeriodo = +p.dataset.dxeP;
+    if (d) _deverDiaSel = _deverDiaSel === d.dataset.dxe ? null : d.dataset.dxe;
+    const b = document.getElementById('desempDever');
+    if (b) b.outerHTML = blocoDeverXEstudo();
+});

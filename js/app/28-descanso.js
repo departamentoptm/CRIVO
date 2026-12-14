@@ -129,7 +129,7 @@ function verificarDescanso(motivo) {
 }
 const fmtMin = m => (m >= 1 && Number.isInteger(m) ? `${m} min` : `${Math.round(m * 60)} s`);
 const fmtRel = ms => { const s = Math.max(0, Math.round(ms / 1000)); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; };
-const fmtDur = ms => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); return m ? `${m} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`; };
+const fmtDur = ms => { const s = Math.round(ms / 1000), m = Math.floor(s / 60); if (m >= 60) return `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`; return m ? `${m} min${s % 60 ? ` ${s % 60} s` : ''}` : `${s} s`; };   /* 60: acima de 1 h, em horas */
 
 /* ---------- pausa do estudo durante a pergunta e o descanso ---------- */
 const _descanso = { pergunta: null, ativo: null, pausadoEm: 0, timerRodava: false };
@@ -486,12 +486,15 @@ renderDesempenho = function () {
         if (!painel || painel.querySelector('#desempDescanso')) return r;
         const m = mediasDeDescanso();
         const s = ms => fmtDur(Math.round(ms));
-        painel.insertAdjacentHTML('beforeend', '<div class="desemp-bloco" id="desempDescanso"><h3>🛌 Descanso</h3>'
+        const html = '<div class="desemp-bloco" id="desempDescanso"><h3>🛌 Descanso</h3>'
             + (m ? `<p>Tempo médio de descanso <b>por cartão: ${s(m.porCartaoMs)}</b> · <b>por questão: ${s(m.porQuestaoMs)}</b>.</p>`
                 + `<p class="desemp-nota">${_plural(m.n, 'descanso', 'descansos')}, ${fmtDur(m.totalMs)} no total, para ${_plural(m.nC, 'cartão', 'cartões')} e ${_plural(m.nQ, 'questão', 'questões')} resolvidos desde o primeiro descanso. `
-                + 'Contam só os descansos feitos (com o excesso); recusas não contam. O descanso é dividido entre cartões e questões pelo tempo de estudo de cada um, e o plano de estudo soma essas médias ao tempo de cada cartão e questão (pausas programadas).</p>'
+                + 'Contam só os descansos feitos (com o excesso); recusas não contam. O descanso é dividido entre cartões e questões pelo tempo de estudo de cada um. O dever não soma descanso ao tempo das tarefas: o descanso disponível é o que sobra do horário depois do dever.</p>'
               : '<p class="desemp-nota">Ainda não há descansos registrados. Use o botão 🛌 Descanso na resolução ou nos cartões.</p>')
-            + '</div>');
+            + '</div>';
+        /* 60: antes de "Recomeçar do zero", que fica sempre por último */
+        const rec = painel.querySelector('.recomecar');
+        if (rec) rec.insertAdjacentHTML('beforebegin', html); else painel.insertAdjacentHTML('beforeend', html);
     } catch (e) { console.warn('descanso no desempenho:', e); }
     return r;
 };

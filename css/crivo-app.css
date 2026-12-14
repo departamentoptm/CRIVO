@@ -1823,3 +1823,19 @@ html.tema-escuro .painel-aviso-cart { background: rgba(245,158,11,.14); color: #
 .orc-h4 { font-size: .95rem; margin: .8rem 0 .3rem; }
 .orc-passo-t { margin: .55rem 0 .15rem; font-size: .9rem; }
 .orc-passos { margin: 0 0 .3rem 1.2rem; padding: 0; font-size: .85rem; line-height: 1.5; }
+
+/* ===== atualização 60: dever × estudo real (aba Desempenho) ===== */
+.dxe-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .92rem; }
+.dxe-topo span { display: flex; gap: 6px; }
+.dxe-barras { display: flex; align-items: flex-end; gap: 6px; margin: 10px 0 4px; overflow-x: auto; padding-bottom: 2px; }
+.dxe-col { flex: 1 0 34px; max-width: 64px; display: flex; flex-direction: column; align-items: center; gap: 2px; background: none; border: 1px solid transparent; border-radius: 8px; padding: 4px 2px; cursor: pointer; color: inherit; font: inherit; }
+.dxe-col.sel { border-color: #c9d2ea; background: #f4f6fb; }
+.dxe-col small { font-size: 11px; color: #5b6478; line-height: 1.2; }
+.dxe-par { display: flex; align-items: flex-end; gap: 3px; height: 102px; }
+.dxe-par i { display: block; width: 11px; border-radius: 3px 3px 0 0; }
+.dxe-d { background: #c4cada; }
+.dxe-e { background: #f59e0b; }
+.dxe-e.ok { background: #16a34a; }
+.dxe-det { font-size: .86rem; margin: 6px 0; }
+.aviso-falta-crivo { background: #fff3d6; color: #6b4200; border-radius: 8px; padding: 6px 9px; }
+html.tema-escuro .dxe-col.sel { background: #1f2533; border-color: #3a4560; }
