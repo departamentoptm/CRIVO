@@ -279,7 +279,7 @@ async function sincronizarDrive(interativo, op = {}) {
             const base = { registro: progress.registro, grifados: progress.grifados, resetados: progress.resetados, ultimaPosicao: progress.ultimaPosicao,
                            avaliacoes: progress.avaliacoes, cartoes: progress.cartoes, grifosApagados: progress.grifosApagados,
                            plano: progress.plano, metaDiaria: progress.metaDiaria, planoHoje: progress.planoHoje, descansos: progress.descansos, orcamento: progress.orcamento, preferencias: progress.preferencias, simulados: progress.simulados, leituras: progress.leituras,
-                           recomeco: progress.recomeco, recomecoCancelado: progress.recomecoCancelado };
+                           recomeco: progress.recomeco, recomecoCancelado: progress.recomecoCancelado, gabaritosCorrigidos: progress.gabaritosCorrigidos };
             progress = normalizar(mesclarProgresso(base, migrarProgresso(remoto)));
             driveSalvandoInterno = true;
             try { salvarBackup(); } finally { driveSalvandoInterno = false; }

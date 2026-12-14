@@ -149,8 +149,8 @@ questionFrame.addEventListener('load', () => {
         let oficial = null;
         try { oficial = questionFrame.contentWindow.eval("typeof correctAnswer !== 'undefined' ? correctAnswer : null"); } catch {}
         if (oficial && /^[A-E]$/.test(oficial) && oficial !== saved.correct) {
-            const original = [...progress.registro].reverse().find(e => e.prova === exam && e.ano === year && String(e.questao) === String(num) && e.acao === 'confirmou');
-            saveProgressForQuestion(exam, year, num, { selected: saved.selected, correct: oficial, tempoMs: original?.tempoMs });
+            /* 61: guarda a correção do gabarito (todas as respostas desta questão passam a usá-lo); não grava resposta nova */
+            corrigirGabarito(exam, year, num, oficial);
             avisoGrifo('O gabarito oficial desta questão foi atualizado no site; o seu progresso foi ajustado.');
         }
     }, 700);

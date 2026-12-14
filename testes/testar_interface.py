@@ -464,7 +464,7 @@ def t_simulado(page, url):
     page.click("#backFromSimuladoBtn")
 
 
-@teste("pausa por inatividade: o tempo para, a tela embaça e 'Continuar estudando' retoma")
+@teste("inatividade: o tempo para, o CRIVO volta para a tela inicial e avisa (61); 'Continuar' fecha o aviso")
 def t_inatividade(page, url):
     page.click("#homeBtn") if page.locator("#homeBtn").is_visible() else None
     page.click("#startBtnHome"); page.wait_for_selector("#resolvingScreen:not(.hidden)")
@@ -472,13 +472,15 @@ def t_inatividade(page, url):
     antes = page.evaluate("relogioAtivo()")
     page.evaluate("_ultimaAtividade = Date.now() - LIMITE_INATIVIDADE_MS - 1000")
     page.wait_for_selector("#inatividade:not([hidden])", timeout=5000)
-    assert "você ainda está estudando" in page.inner_text("#inatividade"), "a mensagem de inatividade não apareceu"
+    assert "voltamos para a tela inicial" in page.inner_text("#inatividade"), "a mensagem de inatividade não apareceu"
+    assert page.locator("#authScreen").is_visible() and page.locator("#resolvingScreen").is_hidden(), "deveria voltar para a tela inicial"
     parado = page.evaluate("relogioAtivo()"); page.wait_for_timeout(1500)
     assert page.evaluate("relogioAtivo()") == parado, "o tempo deveria ficar parado"
     assert parado <= antes + 1500, "o período parado não deveria contar"
-    page.click("#inatividadeBtn"); page.wait_for_timeout(1300)
-    assert page.locator("#inatividade").is_hidden(), "a tela não voltou"
-    assert page.evaluate("relogioAtivo()") > parado, "o tempo deveria voltar a contar"
+    page.click("#inatividadeBtn"); page.wait_for_timeout(300)
+    assert page.locator("#inatividade").is_hidden(), "o aviso não fechou"
+    page.click("#startBtnHome"); page.wait_for_selector("#resolvingScreen:not(.hidden)"); page.wait_for_timeout(1300)
+    assert page.evaluate("relogioAtivo()") > parado, "o tempo deveria voltar a contar na questão"
     assert page.locator("#refazerBtn").count() == 0, "o botão Refazer da barra superior deveria ter saído"
 
 
@@ -2328,6 +2330,53 @@ def t_at60_conferencia(page, url):
     page.evaluate("showHome()")
 
 
+@teste("atualização 61: sem teto por questão, simulado sem pausa, gabarito corrigido sem resposta nova, sincronização e limite de cartões que converge")
+def t_at61_registro(page, url):
+    r = page.evaluate("""() => {
+        const out = {};
+        /* sem teto: 30 min numa questão contam 30 min */
+        const ini = _inicioQuestaoAtivo; _inicioQuestaoAtivo = relogioAtivo() - 30 * 60000;
+        out.semTeto = Math.round(tempoAteConfirmar() / 60000); _inicioQuestaoAtivo = ini;
+        /* simulado: a inatividade não pausa nem mostra nada; o relógio de estudo volta no próximo movimento */
+        const ms0 = modoSimulado; modoSimulado = { id: 'teste', chaves: [], respostas: {}, tempos: {}, fimPrevisto: Date.now() + 3600000 };
+        try {
+            pausarPorInatividade();
+            out.sim = [_inativo, document.getElementById('inatividade') ? document.getElementById('inatividade').hidden : true, !modoSimulado.pausadoEm];
+            _marcarAtividade(); out.sim.push(_inativo);
+        } finally { modoSimulado = ms0; _inativo = false; _inativoSilencioso = false; }
+        /* gabarito corrigido: nenhuma resposta nova; todas as respostas passam a usar o gabarito novo */
+        const p = { registro: [
+            { data: '2026-12-01T10:00:00.000Z', prova: 'ZZ', ano: '2026', questao: '1', acao: 'confirmou', opcao: 'B', correta: 'C', tempoMs: 60000 },
+            { data: '2026-12-03T10:00:00.000Z', prova: 'ZZ', ano: '2026', questao: '1', acao: 'confirmou', opcao: 'B', correta: 'B', tempoMs: 60000 },
+            { data: '2026-12-05T10:00:00.000Z', prova: 'ZZ', ano: '2026', questao: '2', acao: 'confirmou', opcao: 'A', correta: 'D', tempoMs: 50000 } ],
+            gabaritosCorrigidos: { 'ZZ|2026|2': { correta: 'A', em: '2026-12-06T00:00:00Z' } } };
+        const n = normalizar(p);
+        out.gab = [n.registro.length, n.registro[0].correta, n.registro[1].correta, n.gabaritosCorrigidos['ZZ|2026|1'].correta, n.estado.ZZ['2026']['2'].correct];
+        /* sincronização: a mesma resposta com gabaritos diferentes não duplica; a leitura fica com o maior tempo */
+        const ev = { data: '2026-12-07T10:00:00.000Z', prova: 'ZZ', ano: '2026', questao: '3', acao: 'confirmou', opcao: 'A' };
+        const m = mesclarProgresso({ registro: [Object.assign({ correta: 'A' }, ev)], leituras: { x: 5000 } }, { registro: [Object.assign({ correta: 'B' }, ev)], leituras: { x: 3000 } });
+        out.sync = [m.registro.length, m.leituras.x];
+        return out;
+    }""")
+    print("      61:", r)
+    assert r["semTeto"] == 30, f"sem teto por questão: {r['semTeto']}"
+    assert r["sim"] == [True, True, True, False], f"simulado sem pausa: {r['sim']}"
+    assert r["gab"] == [2, "B", "A", "B", "A"], f"gabarito corrigido: {r['gab']}"
+    assert r["sync"] == [1, 5000], f"sincronização: {r['sync']}"
+    # questão do simulado aberta depois: a primeira abertura conta como leitura da correção
+    page.evaluate("showHome(); showScreen(authScreen)")
+    page.click("#startBtnHome"); page.wait_for_selector("#resolvingScreen:not(.hidden)"); page.wait_for_timeout(800)
+    chave = page.evaluate("""() => { const q = questoes[questaoAtualIndex]; const ev = { data: new Date(Date.now() - 3600000).toISOString(), prova: currentExam, ano: currentYear,
+        questao: String(q.num), acao: 'confirmou', opcao: 'A', correta: 'A', tempoMs: 40000, sim: 'teste61' };
+        window.__ev61 = ev; progress.registro.push(ev); aplicarEvento(progress.estado, ev); carregarQuestao(questaoAtualIndex); return ev.data; }""")
+    page.wait_for_timeout(2500)
+    page.evaluate("showHome(); showScreen(authScreen)")
+    lt = page.evaluate(f"(progress.leituras || {{}})['{chave}'] || 0")
+    page.evaluate("""() => { progress.registro = progress.registro.filter(e => e !== window.__ev61); delete (progress.leituras || {})[window.__ev61.data];
+        progress.estado = {}; progress.registro.forEach(ev => aplicarEvento(progress.estado, ev)); }""")
+    assert lt >= 1000, f"a leitura da correção do simulado não contou: {lt}"
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -2347,7 +2396,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico, t_at58_dever,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico, t_at58_dever, t_at59_dever_corrigido, t_at60_conferencia, t_at61_registro,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

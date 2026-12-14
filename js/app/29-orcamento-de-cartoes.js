@@ -474,10 +474,25 @@ function orcamentoAtual(forcar) {
     if (!forcar && _orcCache && Date.now() - _orcCache.t < 60000) return _orcCache.v;
     let v = null;
     try {
-        _montandoOrc = true;
-        let est; try { est = montarEstadoOrcamento(); } finally { _montandoOrc = false; }
-        if (est) { v = calcularOrcamento(est, isoDoDia(Date.now())); v.estado = est; _fixarDeverDoDia(v); _guardarOrcamento(v); }
-    } catch (e) { console.warn('orçamento de cartões:', e); }
+        /* 61: o limite de cartões depende do orçamento e o orçamento depende dos cartões na revisão (que dependem do
+           limite): a conta se repete até o limite parar de mudar (no máximo 4 vezes; se oscilar, vale o menor) */
+        const cfg = cfgOrcamento(), div = cfg.invertido ? 2 : 1, u = (progress.orcamento || {}).ultimo;
+        let k = u && u.limites ? Math.max(1, Math.floor((u.limites.erro || 1) / div)) : 99, vistos = [];
+        for (let i = 0; i < 4; i++) {
+            _kMontagem = k; _selCache = null;
+            _montandoOrc = true;
+            let est; try { est = montarEstadoOrcamento(); } finally { _montandoOrc = false; }
+            if (!est) { v = null; break; }
+            v = calcularOrcamento(est, isoDoDia(Date.now())); v.estado = est; v.kUsado = k;
+            const kNovo = Math.max(1, Math.floor((v.limites.erro || 1) / div));
+            if (kNovo === k) break;
+            vistos.push(k);
+            if (vistos.includes(kNovo)) { k = Math.min(k, kNovo); if (i === 3) break; continue; }
+            k = kNovo;
+        }
+        _kMontagem = null; _selCache = null;
+        if (v) { _fixarDeverDoDia(v); _guardarOrcamento(v); }
+    } catch (e) { _kMontagem = null; console.warn('orçamento de cartões:', e); }
     _orcCache = { t: Date.now(), v };
     return v;
 }
@@ -488,20 +503,21 @@ function _ordemDever(x, y) {
     return y.dia.localeCompare(x.dia) || String(y.recalc || '').localeCompare(String(x.recalc || '')) || ((y.custoQ != null) - (x.custoQ != null)) || String(x.criado).localeCompare(String(y.criado));
 }
 const _CAMPOS_DEVER = ['novas', 'refazer', 'cartoes', 'min', 'horario', 'descanso', 'minNovas', 'minRefazer', 'minCartoes', 'custoQ', 'custoR', 'custoC',
-    'qrest', 'livreHoje', 'livreTotal', 'vencidos', 'reservadas', 'capOk', 'desconto', 'maximo'];
+    'qrest', 'livreHoje', 'livreTotal', 'vencidos', 'reservadas', 'capOk', 'desconto', 'maximo', 'k'];
 function _fixarDeverDoDia(o) {
     if (!o || !o.dever) return;
     progress.orcamento ||= {};
     const g = progress.orcamento.dever;
     /* 60: o plano foi salvo hoje depois deste dever (aqui ou em outro aparelho): o dever é refeito */
     const rc = (progress.orcamento.deverRecalc || '').split('|'), refazerPorPlano = g && rc[0] === o.hoje && rc[1] > String(g.recalc || g.criado || '');
-    if (g && g.dia === o.hoje && g.custoQ != null && !refazerPorPlano) {   /* 59: um dever de hoje feito antes da 59 é refeito com a conta nova */
+    if (g && g.dia === o.hoje && g.custoQ != null && g.k != null && !refazerPorPlano) {   /* 61: sem k = feito antes da 61 (limite de ontem): refeito uma vez */   /* 59: um dever de hoje feito antes da 59 é refeito com a conta nova */
         Object.assign(o.dever, _CAMPOS_DEVER.reduce((x, k) => (g[k] != null && (x[k] = g[k]), x), {}), { fixo: g.criado });
         o.metaHoje = g.novas; if (o.revisoesHoje != null) o.revisoesHoje = g.cartoes;
         o.tetoCartoesMin = o.revisoesHoje != null && o.estado.m.tc.v ? o.revisoesHoje * o.estado.m.tc.v / 60 : o.tetoCartoesMin;
         return;
     }
     if (!o.calculavel) return;
+    o.dever.k = o.kUsado != null ? o.kUsado : null;
     const criado = new Date().toISOString(), recalc = progress.orcamento.deverRecalc && progress.orcamento.deverRecalc.split('|')[0] === o.hoje ? progress.orcamento.deverRecalc.split('|')[1] : undefined;
     progress.orcamento.dever = Object.assign(_CAMPOS_DEVER.reduce((x, k) => (o.dever[k] != null && (x[k] = o.dever[k]), x), {}), { dia: o.hoje, criado }, recalc ? { recalc } : {});
     o.dever.fixo = criado;
@@ -647,12 +663,13 @@ function estadoDaQuestao(prova, ano, questao, ate) {
 const _numeroDoCartao = (id, c) => String((c && c.numero) || String(id).split('|')[3] || '');
 const _esquecimentos = c => ((c && c.revisoes) || []).filter(r => +r.nota === 1).length;
 function numerosPorQuestao(o) { return o ? Math.max(1, Math.floor((o.limites.erro || 0) / (o.porNumero || 1))) : Infinity; }
-let _selCache = null, _montandoOrc = false;
+let _selCache = null, _montandoOrc = false, _kMontagem = null;
 function selecaoDosCartoes() {
     if (!progress) return { porId: new Map(), porQ: new Map() };
     const cfg = cfgOrcamento();
     let k;
-    if (_montandoOrc) { const u = (progress.orcamento || {}).ultimo; k = u && u.limites ? Math.max(1, Math.floor((u.limites.erro || 1) / (cfg.invertido ? 2 : 1))) : 99; }
+    if (_montandoOrc && _kMontagem != null) k = _kMontagem;
+    else if (_montandoOrc) { const u = (progress.orcamento || {}).ultimo; k = u && u.limites ? Math.max(1, Math.floor((u.limites.erro || 1) / (cfg.invertido ? 2 : 1))) : 99; }
     else k = numerosPorQuestao(orcamentoAtual());
     const orc = progress.orcamento || {};
     let nrev = 0; for (const c of Object.values(progress.cartoes || {})) nrev += (c && c.revisoes ? c.revisoes.length : 0);

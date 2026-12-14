@@ -8,13 +8,14 @@ function aplicarEvento(estado, ev) {
 function saveProgressForQuestion(exam, year, num, data) {
     if (!currentRA) return;
     if (!data || !data.correct) return;            /* toques nas alternativas antes de confirmar não são guardados */
-    const agora = new Date();
+    const agora = data.quando ? new Date(data.quando) : new Date();   /* 61: o simulado grava cada questão num milissegundo diferente */
     const ev = { data: agora.toISOString(),
                  prova: exam, ano: year, questao: String(num),
                  acao: data.correct ? 'confirmou' : 'selecionou', opcao: data.selected };
     if (data.correct) {
         ev.correta = data.correct;
         if (data.tempoMs != null) ev.tempoMs = data.tempoMs;
+        if (data.sim) ev.sim = data.sim;                 /* 61: resposta de simulado (para contar a leitura da correção depois) */
     }
     for (let i = progress.registro.length - 1; i >= 0; i--) {
         const u = progress.registro[i];
@@ -311,7 +312,8 @@ function exportarProgresso() {
         leituras: progress.leituras || {},
         simulados: progress.simulados || [],
         recomeco: progress.recomeco || {},
-        recomecoCancelado: progress.recomecoCancelado || {}
+        recomecoCancelado: progress.recomecoCancelado || {},
+        gabaritosCorrigidos: progress.gabaritosCorrigidos || {}
     };
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));

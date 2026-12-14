@@ -217,12 +217,13 @@ async function finalizarSimulado(motivo) {
         const fim = Math.min(Date.now(), s.fimPrevisto);
         const itens = s.chaves.map(k => ({ k, sel: s.respostas[k] || null, gab: /^[A-E]$/.test(gab[k] || '') ? gab[k] : null, tempoMs: Math.round(s.tempos[k] || 0) }));
         modoSimulado = null;                                    /* daqui em diante, salvar vai para o progresso */
-        for (const it of itens) {
-            if (!it.sel || !it.gab) continue;
+        const t0 = Date.now();
+        itens.forEach((it, i) => {
+            if (!it.sel || !it.gab) return;
             const [b, a, n] = it.k.split('|');
-            saveProgressForQuestion(b, a, n, { selected: it.sel, correct: it.gab, tempoMs: it.tempoMs || undefined });
+            saveProgressForQuestion(b, a, n, { selected: it.sel, correct: it.gab, tempoMs: it.tempoMs || undefined, sim: s.id, quando: t0 + i });
             if (progress.resetados?.[b]?.[a]?.[n]) delete progress.resetados[b][a][n];
-        }
+        });
         const resultado = { id: s.id, inicio: s.inicio, fim: new Date(fim).toISOString(), duracaoMin: s.duracaoMin,
                             usadoMs: fim - +new Date(s.inicio), motivo, config: s.config, itens };
         if (!Array.isArray(progress.simulados)) progress.simulados = [];

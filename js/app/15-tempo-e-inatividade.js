@@ -3,15 +3,16 @@
    - Relógio de estudo: conta só enquanto a aba está visível e há tempo correndo (resolução de questões,
      simulado ou sessão de cartões). É a base do tempo de cada questão e do tempo médio do plano de estudo.
    - Tempo de uma questão = até confirmar a resposta + lendo a correção até sair dela (ir para outra
-     questão ou outra tela); no máximo 20 minutos por questão. O tempo de leitura fica em progress.leituras
-     (chave = data da confirmação), somado entre aparelhos na sincronização.
+     questão ou outra tela); sem teto desde a atualização 61 (o tempo parado já sai pela inatividade).
+     O tempo de leitura fica em progress.leituras (chave = data da confirmação); na sincronização vale o maior.
    - Inatividade: 20 minutos sem mexer o mouse, digitar, rolar ou tocar na tela -> o tempo para (o período
-     parado não conta), o cronômetro da questão e o relógio do simulado param, a tela embaça e aparece
-     "Amigo, você ainda está estudando?". O botão "Continuar estudando" retoma tudo.
+     parado não conta). Desde a 61: fora do simulado, o CRIVO volta para a tela inicial (a questão não confirmada
+     fica sem resposta e a sessão de cartões termina) e avisa. No simulado nada para (como numa prova real):
+     só o relógio de estudo deixa de contar o tempo parado e volta sozinho no próximo movimento.
    ============================================================ */
-const LIMITE_INATIVIDADE_MS = 20 * 60000, MAX_TEMPO_QUESTAO_MS = 20 * 60000;
+const LIMITE_INATIVIDADE_MS = 20 * 60000, MAX_TEMPO_QUESTAO_MS = Infinity;   /* 61: sem teto por questão */
 let _relogioMs = 0, _relogioTick = Date.now(), _ultimaAtividade = Date.now(), _relogioNaAtividade = 0;
-let _inativo = false, _timerEstavaRodando = false;
+let _inativo = false, _timerEstavaRodando = false, _inativoSilencioso = false;
 let _inicioQuestaoAtivo = null, _leituraAberta = null, _questaoConfirmada = false;
 
 function _haTempoCorrendo() {
@@ -27,7 +28,8 @@ function _tickRelogio() {
 function relogioAtivo() { _tickRelogio(); return _relogioMs; }
 
 function _marcarAtividade() {
-    if (_inativo) return;                       /* parado: só o botão "Continuar estudando" retoma */
+    if (_inativo && _inativoSilencioso) { _inativoSilencioso = false; _inativo = false; _relogioTick = Date.now(); }   /* 61: no simulado, volta sozinho */
+    if (_inativo) return;                       /* parado: só o botão "Continuar" retoma */
     _tickRelogio();
     _ultimaAtividade = Date.now(); _relogioNaAtividade = _relogioMs;
 }
@@ -48,9 +50,9 @@ function _sobreposicaoInatividade() {
     el = document.createElement('div');
     el.id = 'inatividade'; el.className = 'inatividade'; el.hidden = true;
     el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'inatividadeTxt');
-    el.innerHTML = '<div class="inatividade-caixa"><p id="inatividadeTxt">Amigo, você ainda está estudando?</p>'
-        + '<p class="inatividade-nota">O tempo parou de contar enquanto você esteve fora.</p>'
-        + '<button type="button" class="auth-btn home-btn-start" id="inatividadeBtn">Continuar estudando</button></div>';
+    el.innerHTML = '<div class="inatividade-caixa"><p id="inatividadeTxt">Você ficou 20 min sem mexer: voltamos para a tela inicial.</p>'
+        + '<p class="inatividade-nota">O tempo parado não contou como estudo. A questão que não foi confirmada ficou sem resposta.</p>'
+        + '<button type="button" class="auth-btn home-btn-start" id="inatividadeBtn">Continuar</button></div>';
     document.body.appendChild(el);
     el.querySelector('#inatividadeBtn').addEventListener('click', retomarEstudo);
     return el;
@@ -60,16 +62,20 @@ function pausarPorInatividade() {
     _tickRelogio();
     _relogioMs = Math.min(_relogioMs, _relogioNaAtividade);   /* os 20 minutos parados não contam */
     _inativo = true;
-    _timerEstavaRodando = !!isTimerRunning;
-    if (_timerEstavaRodando) pausarTimer();
-    if (typeof pausarSimulado === 'function') pausarSimulado(_ultimaAtividade);
+    /* 61: simulado = prova real: o relógio da prova não para e nada aparece; só o relógio de estudo para até o próximo movimento */
+    if (typeof modoSimulado !== 'undefined' && modoSimulado) { _inativoSilencioso = true; return; }
+    _timerEstavaRodando = false;
+    pausarTimer();
+    /* 61: volta para a tela inicial (a sessão de cartões termina; as revisões feitas já estão salvas) */
+    try { if (typeof cartEmSessao !== 'undefined' && cartEmSessao && typeof mostrarListaCartoes === 'function') mostrarListaCartoes(); } catch {}
+    try { showHome(); showScreen(authScreen); } catch (e) { console.warn('inatividade:', e); }
     const el = _sobreposicaoInatividade();
     el.hidden = false; document.body.classList.add('inativo');
     setTimeout(() => { try { el.querySelector('#inatividadeBtn').focus(); } catch {} }, 30);
 }
 function retomarEstudo() {
     if (!_inativo) return;
-    _inativo = false;
+    _inativo = false; _inativoSilencioso = false;
     _relogioTick = Date.now(); _ultimaAtividade = Date.now(); _relogioNaAtividade = _relogioMs;
     if (typeof retomarSimulado === 'function') retomarSimulado();
     if (_timerEstavaRodando) retomarTimer();
@@ -102,16 +108,16 @@ setInterval(() => {
 /* ---- tempo de cada questão: até confirmar + lendo a correção ---- */
 function tempoAteConfirmar() {
     if (_inicioQuestaoAtivo == null) return undefined;
-    return Math.min(MAX_TEMPO_QUESTAO_MS, Math.max(0, relogioAtivo() - _inicioQuestaoAtivo));
+    return Math.max(0, relogioAtivo() - _inicioQuestaoAtivo);   /* 61: sem teto */
 }
 function fecharLeitura() {
     const l = _leituraAberta;
     _leituraAberta = null;
     if (!l || !currentRA) return;
-    const ms = Math.round(Math.min(Math.max(0, relogioAtivo() - l.inicio), Math.max(0, MAX_TEMPO_QUESTAO_MS - (l.ate || 0))));
+    const ms = Math.round(Math.max(0, relogioAtivo() - l.inicio));   /* 61: sem teto */
     if (ms < 1000) return;
     if (!progress.leituras || typeof progress.leituras !== 'object') progress.leituras = {};
-    progress.leituras[l.chave] = ms;
+    progress.leituras[l.chave] = Math.max(ms, +progress.leituras[l.chave] || 0);
     setDirty(true); salvarBackup();
 }
 const _carregarQuestaoTempo = carregarQuestao;
@@ -148,7 +154,26 @@ window.addEventListener('message', (event) => {
 function minutosPorQuestaoMedidos() {
     const lt = progress.leituras || {};
     const t = (progress.registro || []).filter(e => e.acao === 'confirmou' && e.tempoMs > 3000)
-        .slice(-300).map(e => Math.min(MAX_TEMPO_QUESTAO_MS, e.tempoMs + (+lt[e.data] || 0))).sort((a, b) => a - b);
+        .slice(-300).map(e => e.tempoMs + (+lt[e.data] || 0)).sort((a, b) => a - b);
     if (t.length < 20) return { min: 3, medido: false, n: t.length };
     return { min: Math.max(0.5, Math.round(t[Math.floor(t.length / 2)] / 6000) / 10), medido: true, n: t.length };
 }
+
+/* 61: questão de simulado aberta para ver a correção (fora do simulado): a primeira abertura conta como leitura
+   da correção daquela resposta (até sair da questão); depois que a leitura foi gravada, as aberturas seguintes não contam */
+function _abrirLeituraDoSimulado() {
+    try {
+        if ((typeof modoSimulado !== 'undefined' && modoSimulado) || resolvingScreen.classList.contains('hidden')) return;
+        const q = questoes[questaoAtualIndex];
+        if (!q || !currentRA) return;
+        const st = getSavedState(currentExam, currentYear, q.num);
+        if (!st || !st.correct) return;                                      /* aberta para refazer: não é leitura */
+        const ev = [...(progress.registro || [])].reverse().find(e => e.acao === 'confirmou' && e.prova === currentExam && e.ano === currentYear && e.questao === String(q.num));
+        if (!ev || !ev.sim || +((progress.leituras || {})[ev.data]) > 0 || (_leituraAberta && _leituraAberta.chave === ev.data)) return;
+        fecharLeitura();
+        _leituraAberta = { chave: ev.data, inicio: relogioAtivo(), ate: ev.tempoMs || 0 };
+    } catch (e) { console.warn('leitura do simulado:', e); }
+}
+questionFrame.addEventListener('load', () => setTimeout(_abrirLeituraDoSimulado, 50));
+const _showScreenLeituraSim = showScreen;
+showScreen = function (tela) { const r = _showScreenLeituraSim.apply(this, arguments); if (tela === resolvingScreen) setTimeout(_abrirLeituraDoSimulado, 50); return r; };
