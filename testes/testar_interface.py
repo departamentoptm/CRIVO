@@ -1852,7 +1852,7 @@ def t_at53_descanso(page, url):
     page.evaluate("abrirQuestaoDoGabarito('AMP', '2018', '5')"); page.wait_for_timeout(900)
     assert page.locator("#descansoBtn").is_visible(), "faltou o botão 🛌 na barra inferior"
     page.click("#descansoBtn"); page.wait_for_timeout(200)
-    assert page.locator("#descansoPainel").is_visible() and page.locator("#descansoPainel input[name=descansoModo][value=proporcional]").is_checked(), "o painel não abriu no modo proporcional"
+    assert page.locator("#descansoPainel").is_visible() and (page.locator("#descansoPainel input[name=descansoModo][value=proporcional]").is_checked() or page.locator("#descansoPainel input[name=descansoModo][value=dever]").is_checked()), "o painel não abriu no modo padrão"
     page.keyboard.press("Escape")
     page.evaluate("""window.__descansoLivreNosTestes = false; window.__dAntes = progress.descansos ? progress.descansos.slice() : [];
         salvarCfgDescanso({ modo: 'proporcional', minimoMin: 0.5, cartoes: 2, questoes: 1, acumular: false, som: false }); zerarSessaoDescanso();""")
@@ -1961,7 +1961,7 @@ def t_at54_orcamento(page, url):
         # 58: a faixa "Rumo à meta" recalcula o orçamento a cada cartão novo; com a meta enorme, o limite é 1 de verdade
         page.evaluate("window.__metaAntes54 = cfgOrcamento().meta; salvarCfgOrcamento({ meta: 99999999, invertido: false }); _orcCache = null; const o = orcamentoAtual(true); o.limites = { erro: 1, real: 1, bom: 1, facil: 0 }; o.porNumero = 1; _orcCache = { t: Date.now(), v: o }; desenharBarraDoOrcamento();")
         page.wait_for_timeout(300)
-        assert "Cartões desta questão" in f.locator("#crivoOrcBarra").inner_text(), "faltou a barra na correção"
+        assert "Dever desta questão" in f.locator("#crivoOrcBarra").inner_text(), "faltou a barra na correção"
         def novo(lado):
             gid = grifar_aqui(page)
             f.locator(f'[data-grifo-id="{gid}"]').first.dblclick(); page.wait_for_timeout(150)
@@ -1975,7 +1975,7 @@ def t_at54_orcamento(page, url):
         n = page.evaluate("[...paresDosGrifos().keys()].filter(k => k.startsWith('AMP|2018|6|')).map(k => k.split('|')[3])")
         assert set(n) == {"1"}, f"só o cartão 1 deveria existir: {n}"
         assert "vermelho" or True
-        cor = f.locator("#crivoOrcBarra i").nth(1).evaluate("e => getComputedStyle(e).backgroundColor")   # 58: a 2ª faixa (amarela/vermelha)
+        cor = f.locator("#crivoOrcBarra i").first.evaluate("e => getComputedStyle(e).backgroundColor")   # 59: uma barra só, vermelha no limite
         assert cor == "rgb(220, 38, 38)", f"no limite a barra deveria ficar vermelha: {cor}"
         # invertidos suspensos por padrão
         page.evaluate("sincronizarCartoes()")
@@ -2208,9 +2208,11 @@ def t_at58_dever(page, url):
         const c = (x, dia) => calcularOrcamento(Object.assign({}, base, x), dia || '2026-12-13');
         const a = c({});
         const d = a.dever;
-        out.novas = [d.novas, Math.ceil(a.Qrest * 600 / a.Cap)];
+        /* 59: a parte de hoje do tempo das questões (horário − cartões − refações), cada questão com o tempo de refazer os erros */
+        const cq = 6 + 0.4 * 1, livreH = 600 - 50 * 10 / 60 - d.refazer * 1, livreT = a.Cap - a.Tc - 30 * 1;
+        out.novas = [d.novas, Math.ceil(a.Qrest * livreH / livreT)];
         out.refazer = [d.refazer, 10 + Math.ceil(20 * 600 / (600 * 2 + 300 * 5))];
-        out.tempo = [d.min, Math.round(d.novas * 6 + d.refazer * 1 + d.cartoes * 10 / 60), d.descanso, 600 - d.min];
+        out.tempo = [d.min, Math.round(d.novas * cq + d.refazer * 1 + d.cartoes * 10 / 60), d.descanso, 600 - d.min];
         out.seg = c({}, '2026-12-14').dever.novas;
         const imp = c({ meta: 999999 });
         out.imp = [imp.impossivel, imp.dever.novas, imp.dever.maximo, imp.dever.min <= 600];
@@ -2233,7 +2235,52 @@ def t_at58_dever(page, url):
     assert r["cartCorte"], "cartões que não cabem deveriam ir para amanhã"
     assert r["limites"][0] <= r["limites"][1] and r["limites"][2] == r["limites"][1], f"ritmo real ≤ capacidade; cumprindo tudo, iguais: {r['limites']}"
     assert r["esperado"] == [True, True], f"esperado abaixo da meta: {r['esperado']}"
-    assert "Entre 16h e 17h" in r["txt"][0] and "2 h 10" in r["txt"][0] and "adiantado" in r["txt"][1], f"textos do aviso por hora: {r['txt']}"
+    assert "Dever até as 17h" in r["txt"][0] and "2 h 10" in r["txt"][0] and "adiantado" in r["txt"][1], f"textos do aviso por hora: {r['txt']}"
+
+
+@teste("atualização 59: dever com cartões e refações (sem contar duas vezes), meta fecha seguindo o dever, descanso pelo dever, cartões parecidos com Ver e passo a passo")
+def t_at59_dever_corrigido(page, url):
+    r = page.evaluate("""() => {
+        const out = {};
+        const m = { tq: { v: 6, n: 40 }, tr: { v: 1, n: 10 }, e: { v: 0.4, n: 40 }, tc: { v: 10, n: 300 }, x: { v: 0, n: 0 } };
+        const base = { prova: '2027-02-01', horarioMin: [600, 300, 300, 300, 300, 300, 600], bloqueados: [], ef: Array(7).fill(0.5), efMedio: 0.5,
+                       meta: 2000, feitas: 0, feitas7: 0, diasEstudo7: 7, m, f: 0, Rbase: 5, revisoesExist: 0, invertido: false,
+                       revQ: 0, revQHoje: 0, refAtrasadas: 0, cartoesVencidos: 0 };
+        const c = (x, dia) => calcularOrcamento(Object.assign({}, base, x), dia || '2026-12-13');
+        /* refações cujo tempo já foi guardado não somam tempo de novo */
+        const a = c({ revQ: 10, revQHoje: 10 }), b = c({ revQ: 10, revQHoje: 10, revQReservadas: 10 });
+        out.reserva = [a.dever.refazer, a.dever.minRefazer, b.dever.refazer, b.dever.minRefazer];
+        /* seguir o dever todo dia fecha a meta na data, com cartões vencendo em dias de semana */
+        let feitas = 0, pior = 0, dia = '2026-12-13', agenda = {};
+        for (let i = 0; i < 60 && dia < base.prova; i++) {
+            let carga = 0; for (const [k, v] of Object.entries(agenda)) if (k >= dia && k < base.prova) carga += v;
+            const o = c({ feitas, cartoesVencidos: agenda[dia] || 0, revisoesExist: carga }, dia);
+            pior = Math.max(pior, o.dever.horario ? o.dever.min / o.dever.horario : 0);
+            const criados = o.dever.novas * 0.4 * 3;
+            for (const off of [1, 3, 7, 16]) { const k = _orcSomar(dia, off); agenda[k] = (agenda[k] || 0) + criados; }
+            feitas += o.dever.novas; dia = _orcSomar(dia, 1);
+        }
+        out.sim = [feitas, Math.round(pior * 100)];
+        /* descanso pelo dever: por item = devido × (1 + descanso ÷ dever) − estudo gasto */
+        const fake = c({}); fake.dever = Object.assign({}, fake.dever, { min: 300, descanso: 300, horario: 600, custoQ: 5, custoR: 1, custoC: 0.2 }); fake.impossivel = false; fake.estado = { m };
+        _orcCache = { t: Date.now(), v: fake };
+        const antes = window.__orcamentoLivreNosTestes; window.__orcamentoLivreNosTestes = false;
+        try {
+            zerarSessaoDescanso(); _somarDevido('nova'); _somarDevido('nova'); sessaoDescanso.estudoDeverMs = 6 * 60000;
+            const dv = descansoPeloDever();
+            out.descanso = [Math.round(dv.porItem / 60000), dv.restaHoje > 0];
+            out.passo = _passoAPassoDoDever(fake);
+        } finally { window.__orcamentoLivreNosTestes = antes; _orcCache = null; zerarSessaoDescanso(); }
+        out.ver = _textoInteiroDoCartao({ frente: ['Qual a tríade?'], verso: ['HAS, bradicardia'] });
+        return out;
+    }""")
+    print("      59:", {k: v for k, v in r.items() if k != "passo"})
+    assert r["reserva"][0] == r["reserva"][2] == 10 and r["reserva"][1] == 10 and r["reserva"][3] == 0, f"refação já reservada não soma tempo: {r['reserva']}"
+    assert r["sim"][0] == 2000, f"seguindo o dever, a meta fecha na data: {r['sim']}"
+    assert r["sim"][1] <= 100, f"o dever nunca passa do horário do dia: {r['sim']}"
+    assert r["descanso"] == [14, True], f"descanso por item: {r['descanso']}"
+    assert "passo a passo" in r["passo"] and "Questões novas" in r["passo"] and "Limite de cartões" in r["passo"], "faltou o passo a passo"
+    assert "Frente:" in r["ver"] and "Verso:" in r["ver"] and "bradicardia" in r["ver"], f"texto do cartão: {r['ver']}"
 
 
 def main():

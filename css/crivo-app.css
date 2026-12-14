@@ -1818,3 +1818,8 @@ html.tema-escuro .orc-selo { background: rgba(245,158,11,.16); color: #ffd98a; }
 html.tema-escuro .painel-dever { background: rgba(109,140,255,.14); }
 html.tema-escuro .painel-dever-ok, html.tema-escuro .aviso-meta.aviso-meta-ok { background: rgba(22,163,74,.16); color: #a7f3c0; }
 html.tema-escuro .painel-aviso-cart { background: rgba(245,158,11,.14); color: #ffd98a; }
+
+/* ===== atualização 59: dever passo a passo, cartões parecidos (ver e situação), descanso pelo dever ===== */
+.orc-h4 { font-size: .95rem; margin: .8rem 0 .3rem; }
+.orc-passo-t { margin: .55rem 0 .15rem; font-size: .9rem; }
+.orc-passos { margin: 0 0 .3rem 1.2rem; padding: 0; font-size: .85rem; line-height: 1.5; }

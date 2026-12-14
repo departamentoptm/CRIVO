@@ -19,12 +19,12 @@
    Registro em progress.descansos (vai para o Drive): o descanso é dividido entre cartões e questões pelo tempo
    de estudo de cada um desde o descanso anterior. No simulado não há descanso.
    ============================================================ */
-const DESCANSO_PADRAO = { modo: 'proporcional', minimoMin: 5, cartoes: 25, questoes: 15, tempoMin: 25, acumular: false, som: true };
+const DESCANSO_PADRAO = { modo: 'dever', minimoMin: 5, cartoes: 25, questoes: 15, tempoMin: 25, acumular: false, som: true };
 const CHAVE_DESCANSO_ATIVO = 'crivo_descanso_ativo';
 
 function cfgDescanso() {
     const c = Object.assign({}, DESCANSO_PADRAO, uiPrefs.descanso || {});
-    if (!['proporcional', 'meta', 'tempo'].includes(c.modo)) c.modo = 'proporcional';
+    if (!['dever', 'proporcional', 'meta', 'tempo'].includes(c.modo)) c.modo = 'dever';
     const num = (v, p, mi, ma) => (Number.isFinite(+v) && +v >= mi && +v <= ma ? +v : p);
     c.minimoMin = num(c.minimoMin, 5, 0.5, 240); c.cartoes = Math.round(num(c.cartoes, 25, 1, 9999));
     c.questoes = Math.round(num(c.questoes, 15, 1, 9999)); c.tempoMin = num(c.tempoMin, 25, 1, 600);
@@ -37,8 +37,8 @@ function salvarCfgDescanso(parcial) {
 }
 
 /* ---------- contagem da sessão ---------- */
-const sessaoDescanso = { cartoes: 0, questoes: 0, estudoMs: 0, msCartoes: 0, msQuestoes: 0, limiar: 1, divida: 0 };
-function zerarSessaoDescanso() { Object.assign(sessaoDescanso, { cartoes: 0, questoes: 0, estudoMs: 0, msCartoes: 0, msQuestoes: 0, limiar: 1, divida: 0 }); }
+const sessaoDescanso = { cartoes: 0, questoes: 0, estudoMs: 0, msCartoes: 0, msQuestoes: 0, limiar: 1, divida: 0, devidoMs: 0, estudoDeverMs: 0, recusadoMs: 0 };
+function zerarSessaoDescanso() { Object.assign(sessaoDescanso, { cartoes: 0, questoes: 0, estudoMs: 0, msCartoes: 0, msQuestoes: 0, limiar: 1, divida: 0, devidoMs: 0, estudoDeverMs: 0, recusadoMs: 0 }); }
 const unidadesProporcionais = (c = cfgDescanso()) => sessaoDescanso.cartoes / c.cartoes + sessaoDescanso.questoes / c.questoes;
 function descansoAtivoAgora() { return !!(_descanso.pergunta || _descanso.ativo); }
 const _emSimulado = () => typeof modoSimulado !== 'undefined' && !!modoSimulado;
@@ -50,7 +50,7 @@ setInterval(() => {
     if (_relogioVisto == null) { _relogioVisto = r; return; }
     const dt = Math.max(0, r - _relogioVisto); _relogioVisto = r;
     if (!dt || descansoAtivoAgora() || _emSimulado()) return;
-    sessaoDescanso.estudoMs += dt;
+    sessaoDescanso.estudoMs += dt; sessaoDescanso.estudoDeverMs += dt;
     if (!cartoesScreen.classList.contains('hidden')) sessaoDescanso.msCartoes += dt; else sessaoDescanso.msQuestoes += dt;
     if (cfgDescanso().modo === 'tempo') verificarDescanso('tempo');
     atualizarPainelDescanso();
@@ -68,13 +68,18 @@ const _avaliarCartaoDescanso = avaliarCartao;
 avaliarCartao = function () {
     const emSessao = typeof cartEmSessao !== 'undefined' && cartEmSessao && cartFila && cartFila.length;
     const r = _avaliarCartaoDescanso.apply(this, arguments);
-    if (emSessao) { sessaoDescanso.cartoes++; verificarDescanso('cartoes'); atualizarPainelDescanso(); }
+    if (emSessao) { sessaoDescanso.cartoes++; _somarDevido('cartao'); verificarDescanso('cartoes'); atualizarPainelDescanso(); }
     return r;
 };
 /* questões: cada confirmação conta; a pergunta aparece ao ir para outra questão */
 window.addEventListener('message', ev => {
     if (!ev.data || ev.data.type !== 'QUESTION_ANSWERED' || ev.source !== questionFrame.contentWindow || _emSimulado()) return;
     sessaoDescanso.questoes++; atualizarPainelDescanso();
+    const k = `${currentExam}|${currentYear}|${(questoes[questaoAtualIndex] || {}).num}`;
+    setTimeout(() => {                                    /* 59: questão nova ou refação, pelo registro */
+        const n = (progress && progress.registro || []).filter(e => e && e.acao === 'confirmou' && `${e.prova}|${e.ano}|${e.questao}` === k).length;
+        _somarDevido(n > 1 ? 'refacao' : 'nova');
+    }, 300);
 });
 const _carregarQuestaoDescanso = carregarQuestao;
 carregarQuestao = async function (index) {
@@ -96,7 +101,16 @@ showScreen = function (s) {
 function verificarDescanso(motivo) {
     if (descansoAtivoAgora() || _emSimulado() || !currentRA || window.__descansoLivreNosTestes) return;   /* só os testes automáticos antigos ligam isto */
     const c = cfgDescanso(), min = c.minimoMin * 60000;
-    if (c.modo === 'proporcional') {
+    if (c.modo === 'dever') {
+        if (motivo === 'tempo') return;
+        const dv = descansoPeloDever();
+        if (dv) {
+            if (dv.oferta >= min && dv.oferta >= sessaoDescanso.recusadoMs + min)
+                perguntarDescanso({ ms: dv.oferta, motivo: 'dever', texto: dv.texto });
+            return;
+        }
+    }
+    if (c.modo === 'proporcional' || c.modo === 'dever') {
         if (motivo === 'tempo') return;
         const u = unidadesProporcionais(c);
         if (u >= sessaoDescanso.limiar) perguntarDescanso({ ms: Math.round(u * min), motivo: 'proporcional', texto: `Você fez ${_plural(sessaoDescanso.cartoes, 'cartão', 'cartões')} e ${_plural(sessaoDescanso.questoes, 'questão', 'questões')} nesta sessão.` });
@@ -170,7 +184,8 @@ function _cliqueVeu(e) {
 function recusarDescanso() {
     const p = _descanso.pergunta, c = cfgDescanso();
     _descanso.pergunta = null;
-    if (c.modo === 'proporcional') sessaoDescanso.limiar = Math.floor(unidadesProporcionais(c)) + 1;
+    if (c.modo === 'dever' && p && p.motivo === 'dever') sessaoDescanso.recusadoMs = p.ms;   /* 59: só pergunta de novo quando o descanso crescer mais um tempo mínimo */
+    else if (c.modo === 'proporcional' || c.modo === 'dever') sessaoDescanso.limiar = Math.floor(unidadesProporcionais(c)) + 1;
     else if (c.acumular && p) sessaoDescanso.divida = p.ms;
     _veu().hidden = true; document.body.classList.remove('com-descanso');
     _retomarEstudo();
@@ -281,8 +296,11 @@ function encerrarDescanso() {
     _descanso.ativo = null; _faseDesenhada = '';
     /* depois de descansar, a contagem do modo recomeça */
     const c = cfgDescanso();
-    if (c.modo === 'proporcional') { sessaoDescanso.cartoes = 0; sessaoDescanso.questoes = 0; sessaoDescanso.limiar = 1; }
+    if (c.modo === 'proporcional' || c.modo === 'dever') { sessaoDescanso.cartoes = 0; sessaoDescanso.questoes = 0; sessaoDescanso.limiar = 1; }
     if (c.modo === 'tempo') sessaoDescanso.estudoMs = 0;
+    /* 59: o descanso por item recomeça; o que foi além do que as tarefas renderam fica como dívida */
+    const usado = Date.now() - a.inicio, porItem = Math.max(0, sessaoDescanso.devidoMs * (1 + (_razaoDoDever() || 0)) - sessaoDescanso.estudoDeverMs);
+    sessaoDescanso.devidoMs = 0; sessaoDescanso.estudoDeverMs = Math.max(0, usado - porItem); sessaoDescanso.recusadoMs = 0;
     sessaoDescanso.divida = 0; sessaoDescanso.msCartoes = 0; sessaoDescanso.msQuestoes = 0;
     _veu().hidden = true; document.body.classList.remove('com-descanso');
     _retomarEstudo();
@@ -305,8 +323,44 @@ showHome = function () { const r = _showHomeDescanso.apply(this, arguments); rec
 /* duração do descanso manual: o proporcional ao que já foi feito (no mínimo 1 min); nos outros modos, o tempo mínimo */
 function duracaoDescansoManual() {
     const c = cfgDescanso();
+    if (c.modo === 'dever') { const dv = descansoPeloDever(); if (dv && dv.oferta >= 60000) return dv.oferta; if (!dv) return Math.max(60000, Math.round(unidadesProporcionais(c) * c.minimoMin * 60000)); }
     if (c.modo === 'proporcional') return Math.max(60000, Math.round(unidadesProporcionais(c) * c.minimoMin * 60000));
     return Math.round(c.minimoMin * 60000) + sessaoDescanso.divida;
+}
+
+/* ---------- 59: descanso pelo dever ----------
+   Por item: cada tarefa feita rende (tempo dela no dever) × (1 + descanso de hoje ÷ dever de hoje), menos o estudo
+   que você gastou desde o último descanso (terminar mais rápido rende mais; mais devagar, menos).
+   Por hora: o quanto você está adiantado no dever desta hora (o aviso por hora). Oferece o maior dos dois,
+   sem passar do descanso que resta hoje nem do fim do horário de hoje. Meta que não cabe: sem descanso por item. */
+const _numDesc = x => (Math.round(x * 10) / 10).toLocaleString('pt-BR');
+function _deverDeHojeDesc() {
+    if (!progress || typeof orcamentoAtual !== 'function') return null;
+    const o = orcamentoAtual();
+    return o && o.calculavel && o.dever && o.dever.horario && o.dever.min > 0 ? o : null;
+}
+function _razaoDoDever() { const o = _deverDeHojeDesc(); return o ? (o.impossivel ? 0 : o.dever.descanso / o.dever.min) : null; }
+function _somarDevido(tipo) {
+    const o = _deverDeHojeDesc();
+    if (!o) return;
+    const d = o.dever, min = tipo === 'cartao' ? (d.custoC != null ? d.custoC : (o.estado.m.tc.v || 0) / 60) : tipo === 'refacao' ? (d.custoR != null ? d.custoR : (o.estado.m.tr.v || 0)) : (d.custoQ != null ? d.custoQ : o.custoQ || 0);
+    sessaoDescanso.devidoMs += min * 60000;
+}
+function descansoPeloDever() {
+    const o = _deverDeHojeDesc();
+    if (!o) return null;
+    const d = o.dever, hoje = isoDoDia(Date.now()), agora = new Date();
+    const usadoHoje = (Array.isArray(progress.descansos) ? progress.descansos : []).filter(x => x && x.inicio && isoDoDia(+new Date(x.inicio)) === hoje).reduce((t, x) => t + (+x.ms || 0), 0);
+    const restaHoje = Math.max(0, d.descanso * 60000 - usadoHoje);
+    const pl = planoAtivo(), agoraMin = agora.getHours() * 60 + agora.getMinutes();
+    const fimHorario = typeof _horarioAte === 'function' && pl ? (_horarioAte(pl, agora, 24 * 60) - _horarioAte(pl, agora, agoraMin)) * 60000 : restaHoje;
+    const sd = typeof situacaoDoDeverAgora === 'function' ? situacaoDoDeverAgora(agora) : null;
+    const cumprido = !!(sd && sd.cumprido);
+    const porItem = o.impossivel ? 0 : Math.max(0, Math.round(sessaoDescanso.devidoMs * (1 + d.descanso / d.min) - sessaoDescanso.estudoDeverMs));
+    const porHora = sd && sd.adiantado ? sd.adiantado * 60000 : 0;
+    const oferta = cumprido ? 0 : Math.max(0, Math.min(Math.max(porItem, porHora), restaHoje, fimHorario));
+    const texto = porItem >= porHora ? 'Pelo dever: o descanso que as tarefas desta sessão renderam.' : `Pelo dever: você está ${fmtDur(porHora)} adiantado nesta hora.`;
+    return { porItem, porHora, restaHoje, oferta, cumprido, texto };
 }
 
 /* ---------- botões e painel de configuração ---------- */
@@ -357,7 +411,8 @@ function desenharPainelDescanso() {
     const n = (campo, w) => `<input type="number" data-campo="${campo}" value="${c[campo]}" min="${campo === 'minimoMin' ? 0.5 : 1}" step="${campo === 'minimoMin' ? 0.5 : 1}" style="width:${w || 58}px" inputmode="decimal">`;
     p.innerHTML = '<h3>🛌 Descanso</h3><button type="button" class="descanso-bt descanso-sim" id="descansoAgoraBtn">Descansar agora</button>'
         + '<div class="descanso-sub">Modo (um de cada vez)</div>'
-        + r('proporcional', 'Proporcional <small>(padrão)</small>', `Descanso = (cartões ÷ ${c.cartoes} + questões ÷ ${c.questoes}) × ${fmtMin(c.minimoMin)}. Pergunta ao chegar em 1×.`)
+        + r('dever', 'Pelo dever <small>(padrão)</small>', `Por item: cada tarefa rende a parte dela do descanso de hoje${_razaoDoDever() != null ? ` (${_numDesc(_razaoDoDever())} min por minuto de dever)` : ''}, mais o que você economizar. Por hora: o quanto você está adiantado no dever. Oferece o maior, a partir de ${fmtMin(c.minimoMin)}. Sem dever (sem plano ou dia sem horário), funciona como o proporcional.`)
+        + r('proporcional', 'Proporcional', `Descanso = (cartões ÷ ${c.cartoes} + questões ÷ ${c.questoes}) × ${fmtMin(c.minimoMin)}. Pergunta ao chegar em 1×.`)
         + r('meta', 'Por meta', `Ao completar ${_plural(c.cartoes, 'cartão', 'cartões')} ou ${_plural(c.questoes, 'questão', 'questões')} (cada meta conta sozinha): ${fmtMin(c.minimoMin)}.`)
         + r('tempo', 'Por tempo', `A cada ${n('tempoMin', 54)} min de estudo: ${fmtMin(c.minimoMin)}.`)
         + `<hr><label>Tempo mínimo ${n('minimoMin')} min</label><label class="descanso-equiv">equivale a ${n('cartoes')} cartões ou ${n('questoes')} questões</label>`
@@ -370,7 +425,11 @@ function atualizarPainelDescanso() {
     const s = document.getElementById('descansoStatus');
     if (!s || document.getElementById('descansoPainel').hidden) return;
     const c = cfgDescanso(), base = `Nesta sessão: ${_plural(sessaoDescanso.cartoes, 'cartão', 'cartões')} e ${_plural(sessaoDescanso.questoes, 'questão', 'questões')}`;
-    s.textContent = c.modo === 'proporcional' ? `${base} (${unidadesProporcionais(c).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} de ${sessaoDescanso.limiar}).`
+    if (c.modo === 'dever') {
+        const dv = descansoPeloDever();
+        if (dv) { s.textContent = dv.cumprido ? 'Dever de hoje cumprido: o resto do horário é descanso livre.' : `Descanso disponível agora: por item ${fmtDur(dv.porItem)} · por hora ${fmtDur(dv.porHora)} · resta hoje ${fmtDur(dv.restaHoje)}.`; return; }
+    }
+    s.textContent = c.modo === 'proporcional' || c.modo === 'dever' ? `${base} (${unidadesProporcionais(c).toLocaleString('pt-BR', { maximumFractionDigits: 2 })} de ${sessaoDescanso.limiar}).`
         : c.modo === 'tempo' ? `Estudo desde a última pergunta: ${fmtDur(sessaoDescanso.estudoMs)} de ${c.tempoMin} min.` : `${base} (metas: ${c.cartoes} e ${c.questoes}).`;
     if (sessaoDescanso.divida) s.textContent += ` Descanso acumulado: ${fmtDur(sessaoDescanso.divida)}.`;
 }

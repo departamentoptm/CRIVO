@@ -31,8 +31,22 @@ const _rotuloCurto = c => {
 };
 function _situacaoTexto(id, c) {
     const s = situacaoNoOrcamento(id, c);
-    return s === 'guardado' ? 'guardado' : s === 'excesso' ? 'guardado (além do limite)' : 'na revisão';
+    if (s === 'guardado') return 'guardado (fora da revisão até você errar a questão dele)';
+    if (s === 'excesso') return 'guardado (além do limite da questão dele)';
+    if (s === 'invertido') return 'suspenso (cartão invertido desligado)';
+    /* 59: quando ele aparece na revisão */
+    const e = typeof estadoCartao === 'function' ? estadoCartao(c) : null, prox = e && e.proxima;
+    if (!prox) return 'na revisão · ainda não revisado (entra na próxima revisão)';
+    const dias = Math.round((new Date(prox).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000);
+    return dias <= 0 ? `na revisão · ${dias < 0 ? 'atrasado, ' : ''}vence hoje` : `na revisão · vence em ${dias === 1 ? '1 dia' : dias + ' dias'}`;
 }
+/* 59: o texto inteiro do cartão (frente e verso), para o botão "Ver" */
+function _textoInteiroDoCartao(c) {
+    const lin = a => (a || []).map(x => escapeHtml(String(x))).join('<br>');
+    return `<b>Frente:</b> ${lin(c.frente) || '—'}<br><b>Verso:</b> ${lin(c.verso) || (c.tipo === 'cloze' ? '(lacuna)' : '—')}`;
+}
+const _CAIXA_VER = 'display:none;background:#f4f6fb;border-radius:8px;padding:7px 9px;margin:6px 0 0;font-size:13px;line-height:1.45;color:#1f2533';
+const _BOTAO_VER = 'border:1.5px solid #c9d2ea;background:#fff;color:#2b3f9a;border-radius:8px;padding:2px 9px;font-weight:700;cursor:pointer;font-size:12px;margin-left:6px';
 
 /* os seus cartões do mesmo tema da questão (sem os desta questão), os mais parecidos primeiro */
 function cartoesParecidosDaQuestao(prova, ano, questao, texto, max) {
@@ -92,9 +106,17 @@ function desenharCartoesParecidos() {
         + cinza(`${p.total} ${p.total === 1 ? 'cartão' : 'cartões'} neste tema · ${p.lista.length === p.total ? 'todos' : `os ${p.lista.length} mais parecidos com esta questão`}. Revise-os em vez de criar outros.`)
         + p.lista.map((o, i) => `<label style="display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #eef0f6;cursor:pointer">`
             + `<input type="checkbox" data-id="${escapeHtml(o.x.id)}" ${i < 2 && o.comum > 0 ? 'checked' : ''} style="width:18px;height:18px;margin:1px 0 0;flex-shrink:0">`
-            + `<span>${escapeHtml(_rotuloCurto(o.x.c))}<br>${cinza(`${escapeHtml(o.x.c.prova)} ${escapeHtml(o.x.c.ano)} · Q${escapeHtml(o.x.c.questao)} · ${_situacaoTexto(o.x.id, o.x.c)}`)}</span></label>`).join('')
+            + `<span style="flex:1">${escapeHtml(_rotuloCurto(o.x.c))}<button type="button" data-ver="${i}" style="${_BOTAO_VER}" aria-expanded="false">Ver</button><br>${cinza(`${escapeHtml(o.x.c.prova)} ${escapeHtml(o.x.c.ano)} · Q${escapeHtml(o.x.c.questao)} · ${_situacaoTexto(o.x.id, o.x.c)}`)}`
+            + `<div data-texto="${i}" style="${_CAIXA_VER}">${_textoInteiroDoCartao(o.x.c)}</div></span></label>`).join('')
         + '<button type="button" id="crivoRevisarParecidos" style="margin-top:6px;border:0;background:#16a34a;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer">Revisar hoje</button>'
-        + ' <span id="crivoParecidosMsg" style="color:#14532d;font-size:12.5px"></span>';
+        + ' <span id="crivoParecidosMsg" style="color:#14532d;font-size:12.5px"></span><br>'
+        + cinza('"Revisar hoje" põe os marcados no início de Cartões › Hoje, além do dever de hoje (mesmo os guardados ou que vencem depois). A agenda de cada um só muda quando você responder.');
+    if (!el._verLigado) el._verLigado = true, el.addEventListener('click', ev => {
+        const v = ev.target.closest('button[data-ver]'); if (!v) return;
+        ev.preventDefault(); ev.stopPropagation();
+        const cx = el.querySelector(`[data-texto="${v.dataset.ver}"]`), abre = cx.style.display === 'none';
+        cx.style.display = abre ? 'block' : 'none'; v.textContent = abre ? 'Fechar' : 'Ver'; v.setAttribute('aria-expanded', String(abre));
+    });
     const btn = el.querySelector('#crivoRevisarParecidos');
     const contar = () => { const n = el.querySelectorAll('input[type=checkbox]:checked').length; btn.textContent = n ? `Revisar hoje (${n})` : 'Revisar hoje'; };
     el.addEventListener('change', contar); contar();
@@ -103,7 +125,7 @@ function desenharCartoesParecidos() {
         const ids = [...el.querySelectorAll('input[type=checkbox]:checked')].map(i => i.dataset.id);
         if (!ids.length) { el.querySelector('#crivoParecidosMsg').textContent = 'Marque pelo menos um cartão.'; return; }
         revisarHoje(ids);
-        el.querySelector('#crivoParecidosMsg').textContent = `✓ ${ids.length === 1 ? 'Entrou' : 'Entraram'} na revisão de hoje.`;
+        el.querySelector('#crivoParecidosMsg').textContent = `✓ ${ids.length === 1 ? 'Está' : 'Estão'} em Cartões › Hoje, no início da fila.`;
         try { atualizarContagemCartoes(); } catch {}
     });
 }
@@ -126,14 +148,16 @@ abrirEditorGrifo = function (spanEl) {
         const desenhar = () => {
             const b = 'border:1.5px solid #e9c46a;background:#fff;color:#7a4a00;border-radius:8px;padding:4px 9px;font-weight:700;cursor:pointer;margin:5px 6px 0 0;';
             div.innerHTML = h.parecido
-                ? '<b>Fica só como marcação.</b> O cartão parecido entrou na sua revisão de hoje.<br>'
+                ? '<b>Fica só como marcação.</b> O cartão parecido está em Cartões › Hoje, no início da fila (além do dever).<br>'
                     + `<button type="button" data-p="criar" style="${b}">Criar mesmo assim</button>`
-                : `<b>Parecido com um cartão seu:</b><br>"${escapeHtml(_rotuloCurto(x.c))}"<br><span style="opacity:.8">${escapeHtml(x.c.prova)} ${escapeHtml(x.c.ano)} · Q${escapeHtml(x.c.questao)} · ${_situacaoTexto(x.id, x.c)}</span><br>`
-                    + `<button type="button" data-p="revisar" style="${b}">Revisar hoje</button><button type="button" data-p="criar" style="${b}">Criar mesmo assim</button>`;
+                : `<b>Parecido com um cartão seu:</b><br>"${escapeHtml(_rotuloCurto(x.c))}"<button type="button" data-p="ver" style="${_BOTAO_VER}">Ver</button><br><span style="opacity:.8">${escapeHtml(x.c.prova)} ${escapeHtml(x.c.ano)} · Q${escapeHtml(x.c.questao)} · ${_situacaoTexto(x.id, x.c)}</span>`
+                    + `<div data-p-texto style="${_CAIXA_VER}">${_textoInteiroDoCartao(x.c)}</div>`
+                    + `<button type="button" data-p="revisar" style="${b}">Revisar hoje em vez de criar</button><button type="button" data-p="criar" style="${b}">Criar mesmo assim</button>`;
         };
         div.addEventListener('click', ev => {
             const a = ev.target.closest('button[data-p]'); if (!a) return;
             ev.stopPropagation();
+            if (a.dataset.p === 'ver') { const cx = div.querySelector('[data-p-texto]'), abre = cx.style.display === 'none'; cx.style.display = abre ? 'block' : 'none'; a.textContent = abre ? 'Fechar' : 'Ver'; return; }
             if (a.dataset.p === 'revisar') { revisarHoje([x.id]); h.parecido = x.id; h.semCartao = true; gravar(); desenhar(); try { desenharBarraDoOrcamento(); } catch {} }
             else { h.parecidoOk = true; delete h.parecido; delete h.semCartao; gravar(); div.remove(); relado(); }
         });
@@ -238,9 +262,7 @@ function desenharPainelDaMeta() {
     }
     /* 58: meta, esperado e dever */
     const d = o.dever, hm = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(Math.round(m % 60)).padStart(2, '0') + ' min' : ''}` : `${Math.round(m)} min`);
-    const refeitas = Math.max(0, (progress.registro || []).filter(ev => ev && ev.acao === 'confirmou' && isoDoDia(+new Date(ev.data)) === o.hoje).length - feitas);
-    const ini = +new Date(new Date().setHours(0, 0, 0, 0));
-    const cartHoje = Object.values(progress.cartoes || {}).reduce((t, x) => t + ((x && x.revisoes) || []).filter(r => +new Date(r.data) >= ini).length, 0);
+    const f0 = feitosDoDiaNoDever(o.hoje), refeitas = f0.refeitas, cartHoje = f0.cartoes;
     const lin = (rot, val) => `<div class="painel-meta-lin"><span>${rot}</span><b>${val}</b></div>`;
     let dev = '';
     if (d && d.horario) {
@@ -250,15 +272,14 @@ function desenharPainelDaMeta() {
             + lin('Tempo de estudo', hm(d.min)) + lin('Descanso disponível', hm(d.descanso))
             + `<small class="desemp-nota">Máximo de hoje, se todo o horário virar estudo: ${_plural(d.maximo, 'questão', 'questões')}.${o.impossivel ? ' A meta não cabe nem com todo o horário: o dever é o máximo.' : ''}</small></div>`;
     } else if (d) dev = '<div class="painel-dever">Hoje não há horário de estudo no seu plano.</div>';
-    /* avisos de cartões: mais do que o ritmo real comporta, ou mais do que deveria */
+    /* aviso de cartões: mais do que o dever (59: sem o aviso do ritmo real) */
     let avCart = '';
     {
         const ini7 = Date.now() - 7 * 86400000, nums = new Set(), qErr = new Set();
         for (const x of Object.values(progress.cartoes || {})) if (x && x.dir !== 'vf' && +new Date(x.criado || 0) >= ini7) nums.add(`${x.prova}|${x.ano}|${x.questao}|${x.numero}`);
         for (const ev of progress.registro || []) if (ev && ev.acao === 'confirmou' && +new Date(ev.data) >= ini7 && ev.opcao !== ev.correta) qErr.add(`${ev.prova}|${ev.ano}|${ev.questao}`);
-        const real = o.limites.real * qErr.size * o.porNumero, cap = o.limites.erro * qErr.size * o.porNumero;
-        if (nums.size > cap) avCart = `🃏 Nos últimos 7 dias você criou ${nums.size} cartões: <b>mais do que deveria</b> (cabem ${cap} se você cumprir o dever). Eles tiram tempo das questões da meta.`;
-        else if (nums.size > real) avCart = `🃏 Nos últimos 7 dias você criou ${nums.size} cartões; <b>no seu ritmo real cabem ${real}</b>. Os outros só cabem se você cumprir o dever todos os dias.`;
+        const cap = o.limites.erro * qErr.size * o.porNumero;
+        if (nums.size > cap) avCart = `🃏 Nos últimos 7 dias você criou ${nums.size} cartões: <b>mais do que o dever</b> (até ${cap} nas suas questões erradas). Eles tiram tempo das questões da meta.`;
     }
     el.innerHTML = `<div class="painel-meta-topo">${seloDeConfianca(o)}${minimizar}</div>`
         + `<div class="painel-meta-tres"><div class="painel-meta-k"><span>Meta</span><b>${est.meta.toLocaleString('pt-BR')}</b></div>`

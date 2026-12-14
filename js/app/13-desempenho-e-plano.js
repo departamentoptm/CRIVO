@@ -594,7 +594,7 @@ function calcularPlano(pl) {
             etapas.cartoes = { total: cartoes.length, n, ids: cartoes.slice(0, n).map(x => x.id), min: n * segC / 60 };
             livre -= etapas.cartoes.min;
         } else if (et === 'revisoes') {
-            const minR = _orc && _orc.estado.m.tr.v != null ? _orc.estado.m.tr.v : minQ;   /* 57: refazer usa o seu tempo de refazer */
+            const minR = dev && dev.custoR != null ? dev.custoR : _orc && _orc.estado.m.tr.v != null ? _orc.estado.m.tr.v : minQ;   /* 57: refazer usa o seu tempo de refazer (59: sem repetir o tempo já guardado) */
             const nR = dev ? Math.max(0, Math.min(revQ, dev.refazer - Math.max(0, refeitasHoje))) : revQ;
             etapas.revisoes = { n: nR, min: nR * minR, deHoje: dev ? dev.refazer : null };
             livre = Math.max(0, livre - etapas.revisoes.min);
@@ -605,7 +605,7 @@ function calcularPlano(pl) {
             else if (idx < ordem.length - 1) n = Math.min(n, Math.ceil(ritmo));
             if (limite) n = Math.min(n, limite);
             const rest = Math.max(0, n - feitasHoje);
-            etapas.novas = { n, feitas: Math.min(feitasHoje, n), rest, min: rest * minQ };
+            etapas.novas = { n, feitas: Math.min(feitasHoje, n), rest, min: rest * (dev && dev.custoQ ? dev.custoQ : minQ) };   /* 59: no dever, já com o tempo de refazer os erros */
             livre -= etapas.novas.min;
         }
     });
@@ -614,7 +614,7 @@ function calcularPlano(pl) {
     if (dev && !etapas.novas.rest && !(etapas.revisoes && etapas.revisoes.n) && !(etapas.cartoes && etapas.cartoes.n)) {
         deverCumprido = true;
         const fr = typeof fracaoDoDiaNoPlano === 'function' ? fracaoDoDiaNoPlano(pl) : null;
-        if (fr && !fr.depoisDoFim) extra = Math.max(0, Math.floor(minDia * (1 - fr.fracao) / minQ));
+        if (fr && !fr.depoisDoFim) extra = Math.max(0, Math.floor(minDia * (1 - fr.fracao) / (dev.custoQ || minQ)));
     }
     /* as questões novas que faltam hoje, divididas pelo ranking (depois as outras bancas) */
     const rest = minDia ? (deverCumprido ? extra : etapas.novas.rest) : 0;
@@ -932,7 +932,7 @@ function atualizarMetaDoPlano() {
         document.getElementById('metaPlanoHoje').innerHTML = p.dias >= 0
             ? `📅 Faltam <b>${_plural(p.dias, 'dia', 'dias')}</b> para a ${escapeHtml(p.banca)} (${_dataCurtaPlano(p.data)})` : `📅 A data da ${escapeHtml(p.banca)} já passou: atualize o plano`;
         const feitos = _feitosHoje(), restam = c.etapas.cartoes.n + c.revQ + c.etapas.novas.rest, total = feitos + restam;
-        document.getElementById('planoHomeTexto').textContent = total ? `Hoje: ${Math.min(feitos, total)} de ${total} itens do plano${!restam ? ' ✅' : ''}` : 'Hoje: nada programado';
+        document.getElementById('planoHomeTexto').textContent = total ? `Hoje: ${Math.min(feitos, total)} de ${total} itens do ${c.dever ? 'dever' : 'plano'}${!restam ? ' ✅' : ''}` : 'Hoje: nada programado';
         document.getElementById('planoHomeBarra').style.width = `${total ? Math.round(100 * Math.min(feitos, total) / total) : 0}%`;
         const nomeP = c.dever ? 'o dever de hoje' : 'o plano de hoje';
         document.getElementById('planoHomeBtn').textContent = restam ? (feitos ? `▶ Continuar ${nomeP}` : `▶ Estudar ${nomeP}`) : c.extra > 0 ? '▶ Continuar (extra)' : `✅ ${c.dever ? 'Dever' : 'Plano'} de hoje feito`;

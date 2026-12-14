@@ -56,8 +56,26 @@ function situacaoDoDeverAgora(agora) {
     s.adiantado = !s.cumprido && dentro && feito - ateAgora >= 5 ? Math.round(feito - ateAgora) : 0;
     /* compatibilidade (minutos) */
     s.feitos = feito; s.esperado = depoisDoFim ? devMin : ateFimHora; s.total = devMin; s.fracao = ateAgora / Math.max(1, devMin);
-    s.partes = { cartoes: [0, o.dever.cartoes], revisoes: [0, o.dever.refazer], novas: [o.feitasHoje || 0, o.dever.novas] };
+    const f = feitosDoDiaNoDever(hoje);
+    s.partes = { cartoes: [f.cartoes, o.dever.cartoes], revisoes: [f.refeitas, o.dever.refazer], novas: [f.novas, o.dever.novas] };
     return s;
+}
+/* 59: o que já foi feito hoje do dever (questões novas, refações e cartões; os de "Revisar hoje" ficam fora: são além do dever) */
+function feitosDoDiaNoDever(hoje) {
+    const rh = ((progress && progress.orcamento) || {}).revisarHoje || {};
+    let cartoes = 0;
+    for (const [id, x] of Object.entries(progress.cartoes || {})) {
+        const pedido = rh[id] && isoDoDia(+new Date(rh[id])) === hoje;
+        for (const r of (x && x.revisoes) || []) if (r && r.data && isoDoDia(+new Date(r.data)) === hoje && !pedido) cartoes++;
+    }
+    const vistas = new Set(); let refeitas = 0, novas = 0;
+    const confs = (progress.registro || []).filter(e => e && e.acao === 'confirmou' && e.data).sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    for (const ev of confs) {
+        const k = `${ev.prova}|${ev.ano}|${ev.questao}`;
+        if (isoDoDia(+new Date(ev.data)) === hoje) { if (vistas.has(k)) refeitas++; else novas++; }
+        vistas.add(k);
+    }
+    return { cartoes, refeitas, novas, min: Math.round((typeof estudoGravado === 'function' ? estudoGravado(hoje) : 0) / 60000) };
 }
 function situacaoDaMetaAgora(agora) {
     if (!window.__avisoMetaLivreNosTestes && progress) { const sd = situacaoDoDeverAgora(agora); if (sd) return sd; }
@@ -103,9 +121,9 @@ function _situacaoAvisoCache() {
 const _hmAviso = m => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? ' ' + String(Math.round(m % 60)).padStart(2, '0') : ''}` : `${Math.round(m)} min`);
 function _textoAviso(s) {
     if (s.dever) {
-        if (s.adiantado) { const ate = new Date(Date.now() + s.adiantado * 60000).toTimeString().slice(0, 5); return `<b>Você está ${_hmAviso(s.adiantado)} adiantado:</b> pode descansar até as ${ate}.`; }
-        if (s.depoisDoFim) return `<b>Abaixo do dever de hoje:</b> ${_hmAviso(s.feito)} de ${_hmAviso(s.devMin)} de estudo. O que faltou vai para os próximos dias.`;
-        return `<b>Entre ${s.hora}h e ${s.hora + 1}h</b> você já deveria ter <b>${_hmAviso(s.ateFimHora)}</b> de estudo hoje; você tem ${_hmAviso(s.feito)}.`;
+        if (s.adiantado) { const ate = new Date(Date.now() + s.adiantado * 60000).toTimeString().slice(0, 5); return `<b>Dever em dia:</b> ${_hmAviso(s.adiantado)} adiantado - pode descansar até as ${ate}.`; }
+        if (s.depoisDoFim) return `<b>Dever de hoje:</b> ${_hmAviso(s.feito)} de ${_hmAviso(s.devMin)} de estudo. O que faltou vai para os próximos dias.`;
+        return `<b>Dever até as ${s.hora + 1}h:</b> ${_hmAviso(s.ateFimHora)} de estudo · você tem ${_hmAviso(s.feito)}.`;
     }
     const hora = new Date().toTimeString().slice(0, 5);
     if (s.depoisDoFim) return `<b>Abaixo da meta de hoje:</b> ${_hmAviso(s.feitos)} de ${_hmAviso(s.total)} do plano feitos`;
@@ -113,7 +131,7 @@ function _textoAviso(s) {
 }
 function _dicaAviso(s) {
     const p = s.partes;
-    return `Cartões ${p.cartoes[0]}/${p.cartoes[1]} · Revisões ${p.revisoes[0]}/${p.revisoes[1]} · Questões novas ${p.novas[0]}/${p.novas[1]}`;
+    return `${s.dever ? 'Dever de hoje: ' : ''}Questões novas ${p.novas[0]}/${p.novas[1]} · Refações ${p.revisoes[0]}/${p.revisoes[1]} · Cartões ${p.cartoes[0]}/${p.cartoes[1]}`;
 }
 function _chaveDoAviso(onde) { return _chaveDoAvisoBase(onde) + '|' + new Date().getHours(); }
 function _chaveDoAvisoBase(onde) {
