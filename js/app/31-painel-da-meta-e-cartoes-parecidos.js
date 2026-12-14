@@ -110,7 +110,7 @@ function desenharCartoesParecidos() {
             + `<div data-texto="${i}" style="${_CAIXA_VER}">${_textoInteiroDoCartao(o.x.c)}</div></span></label>`).join('')
         + '<button type="button" id="crivoRevisarParecidos" style="margin-top:6px;border:0;background:#16a34a;color:#fff;border-radius:9px;padding:7px 12px;font-weight:700;cursor:pointer">Revisar hoje</button>'
         + ' <span id="crivoParecidosMsg" style="color:#14532d;font-size:12.5px"></span><br>'
-        + cinza('"Revisar hoje" põe os marcados no início de Cartões › Hoje, além do dever de hoje (mesmo os guardados ou que vencem depois). A agenda de cada um só muda quando você responder.');
+        + cinza('"Revisar hoje" põe os marcados no início de Cartões › Hoje depois que o dever de hoje for cumprido (mesmo os guardados ou que vencem depois). A agenda de cada um só muda quando você responder.');
     if (!el._verLigado) el._verLigado = true, el.addEventListener('click', ev => {
         const v = ev.target.closest('button[data-ver]'); if (!v) return;
         ev.preventDefault(); ev.stopPropagation();
@@ -125,7 +125,7 @@ function desenharCartoesParecidos() {
         const ids = [...el.querySelectorAll('input[type=checkbox]:checked')].map(i => i.dataset.id);
         if (!ids.length) { el.querySelector('#crivoParecidosMsg').textContent = 'Marque pelo menos um cartão.'; return; }
         revisarHoje(ids);
-        el.querySelector('#crivoParecidosMsg').textContent = `✓ ${ids.length === 1 ? 'Está' : 'Estão'} em Cartões › Hoje, no início da fila.`;
+        el.querySelector('#crivoParecidosMsg').textContent = `✓ ${ids.length === 1 ? 'Entra' : 'Entram'} em Cartões › Hoje, no início da fila, quando o dever de hoje for cumprido.`;
         try { atualizarContagemCartoes(); } catch {}
     });
 }
@@ -148,7 +148,7 @@ abrirEditorGrifo = function (spanEl) {
         const desenhar = () => {
             const b = 'border:1.5px solid #e9c46a;background:#fff;color:#7a4a00;border-radius:8px;padding:4px 9px;font-weight:700;cursor:pointer;margin:5px 6px 0 0;';
             div.innerHTML = h.parecido
-                ? '<b>Fica só como marcação.</b> O cartão parecido está em Cartões › Hoje, no início da fila (além do dever).<br>'
+                ? '<b>Fica só como marcação.</b> O cartão parecido entra em Cartões › Hoje, no início da fila, quando o dever de hoje for cumprido.<br>'
                     + `<button type="button" data-p="criar" style="${b}">Criar mesmo assim</button>`
                 : `<b>Parecido com um cartão seu:</b><br>"${escapeHtml(_rotuloCurto(x.c))}"<button type="button" data-p="ver" style="${_BOTAO_VER}">Ver</button><br><span style="opacity:.8">${escapeHtml(x.c.prova)} ${escapeHtml(x.c.ano)} · Q${escapeHtml(x.c.questao)} · ${_situacaoTexto(x.id, x.c)}</span>`
                     + `<div data-p-texto style="${_CAIXA_VER}">${_textoInteiroDoCartao(x.c)}</div>`

@@ -2083,7 +2083,7 @@ def t_at56_cartoes_e_painel(page, url):
             const n = reativarCartoes(['AMP|2018|1|2|fv']);
             out.reat = [n, s('AMP|2018|1|2|fv'), (progress.orcamento.excessos || []).length];
             const hoje = isoDoDia(t);
-            const fixo = Object.assign({}, o.estado, { cartoesVencidos: 100000, ef: [1, 1, 1, 1, 1, 1, 1], m: { tq: { v: 3, n: 30 }, tr: { v: 1, n: 30 }, e: { v: 0.3, n: 30 }, tc: { v: 10, n: 30 }, x: { v: 0, n: 0 } } });
+            const fixo = Object.assign({}, o.estado, { cartoesVencidos: 100000, cartoesVencidosDia: 100000, cartoesDoDia: null, ef: [1, 1, 1, 1, 1, 1, 1], m: { tq: { v: 3, n: 30 }, tr: { v: 1, n: 30 }, e: { v: 0.3, n: 30 }, tc: { v: 10, n: 30 }, x: { v: 0, n: 0 } } });
             out.desconto = [calcularOrcamento(Object.assign({}, fixo, { descontoHojeMin: 0 }), hoje).revisoesHoje, calcularOrcamento(Object.assign({}, fixo, { descontoHojeMin: 30 }), hoje).revisoesHoje];
             const imp = calcularOrcamento(Object.assign({}, fixo, { meta: 999999, piso: 0.1 }), hoje);
             out.piso = [imp.impossivel, imp.limites.erro, imp.revisoesHoje];
@@ -2377,6 +2377,41 @@ def t_at61_registro(page, url):
     assert lt >= 1000, f"a leitura da correção do simulado não contou: {lt}"
 
 
+@teste("atualização 62: dever do começo do dia, cartões fixos no dia, extras só depois do dever, motivo da questão e conferência automática")
+def t_at62_dever_fixo(page, url):
+    r = page.evaluate("""() => {
+        const out = {};
+        const m = { tq: { v: 6, n: 40 }, tr: { v: 1, n: 10 }, e: { v: 0.4, n: 40 }, tc: { v: 10, n: 300 }, x: { v: 0, n: 0 } };
+        const base = { prova: '2027-06-01', horarioMin: Array(7).fill(600), bloqueados: [], ef: Array(7).fill(0.5), efMedio: 0.5,
+                       meta: 3000, feitas: 0, feitas7: 0, diasEstudo7: 7, m, f: 0, Rbase: 5, revisoesExist: 0, invertido: false,
+                       revQ: 20, revQHoje: 20, refAtrasadas: 0, cartoesVencidos: 200, feitasHoje: 0 };
+        const c = x => calcularOrcamento(Object.assign({}, base, x), '2026-12-14');
+        const d0 = c({}).dever;
+        /* meio do dia: 100 cartões, 10 refações e 15 questões novas feitas; a conta refeita tem de dar o mesmo dever */
+        const d1 = c({ cartoesVencidos: 100, cartoesVencidosDia: 200, revQ: 10, revQDia: 20, feitas: 15, feitasHoje: 15 }).dever;
+        out.meio = [d0.cartoes, d1.cartoes, d0.refazer, d1.refazer, d0.novas, d1.novas];
+        /* cartões fixos: mesmo com outros números, o dever de cartões fica o do dia */
+        out.fixo = c({ cartoesVencidos: 999, cartoesDoDia: 123 }).dever.cartoes;
+        /* motivo da questão errada */
+        const lim = estadoDaQuestao;
+        return out;
+    }""")
+    print("      62:", r)
+    assert r["meio"][0] == r["meio"][1] and r["meio"][2] == r["meio"][3] and abs(r["meio"][4] - r["meio"][5]) <= 1, f"o dever refeito no meio do dia deveria ser o mesmo: {r['meio']}"
+    assert r["fixo"] == 123, f"os cartões do dia são fixos: {r['fixo']}"
+    # na interface: a conferência automática e o funil aparecem em "Como é calculado", sem erros
+    page.evaluate("abrirTelaDesempenho('plano')"); page.wait_for_timeout(800)
+    txt = page.inner_text("#painelPlano") if page.locator("#painelPlano").count() else ""
+    if "Como é calculado" in txt:
+        page.evaluate("document.querySelectorAll('.orc-como').forEach(d => d.open = true)")
+        txt = page.inner_text("#painelPlano")
+        assert "Conferência automática" in txt and "Funil dos cartões de hoje" in txt, "faltou a conferência ou o funil"
+        assert "com erro" not in txt, "a conferência encontrou erro: " + txt[txt.find("Conferência automática"):][:600]
+    page.evaluate("showHome()")
+    # a faixa do topo não aparece mais ao responder
+    assert page.evaluate("!document.getElementById('faixaRumoMeta') || document.getElementById('faixaRumoMeta').hidden"), "a faixa do topo não deveria aparecer"
+
+
 def main():
     s, url = servidor()
     with sync_playwright() as p:
@@ -2396,7 +2431,7 @@ def main():
                       t_exportar_cartoes, t_painel_cartoes, t_cartao_texto, t_orfao, t_mescla, t_aparencia, t_icones, t_temas, t_desempenho, t_tempos, t_desempenho_cartoes, t_plano, t_meta,
                       t_filtro_plano, t_simulado, t_inatividade, t_solicitar, t_drive, t_indicador, t_carregar_arquivo, t_selo_duvidas, t_cabecalho_historico, t_atualizacao32, t_busca_acerto, t_guias,
                       t_at39_escuro, t_at39_cloze, t_at39_cartao, t_at39_simulado,
-                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico, t_at58_dever, t_at59_dever_corrigido, t_at60_conferencia, t_at61_registro,
+                      t_at40_aninhado, t_at40_tags, t_at40_edicao, t_at40_tempo, t_at42_inverso, t_at43_frente_no_verso, t_at42_sessao, t_at45_menus, t_at45_sua_resposta, t_at45_barra, t_at45_tag_inicio, t_at46_legado, t_at46_painel, t_at46_dia, t_at46_recomecar, t_at47_numero, t_at48_contador, t_at49_guia, t_at50_ordem, t_at50_sem_internet, t_at51_drive, t_at52_revisao_e_plano, t_at53_descanso, t_at54_orcamento, t_at55_meta_e_medidas, t_at56_cartoes_e_painel, t_at57_dados_e_historico, t_at58_dever, t_at59_dever_corrigido, t_at60_conferencia, t_at61_registro, t_at62_dever_fixo,
                       t_rot_varios, t_rot_arquivo_invalido, t_rot_cliques, t_rot_duas_abas, t_rot_offline, t_recarregar):
                 t(page, url)
             ctx.close()

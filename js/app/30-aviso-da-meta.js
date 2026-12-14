@@ -75,6 +75,7 @@ function feitosDoDiaNoDever(hoje) {
         if (isoDoDia(+new Date(ev.data)) === hoje) { if (vistas.has(k)) refeitas++; else novas++; }
         vistas.add(k);
     }
+    if (hoje === isoDoDia(Date.now()) && typeof cartoesFeitosHojeNoDever === 'function') cartoes = cartoesFeitosHojeNoDever().size;   /* 62: cada cartão uma vez */
     return { cartoes, refeitas, novas, min: Math.round((typeof estudoGravado === 'function' ? estudoGravado(hoje) : 0) / 60000) };
 }
 function situacaoDaMetaAgora(agora) {

@@ -123,26 +123,34 @@ function calcularOrcamento(estado, hoje) {
        A refação de uma questão cujo tempo já foi guardado no dia em que ela foi feita não soma tempo de novo.
        Meta impossível: o máximo que cabe. Cartões que não couberem vão para amanhã; descanso = o que sobra. */
     const hHoje = hojeEstudo ? (H[_orcDow(hoje)] || 0) : 0;
+    /* 62: o dever parte sempre do começo do dia: o que já foi feito hoje volta para a conta (questões novas, refações
+       e cartões), e a lista do dia desconta o que foi feito. Assim, refazer a conta no meio do dia dá o mesmo dever.
+       Os cartões do dia são fixos (E.cartoesDoDia): calculados uma vez por dia e nunca mudam. */
+    const qrestDia = out.Qrest + (E.feitasHoje || 0);
+    const revQDia = E.revQDia != null ? E.revQDia : (E.revQ || 0);
+    const vencDia = E.cartoesVencidosDia != null ? E.cartoesVencidosDia : (E.cartoesVencidos || 0);
     /* 60: todas as refações pendentes (as de hoje e as atrasadas), até onde couberem no horário de hoje */
-    const pRes = E.revQ ? Math.min(1, (E.revQReservadas || 0) / E.revQ) : 0;
+    const pRes = revQDia ? Math.min(1, (E.revQReservadas || 0) / revQDia) : 0;
     const custoRef = (1 - pRes) * tr;
-    const refazer = !hHoje ? 0 : Math.min(E.revQ || 0, custoRef > 0 ? Math.floor(Math.max(0, hHoje - out.descontoHojeMin) / custoRef) : (E.revQ || 0));
+    const refazer = !hHoje ? 0 : Math.min(revQDia, custoRef > 0 ? Math.floor(Math.max(0, hHoje - out.descontoHojeMin) / custoRef) : revQDia);
     const refazerMin = refazer * (1 - pRes) * tr;
-    const cartHojeMin = Math.min(hHoje, (E.cartoesVencidos || 0) * tc / 60);
+    const fixos = E.cartoesDoDia != null ? E.cartoesDoDia : null;
+    const cartHojeMin = Math.min(hHoje, (fixos != null ? fixos : vencDia) * tc / 60);
     const livreHoje = Math.max(0, hHoje - refazerMin - cartHojeMin - out.descontoHojeMin);
     const livreTotal = minHor - Tc - (E.revQ || 0) * (1 - pRes) * tr;
     out.livreHoje = livreHoje; out.livreTotal = livreTotal; out.custoQ = custoQ;
-    const cabemNovas = Math.floor(Math.max(0, hHoje - refazerMin - out.descontoHojeMin) / custoQ);
-    let novas = !hHoje ? 0 : out.capacidadeOk && livreTotal > 0 ? Math.ceil(out.Qrest * livreHoje / livreTotal) : cabemNovas;
-    novas = Math.max(0, Math.min(novas, cabemNovas, out.Qrest));
+    const cabemNovas = Math.floor(Math.max(0, hHoje - refazerMin - out.descontoHojeMin - (fixos != null ? cartHojeMin : 0)) / custoQ);
+    let novas = !hHoje ? 0 : out.capacidadeOk && livreTotal > 0 ? Math.ceil(qrestDia * livreHoje / livreTotal) : cabemNovas;
+    novas = Math.max(0, Math.min(novas, cabemNovas, qrestDia));
     const cabemCart = Math.max(0, Math.floor((hHoje - novas * custoQ - refazerMin - out.descontoHojeMin) * 60 / tc));
-    const cartoes = Math.min(E.cartoesVencidos || 0, cabemCart);
+    const cartoes = fixos != null ? fixos : (hHoje ? Math.min(vencDia, cabemCart) : 0);
     const minDever = novas * custoQ + refazerMin + cartoes * tc / 60;
     out.dever = { dia: hoje, novas, refazer, cartoes, min: Math.round(minDever), horario: hHoje, descanso: Math.max(0, Math.round(hHoje - minDever)),
                   minNovas: +(novas * custoQ).toFixed(1), minRefazer: +refazerMin.toFixed(1), minCartoes: +(cartoes * tc / 60).toFixed(1),
                   custoQ: +custoQ.toFixed(3), custoR: +((1 - pRes) * tr).toFixed(3), custoC: +(tc / 60).toFixed(4),
-                  qrest: out.Qrest, livreHoje: Math.round(livreHoje), livreTotal: Math.round(livreTotal), vencidos: E.cartoesVencidos || 0,
+                  qrest: qrestDia, livreHoje: Math.round(livreHoje), livreTotal: Math.round(livreTotal), vencidos: vencDia,
                   reservadas: Math.round(refazer * pRes), capOk: !!out.capacidadeOk, desconto: Math.round(out.descontoHojeMin),
+                  cabemCart, cartoesFixos: fixos != null,
                   maximo: Math.max(0, Math.floor((hHoje - refazerMin - cartoes * tc / 60) / custoQ)) };
     out.metaHoje = novas; out.novasCabemHoje = out.dever.maximo;
     out.revisoesHoje = hHoje ? cartoes : null;
@@ -389,21 +397,25 @@ function montarEstadoOrcamento() {
     const Rbase = revisoesPeloAlgoritmo(null, tHoje, tProva, 3);
     let revisoesExist = 0, nCart = 0, cartoesVencidos = 0;
     const fimHoje = fimDeHoje(), iniHoje = +new Date(new Date().setHours(0, 0, 0, 0));
+    /* 62: cartões do começo do dia = os que vencem agora ∪ os que já foram revisados hoje pelo dever */
+    const feitosDev = cartoesFeitosHojeNoDever(), vencDiaIds = new Set(feitosDev);
     for (const x of listarCartoes()) {
         if (cartaoForaDaRevisao(x)) continue;
         nCart++;
-        if ((!x.estado || x.estado.proxima <= fimHoje) && !cartaoApagado(x.c)) cartoesVencidos++;
+        if ((!x.estado || x.estado.proxima <= fimHoje) && !cartaoApagado(x.c)) { cartoesVencidos++; vencDiaIds.add(x.id); }
         revisoesExist += x.estado ? revisoesPeloAlgoritmo(x.estado, Math.max(tHoje, x.estado.proxima), tProva) : Rbase;
     }
     /* 58: refações de questões (revisão espaçada): vencidas hoje e atrasadas */
     let revQ = 0, revQHoje = 0, refAtrasadas = 0, revQReservadas = 0;
+    /* 62: refações do começo do dia = as que vencem agora ∪ as questões já refeitas hoje */
+    const revQDiaIds = new Set(repeticoes.filter(ev => isoDoDia(+new Date(ev.data)) === hoje).map(ev => `${ev.prova}|${ev.ano}|${ev.questao}`));
     /* 59: a primeira refação de uma questão errada desde a 59 já teve o tempo guardado no dia em que foi feita */
     const ini59 = _inicioDaReserva(), refeitas = new Set(repeticoes.map(ev => `${ev.prova}|${ev.ano}|${ev.questao}`));
     const reservada = new Set(primeiras.filter(ev => ini59 && isoDoDia(+new Date(ev.data)) >= ini59 && ev.opcao !== ev.correta).map(ev => `${ev.prova}|${ev.ano}|${ev.questao}`));
     for (const [k, c] of cartoesRevisao()) {
         const [b, a, q] = k.split('|');
         if (!(c.proxima <= fimHoje && exams?.[b]?.[a]?.[q])) continue;
-        revQ++; if (c.proxima < iniHoje) refAtrasadas++; else revQHoje++;
+        revQ++; revQDiaIds.add(k); if (c.proxima < iniHoje) refAtrasadas++; else revQHoje++;
         if (reservada.has(k) && !refeitas.has(k)) revQReservadas++;
     }
     /* o que passou do limite ontem ("Criar mesmo assim", "Reativar") sai do tempo de cartões de hoje */
@@ -429,6 +441,7 @@ function montarEstadoOrcamento() {
         meta: cfg.meta || metaSugerida, metaSugerida: !cfg.meta, feitas: primeiras.length, feitas7, diasEstudo7,
         feitasHoje: diaPrimeira.filter(dd => dd === hoje).length, m, f, Rbase, revisoesExist, cartoes: nCart, invertido: cfg.invertido,
         piso: cfg.pisoCartoes > 0 ? cfg.pisoCartoes / 100 : null, revQ, revQHoje, refAtrasadas, revQReservadas, cartoesVencidos,
+        cartoesVencidosDia: vencDiaIds.size, revQDia: revQDiaIds.size, cartoesFeitosHoje: feitosDev.size, cartoesDoDia: _cartoesDoDiaFixos(hoje),
         efMedio: hist && hist.horario > 0 ? hist.estudo / hist.horario : null, acervoFalta: _questoesQueFaltamNoCrivo(pl), descontoHojeMin, estudoPorDia,
         diaPrimeira, confiavel: primeiras.length >= P.confiavelQuestoes && diasAtividade >= P.confiavelDias, diasAtividade,
         /* compatibilidade com quem lia o estudo efetivo único */
@@ -500,24 +513,26 @@ function orcamentoAtual(forcar) {
    salvar o plano o recalcula. O que faltar no fim do dia volta para a conta e é dividido pelos próximos dias. */
 /* 60: ordem do dever do mesmo dia entre aparelhos: o recalculado (plano salvo) mais recente; depois o feito com a conta nova (custoQ); depois o primeiro */
 function _ordemDever(x, y) {
-    return y.dia.localeCompare(x.dia) || String(y.recalc || '').localeCompare(String(x.recalc || '')) || ((y.custoQ != null) - (x.custoQ != null)) || String(x.criado).localeCompare(String(y.criado));
+    return y.dia.localeCompare(x.dia) || ((y.v >= 62) - (x.v >= 62)) || String(y.recalc || '').localeCompare(String(x.recalc || '')) || ((y.custoQ != null) - (x.custoQ != null)) || String(x.criado).localeCompare(String(y.criado));
 }
 const _CAMPOS_DEVER = ['novas', 'refazer', 'cartoes', 'min', 'horario', 'descanso', 'minNovas', 'minRefazer', 'minCartoes', 'custoQ', 'custoR', 'custoC',
-    'qrest', 'livreHoje', 'livreTotal', 'vencidos', 'reservadas', 'capOk', 'desconto', 'maximo', 'k'];
+    'qrest', 'livreHoje', 'livreTotal', 'vencidos', 'reservadas', 'capOk', 'desconto', 'maximo', 'k', 'v', 'cabemCart', 'cartoesFixos'];
 function _fixarDeverDoDia(o) {
     if (!o || !o.dever) return;
     progress.orcamento ||= {};
     const g = progress.orcamento.dever;
     /* 60: o plano foi salvo hoje depois deste dever (aqui ou em outro aparelho): o dever é refeito */
     const rc = (progress.orcamento.deverRecalc || '').split('|'), refazerPorPlano = g && rc[0] === o.hoje && rc[1] > String(g.recalc || g.criado || '');
-    if (g && g.dia === o.hoje && g.custoQ != null && g.k != null && !refazerPorPlano) {   /* 61: sem k = feito antes da 61 (limite de ontem): refeito uma vez */   /* 59: um dever de hoje feito antes da 59 é refeito com a conta nova */
+    if (g && g.dia === o.hoje && g.custoQ != null && g.k != null && g.v >= 62 && !refazerPorPlano) {   /* 62: sem v = feito antes da 62 (sem o começo do dia): refeito uma vez */   /* 61: sem k = feito antes da 61 (limite de ontem): refeito uma vez */   /* 59: um dever de hoje feito antes da 59 é refeito com a conta nova */
         Object.assign(o.dever, _CAMPOS_DEVER.reduce((x, k) => (g[k] != null && (x[k] = g[k]), x), {}), { fixo: g.criado });
         o.metaHoje = g.novas; if (o.revisoesHoje != null) o.revisoesHoje = g.cartoes;
         o.tetoCartoesMin = o.revisoesHoje != null && o.estado.m.tc.v ? o.revisoesHoje * o.estado.m.tc.v / 60 : o.tetoCartoesMin;
         return;
     }
     if (!o.calculavel) return;
-    o.dever.k = o.kUsado != null ? o.kUsado : null;
+    o.dever.k = o.kUsado != null ? o.kUsado : null; o.dever.v = 62;
+    /* 62: os cartões do dia ficam fixos a partir daqui (salvar o plano ou sincronizar não muda) */
+    if (_cartoesDoDiaFixos(o.hoje) == null) progress.orcamento.cartoesDia = { dia: o.hoje, n: o.dever.cartoes, criado: new Date().toISOString(), v: 62 };
     const criado = new Date().toISOString(), recalc = progress.orcamento.deverRecalc && progress.orcamento.deverRecalc.split('|')[0] === o.hoje ? progress.orcamento.deverRecalc.split('|')[1] : undefined;
     progress.orcamento.dever = Object.assign(_CAMPOS_DEVER.reduce((x, k) => (o.dever[k] != null && (x[k] = o.dever[k]), x), {}), { dia: o.hoje, criado }, recalc ? { recalc } : {});
     o.dever.fixo = criado;
@@ -602,6 +617,8 @@ function mesclarOrcamento(a, b) {
         registroPrev: _mesclarLista(a.registroPrev, b.registroPrev, x => x.dia, 400),
         dever: [a.dever, b.dever].filter(Boolean).sort(_ordemDever)[0] || undefined,
         deverRecalc: [a.deverRecalc, b.deverRecalc].filter(Boolean).sort().pop() || undefined,
+        /* 62: cartões do dia: o dia mais recente; no mesmo dia, o da 62 fixado primeiro */
+        cartoesDia: [a.cartoesDia, b.cartoesDia].filter(x => x && x.dia).sort((x, y) => y.dia.localeCompare(x.dia) || ((y.v >= 62) - (x.v >= 62)) || String(x.criado).localeCompare(String(y.criado)))[0] || undefined,
         deveres: _mesclarLista(a.deveres, b.deveres, x => x.dia, 400),
         reserva59: [a.reserva59, b.reserva59].filter(Boolean).sort()[0] || undefined,
         planoHist: _mesclarLista(a.planoHist, b.planoHist, x => x.data + '|' + (x.tipo || ''), 300),
@@ -647,7 +664,7 @@ function resultadosDaQuestao(prova, ano, questao) {
     return x.conf.map(c => {
         if (!c.certa) return { t: c.t, certo: false };
         const nota = x.av.find(a => a.t >= c.t - 1000 && a.t - c.t < 18 * 3600000);
-        return { t: c.t, certo: !(nota && nota.nota <= 2) };
+        return { t: c.t, certo: !(nota && nota.nota <= 2), porNota: !!(nota && nota.nota <= 2) ? nota.nota : 0 };
     });
 }
 function estadoDaQuestao(prova, ano, questao, ate) {
@@ -658,7 +675,7 @@ function estadoDaQuestao(prova, ano, questao, ate) {
     if (ult < 0) return { estado: 'guardada', desde: rs[0].t, motivo: 'acertou' };
     const seguidos = rs.length - 1 - ult;
     if (seguidos >= 2) return { estado: 'guardada', desde: rs[ult + 2].t, motivo: '2 acertos seguidos' };
-    return { estado: 'erro', desde: rs[ult].t, acertosDepois: seguidos };
+    return { estado: 'erro', desde: rs[ult].t, acertosDepois: seguidos, porNota: rs[ult].porNota || 0, ultimaCerta: rs[rs.length - 1].certo };
 }
 const _numeroDoCartao = (id, c) => String((c && c.numero) || String(id).split('|')[3] || '');
 const _esquecimentos = c => ((c && c.revisoes) || []).filter(r => +r.nota === 1).length;
@@ -755,7 +772,30 @@ function revisarHoje(ids) {
     progress.orcamento.atualizado = agora; setDirty(true); salvarBackup();
 }
 
-let _adiadosHoje = 0;
+/* 62: os cartões revisados hoje que contam no dever (cada cartão uma vez; os de "Revisar hoje" pedidos hoje ficam fora) */
+function cartoesFeitosHojeNoDever() {
+    const ini = +new Date(new Date().setHours(0, 0, 0, 0)), hoje = isoDoDia(Date.now());
+    const rh = ((progress && progress.orcamento) || {}).revisarHoje || {}, ids = new Set();
+    for (const [id, c] of Object.entries((progress && progress.cartoes) || {})) {
+        if (!c || (rh[id] && isoDoDia(+new Date(rh[id])) === hoje)) continue;
+        if (((c.revisoes) || []).some(r => r && +new Date(r.data) >= ini)) ids.add(id);
+    }
+    return ids;
+}
+/* 62: os cartões do dever de hoje, fixados uma vez por dia (progress.orcamento.cartoesDia = { dia, n, criado, v }) */
+function _cartoesDoDiaFixos(hoje) {
+    const x = ((progress && progress.orcamento) || {}).cartoesDia;
+    return x && x.dia === hoje && x.v >= 62 && Number.isFinite(+x.n) ? +x.n : null;
+}
+/* 62: o dever de hoje está cumprido? (questões novas, refações e cartões; o tempo não entra) */
+function deverDeHojeCumprido(o) {
+    o = o || orcamentoAtual();
+    const d = o && o.dever;
+    if (!d || !d.horario || typeof feitosDoDiaNoDever !== 'function') return false;
+    const f = feitosDoDiaNoDever(o.hoje);
+    return f.novas >= d.novas && f.refeitas >= d.refazer && cartoesFeitosHojeNoDever().size >= d.cartoes;
+}
+let _adiadosHoje = 0, _extrasLiberados = false;
 const _cartoesDeHojeOrc = cartoesDeHoje;
 cartoesDeHoje = function () {
     const base = _cartoesDeHojeOrc.apply(this, arguments);
@@ -763,33 +803,52 @@ cartoesDeHoje = function () {
     const ini = +new Date(new Date().setHours(0, 0, 0, 0)), hoje = isoDoDia(Date.now());
     const livre = !!window.__orcamentoLivreNosTestes;
     let lista = base.filter(x => !situacaoNoOrcamento(x.id, x.c) && (livre || !_voltouHoje(x, ini)));
-    /* "Revisar hoje" (cartões parecidos): entram hoje, na frente, mesmo sem vencer; o agendamento só muda quando você responder */
-    const rh = (progress.orcamento || {}).revisarHoje || {}, ja = new Set(lista.map(x => x.id)), extra = [];
-    for (const [id, quando] of Object.entries(rh)) {
-        if (ja.has(id) || isoDoDia(+new Date(quando)) !== hoje) continue;
-        const c = (progress.cartoes || {})[id];
-        if (!c || cartaoApagado(c) || situacaoNoOrcamento(id, c) || (c.revisoes || []).some(r => String(r.data) > String(quando))) continue;
-        extra.push({ id, c, orfao: false, estado: estadoCartao(c) });
-    }
-    lista = extra.concat(lista.filter(x => !extra.some(e => e.id === x.id)));
-    /* o limite do dia: o que cabe no orçamento de hoje, menos o que já foi revisado hoje (os pedidos e os de questões erradas primeiro) */
-    _adiadosHoje = 0;
+    /* o limite do dia: os cartões do dever menos os já revisados hoje pelo dever; cumprido o dever inteiro,
+       62: os que ficaram de fora são liberados como extra (os mais esquecidos primeiro) e entram os de "Revisar hoje" */
+    _adiadosHoje = 0; _extrasLiberados = false;
     const o = orcamentoAtual();
-    if (o && o.revisoesHoje != null) {
-        /* 59: os de "Revisar hoje" entram além do dever: não contam no limite do dia */
-        const pedidoHoje = id => rh[id] && isoDoDia(+new Date(rh[id])) === hoje;
-        const feitasHoje = Object.entries(progress.cartoes || {}).reduce((t, [id, c]) => t + (pedidoHoje(id) ? 0 : ((c && c.revisoes) || []).filter(r => +new Date(r.data) >= ini).length), 0);
-        const cabem = Math.max(0, o.revisoesHoje - feitasHoje);
-        const resto = lista.filter(x => !extra.some(e => e.id === x.id));
-        if (resto.length > cabem) {
-            const peso = x => estadoDaQuestao(x.c.prova, x.c.ano, x.c.questao).estado === 'guardada' ? 2 : 1;
-            const ordenada = resto.map((x, i) => ({ x, i, e: peso(x) })).sort((a, b) => a.e - b.e || a.i - b.i).map(q => q.x);
-            _adiadosHoje = resto.length - cabem;
-            lista = extra.concat(ordenada.slice(0, cabem));
+    const rh = (progress.orcamento || {}).revisarHoje || {}, extra = [];
+    const cumprido = !!(o && o.revisoesHoje != null && deverDeHojeCumprido(o));
+    if (cumprido || !o || o.revisoesHoje == null) {
+        const ja = new Set(lista.map(x => x.id));
+        for (const [id, quando] of Object.entries(rh)) {
+            if (ja.has(id) || isoDoDia(+new Date(quando)) !== hoje) continue;
+            const c = (progress.cartoes || {})[id];
+            if (!c || cartaoApagado(c) || situacaoNoOrcamento(id, c) || (c.revisoes || []).some(r => String(r.data) > String(quando))) continue;
+            extra.push({ id, c, orfao: false, estado: estadoCartao(c) });
         }
     }
+    if (o && o.revisoesHoje != null) {
+        const cabem = Math.max(0, o.revisoesHoje - cartoesFeitosHojeNoDever().size);
+        const peso = x => estadoDaQuestao(x.c.prova, x.c.ano, x.c.questao).estado === 'guardada' ? 2 : 1;
+        const ordenada = lista.map((x, i) => ({ x, i, e: peso(x) })).sort((a, b) => a.e - b.e || a.i - b.i).map(q => q.x);
+        if (cumprido) {
+            _extrasLiberados = lista.length > 0;
+            lista = ordenada.slice().sort((a, b) => _esquecimentos(b.c) - _esquecimentos(a.c));
+        } else if (lista.length > cabem) {
+            _adiadosHoje = lista.length - cabem;
+            lista = ordenada.slice(0, cabem);
+        }
+    }
+    lista = extra.concat(lista.filter(x => !extra.some(e => e.id === x.id)));
     return lista;
 };
+/* 62: adiantar cartões de dias futuros só depois do dever de hoje cumprido */
+function _adiantarBloqueado() {
+    if (typeof cartDiaSel === 'undefined' || !cartDiaSel || cartDiaSel <= isoDoDia(Date.now())) return false;
+    const o = orcamentoAtual();
+    return !!(o && o.dever && o.dever.horario && !deverDeHojeCumprido(o));
+}
+for (const id of ['cartIniciarBtn', 'cartLista']) {
+    const el = document.getElementById(id);
+    if (el) for (const tipo of ['click', 'keydown']) el.addEventListener(tipo, e => {
+        if (tipo === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        if (!_adiantarBloqueado()) return;
+        e.stopImmediatePropagation(); e.preventDefault();
+        const r = document.getElementById('cartResumo');
+        if (r) r.textContent = 'Adiantar cartões de outros dias fica liberado quando o dever de hoje for cumprido.';
+    }, true);
+}
 /* aviso na lista de cartões de hoje */
 const _renderListaCartoesOrc = renderListaCartoes;
 renderListaCartoes = function () {
@@ -797,11 +856,23 @@ renderListaCartoes = function () {
     try {
         const area = document.getElementById('cartListaArea');
         area.querySelector('.orc-adiados')?.remove();
-        if (cartDiaSel === isoDoDia(Date.now()) && _adiadosHoje > 0) {
+        const hojeL = isoDoDia(Date.now());
+        if (cartDiaSel === hojeL && (_adiadosHoje > 0 || _extrasLiberados)) {
             const p = document.createElement('p');
             p.className = 'desemp-nota orc-adiados';
-            p.textContent = `${_plural(_adiadosHoje, 'cartão fica', 'cartões ficam')} para amanhã: não cabem no tempo de hoje (os de questões erradas vêm primeiro).`;
+            p.textContent = _extrasLiberados ? 'Dever de hoje cumprido: os cartões vencidos que ficaram de fora estão liberados como extra (os mais esquecidos primeiro).'
+                : `Dever de hoje: ${_plural(_adiadosHoje, 'cartão vencido fica', 'cartões vencidos ficam')} de fora. ${_adiadosHoje === 1 ? 'Ele é liberado' : 'Eles são liberados'} quando o dever de hoje (questões novas, refações e cartões) for cumprido; senão, ${_adiadosHoje === 1 ? 'fica' : 'ficam'} para amanhã.`;
             area.prepend(p);
+        }
+        /* 62: adiantar dias futuros só depois do dever cumprido */
+        if (cartDiaSel > hojeL && !deverDeHojeCumprido()) {
+            const o = orcamentoAtual();
+            if (o && o.dever && o.dever.horario) {
+                const p = document.createElement('p');
+                p.className = 'desemp-nota orc-adiados';
+                p.textContent = 'Adiantar cartões de outros dias fica liberado quando o dever de hoje for cumprido.';
+                area.prepend(p);
+            }
         }
     } catch {}
     return r;
@@ -822,7 +893,12 @@ function limiteDaQuestao(prova, ano, questao) {
     const est = estadoDaQuestao(prova, ano, questao), k = numerosPorQuestao(o);
     const tipo = est.estado === 'guardada' ? 'guardada' : 'erro';
     const motivo = est.estado === 'sem' ? 'antes de responder: limite de questão errada'
-        : est.estado === 'guardada' ? (est.motivo === 'acertou' ? 'acertou' : 'acertou 2 vezes seguidas') : 'questão errada';
+        : est.estado === 'guardada' ? (est.motivo === 'acertou' ? 'acertou' : 'acertou 2 vezes seguidas')
+        /* 62: o motivo de ela ainda contar como questão errada */
+        : est.porNota && est.acertosDepois === 0 ? `acertou, mas classificou como ${est.porNota === 1 ? '"Errei"' : '"Difícil"'}: conta como erro`
+        : est.acertosDepois === 1 ? 'errou antes · falta 1 acerto seguido para guardar'
+        : est.porNota ? `classificou como ${est.porNota === 1 ? '"Errei"' : '"Difícil"'} · faltam 2 acertos seguidos para guardar`
+        : 'errou na última resposta · faltam 2 acertos seguidos para guardar';
     return { tipo, limite: k * o.porNumero, numeros: k, motivo, porNumero: o.porNumero, o, est };
 }
 /* números da questão que ocupam o limite: os grifos numerados (menos os só-marcação), sem os guardados e sem os fixos */
@@ -936,7 +1012,7 @@ abrirEditorGrifo = function (spanEl) {
             if (!cheio && total >= 0.8 * L.limite) { linha.style.background = '#fff3d6'; linha.style.color = '#8a5300'; }
             linha.innerHTML = `Dever desta questão: <b>${total} de ${L.limite}</b> cartões · ${escapeHtml(L.motivo)}${cheio ? ' · limite' : ''}`;
         }
-        if (novo && !h.semCartao && !antes && _ultimoNovo !== h.id + '|' + h.numero) { _ultimoNovo = h.id + '|' + h.numero; mostrarFaixaRumoAMeta(); }
+        if (novo && !h.semCartao && !antes && _ultimoNovo !== h.id + '|' + h.numero) { _ultimoNovo = h.id + '|' + h.numero; }   /* 62: sem a faixa no topo */
         desenharBarraDoOrcamento();
     };
     const _gravarGrifo = () => { h.atualizado = new Date().toISOString(); setDirty(true); salvarBackup(); try { atualizarCorGrifos(); } catch {} };
@@ -962,7 +1038,7 @@ function mostrarFaixaRumoAMeta() {
     f.hidden = false;
     clearTimeout(_faixaTimer); _faixaTimer = setTimeout(() => { f.hidden = true; }, 6000);
 }
-window.addEventListener('message', ev => { if (ev.data && ev.data.type === 'QUESTION_ANSWERED') setTimeout(() => { try { if (typeof modoSimulado === 'undefined' || !modoSimulado) mostrarFaixaRumoAMeta(); } catch {} }, 400); });
+/* 62: a faixa não aparece mais ao responder nem ao criar cartão (atrapalhava os ícones do topo); a função fica para uso manual */
 const _dataCurtaOrc = iso => iso.split('-').reverse().join('/');
 
 /* ---------- 6. ajustes no editor do plano ---------- */
@@ -1109,10 +1185,11 @@ function _passoAPassoDoDever(o) {
         d.reservadas ? `${d.reservadas} delas já tiveram o tempo guardado no dia em que você fez a questão: não somam tempo de novo` : 'Cada uma leva tr',
         `Tempo: <b>${hm(d.minRefazer)}</b>`]);
     s += p(`Cartões: ${d.cartoes}`, [
-        `Na revisão e vencendo hoje: <b>${N(d.vencidos)}</b> (sem os guardados, os acima do limite e os invertidos desligados)`,
+        `Na revisão e vencendo no começo do dia (os que vencem agora + os já revisados hoje): <b>${N(d.vencidos)}</b> (sem os guardados, os acima do limite e os invertidos desligados)`,
+        'Este número é calculado uma vez por dia, no primeiro acesso, e não muda até amanhã (nem ao salvar o plano ou sincronizar)',
         `Cabem no tempo que sobra: ${d.cartoes < d.vencidos ? `<b>${d.cartoes}</b>; os outros ficam para amanhã` : '<b>todos</b>'}`,
         `Tempo: ${d.cartoes} × ${m1(d.custoC * 60)} s = <b>${hm(d.minCartoes)}</b>`,
-        'Os de "Revisar hoje" entram além do dever']);
+        'Os de "Revisar hoje" e os que ficaram de fora entram depois que o dever de hoje for cumprido']);
     s += `<p class="orc-passo-t"><b>Dever total: ${hm(d.min)}</b> · descanso disponível: ${hm(d.descanso)} · máximo de questões novas que cabem hoje: ${d.maximo != null ? d.maximo : o.dever.maximo}</p>`;
     s += `<p class="orc-passo-t"><b>Limite de cartões por questão errada: ${o.limites.erro}</b></p><ol class="orc-passos"><li>Sobra até a prova = horário ${N(o.Cap / 60)} h − questões, cartões e refações ${N(o.N / 60)} h = <b>${N((o.Cap - o.N) / 60)} h</b></li>`
         + `<li>Custo de um cartão novo até a prova: ${_numOrc(o.R, 2)} revisões × ${m1(o.estado.m.tc.v)} s = <b>${m1(o.custoCartaoMin)} min</b></li>`

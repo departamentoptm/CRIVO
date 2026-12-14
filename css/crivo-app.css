@@ -1839,3 +1839,15 @@ html.tema-escuro .painel-aviso-cart { background: rgba(245,158,11,.14); color: #
 .dxe-det { font-size: .86rem; margin: 6px 0; }
 .aviso-falta-crivo { background: #fff3d6; color: #6b4200; border-radius: 8px; padding: 6px 9px; }
 html.tema-escuro .dxe-col.sel { background: #1f2533; border-color: #3a4560; }
+
+/* ===== atualização 62: funil dos cartões e conferência automática do dever ===== */
+.fun-l { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 48px; align-items: center; gap: 8px; font-size: .84rem; margin: 3px 0; }
+.fun-l b { text-align: right; }
+.fun-b { height: 14px; border-radius: 4px; background: #eef1f7; overflow: hidden; display: block; }
+.fun-b i { display: block; height: 100%; }
+.orc-conf { list-style: none; margin: 0 0 .4rem; padding: 0; font-size: .85rem; line-height: 1.4; }
+.orc-conf li { padding: 4px 0; border-bottom: 1px solid #eef1f7; }
+.orc-conf li.erro { color: #991b1b; }
+.orc-conf li.aviso { color: #8a5300; }
+html.tema-escuro .fun-b { background: #2a3142; }
+html.tema-escuro .orc-conf li { border-color: #2a3142; }
