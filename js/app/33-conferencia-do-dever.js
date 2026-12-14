@@ -47,7 +47,9 @@ function conferirDever(o) {
     const feitos = cartoesFeitosHojeNoDever().size;
     add('Cartões do dever ≤ vencidos no começo do dia', d.cartoes <= (E.cartoesVencidosDia || 0),
         `${d.cartoes} ≤ ${E.cartoesVencidosDia || 0} (vencidos agora ${E.cartoesVencidos || 0} + revisados hoje ${feitos})`, 'aviso');
-    const lista = cartoesDeHoje().filter(x => !(((progress.orcamento || {}).revisarHoje || {})[x.id])).length;
+    /* 63: só os de "Revisar hoje" pedidos hoje são extras; um pedido de outro dia não tira o cartão da conta */
+    const rhC = (progress.orcamento || {}).revisarHoje || {};
+    const lista = cartoesDeHoje().filter(x => !(rhC[x.id] && isoDoDia(+new Date(rhC[x.id])) === hoje)).length;
     const cumprido = deverDeHojeCumprido(o);
     const vencAgora = F.novos + F.atrasados + F.hoje;
     const esperado = cumprido ? null : Math.min(Math.max(0, d.cartoes - feitos), vencAgora);

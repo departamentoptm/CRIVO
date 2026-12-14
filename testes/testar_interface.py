@@ -2407,6 +2407,14 @@ def t_at62_dever_fixo(page, url):
         txt = page.inner_text("#painelPlano")
         assert "Conferência automática" in txt and "Funil dos cartões de hoje" in txt, "faltou a conferência ou o funil"
         assert "com erro" not in txt, "a conferência encontrou erro: " + txt[txt.find("Conferência automática"):][:600]
+    # 63: um cartão marcado em "Revisar hoje" num dia anterior continua contando na lista do dever
+    rr = page.evaluate("""() => { const o = orcamentoAtual(true); if (!o || !o.dever || !o.dever.horario) return null;
+        const ids = cartoesDeHoje().slice(0, 2).map(x => x.id); if (!ids.length) return null;
+        const rh = (progress.orcamento.revisarHoje ||= {}), antes = Object.assign({}, rh), ontem = new Date(Date.now() - 86400000).toISOString();
+        ids.forEach(i => rh[i] = ontem); _orcCache = null;
+        const l = conferirDever().find(x => x.nome.startsWith('Lista'));
+        progress.orcamento.revisarHoje = antes; _orcCache = null; return l.ok; }""")
+    assert rr in (None, True), "a conferência da lista não deveria falhar por um 'Revisar hoje' de outro dia"
     page.evaluate("showHome()")
     # a faixa do topo não aparece mais ao responder
     assert page.evaluate("!document.getElementById('faixaRumoMeta') || document.getElementById('faixaRumoMeta').hidden"), "a faixa do topo não deveria aparecer"
